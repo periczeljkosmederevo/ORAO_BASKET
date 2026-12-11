@@ -3563,6 +3563,11 @@ namespace ORAO_BASKET
         {
             Snimi_Numerisani_Dokument();
         }
+
+        private void Prebaci_U_Emulator_Opcija_Click(object sender, EventArgs e)
+        {
+            RunBasicInEmulator();
+        }
         #endregion
 
         #region-   Osnovni dokument events   -
@@ -3882,6 +3887,18 @@ namespace ORAO_BASKET
                                                 MessageBoxIcon.Information);
                         }
                         OK = Proveri_Dužinu_Reda();
+
+                        if(OK && Numeriši_Linije.Checked)
+                        {
+                            Prebaci_U_Emulator_Opcija.Visible = true;
+                            toolStripSeparator12.Visible = true;
+                        }
+                        else
+                        {
+                            Prebaci_U_Emulator_Opcija.Visible = false;
+                            toolStripSeparator12.Visible = false;
+                        }
+
                     }
                     else
                         BASIC_TAB.SelectedIndex = 0;
@@ -3895,6 +3912,8 @@ namespace ORAO_BASKET
         {
             if (BASIC_TAB.SelectedIndex == 0)
             {
+                Prebaci_U_Emulator_Opcija.Visible = false;
+                toolStripSeparator12.Visible = false;
                 Izvezi_U_TAP_Dokument_Opcija.Visible = false;
                 toolStripSeparator4.Visible = false;
                 Kreiraj_WAV_Opcija.Visible = false;
@@ -9172,9 +9191,6 @@ namespace ORAO_BASKET
             _emulatorControl.RunBasicCode(yusciiText, coldReset: true);
         }
         #endregion
-        //
-        //
-        //
 
         #region-    GLAVNI TAB events   -
         void GLAVNI_TABSelecting(object sender, TabControlCancelEventArgs e)
