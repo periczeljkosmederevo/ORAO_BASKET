@@ -11,7 +11,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="ORAO BASIC GRAMMAR\ORAO BASIC.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Content Include="TM 128.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="ORAO BASIC GRAMMAR\ORAO BASIC.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
   <ItemGroup>
@@ -104,6 +114,15 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO BASIC GRAMMAR\GOLD\GOLD-Engine-DLL-5.0.0\GOLD Engine.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC GRAMMAR\ORAO BASIC.egt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC GRAMMAR\ORAO BASIC.grm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC.egt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO BASIC\Char 4096.basic.txt">
