@@ -1373,7 +1373,7 @@
     <None Update="ORAO TAP\IMAGES\Portrait 1.basic.tap">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="ORAO TAP\oraoigre\Empty file.txt">
+    <None Update="ORAO TAP\ORAO IGRE\Empty file.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO TEMP\Empty file.txt">
