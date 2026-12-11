@@ -2449,7 +2449,7 @@ namespace ORAO_BASKET
         #region-   I/O   -
         private void UPLOAD_TO_EMULATORClick(object sender, EventArgs e)
         {
-            UploadActiveTabToEmulator(autoStart: true);
+            UploadActiveTabToEmulator(autoStart: true, enterBasic: true);
         }
 
         void SAVE_EXPORT_DOCUMENTClick(object sender, EventArgs e)
@@ -9111,12 +9111,12 @@ namespace ORAO_BASKET
         //
         //
         #region-   EMULATOR   -
-        private void UploadActiveTabToEmulator(bool autoStart)
+        private void UploadActiveTabToEmulator(bool autoStart, bool enterBasic = false)
         {
             switch (GLAVNI_TAB.SelectedIndex)
             {
                 case 0: // MOS_6502 ASSEMBLER
-                    RunAssemblerInEmulator(autoStart);
+                    RunAssemblerInEmulator(autoStart, enterBasic);
                     break;
 
                 case 2: // IMAGE IMPORTER
@@ -9227,7 +9227,7 @@ namespace ORAO_BASKET
             _emulatorControl.RunMachineCode(segments, startAddress, coldReset: true, autoStart: autoStart, enterBasic: enterBasic);
         }
 
-        private void RunAssemblerInEmulator(bool autoStart)
+        private void RunAssemblerInEmulator(bool autoStart, bool enterBasic = false)
         {
             if (ASSEMBLER_BASIC_BUTTON.Checked)
             {
@@ -9262,9 +9262,8 @@ namespace ORAO_BASKET
                 ? Convert.ToUInt16(Start, 16)
                 : null;
 
-            UploadHexdumpToEmulator(execAddr, autoStart: autoStart, enterBasic: true);
+            UploadHexdumpToEmulator(execAddr, autoStart: autoStart, enterBasic: enterBasic);
         }
-
         private void RunBasicInEmulator(bool autoStart)
         {
             if (BASIC_TAB.SelectedIndex == 0)
@@ -9299,6 +9298,7 @@ namespace ORAO_BASKET
                 .Replace("ž", "");
         }
         #endregion
+
         //
         //
         //
