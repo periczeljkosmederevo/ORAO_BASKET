@@ -2447,6 +2447,11 @@ namespace ORAO_BASKET
         #endregion
 
         #region-   I/O   -
+        void UPLOAD_TO_EMULATORClick(object sender, EventArgs e)
+        {
+            RunAssemblerInEmulator(autoStart: false);
+        }
+
         void SAVE_EXPORT_DOCUMENTClick(object sender, EventArgs e)
         {
             Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
@@ -2858,7 +2863,6 @@ namespace ORAO_BASKET
                 }
             }
         }
-
         #endregion
         #endregion
 
@@ -9112,18 +9116,33 @@ namespace ORAO_BASKET
             bool ok;
             if (ASSEMBLER_BASIC_BUTTON.Checked)
             {
+                if (!ASSEMBLER_SET_LINE_NUMBERS.Checked)
+                {
+                    MessageBox.Show(
+                        " Basic line numbers must be set   \n" +
+                        " before sending program to emulator.   ",
+                        " Error !",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return;
+                }
+
                 ok = BASIC_UPDATE();
                 if (!ok || string.IsNullOrWhiteSpace(BASIC.Text))
                     return;
 
                 GLAVNI_TAB.SelectedIndex = 5;
-                _emulatorControl.RunBasicCode(BASIC.Text, coldReset: true, autoStart: true);
+                _emulatorControl.RunBasicCode(BASIC.Text, coldReset: true, autoStart: autoStart);
                 return;
             }
 
-            ok = DISASSEMBLER_UPDATE();
+            ok = ASSEMBLER_HEXDUMP_BUTTON.Checked
+                ? HEXDUMP_UPDATE()
+                : DISASSEMBLER_UPDATE();
+
             if (!ok)
                 return;
+
             CREATE_HEXDUMP_DOCUMENT();
             if (HEXDUMP.Lines.Length == 0)
                 return;
@@ -9172,7 +9191,7 @@ namespace ORAO_BASKET
         : segments[0].Address;
 
             GLAVNI_TAB.SelectedIndex = 5;
-            _emulatorControl.RunMachineCode(segments, execAddr, coldReset: true);
+            _emulatorControl.RunMachineCode(segments, execAddr, coldReset: true, autoStart: autoStart);
         }
 
         private void RunBasicInEmulator(bool autoStart)
