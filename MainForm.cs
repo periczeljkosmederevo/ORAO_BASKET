@@ -2449,7 +2449,7 @@ namespace ORAO_BASKET
         #region-   I/O   -
         void UPLOAD_TO_EMULATORClick(object sender, EventArgs e)
         {
-            RunAssemblerInEmulator(autoStart: false);
+            RunAssemblerInEmulator(autoStart: false, enterBasic: true);
         }
 
         void SAVE_EXPORT_DOCUMENTClick(object sender, EventArgs e)
@@ -9111,7 +9111,7 @@ namespace ORAO_BASKET
         //
         //
         #region-   EMULATOR   -
-        private void RunAssemblerInEmulator(bool autoStart)
+        private void RunAssemblerInEmulator(bool autoStart, bool enterBasic)
         {
             bool ok;
             if (ASSEMBLER_BASIC_BUTTON.Checked)
@@ -9191,7 +9191,7 @@ namespace ORAO_BASKET
         : segments[0].Address;
 
             GLAVNI_TAB.SelectedIndex = 5;
-            _emulatorControl.RunMachineCode(segments, execAddr, coldReset: true, autoStart: autoStart);
+            _emulatorControl.RunMachineCode(segments, execAddr, coldReset: true, autoStart: false, enterBasic: enterBasic);
         }
 
         private void RunBasicInEmulator(bool autoStart)
