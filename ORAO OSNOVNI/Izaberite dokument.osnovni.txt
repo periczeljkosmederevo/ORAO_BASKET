@@ -1,0 +1,44 @@
+	REM **********************
+	REM * Lunar LEM Rocket   *
+	REM *        by          *
+	REM * Jim Storer         *
+	REM * Erick Peters       *
+	REM * William Labaree II *
+	REM * David Ahl          *
+	REM **********************
+	REM * Adaptation for     *
+	REM * ORAO BASIC by      *
+	REM * Perić Željko       *
+	REM * peraelf@gmail.com  *
+	REM **********************
+	CLS
+	C=0:R=0:
+	CUR C,R:
+	PRINT "LUNAR"
+	PRINT "CREATIVE COMPUTING"
+	PRINT "NORRISTOWN, NEW JERSEY"
+	PRINT
+	PRINT "THIS IS A COMPUTER SIMULATION OF"
+	C=0:R=5
+	CUR C,R
+	PRINT "AN APOLLO LUNAR LANDING CAPSULE."
+	PRINT
+	PRINT "THE ON-BOARD COMPUTER HAS FAILED"
+	C=0:R=9
+	CUR C,R
+	PRINT "(IT WAS MADE BY XEROX) SO YOU"
+	PRINT "HAVE TO LAND CAPSULE MANUALLY."
+	PRINT
+	PRINT "SET BURN RATE OF RETRO ROCKETS"
+	PRINT "TO ANY VALUE BETWEEN 0 AND 200"
+	PRINT "POUNDS PER SECOND."
+	PRINT "   0 (FREE FALL)"
+	PRINT " 200 (MAXIMUM BURN)"
+	PRINT	
+	PRINT "SET NEW BURN RATE"
+	PRINT "EVERY 10 SECONDS."
+	PRINT
+	PRINT "CAPSULE WEIGHT 32,500 LBS."
+	PRINT "FUEL WEIGHT 16,500 LBS."
+	PRINT
+	PRINT "GOOD LUCK!"

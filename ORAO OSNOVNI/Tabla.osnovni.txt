@@ -1,0 +1,752 @@
+	REM ***********************
+	REM *                     *
+	REM * program : TABLA     *
+	REM *                     *
+	REM * Program namjenjen   *
+	REM * za uklapanje        *
+	REM * pravougaonih        *
+	REM * elemenata na        *
+	REM * ortogonalnoj tabli  *
+	REM *                     *
+	REM * Autor Perić Željko  *
+	REM *                     *
+	REM * peraelf@gmail.com   *
+	REM *                     *
+	REM * 09.06.2018 godine   *
+	REM *                     *
+	REM ***********************
+	REM --------------------
+	REM Nove dimenzije table
+	REM --------------------
+	NT=0
+	REM --------------
+	REM Nove dimenzije 
+	REM elemenata
+	REM --------------
+	NE=0
+	REM ---------------
+	REM Dimenzije table
+	REM ---------------
+	Tl=2550:Tw=2550
+	REM --------------------
+	REM Nove dimenzije table
+	REM --------------------
+	NT=1
+	REM ---------------
+   :PM: REM Brisanje ekrana
+	REM ---------------
+	MODE 0 : INV 0
+	CLS	
+	REM -------------
+	REM Prikaz menija
+	REM -------------
+	PRINT
+	PRINT " ******************************"
+	PRINT " *                            *"
+	PRINT " *     T   A   B   L   A      *"
+	PRINT " *                            *"
+	PRINT " *                            *"
+	PRINT " *  1. Dimenzije table        *"
+	PRINT " *                            *"
+	PRINT " *  2. Dimenzije elemenata    *"
+	PRINT " *                            *"
+	PRINT " *  3. Uklapanje elemenata    *"
+	PRINT " *                            *"
+	PRINT " *  4. Prikaz table           *"
+	PRINT " *                            *"
+	PRINT " *  5. Kraj rada              *"
+	PRINT " *                            *"
+	PRINT " *                            *"
+	PRINT " ******************************"
+	REM ---------------
+	REM Izbor korisnika
+	REM ---------------
+   :L1: INKEY O$:IF VAL(O$)<1 OR VAL(O$)>5 THEN :L1:
+	REM ------------
+	REM Uslovni skok
+	REM ------------
+	ON VAL(O$) GOTO :DT:,:DE:,:UE:,:PT:,:KR:
+	REM ----------------
+	REM Povratak na meni
+	REM ----------------
+	GOTO :PM:
+	REM ----------------
+	REM --------------------
+   :DT: REM Unos dimenzija table
+	REM --------------------
+	REM ---------------
+	REM Brisanje ekrana
+	REM ---------------
+	MODE 0 : INV 0
+	CLS
+	REM ----
+	REM Unos
+	REM ----
+	PRINT
+	PRINT " ******************************"
+	PRINT " *                            *"
+	PRINT " *   Unos dimenzija table     *"
+	PRINT " *                            *"
+	PRINT " ******************************"
+	PRINT
+	REM ------
+   :L2: REM Dužina
+	REM ------
+	CUR 0,7
+	PRINT SPC(30)
+	CUR 0,7
+	PRINT " Dužina table : ";
+	INPUT Tl
+	REM --------------
+	REM Proveri dužinu
+	REM --------------
+	IF Tl<1 OR Tl>2551 THEN :L2:
+	REM ------
+   :L3: REM Širina
+	REM ------
+	CUR 0,9
+	PRINT SPC(30)
+	CUR 0,9
+	PRINT
+	PRINT " Širina table : ";
+	INPUT Tw
+	REM --------------
+	REM Proveri širinu
+	REM --------------
+	IF Tw<1 OR Tw>2551 THEN :L3:
+	REM --------------------
+	REM Nove dimenzije table
+	REM --------------------
+	NT=1
+	REM ----------------
+	REM Povratak na meni
+	REM ----------------
+	GOTO :PM:
+	REM ----------------
+	REM --------------
+   :DE: REM Unos dimenzija
+	REM elemenata
+	REM --------------
+	REM ----------------
+	REM Memoriši Tl i Tw
+	REM ----------------
+	i=INT(Tl/100)
+	n=Tl-(100*i)
+	POKE 23500,i
+	POKE 23501,n
+	i=INT(Tw/100)
+	n=Tw-(100*i)
+	POKE 23502,i
+	POKE 23503,n
+	REM -----------
+	REM Memoriši NT
+	REM -----------
+	POKE 23504,NT
+	REM -----------
+	REM Izbriši sve
+	REM promenljive
+	REM -----------
+	CLEAR
+	REM --------------
+	REM Učitaj Tl i Tw
+	REM --------------
+	i=PEEK(23500)
+	n=PEEK(23501)
+	Tl=i*100+n
+	i=PEEK(23502)
+	n=PEEK(23503)
+	Tw=i*100+n
+	REM --------------
+	REM Učitaj NT
+	REM --------------
+	NT=PEEK(23504)
+	REM ---------------
+	REM Brisanje ekrana
+	REM ---------------
+	MODE 0 : INV 0
+	CLS
+	REM --------------
+	REM Unos dimenzija
+	REM --------------
+	PRINT
+	PRINT " ******************************"
+	PRINT " *                            *"
+	PRINT " *  Unos dimenzija elemenata  *"
+	PRINT " *                            *"
+	PRINT " ******************************"
+	PRINT
+	n=0
+	cn=0
+	PRINT " Broj elemenata : ";
+	INPUT n
+	cn=n
+	REM ---------------
+	REM Dimenzionisanje
+	REM nizova
+	REM ---------------
+	DIM E(n,3)
+	DIM C(cn,3)
+	DIM P(n,3)
+	DIM T(n,3)
+	REM --------
+	REM Elementi
+	REM --------
+	CUR 0,10
+	PRINT " ********************"
+	FOR i=0 TO n-1
+	CUR 0,11
+	PRINT " ";i+1;". element :"
+	PRINT " ********************"
+   :L4: CUR 0,14
+	PRINT SPC(30)
+	CUR 0,14
+	PRINT " dužina : ";
+	INPUT E(i,0)
+	IF E(i,0)<100 OR E(i,0)>Tl THEN :L4:
+   :L5: CUR 0,16
+	PRINT SPC(30)
+	CUR 0,16
+	PRINT " širina : ";
+	INPUT E(i,1)
+	IF E(i,1)<100 OR E(i,1)>Tw THEN :L5:
+	E(i,2)=E(i,0)*E(i,1)
+	E(i,3)=0
+	REM --------
+	REM Pozicije
+	REM --------
+	P(n,0)=0
+	P(n,1)=0
+	P(n,2)=0
+	P(n,3)=0
+	REM -----
+	REM Tabla
+	REM -----
+	T(n,0)=0
+	T(n,1)=0
+	T(n,2)=0
+	T(n,3)=0
+	REM ---------------
+	REM Sledeći element
+	REM ---------------
+	NEXT i
+	PRINT
+	PRINT " ********************"
+	REM -----------------
+	REM Poslednji element
+	REM -----------------
+	E(n,0)=0
+	E(n,1)=0
+	E(n,2)=0
+	E(n,3)=0
+	REM ------------------
+	REM Poslednja pozicija
+	REM ------------------
+	P(n,0)=0
+	P(n,1)=0
+	P(n,2)=0
+	P(n,3)=0
+	REM -----------------
+	REM Poslednji element
+	REM na tabli
+	REM -----------------
+	T(n,0)=0
+	T(n,1)=0
+	T(n,2)=0
+	T(n,3)=0
+	REM --------------
+	REM Sort elemenata
+	REM --------------
+	PRINT " Sortiranje elemenata"
+	GOSUB :SE:
+	PRINT " ********************"
+	PRINT " Sortiranje završeno"
+	PRINT " ********************"
+	REM -------------------
+	REM Kopiranje elemenata
+	REM -------------------
+	PRINT " Kopiranje elemenata"
+	FOR n=0 TO cn
+	C(n,0) = E(n,0)
+	C(n,1) = E(n,1)
+	C(n,2) = E(n,2)
+	C(n,3) = E(n,3)
+	NEXT n
+	PRINT " ********************"
+	PRINT " Kopiranje završeno  "
+	PRINT " ********************"
+	PRINT "  < CR > za nastavak "
+	REM -----
+	REM Pauza
+	REM -----
+   :L6: INKEY O$:IF O$="" THEN :L6:
+	REM --------------
+	REM Nove dimenzije 
+	REM elemenata
+	REM --------------
+	NE=1
+	REM ----------------
+	REM Povratak na meni
+	REM ----------------
+	GOTO :PM:
+	REM ----------------
+	REM -------------------
+   :UE: REM Uklapanje elemenata
+	REM -------------------
+	REM ------------------
+	REM Ako nema elemenata
+	REM ------------------
+	IF cn=0 THEN :PM:
+	n=cn
+	REM ------------------
+	REM Popuni nizove
+	REM Elemenata E(n,3)
+	REM Table     T(n,3)
+	REM Pozicija  P(n,3)
+	REM ------------------
+	GOSUB :CE:
+	REM ---------------
+	REM Brisanje ekrana
+	REM ---------------
+	MODE 0 : INV 0
+	CLS
+	REM ----------------
+	REM Poruka uklapanje
+	REM ----------------
+	PRINT
+	PRINT " ******************************"
+	PRINT " *                            *"
+	PRINT " *    Uklapanje elemenata     *"
+	PRINT " *                            *"
+	PRINT " ******************************"
+	PRINT
+	PRINT "  rb. dužina  širina  površina"
+	PRINT " ******************************"
+	REM ---------------
+	REM Brojač pozicija
+	REM ---------------
+	k=0
+	REM -------------
+	REM Prva pozicija
+	REM -------------
+	P(0,0)=0
+	P(0,1)=0
+	P(0,2)=Tl
+	P(0,3)=Tw
+	REM -------------------
+	REM Brojač uklopljenih
+	REM elemenata
+	REM -------------------
+	p=0
+	REM -------------
+	REM Brojač redova
+	REM -------------
+	r=1	
+	REM -------------
+   :L7: REM Uslov za kraj
+	REM uklapanja
+	REM -------------
+	IF k>-1 AND n>0 THEN :L9:
+	REM ------------------
+	REM Uklapanje završeno
+	REM ------------------
+	PRINT " ******************************"
+	PRINT "       < CR > za nastavak      "
+	REM -----
+	REM Pauza
+	REM -----
+   :L8: INKEY O$:IF O$="" THEN :L8:
+	REM --------------------
+	REM Nove dimenzije table
+	REM --------------------
+	NT=0
+	REM --------------
+	REM Nove dimenzije 
+	REM elemenata
+	REM --------------
+	NE=0
+	REM ----------------
+	REM Povratak na meni
+	REM ----------------
+	GOTO :PM:
+	REM ----------------
+	REM -----------------
+   :L9: REM Nastavi uklapanje
+	REM -----------------
+	REM -------------
+	REM Sort pozicija
+	REM -------------
+	GOSUB :SP:
+	REM --------------
+	REM Odredi faktore
+	REM uklapanja
+	REM --------------
+	FOR i=0 TO n-1
+	REM --------------
+	REM Početni faktor
+	REM --------------
+	f=0
+	REM ----------------
+	REM Da li je element
+	REM veći od pozicije
+	REM ----------------
+	IF E(i,0)>P(0,2) OR E(i,1)>P(0,3) THEN :L10:
+	REM ------------------
+	REM Element je uklopiv
+	REM ------------------
+	f=f+1
+	REM -----------------
+	REM Da li je BEST FIT
+	REM -----------------
+	IF E(i,0)=P(0,2) THEN f=f+1
+	IF E(i,1)=P(0,3) THEN f=f+1
+	REM -------------
+  :L10: REM Upamti faktor
+	REM -------------
+	E(i,3)=f
+	REM -----------
+	REM Kraj petlje
+	REM -----------
+	NEXT i
+	REM --------------
+	REM Sort elemenata
+	REM --------------
+	GOSUB :SE:
+	REM ------------
+	REM Prvi element
+	REM ------------
+	f=E(0,3)
+	IF f>0 THEN :L11:
+	REM -------------
+	REM Pozicija nema
+	REM uklopivih
+	REM elemenata
+	REM -------------
+	GOTO :L14:
+	REM ----------
+  :L11: REM Element je
+	REM uklopiv
+	REM ----------
+	l=E(0,0)
+	w=E(0,1)
+	REM -------------
+	REM Ubaci element
+	REM na tablu
+	REM -------------
+	T(p,0)=P(0,0)
+	T(p,1)=P(0,1)
+	T(p,2)=l
+	T(p,3)=w
+	p=p+1
+	REM ---------------
+	REM Prikazi element
+	REM ---------------
+	CUR 3,r+8
+	IF p<32 THEN PRINT CHR$(64+p)
+	IF p>31 THEN PRINT CHR$(64+p+1)
+	IF l>9 AND l<100 THEN CUR 8,r+8
+	IF l>99 AND l<1000 THEN CUR 7,r+8
+	IF l>999 THEN CUR 6,r+8
+	PRINT l
+	IF w>9 AND w<100 THEN CUR 16,r+8
+	IF w>99 AND w<1000 THEN CUR 15,r+8
+	IF w>999 THEN CUR 14,r+8
+	PRINT w
+	ar=l*w
+	IF ar>99 AND ar<1000 THEN CUR 26,r+8
+	IF ar>999 AND ar<10000 THEN CUR 25,r+8
+	IF ar>9999 AND ar<100000 THEN CUR 24,r+8
+	IF ar>99999 AND ar<1000000 THEN CUR 23,r+8
+	IF ar>999999 AND ar<10000000 THEN CUR 22,r+8
+	PRINT ar
+	r=r+1
+	IF r<21 THEN :L20:
+	PRINT " ******************************"
+	r=r+1
+	PRINT "       < CR > za nastavak      "
+	REM -----
+	REM Pauza
+	REM -----
+  :L21: INKEY O$:IF O$="" THEN :L21:
+	IF n<2 THEN :L20:
+	FOR i=r TO 1 STEP -1
+	CUR 0,i+8
+	PRINT SPC(31)
+	NEXT i
+	r=1
+	REM ---------------
+  :L20: REM Izbriši element
+	REM ---------------
+	FOR i=0 TO n-1
+	E(i,0)=E(i+1,0)
+	E(i,1)=E(i+1,1)
+	E(i,2)=E(i+1,2)
+	E(i,3)=E(i+1,3)
+	NEXT i
+	n=n-1
+	REM -------------
+	REM Da li ima još
+	REM elemenata za 
+	REM uklapanje
+	REM -------------
+	IF n=0 THEN :L14:
+	REM ----------------
+	REM Nova pozicija II
+	REM ----------------
+	IF P(0,3)<=w THEN :L13:
+	REM -----------
+	REM Pozicija II
+	REM -----------
+	X2 = P(0,0)
+	Y2 = P(0,1) + w
+	L2 = Tl - X2
+	W2 = P(0,3) - w
+	REM -------------
+	REM Da li postoji
+	REM element koji
+	REM se uklapa
+	REM -------------
+	FOR i=0 TO n-1
+	IF E(i,0)>L2 OR E(i,1)>W2 THEN NEXT i:P(0,3)=0:GOTO :L13:
+	REM ----------
+	REM Ubaci novu
+	REM poziciju
+	REM na listu
+	REM ----------
+	k = k + 1
+	P(k,0) = X2
+	P(k,1) = Y2
+	P(k,2) = L2
+	P(k,3) = W2
+	REM ---------------
+  :L13: REM Nova pozicija I
+	REM ---------------
+	IF P(0,2)<=l THEN :L14:
+	REM ----------
+	REM Pozicija I
+	REM ----------
+	X1 = P(0,0) + l
+	Y1 = P(0,1)
+	L1 = Tl - X1
+	W1 = w
+	REM ---------------
+	REM Prilagođavanje
+	REM širine I
+	REM pozicije
+	REM ---------------
+	IF P(0,3)=0 THEN W1=W1+W2
+	REM -------------
+	REM Da li postoji
+	REM element koji
+	REM se uklapa
+	REM -------------
+	FOR i=0 TO n-1
+	IF E(i,0)>L1 OR E(i,1)>W1 THEN NEXT i:GOTO :L14:
+	REM ----------
+	REM Ubaci novu
+	REM poziciju
+	REM na listu
+	REM ----------
+	k = k + 1
+	P(k,0) = X1
+	P(k,1) = Y1
+	P(k,2) = L1
+	P(k,3) = W1
+	REM -------------
+  :L14: REM Da li ima još
+	REM elemenata za
+	REM uklapanje
+	REM -------------
+	IF n=0 THEN :L7:
+	REM ------------
+	REM Izbriši prvu
+	REM poziciju sa
+	REM liste
+	REM ------------
+	FOR i=0 TO k-1
+	P(i,0)=P(i+1,0)
+	P(i,1)=P(i+1,1)
+	P(i,2)=P(i+1,2)
+	P(i,3)=P(i+1,3)
+	NEXT i
+	k=k-1
+	GOTO :L7:
+	REM ------------	
+	REM ------------
+   :PT: REM Prikaz table
+	REM ------------
+	REM ---------------
+	REM Brisanje ekrana
+	REM ---------------
+	MODE 0 : INV 0
+	CLS
+	REM --------------------
+	REM Promenjeni parametri
+	REM --------------------
+	IF NT=0 AND NE=0 THEN :CT:
+	CUR 0,5
+	PRINT " Upozorenje !"
+	PRINT
+	PRINT " Promenili ste"
+	IF NT=1 AND NE=1 THEN PRINT " dimenziju table i elemenata,"
+	IF NT=1 AND NE=0 THEN PRINT " dimenziju table,"
+	IF NT=0 AND NE=1 THEN PRINT " dimenziju elemenata,"
+	PRINT " a elementi nisu ponovo uklapani"
+	PRINT " Izaberite opciju tri u glavnom"
+	PRINT " meniju."
+	PRINT
+	PRINT " ******************************"
+	PRINT "       < CR > za nastavak      "
+	REM -----
+	REM Pauza
+	REM -----
+   :CR: INKEY O$:IF O$="" THEN :CR:
+	REM ----------------
+	REM Povratak na meni
+	REM ----------------
+	GOTO :PM:
+	REM ----------------
+	REM --------------
+   :CT:	REM Nacrtaj praznu
+	REM tablu
+	REM --------------
+	MOVE 0,0
+	DRAW Tl/10,0
+	DRAW Tl/10,Tw/10
+	DRAW 0,Tw/10
+	DRAW 0,0
+	REM ----------
+	REM Nacrtaj
+	REM uklopljene
+	REM elemente
+	REM ----------
+	IF p=0 THEN :L15:
+	FOR i=0 TO p-1
+	X1=T(i,0)/10
+	Y1=T(i,1)/10
+	X2=(T(i,0)+T(i,2))/10
+	Y2=(T(i,1)+T(i,3))/10
+	MOVE X1,Y1
+	DRAW X2,Y1
+	DRAW X2,Y2
+	DRAW X1,Y2
+	DRAW X1,Y1
+	REM ------------
+	REM Rb. elementa
+	REM ------------
+	MOVE X1+1,Y1+1
+	IF i<31 THEN LETTER CHR$(65+i),1,0
+	IF i>30 THEN LETTER CHR$(65+i+1),1,0
+	NEXT i
+	REM -----
+	REM Pauza
+	REM -----
+  :L15: INKEY O$:IF O$="" THEN :L15:
+	REM ----------------
+	REM Povratak na meni
+	REM ----------------
+	GOTO :PM:
+	REM ----------------
+	REM ----------------
+   :SE: REM Sort elemenata
+	REM faktor uklapanja
+	REM povrsina,dužina
+	REM širina opadajuće
+	REM ----------------
+	FOR a=0 TO n-2
+	FOR b=a+1 TO n-1
+	IF E(a,3)>E(b,3) THEN :L17:
+	IF E(a,3)<E(b,3) THEN :L16:
+	IF E(a,2)>E(b,2) THEN :L17:
+	IF E(a,2)<E(b,2) THEN :L16:
+	IF E(a,0)>E(b,0) THEN :L17:
+	IF E(a,0)<E(b,0) THEN :L16:
+	IF E(a,1)=>E(b,1) THEN :L17:
+	REM ------------
+  :L16: REM Zameni mesta
+	REM ------------
+	c=E(b,0)
+	E(b,0)=E(a,0)
+	E(a,0)=c
+	c=E(b,1)
+	E(b,1)=E(a,1)
+	E(a,1)=c
+	c=E(b,2)
+	E(b,2)=E(a,2)
+	E(a,2)=c
+	c=E(b,3)
+	E(b,3)=E(a,3)
+	E(a,3)=c
+  :L17: NEXT b
+	NEXT a
+	REM --------
+	REM Povratak
+	REM --------
+	RETURN
+	REM --------
+	REM -------------
+   :SP: REM Sort pozicija
+	REM Y osa, X osa
+	REM rastuće
+	REM -------------
+	FOR a=0 TO k-1
+	FOR b=a+1 TO k
+	IF P(a,1)<P(b,1)  THEN :L19:
+	IF P(a,1)>P(b,1)  THEN :L18:
+	IF P(a,0)=>P(b,0) THEN :L19:
+	REM ------------
+  :L18: REM Zameni mesta
+	REM ------------
+	c=P(b,0)
+	P(b,0)=P(a,0)
+	P(a,0)=c
+	c=P(b,1)
+	P(b,1)=P(a,1)
+	P(a,1)=c
+	c=P(b,2)
+	P(b,2)=P(a,2)
+	P(a,2)=c
+	c=P(b,3)
+	P(b,3)=P(a,3)
+	P(a,3)=c
+  :L19: NEXT b
+	NEXT a
+	REM --------
+	REM Povratak
+	REM --------
+	RETURN
+	REM --------
+	REM -----------------
+   :CE: REM Kopiraj sortirane
+	REM elemente
+	REM iz niza C u E
+	REM i resetuj T i P
+	REM -----------------
+	FOR n=0 TO cn
+	E(n,0)=C(n,0)
+	E(n,1)=C(n,1)
+	E(n,2)=C(n,2)
+	E(n,3)=C(n,3)
+	REM ---------
+	T(n,0)=0
+	T(n,1)=0
+	T(n,2)=0
+	T(n,3)=0
+	REM ----
+	P(n,0)=0
+	P(n,1)=0
+	P(n,2)=0
+	P(n,3)=0
+	NEXT n
+	REM --------------
+	REM Broj elemenata
+	REM --------------
+	n=cn
+	REM --------
+	REM Povratak
+	REM --------
+	RETURN
+	REM --------
+	REM ---------
+   :KR: REM Kraj rada
+	REM ---------
+	END	

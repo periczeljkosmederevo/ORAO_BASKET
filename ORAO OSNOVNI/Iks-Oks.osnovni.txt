@@ -1,0 +1,135 @@
+	REM *********************
+	REM *    TIC TAC TOE    *
+	REM *        by         *
+	REM *      Tom Koos     *
+	REM *         &         *
+	REM *    Steve North    *
+	REM *********************
+	REM * Adaptation for    *
+	REM * ORAO BASIC v.103  *
+	REM * by Perić Željko   *
+	REM * peraelf@gmail.com *
+	REM *********************
+:L0:	CLS
+	PRINT "TIC TAC TOE"
+	PRINT "CREATIVE COMPUTING"
+	PRINT "MORRISTOWN, NEW JERSEY"
+	PRINT
+	PRINT
+	PRINT
+	REM **********************
+	REM * This program plays *
+	REM *    TIC TAC TOE     *
+	REM * The machine goes   *
+	REM * First              *
+	REM **********************
+	PRINT "THE GAME BOARD IS NUMBERED:"
+	PRINT
+	PRINT "1 2 3"
+	PRINT "8 9 4"
+	PRINT "7 6 5"
+	PRINT
+	REM *
+	REM *
+	REM *
+	DEF FN N(X)=X-8*INT((X-1)/8)
+	REM ********************
+	REM *   Main program   *
+	REM ********************
+	PRINT
+	PRINT
+	A=9
+	M=A
+	GOSUB :L5:
+	P=M
+	B=FN N(P+1)
+	M=B
+	GOSUB :L5:
+	G=M
+	IF G=FN N(B+4) THEN :L1:
+	C=FN N(B+4)
+	M=C
+	GOSUB :L6:
+	GOTO :L7:
+:L1:	C=FN N(B+2)
+	M=C
+	GOSUB :L5:
+	R=M
+	IF R=FN N(C+4) THEN :L2:
+	D=FN N(C+4)
+	M=D
+	GOSUB :L6:
+	GOTO :L7:
+:L2:	IF P/2<>INT(P/2) THEN :L3:
+	D=FN N(C+7)
+	M=D
+	GOSUB :L6:
+	GOTO :L7:
+:L3:	D=FN N(C+3)
+	M=D
+	GOSUB :L5:
+	S=M
+	IF S=FN N(D+4) THEN :L4:
+	E=FN N(D+4)
+	M=E
+	GOSUB :L6:
+	REM *
+:L4:	E=FN N(D+6)
+	M=E
+	GOSUB :L6:
+	r=13:c=0
+	CUR c,r
+	PRINT "THE GAME IS A DRAW"
+	PRINT
+	PRINT "PRESS SPACE FOR A NEW GAME"
+:L10:	INKEY A$
+	IF A$="" THEN :L10:
+	IF A$=" " THEN :L0:
+	GOTO :L11:
+	REM *
+:L5:	GOSUB :L6:
+	r=13:c=0:
+	CUR c,r
+	PRINT "YOUR MOVE     "
+	r=13:c=10
+	CUR c,r
+	INPUT M
+	GOSUB :L9:
+	CUR c,r
+	PRINT "o"
+	RETURN
+:L6:	r=12:c=0:
+	CUR c,r
+	PRINT "COMPUTER MOVES";M
+	GOSUB :L9:
+	CUR c,r
+	PRINT "x"
+	RETURN
+	REM *
+:L7:	r=13:c=0:
+	CUR c,r
+	PRINT "AND WINS ********"
+	PRINT
+	PRINT "PRESS SPACE FOR A NEW GAME"
+:L8:	INKEY A$
+	IF A$="" THEN :L8:
+	IF A$=" " THEN :L0:
+	GOTO :L11:
+	REM **********************
+	REM * Set Row and Column *
+	REM **********************
+:L9:	r=0:c=0
+	IF M=1 THEN r=8:c=0
+	IF M=2 THEN r=8:c=2
+	IF M=3 THEN r=8:c=4
+	IF M=4 THEN r=9:c=4
+	IF M=5 THEN r=10:c=4
+	IF M=6 THEN r=10:c=2
+	IF M=7 THEN r=10:c=0
+        IF M=8 THEN r=9:c=0
+	IF M=9 THEN r=9:c=2
+	RETURN
+:L11:	END
+
+	 
+	

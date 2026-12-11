@@ -1,0 +1,53 @@
+        REM***********************
+        REM*
+        REM* G R E B E N I
+        REM*
+        REM* Z=EXP(SIN(X)+COS(Y))
+        REM*
+        REM***********************
+        REM
+        REM: INVERZIJA EKRANA
+        CLS
+        FOR X=4096 TO 4119
+        READ C
+        POKE X,C
+        NEXT X
+        LNK 4096
+        REM* GLAVNO TIJELO PROGRAMA
+        CZ=60
+        PI=3.141593
+        K=2*PI/16
+        POKE522,1
+        FOR X=-15TO15STEP 0.5
+        FOR Y=-10TO10STEP 0.03125
+        GOSUB:L3:
+        IF X1>255 THEN X1=255
+        MOVE Y1,X1
+        Y=Y+0.5
+        GOSUB :L3:
+        IF X1>255 THEN X1=255
+        DRAW Y1,X1
+        NEXT
+        NEXT
+        END
+        REM:
+        REM:  RAČUNANJE  TOČAKA
+        REM:
+:L3:    L=SIN(K*X)
+        M=COS(K*Y)
+        U=EXP(L+M)
+        V=1+X/CZ
+        XP=(U*50+50)/V
+        X1=XP*.5
+        YP=Y+15/V
+        Y1=YP*8
+        RETURN
+        REM:
+        REM:  STROJNI PROGRAM 
+        REM:  ZA INVERZIJU
+        REM:  EKRANA
+        DATA 169,96,162,127,160,0
+        DATA 133,225,132,224,169
+        DATA 255,145,224,200,208
+        DATA 251,230,225,228,225
+        DATA 176,245,96

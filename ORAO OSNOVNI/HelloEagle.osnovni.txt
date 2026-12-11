@@ -1,0 +1,42 @@
+REM *********************
+REM * Assembler program *
+REM *********************
+FOR I = 4096 TO 4102 
+READ X
+POKE I,X
+NEXT I
+REM *********************
+REM * Assembler program *
+REM *********************
+FOR I = 8192 TO 8227 
+READ X
+POKE I,X
+NEXT I
+REM *********************
+REM * Assembler program *
+REM *********************
+FOR I = 12288 TO 12295 
+READ X
+POKE I,X
+NEXT I
+REM *********************
+REM *   Start program   *
+REM *********************
+LNK 8192
+END
+REM *********************
+REM *        DATA       *
+REM *********************
+DATA 10,72,69,76
+DATA 76,79,0,162
+DATA 0,189,0,16
+DATA 32,98,231,232
+DATA 189,0,16,201
+DATA 0,208,245,162
+DATA 0,189,0,48
+DATA 32,98,231,232
+DATA 189,0,48,201
+DATA 33,208,245,32
+DATA 98,231,96,32
+DATA 69,65,71,76
+DATA 69,32,33

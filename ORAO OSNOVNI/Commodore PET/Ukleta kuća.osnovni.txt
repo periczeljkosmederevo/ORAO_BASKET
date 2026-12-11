@@ -1,0 +1,546 @@
+	REM  *************************
+	REM  *      Ukleta kuća      *
+	REM  *************************
+	REM      'Haunted House'
+	REM             by
+	REM        Jenny Tyler
+	REM             &
+	REM        Les Howarth
+	REM  *************************
+	REM    adaptacija za računar
+	REM           ORAO
+	REM       Željko Perić
+	REM    peraelf@gmail.com
+	REM        05.05.2019
+	REM  *************************
+	REM
+	VDU
+	CLEAR
+	RESTORE
+	CLS
+	A=0:P=0:P$="":P1$="":R=100:K=0
+	V=27:W=36:G=18:
+	DIM R$(63),D$(63),O$(W),V$(V)
+	DIM C(W),L(G),F(W)
+	GOSUB :1770: 	
+	PRINT "==============================="
+	PRINT "         UKLETA KUĆA          "
+	PRINT "==============================="
+	PRINT
+	PRINT "Nalazim se :"
+	PRINT "------------"
+	VDU 0,31,6,31
+:190:	CLS	
+	PRINT
+	PRINT D$(RM)
+	PRINT:PRINT
+	IF RM=57 AND S=8 THEN :1750:
+	PRINT "Pravci kretanja :  ";
+	FOR I=1 TO LEN(R$(RM))
+	PRINT MID$(R$(RM),I,1);" ";
+	NEXT I
+	PRINT
+	PRINT "================="
+	PRINT
+	FOR I=1 TO G
+	IF L(I)=RM AND F(I)=0 THEN PRINT "Vidim ";O$(I); "."
+	NEXT I
+	PRINT
+	PRINT M$:M$ = "Šta?!":PRINT
+	PRINT "Šta da radim :"
+	PRINT "--------------"
+	INPUT Q$
+	IF Q$="" THEN :200:
+	REM proveri velika slova
+	M$="Primam naredbe napisane         "
+	M$=M$+"isključivo malim slovima !"
+	P=ASC(LEFT$(Q$,1))	
+	IF P>64 AND P<96 THEN GOTO :190:
+:200:	REM
+	M$="Šta?!"
+	PRINT
+	V$="":W$="":VB=0:OB=0
+	FOR I=1 TO LEN(Q$)
+	IF MID$(Q$,I,1)=" " AND V$="" THEN V$=LEFT$(Q$,I-1)
+        IF MID$(Q$,I+1,I)<>" " AND V$<>"" THEN W$=MID$(Q$,I+1,LEN(Q$)-1)
+	IF MID$(Q$,I+1,I)<>" " AND V$<>"" THEN I=LEN(Q$)
+	NEXT I
+	IF V$="" THEN V$=Q$
+	FOR I=1 TO V
+	IF V$=V$(I) THEN VB=I
+	NEXT I
+	IF W$="se" OR VB=26 THEN W$="konopac":OB=14:GOTO :470:
+	FOR I=1 TO W
+	IF W$=O$(I) THEN OB=I
+	NEXT I
+:470:	REM  naredba 'kraj'
+	P$="      *** KRAJ IGRE ***"
+	IF VB=27 AND W$="igre" THEN PRINT:PRINT P$:END
+	P$="    *** KRAJ AVANTURE ***"
+	IF VB=27 AND W$="avanture" THEN PRINT:PRINT P$:END
+	M$="Kraj čega, igre ili avanture?"
+	IF VB=27 AND W$="" THEN :190:
+	M$="I "+W$+" ima svoj kraj?!"
+	FOR I=1 TO 32-LEN(M$)
+	M$=M$+" "
+	NEXT I
+	M$=M$+"Da li ste mislili na kraj       "
+	M$=M$+"igre ili avanture?"
+	IF VB=27 AND W$>"" THEN :190:
+	REM *** aveti ***
+	M$="Usisao sam aveti !!!            "
+	M$=M$+"Savremen usisivač nema šta..."
+	IF VB=22 AND OB=10 AND C(10)=1 AND C(11)=1 THEN F(24)=1
+	IF A>0 AND F(24)=1 THEN A=0:GOTO :190:
+	M$="Sve su bliže i bliže...         "
+	M$=M$+"Ne mogu da mrdnem."
+	IF A=1 THEN A=2:GOTO :190:
+	M$="Iiijjjjaaaaooo...               "
+	M$=M$+"Uuuupooooomooooć!"
+	IF A=2 THEN A=3:GOTO :190:
+	M$="Odoše, ha ha ha ha haaaaa.      "
+	M$=M$+"UH.Ovo je bilo blizu."
+	IF A=3 THEN A=0:GOTO :190:
+	M$="To ne mogu da uradim."
+ 	IF W$>"" AND OB=0 THEN M$="Glupo!":R=R-1
+	IF VB=0 THEN VB=V+1
+	IF W$="" THEN M$="Rečenica obično ima subjekat i  predikat."
+	IF VB>V AND OB>0 THEN M$=Q$+" ti!"
+	IF VB>V AND OB=0 THEN M$="Ne radim besmislice!":R=R-1
+	IF VB<V AND OB>0 AND C(OB)=0 THEN M$="Nemam "+W$+"."
+	P$="Napadaju šišmiši!"
+	IF F(26)=1 AND RM=13 AND VB<>21 AND VB>2 THEN M$=P$:GOTO :190:
+	IF RM=44 AND RND(7)>.5 THEN F(27)=1
+	IF F(0)=1 THEN LL=LL-1
+	IF LL<1 THEN F(0)=0
+	IF VB>7 THEN :573:
+	ON VB GOSUB :610:,:680:,:750:,:750:,:750:,:750:,:750:
+	GOTO :580:
+:573: 	IF VB>14 THEN :576:
+	ON VB-7 GOSUB :750:,:750:,:1090:,:1090:,:1150:,:1190:,:1260:
+	GOTO :580:
+:576: 	IF VB>21 THEN :579:
+        ON VB-14 GOSUB :1300:,:1340:,:1370:,:1420:,:1470:,:1520:,:1540:
+	GOTO :580:
+:579:   ON VB-21 GOSUB :1570:,:1600:,:1630:,:1650:,:1450:,:1740:
+:580: 	IF LL=10 THEN M$="Sveća mi dogoreva!"
+	IF LL=1 THEN LL=0:M$="Sveća je izgorela!":F(0)=0
+	GOTO :190:
+:610: 	REM naredba 'pomoć'
+	PRINT "Znam sledeće reči:"
+	PRINT
+	P1=0
+	FOR I=1 TO V
+	P1=P1+LEN(V$(I))
+	IF P1>31 THEN PRINT:P1=LEN(V$(I))
+	PRINT V$(I);
+	P1=P1+1
+	IF P1<32 THEN PRINT " ";
+	IF P1>31 THEN PRINT:P1=0
+	NEXT I
+	M$="": PRINT
+	GOSUB :1730:
+	RETURN
+:680:   REM naredba 'inventar'
+	PRINT "Nosim:"
+	PRINT
+	P1=0
+	FOR I=1 TO G
+	IF C(I)<>1 THEN :710:
+	P1=P1+LEN(O$(I))
+	IF P1>31 THEN PRINT:P1=LEN(O$(I))
+	PRINT O$(I);
+	P1=P1+1
+	IF P1<32 THEN PRINT " ";
+	IF P1>31 THEN PRINT:P1=0
+:710: 	NEXT I
+	M$="":PRINT
+	GOSUB :1730:
+	RETURN
+:750: 	REM naredbe za kretanje
+	D=0
+	IF OB=0 THEN D=VB-3
+	IF OB=19 THEN D=1
+	IF OB=20 THEN D=2
+	IF OB=21 THEN D=3
+	IF OB=22 THEN D=4
+	IF OB=23 THEN D=5
+	IF OB=24 THEN D=6
+	IF RM=20 AND D=5 THEN D=1
+	IF RM=20 AND D=6 THEN D=3
+	IF RM=22 AND D=6 THEN D=2
+	IF RM=22 AND D=5 THEN D=3
+	IF RM=36 AND D=6 THEN D=1
+	IF RM=36 AND D=5 THEN D=2
+	P=INT(64*RND(7))
+	M$="Jaaaooo.Aveti lete unaokolo!"
+	IF RM=P AND A=0 AND F(27)=1 AND F(24)=0 THEN A=1:RETURN
+	M$="Odjednom je zahladnelo?!"
+	IF RM=P-1 OR RM=P+1 THEN RETURN
+	M$="Nekakva vrelina se oseća?!"
+	IF RM=P-8 OR RM=P+8 THEN RETURN
+	M$="Bup!!! Pao sam sa drveta!"
+	IF F(14)=1 THEN F(14)=0:RETURN
+	M$="Duhovi mi ne daju da mrdnem!"
+	IF F(24)=0 AND F(27)=1 AND RM=52 THEN RETURN
+	M$="Usisao sam duhove!              "
+	M$=M$+"Sreća da je usisivač sve vreme  "
+	M$=M$+"bio uključen."
+	IF F(24)=1 AND F(27)=1 AND RM=52 THEN F(27)=0:RETURN
+	M$="Osećam magičnu barijeru na      zapadu."
+	IF RM=45 AND C(1)=1 AND F(34)=0 THEN RETURN
+	M$="Sasvim je mračno."
+	IF (RM=26 AND F(0)=0) AND (D=1 OR D=4) THEN RETURN
+	M$="Zaglibio sam se!???"
+	IF RM=54 AND C(15)<>1 THEN RETURN
+	M$ ="Sad malo ti nosi čamac!"
+        IF C(15)=1 AND NOT(RM=53 OR RM=54 OR RM=55 OR RM=47) THEN RETURN
+	M$="Ja u mrak ne idem!"
+	IF (RM>26 AND RM<30) AND F(0)=0 THEN RETURN
+	M$="Šta?"
+	F(35)=0:RL=LEN(R$(RM))
+	FOR I=1 TO RL
+	U$=MID$(R$(RM),I,1)
+	IF (U$="N" AND D=1 AND F(35)=0) THEN RM=RM-8:F(35)=1
+	IF (U$="S" AND D=2 AND F(35)=0) THEN RM=RM+8:F(35)=1
+	IF (U$="W" AND D=3 AND F(35)=0) THEN RM=RM-1:F(35)=1
+	IF (U$="E" AND D=4 AND F(35)=0) THEN RM=RM+1:F(35)=1
+	NEXT I
+	M$="O.K."
+	IF F(35)=0 THEN M$="Tuda ne mogu!"
+	IF D<1 THEN M$="Kud' da idem?"
+	P$="Vrata su se zalupila!?"
+	IF RM=41 AND F(23)=1 THEN R$(49)="SW":M$=P$:F(23)=0
+	RETURN
+:1090: 	REM naredba 'uzmi'
+	IF OB>G THEN M$="Ne mogu da uzmem "+W$:RETURN
+	IF L(OB)<>RM THEN M$="A gde je?"
+	IF F(OB)<>0 THEN M$="Koji "+W$+"?"
+	IF C(OB)=1 THEN M$="Već ga imam!"
+	IF OB>0 AND L(OB)=RM AND F(OB)=0 THEN C(OB)=1
+        IF OB>0 AND L(OB)=RM AND F(OB)=0 THEN L(OB)=65:M$="Imam "+W$+"."
+	IF C(14)=1 THEN K=1
+	RETURN
+:1150: 	REM  naredba 'otvori'
+	P$="Već sam je otvorio."
+	IF RM=43 AND OB=28 AND F(29)=1 AND F(28)=0 THEN M$=P$
+	P$="Otvorio sam fioku"
+	P=0
+    	IF RM=43 AND OB=28 AND F(29)=1 THEN P=1
+	IF P=1 AND F(28)=1 THEN F(17)=0:F(28)=0:M$=P$
+	IF RM=28 AND OB=25 AND F(25)=0 THEN M$="Zaključano!"
+	IF RM=28 AND OB=25 AND F(25)=1 THEN M$="Već su otvorena."
+	IF RM=38 AND OB=32 AND F(2)=0 THEN M$="Sanduk je već otvoren."
+	P$="U sanduku je raspadnuti skelet. "
+	P$=P$+"nepoznate osobe. Baš užasno."
+	P1$="U dubokom podrumu sa otvorenim  "
+	P1$=P1$+"mrtvačkim  sandukom."
+	IF RM=38 AND OB=32 AND F(2)=1 THEN M$=P$:D$(RM)=P1$:F(2)=0
+	RETURN
+:1190: 	REM  naredba 'istraži'
+	P$="Na vratima je velika zarđala    "
+	P$=P$+"brava.Kakav li je tek ključ?"
+	IF RM=28 AND OB=25 AND F(25)=0 THEN M$=P$
+	P$="Vrata su otvorena."
+	IF RM=28 AND OB=25 AND F(25)=1 THEN M$=P$
+	IF RM=38 AND OB=32 AND F(2)=1 THEN M$="Sanduk je zatvoren."
+	P$="U sanduku je raspadnuti skelet. "
+	P$=P$+"nepoznate osobe. Baš užasno."
+	IF RM=38 AND OB=32 AND F(2)=0 THEN M$=P$
+	IF RM=3  AND OB=31 THEN M$="Odvratno mi je."
+	IF RM=32 AND OB=30 AND F(18)=0 THEN M$="Ništa od značaja."
+	IF RM=32 AND OB=30 AND F(18)=1 THEN F(18)=0:M$="Nešto je tu!!!"	
+	P$="Knjige o mističnim stvarima...  "
+	P$=P$+"Knjige o tajnim obredima...     "
+	P$=P$+"Uglavnom ništa interesantno."	
+	IF RM=42 AND OB=33  THEN M$=P$	
+	P$="Lep srednjevekovni pisaći sto.  "
+	P$=P$+"Vidim fioku."
+	IF RM=43 AND OB=29 THEN F(29)=1:M$=P$
+	P$="Zatvorena je."
+	IF RM=43 AND OB=28 AND F(29)=1 AND F(28)=1 THEN M$=P$
+	P$="Otvorena je."
+	IF RM=43 AND OB=28 AND F(29)=1 AND F(28)=0 THEN M$=P$
+	P$="Ima nešto iza..."	
+	IF RM=43 AND OB=35 AND R$(RM)="W" THEN M$=P$
+	P$="Zid je probijen sekirom..."	
+	IF RM=43 AND OB=35 AND R$(RM)="WN" THEN M$=P$
+	REM opis stvari
+	IF OB>G THEN :1200:
+	IF C(OB)=1 OR L(OB)=RM THEN GOSUB :1800:
+:1200:	RETURN
+:1260: 	REM  naredba 'pročitaj'
+	P$="Da bih pročitao sve ove knjige, "
+	P$=P$+"trebalo bi mi mnoooogo godina."
+	IF RM=42 AND OB=33 THEN M$=P$
+	P$= "Tajanstvena magična reč je      XZANFAR."
+	IF (OB=3 OR OB=36) AND C(3)=1 AND F(34)=0 THEN M$=P$
+	IF C(5)=1 AND OB=5 THEN M$="Natpis je na stranom jeziku."
+	RETURN
+:1300: 	REM  naredba 'kaži'
+	M$="O.K. '"+W$+"'"
+	IF C(3)=1 AND OB=34 THEN M$="*** ČAROLIJA ***"
+	IF C(3)=1 AND OB=34 AND RM<>45 THEN RM=INT(64*RND(7))
+	IF C(3)=1 AND OB=34 AND RM=45 THEN F(34)=1
+	RETURN
+:1340: 	REM  naredba 'kopaj'
+	IF C(12)=1 THEN M$="Nisam bre fizikalac!"
+	P$="VEĆ SAM OTKOPAO IZLAZ...!       "
+	P$=P$+"Ti baš voliš da lopataš?!"
+	P=0
+	IF C(12)=1 AND RM=30 AND R$(RM)="NSE" THEN P=1	
+ 	IF P=1 THEN M$=P$
+	P=0
+	P$="Iščupao sam gomilu greda."
+	P1$="Kraj otvora u zidu."
+	IF C(12)=1 AND RM=30 AND R$(RM)="NS" THEN P=1	
+ 	IF P=1 THEN D$(RM)=P1$:R$(RM)="NSE":M$=P$	
+	RETURN
+:1370: 	REM  naredba 'upotrebi'
+	P$="?!??"
+	IF OB=14 AND C(14)=1 AND RM<>7 THEN M$=P$:RETURN
+	P$="Nije vreme za igru!!"
+	IF OB=14 AND K=0 AND RM=7 THEN M$=P$:RETURN
+	P$="Konopac je pričvršćen."
+	IF OB=14 AND C(14)=1 AND RM=7 THEN M$=P$:C(14)=0:K=0:L(OB)=RM	
+	P$="WHUUSH...TUP...HMMMM...         "
+	P$=P$+"Zamalo po palcu na nozi."
+	IF OB=13 AND C(13)=1 THEN M$=P$
+	P$="U radnoj sobi sa stolom i       skrivenim separeom."
+	P1$="Probio sam tanki zid."
+	P=0
+	IF OB=13 AND C(13)=1 AND RM=43 AND R$(RM)="W" THEN P=1
+        IF P=1 THEN R$(RM)="WN":D$(RM)=P$:M$=P1$
+	RETURN
+:1420: 	REM  naredba 'popni se'
+	P$="Konopac nije pričvršćen!"
+	IF OB=14 AND C(14)=1 AND K<>0 AND RM=7 THEN M$=P$
+	P$="Vidim šumu i liticu na jugu."
+        IF OB=14 AND K=0 AND RM=7 AND F(14)=0 THEN M$=P$:F(14)=1
+	RETURN
+:1450: 	REM  naredba 'siđi'
+	P=0
+	IF OB=14 AND K=0 AND RM=7 THEN P=1
+	IF P=1 AND F(14)=1 THEN M$="Idem dole.":F(14)=0
+	RETURN
+:1470: 	REM  naredba 'upali'
+	IF OB=10 THEN :1570:
+	IF OB=17 AND C(17)=1 AND C(8)=0 THEN M$="Opeći ću se!"
+        IF OB=17 AND C(17)=1 AND C(9)=0 THEN M$="Čime da je upalim?"
+	P=0
+	IF OB=17 AND C(17)=1 AND C(9)=1 AND C(8)=1 THEN P=1
+	IF P=1 AND LL=0 THEN M$="Izgorela je!"
+	P$="Jeste da žmirka ali bar svetli!"
+	IF P=1 AND LL>1 THEN M$=P$:F(0)=1
+	RETURN
+:1520: 	REM  naredba 'ugasi'
+	P$="Nije ni bio uključen."
+	IF OB=10 AND F(24)=0 THEN M$=P$
+	P$="Ugašen je."
+        IF OB=10 AND F(24)=1 THEN M$=P$:F(24)=0
+	IF OB=17 AND F(0)=0 THEN M$="Nije ni upaljena."
+	IF OB=17 AND F(0)=1 THEN F(0)=0:M$="Ugašena je."	
+	RETURN
+:1540: 	REM  naredba 'isprskaj'
+	IF C(16)=1 THEN M$="Hssssss..."
+	IF C(16)=0 THEN M$="Sa čime da isprskam?"
+	P=0
+	IF OB=26 AND C(16)=1 AND F(26)=1 AND RM=13 THEN P=1
+	IF P=1 THEN F(26)=0:M$="PFFT! Gotovi su!"
+	RETURN
+:1570:  REM  naredba 'uključi'
+	P$="Nema baterije."
+	IF OB=10 AND C(10)=1 AND C(11)=0 THEN M$=P$
+	P$="Uključen je."
+        IF OB=10 AND C(10)=1 AND C(11)=1 THEN M$=P$:F(24)=1
+	P$="Usisao sam duhove."
+	IF RM=52 AND F(27)=1 AND F(24)=1 THEN M$=P$:F(27)=0
+	RETURN
+:1600: 	REM  naredba 'otključaj'
+	P$="Već su otključana."
+	IF RM=28 AND OB=25 AND F(25)=1 THEN M$=P$:RETURN
+	P=0
+	IF RM=28 AND OB=25 AND F(25)=0 AND C(18)=1 THEN P=1
+	IF P=1 THEN F(25)=1:R$(RM)="SEW"
+	P$="Kraj velikih otvorenih vrata"
+	P1$="Ključ se okreće."
+	IF P=1 THEN D$(RM)=P$:M$=P1$
+	IF RM=28 AND OB=25 AND F(25)=0 AND C(18)=0 THEN P=2
+	IF P=2 THEN M$="Nemam ključ,nemam kalauz..."
+	RETURN
+:1630: 	REM  naredba 'baci'
+	IF C(OB)=1 THEN C(OB)=0:L(OB)=RM:M$="Izvršeno!"
+	RETURN
+:1650:  REM  naredba 'rezultat'
+	M$=""
+	S=0
+	FOR I=1 TO 8
+	IF C(I)=1 THEN S=S+1
+	NEXT I
+	P=0
+	IF S=8 AND C(15)<>1 AND RM<>57 THEN P=1
+	IF P=0 THEN :1720:
+	IF P=1 THEN PRINT :PRINT "Prikupio sam sve predmete!"
+	IF P=1 THEN PRINT "Za konačan rezultat samo treba"
+	IF P=1 THEN PRINT "da odem na početnu lokaciju."
+	IF P=1 THEN PRINT "Koja ono beše?"
+	GOTO :1730:
+:1720:	PRINT "Pronađeno je";S
+	PRINT "od mogućih 8 predmeta."
+	PRINT "Rezultat je";R;"poena."	
+:1730: 	PRINT:INPUT "Pritisni RETURN za nastavak"; Q$
+:1740:	RETURN
+:1750:	REM *** KRAJ PROGRAMA ***
+	P$="Dolazak ovde duplira rezultat!"
+	PRINT P$
+	R=R*2
+	IF R<=150 THEN PRINT "Rezultat je";R;"poena."
+	P$="Rezultat je odličnih"
+	P1$="poena."
+	IF R>150 AND R<200 THEN PRINT P$;R;P1$
+	P$="Rezultat je maksimalnih         "
+	P$=P$+"dvesta poena."
+	IF R=200 THEN PRINT P$
+	PRINT "B R A V O. Avantura je završena!"
+	PRINT
+	PRINT "    *** KRAJ AVANTURE ***"
+	END
+:1770: 	REM  inicijalizacija nizova
+	DATA 46,38,35,50,13,18,28,42,10,25,26,4,2,7,47,60,43,32
+	FOR I = 1 TO G
+	READ L(I)
+	NEXT I
+	DATA "pomoć","inventar","idi","n","s","w","e","u","d"
+	DATA "uzmi","digni","otvori","istraži","pročitaj"
+	DATA "kaži","kopaj","upotrebi","popni","upali","ugasi"
+	DATA "isprskaj","uključi","otključaj","baci","rezultat","siđi"
+	DATA "kraj"
+	FOR I = 1 TO V
+	READ V$(I)
+	NEXT I
+	DATA "SE","WE","WE","SWE","WE","WE","SWE","WS"
+	DATA "NS","SE","WE","NW","SE","W","NE","NSW"
+	DATA "NS","NS","SE","WE","NWUD","SE","WSUD","NS"
+	DATA "N","NS","NSE","WE","WE","NSW","NS","NS"
+	DATA "S","NSE","NSW","S","NSUD","N","N","NS"
+	DATA "NE","NW","NE","W","NSE","WE","W","NS"
+	DATA "SE","NSW","E","WE","NW","S","SW","NW"
+	DATA "NE","NWE","WE","WE","WE","NWE","NWE","W"
+	FOR I = 0 TO 63
+	READ R$(I)
+	NEXT I
+	DATA "U tamnom uglu."
+	DATA "U zapuštenoj bašti."
+	DATA "Kraj velike gomile drva."
+	DATA "U dvorištu kraj đubreta."
+	DATA "Na gradilištu."
+	DATA "U šumi."
+	DATA "U gustoj šumi."
+	DATA "Kod suhog drveta."
+	DATA "Na uglu kuće."
+	DATA "Na ulazu u kuhinju."
+	DATA "U kuhinji."
+	DATA "U perionici sudova."
+	DATA "U sobi punoj prašine."
+	DATA "Sa zadnje strane kule."
+	DATA "Na čistini kraj kuće."
+	DATA "Na putiću."
+	DATA "Uz zid kuće."
+	DATA "Iza trema."
+	DATA "U tamnom alkovu."
+	DATA "U mračnoj sobici."
+	DATA "Na dnu spiralnih stepenica."
+	DATA "U širokom prolazu."
+	DATA "Kraj klizavih stepenica."
+	DATA "Na vrhu grebena."
+	DATA "Blizu srušenog zida."
+	DATA "U sumornom prolazu."
+	DATA "U kućnoj električnoj centrali."
+	DATA "U svečanom hodniku."
+	DATA "Kraj okovanih drvenih vrata."
+	DATA "U svečanoj sali."
+	DATA "U podrumu sa zatrpanim prozorom."
+	DATA "Na putu ka litici."
+	DATA "Kraj eksera na kome visi kaput."
+	DATA "U ulaznom holu."
+	DATA "U dnevnoj sobi."
+	DATA "U tajnom sobičku."
+	DATA "Kraj strmih mramornih stepenica."
+	DATA "U trpezariji."
+	DATA "U dubokom podrumu sa mrtvačkim  sandukom."
+	DATA "Na putu ka litici."
+	DATA "U ormanu."
+	DATA "U predvorju."
+	DATA "U biblioteci sa mnogo starih i  prašnjavih knjiga."
+	DATA "U radnoj sobi sa stolom i rupom na zidu."
+	DATA "U zlokobnoj sobi punoj paučine."
+	DATA "U ledenom prolazu."
+	DATA "U avetinjskoj sobi."
+	DATA "Na strmom putu kraj močvare."
+	DATA "Na verandi punoj komadića       stakla."
+	DATA "Pred glavnim ulazom."
+	DATA "U prednjem tornju."
+	DATA "U vlažnom hodniku."
+	DATA "Na gornjoj galeriji."
+	DATA "Na močvarnoj strani zida."
+	DATA "U močvari."
+	DATA "Na raskvašenoj stazi."
+	DATA "Na krivini."
+	DATA "Na putu ka gvozdenim vratima."
+	DATA "Na putu."
+	DATA "Ispod prednjeg tornja."
+	DATA "Kod gomile otpalog maltera."
+	DATA "Kod velikog odronjenog kamena."
+	DATA "Pokraj propalog svoda."
+	DATA "Na uglu svijeta."
+	FOR I = 0 TO 63
+	READ D$(I)
+	NEXT I
+	DATA "sliku","prsten","magičnu cedulju","pehar"
+	DATA "svitak","novčiće","kip","svećnjak"
+	DATA "šibice","usisivač","baterije","lopatu"
+	DATA "sekiru","konopac","čamac","sprej","sveću","ključ"
+        DATA "na sever","na jug","na zapad","na istok","gore","dole"
+        DATA "vrata","šišmiše","duhovi","fioku","sto","kaput","đubre"
+        DATA "sanduk","knjige","xzanfar","zid","čaroliju"
+        FOR I = 1 TO W
+        READ O$(I)
+	NEXT I
+	F(18)=1:F(17)=1:F(2)=1:F(26)=1:F(27)=1
+	F(28)=1:F(23)=1:LL=60:RM=57:M$="O.K."
+	RETURN
+:1800:  REM opis stvari
+	P$="Slika prikazuje brod zahvaćen   "
+	P$=P$+"žestokom ulujom. Zastrašujući   "
+	P$=P$+"prizor."
+	IF OB=1 THEN M$=P$
+	P$="Prsten s rubinom.Ima i natpis:  "
+	P$=P$+"Ako me uzmeš kajaćeš se,        "
+	P$=P$+"Ako me ne uzmeš kajaćeš se."
+	IF OB=2 THEN M$=P$
+	P$="Svetli u mraku.                 "
+	P$=P$+"Nešto je napisano..."
+	IF OB=3 THEN M$=P$
+	IF OB=4 THEN M$="Drveni pehar. Ništa neobično."
+	P$="Izbledeli kožni svitak.         "
+	P$=P$+"Nešto piše..."
+	IF OB=5 THEN M$=P$
+	IF OB=6 THEN M$="Novčići stari oko 1000 godina."
+	IF OB=7 THEN M$="Liči na čoveka s kapuljačom."
+	IF OB=8 THEN M$="Klasičan čirak za jednu sveću."
+	IF OB=9 THEN M$="Safety matches."
+	IF OB=10 THEN M$="Savremen, radi na baterije."
+	P$="SUPER, EXTRA, ULTRA LONG LIFE."
+	IF OB=11 THEN M$=P$
+	IF OB=12 THEN M$="Ovakvu ni rudari nisu imali."
+	IF OB=13 THEN M$="Može da posluži umesto macole."
+	IF OB=14 THEN M$="Vrengija, dobra za vešala."
+	P$="Gumeni čamac na naduvavanje."
+	IF OB=15 THEN M$=P$
+	IF OB=16 THEN M$="Sprej protiv raznih gamadi."
+	P$="Po boji bih rekao da je         "
+	P$=P$+"parafinska, a po ukusu voštana. "
+	P$=P$+"Ne može da gori duže od 1 sata."
+	IF OB=17 THEN M$=P$
+	IF OB=18 THEN M$="Veliki i zarđao."	
+	RETURN

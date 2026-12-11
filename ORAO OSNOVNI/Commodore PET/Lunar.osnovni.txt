@@ -1,0 +1,218 @@
+	REM **********************
+	REM *     L U N A R      *
+	REM *        by          *
+	REM *     Jim Storer     *
+	REM **********************
+	REM * Adaptation for     *
+	REM * ORAO BASIC by      *
+	REM * Perić Željko       *
+	REM * peraelf@gmail.com  *
+	REM **********************
+	REM **********************
+	REM * Show info screen   *
+	REM **********************
+	CLS
+	C=0:R=0:
+	CUR C,R:
+	PRINT "LUNAR"
+	PRINT "CREATIVE COMPUTING"
+	PRINT "MORRISTOWN, NEW JERSEY"
+	PRINT
+	PRINT "THIS IS A COMPUTER SIMULATION OF"
+	C=0:R=5
+	CUR C,R
+	PRINT "AN APOLLO LUNAR LANDING CAPSULE."
+	PRINT
+	PRINT "THE ON-BOARD COMPUTER HAS FAILED"
+	C=0:R=9
+	CUR C,R
+	PRINT "(IT WAS MADE BY XEROX) SO YOU"
+	PRINT "HAVE TO LAND CAPSULE MANUALLY."
+	PRINT
+	PRINT "SET BURN RATE OF RETRO ROCKETS"
+	PRINT "TO ANY VALUE BETWEEN 0 AND 1000"
+	PRINT "POUNDS PER SECOND."
+	PRINT
+	PRINT "    0 (FREE FALL)"
+	PRINT " 1000 (MAXIMUM BURN)"
+	PRINT	
+	PRINT "SET NEW BURN RATE"
+	PRINT "EVERY 10 SECONDS."
+	PRINT
+	PRINT "CAPSULE WEIGHT 32,500 LBS."
+	PRINT "FUEL WEIGHT 16,500 LBS."
+	PRINT
+	PRINT "GOOD LUCK!"
+	PRINT
+	PRINT "HIT ANY KEY TO CONTINUE"
+:L1:	INKEY A$
+	IF A$="" THEN :L1:
+	REM **********************
+	REM * Show landing table *
+	REM **********************
+	CLS
+	C=0:R=0
+	CUR C,R
+	PRINT "********************************"
+	R=R+1
+	CUR C,R
+	PRINT " SEC MI + FT    MPH     LB FUEL"
+	PRINT "********************************"
+	C1=0:R1=27
+	CUR C1,R1
+	PRINT "********************************"
+	R1=R1+1
+	CUR C1,R1
+	PRINT " BURN RATE <0-1000>     "
+	PRINT "********************************"
+	REM **********************
+	REM *    Main program    *
+	REM **********************
+	L=0
+	A=120
+	V=1
+	M=32500
+	N=16500
+	G=0.001
+	Z=1.8
+	R=2
+:L150:	C=0:R=R+1
+	IF R<27 THEN :L151:
+	R=3
+	FOR I=0 TO 23
+	CUR C,R+I
+	PRINT SPC(30)
+	NEXT I
+:L151:	CUR C,R
+	PRINT L
+	C=4
+	CUR C,R
+	PRINT INT(A)
+	C=8
+	CUR C,R
+	PRINT INT(5280*(A-INT(A)))
+	C=15
+	CUR C,R
+	PRINT INT((3600*V)*100)/100
+	C=24
+	CUR C,R
+	PRINT INT((M-N)*100)/100
+	CUR C1,R1
+	PRINT " BURN RATE <0-1000>          "
+	C=19
+	CUR C,R1
+	INPUT K
+	T=10
+:L160:	IF M-N<0.001 THEN :L240:
+	IF T<.001 THEN :L150:
+	S=T
+	IF M>=N+S*K THEN :L200:
+	S=(M-N)/K
+:L200:	GOSUB :L420:
+	IF I<=0 THEN :L340:
+	IF V<=0 THEN :L230:
+	IF J<0 THEN :L370:
+:L230:	GOSUB :L330:
+	GOTO :L160:
+:L240:	CUR C1,R1
+	PRINT " FUEL OUT AT ";INT(L*100)/100;" SECONDS"
+	CUR C1,R1+2
+	PRINT "   *     PRESS ANY KEY      *"
+:L241:  INKEY A$
+	IF A$="" THEN :L241:
+	S=(-V+SQR(V*V+2+A*G))/G
+	V=V+G*S
+	L=L+S
+:L260:	REM **********************
+	REM * Show landing result*
+	REM **********************
+	W=3600*V
+	CUR C1,R1
+	PRINT "   LANDING IS IN FINAL FAZE !  " 
+	CUR C1,R1+2
+	PRINT "   *     PRESS ANY KEY      *  "
+:L261:  INKEY A$
+	IF A$="" THEN :L261:
+	CLS
+	PRINT
+	PRINT " ON MOON AT";INT(L*100)/100;"SECONDS"
+	PRINT
+	PRINT " IMPACT VELOCITY";W;"MPH"
+	PRINT
+	IF W<=1.2 THEN PRINT " PERFECT LANDING!": GOTO :L440:
+	IF W<=10 THEN PRINT " GOOD LANDING(COULD BE BETTER)": GOTO:L440:
+	IF W>60 THEN :L300:
+	PRINT
+	PRINT " CRAFT IS DAMAGED..."
+	PRINT
+	PRINT " YOU'RE STRANDED"
+	PRINT " HERE UNTIL A RESCUE"
+	PRINT " PARTY ARRIVES..."
+	PRINT
+	PRINT " HOPE YOU HAVE ENOUGH OXYGEN!"
+	GOTO :L440:
+:L300:	PRINT " IMPACT VELOCITY WAS TO HIGH"
+	PRINT " SORRY THERE WHERE NO SURVIVORS"
+	PRINT
+	PRINT " YOU BLEW IT!"
+	PRINT " IN FACT, YOU BLASTED A NEW"
+	PRINT " LUNAR CRATER "
+	PRINT W*.277;"FEET DEEP!!!"
+	GOTO :L440:
+:L330:	L=L+S
+	T=T-S
+	M=M-S*K
+	A=I
+	V=J
+	RETURN
+:L340:	IF S<0.005 THEN :L260:
+	D=V+SQR(V*V+2*A*(G-Z*K/M))
+	S=2*A/D
+	GOSUB :L420:
+	GOSUB :L330:
+	GOTO :L340:
+:L370:	W=(1-M*G/(Z*K))/2
+	S=M*V/(Z*K*(W+SQR(W*W+V/Z)))+.05
+	GOSUB :L420:
+	IF I<=0 THEN :L340:
+	GOSUB :L330:
+	IF J>0 THEN :L160:
+	IF V>0 THEN :L370:
+	GOTO :L160:
+:L420:	Q=S*K/M
+	J=V+G*S+Z*(-Q*(1+Q*(1/2+Q*(1/3+Q*(1/4+Q/5)))))
+	I=A-G*S*S/2-V*S+Z*S*(Q*(1/2+Q*(1/6+Q*(1/12+Q*(1/20+Q/30)))))
+	RETURN
+:L440: 	PRINT
+	PRINT " TYPE RUN TO TRY AGAIN"
+	END
+	REM **********************
+	REM * Perfect landing    *
+	REM * burn rate values   *
+	REM **********************
+	REM 0,0,0,0,0,0,0,0,0,0
+	REM 1000,300,100,40,40,63
+	REM 0,17,10,28
+	REM **********************
+	REM * Good landing       *
+	REM * burn rate values   *
+	REM **********************
+	REM 0,0,0,0,0,0,0
+	REM 200,200,200,200,200,200
+	REM 180,90,40,20,22,14,10,10,12
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

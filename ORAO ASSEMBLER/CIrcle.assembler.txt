@@ -1,0 +1,18 @@
+:START ADDRESS: $1000
+
+
+:START:	LDA #$7F
+	STA $E2    ; x center
+	STA $E3    ; y center
+	LDA #$6F
+	STA $F8    ; radius
+	JSR $FF06  ; draw circle
+	DEC $E2    ; decrement x center
+	DEC $E3    ; decrement y center 
+	LDA $F8    
+	SEC 
+	SBC #$04   ; reduce radius for four points 
+	STA $F8    ; store it
+	CMP #$21   ; compare with 0x21
+	BCS $100A  ; bigger or equal ? yes, draw again
+:END:	RTS        ; no, return

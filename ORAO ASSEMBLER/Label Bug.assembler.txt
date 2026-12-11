@@ -1,0 +1,16 @@
+:START ADDRESS: $1000
+
+
+	LDA :DATA:
+
+:START ADDRESS: $2000
+
+:DATA:
+            %10 
+:END DATA:
+
+:START ADDRESS: $3000
+
+:DATA1:
+            "!"
+:END DATA1:

@@ -1,0 +1,39 @@
+	REM*
+	REM* GLAVNO TJELO PROGRAMA
+	REM*
+	REM
+	PRINT CHR$(12)
+	PI= 3.141593
+	K= 2 * PI / 256
+	FOR X = 0 TO 255
+	REM
+	REM Prva funkcija
+	REM
+	A = 100
+	FI = 0
+	GOSUB :L1:
+	REM
+	REM Druga funkcija
+	REM
+	A = 50
+	FI = PI / 4
+	GOSUB :L1:
+	REM
+	REM Treča funkcija
+	REM
+	A = 80
+	FI = PI / 3
+	GOSUB :L1:
+	NEXT X
+	REM *
+	REM * KRAJ GLAVNOG TJELA
+	REM *
+	END
+:L1: 	REM *
+	REM * Potprogram za računanje
+	REM * i crtanje točke
+	REM *
+	Y= 128 + A * SIN(K*X+FI)
+	PLOT X,Y
+	REM * Kraj potprograma
+	RETURN

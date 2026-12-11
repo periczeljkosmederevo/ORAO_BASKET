@@ -1,0 +1,11 @@
+	PRINT CHR$(12)
+	PI = 3.14159
+	K1 = 2 * PI / 256
+	K2 = 2 * PI / 128
+	FOR X = 0 TO 255
+	Y = 127 + 100 * SIN(K1*X)
+	PLOT X,Y
+	Y = 127 + 50 * SIN(K2*X)
+	PLOT X,Y
+	NEXT X
+	END

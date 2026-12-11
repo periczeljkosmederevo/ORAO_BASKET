@@ -1,0 +1,169 @@
+    	REM:==================
+    	REM:
+    	REM: ANALOGNI SAT
+    	REM:
+    	REM:==================
+:L21:   PRINT CHR$(12)
+    	INPUT"TOČNO VRIJEME SAT,MIN";A$,B$
+        IF VAL(A$)>24 OR VAL(B$)>60 THEN :L21:
+    	GOSUB :L1: :REM=RAčUNANJE POZICIJA KAZALJKI
+    	M=522
+    	CR=1
+    	BJ=O
+    	REM:
+    	REM: GLAVNO TIJELO PROGRAMA
+    	REM:
+    	PRINT CHR$(12)
+    	PI=3.14159
+    	K=2*PI/600
+    	X0=127
+    	Y0=127
+    	GOSUB :L2: :REM=BROJČANIK
+        GOSUB :L20: :REM LOGO
+    	REM:
+    	REM: POČETAK IGRE
+    	REM:
+    	R=A:REM==POČETNA POZICIJA MALE KAZALJKE
+:L10:   FOR T2 = 600 TO 0 STEP -10
+    	R1 = B + T2
+    	POKE M,BJ
+    	GOSUB :L3: :REM=CRTANJE VELIKE
+    	GOSUB :L4: :GOSUB :L5:
+    	GOSUB :L6:
+    	GOSUB :L7: :REM=CRTANJE MALE
+    	GOSUB :L4: :GOSUB :L5:
+    	GOSUB :L6: 
+    	GOSUB :L8: :REM=SEKUNDER
+    	POKE M,CR
+    	GOSUB :L3: :GOSUB :L4: :GOSUB :L5: :GOSUB :L6:
+    	W = R1 / 60
+    	W1 = INT(W)
+    	DW = W - W1
+    	IF DW = 0.5 THEN GOSUB :L9: 
+    	NEXT T2
+    	GOTO :L10: 
+:L2:    REM: 
+    	REM: CRTANJE BROJČANIKA 
+    	REM:
+    	POKE M,BJ :REM==BIJELO NA CRNOM==
+    	C = 100
+    	POKE 4,6:POKE 5,255
+    	POKE 226,X0:POKE 227,Y0
+    	POKE 248,C-1
+    	U=USR(U)
+    	FOR T = 0 TO 599 STEP 50
+    	X = X0 + C * COS(K*T)
+    	Y = Y0 + C * SIN(K*T)
+    	MOVE X,Y
+    	X2 = X + 10 * COS(T*K)
+    	Y2 = Y + 10 * SIN(K*T)
+    	DRAW X2,Y2
+    	NEXT T
+    	RETURN
+:L20:   REM:
+        REM: LOGO
+        REM:
+        POKE M,BJ
+        MOVE 90,40
+        LETTER "Smederevo",1,0
+        RETURN
+:L8:    REM:
+    	REM: SEKUNDER
+    	REM:
+    	FOR T = 600 TO 0 STEP -10
+    	POKE M,BJ
+    	MOVE X0,Y0
+    	GOSUB :L11:
+    	DRAW XS,YS
+    	FOR D = 0 TO 53:NEXT D
+    	POKE 4,0:POKE 5,3
+    	U=USR(U)
+    	GOSUB :L12: :REM=BRISANJE. SEKUNDERA
+    	POKE M,BJ:GOSUB :L7::GOSUB :L4::GOSUB :L5::GOSUB :L6:
+    	GOSUB :L3::GOSUB :L4::GOSUB :L5::GOSUB :L6:
+    	NEXT T
+    	RETURN
+:L11:   REM:
+    	REM: POZICIJA SEKUNDERA
+    	REM:
+    	T1=T+150
+    	XS = X0 + 90 * COS(T1*K)
+    	YS= Y0 + 90 * SIN(T1*K)
+    	RETURN
+:L6:    REM:
+    	REM: CRTANJE KAZALJKI
+    	REM:
+    	MOVE X0,Y0:DRAW P1,P2
+    	MOVE P1,P2:DRAW P3,P4
+    	MOVE P3,P4:DRAW P5,P6
+    	MOVE P5,P6:DRAW X0,Y0
+    	RETURN
+:L4:    REM:
+    	REM: POZICIJA KAZALJKI
+    	REM:
+    	M1 = X0 + E * COS((F-G)*K)
+    	M2 = Y0 + E * SIN((F-G)*K)
+    	M3 = X0 + H * COS(F*K)
+    	M4 = Y0 + H * SIN(F*K)
+    	M5 = X0 + E * COS((F+G)*K)
+    	M6 = Y0 + E * SIN((F+G)*K)
+    	RETURN
+:L9:    REM:
+    	REM: POMAK MALE
+    	REM:
+    	POKE M,CR
+    	GOSUB :L7::GOSUB :L4::GOSUB :L5::GOSUB :L6:
+    	R = R - 5
+    	POKE M,BJ
+    	GOSUB :L7::GOSUB :L4::GOSUB :L5::GOSUB :L6:
+    	RETURN
+:L12:   REM:
+    	REM: BRISANJE SEKUNDERA
+    	REM:
+    	POKE M,CR
+    	MOVE X0,Y0:DRAW XS,YS
+        GOSUB :L20:
+    	RETURN
+:L1:    REM:
+    	REM: RAČUNANJE POČETNIH POZICIJA KAZALJKI
+    	REM:
+    	A = VAL(A$):B = VAL(B$)
+    	B = (60-B) * 10 + 150
+    	A = (12-A) * 50 + 150
+    	I=0
+    	FOR X = 750 TO 150 STEP -60
+    	IF X < B THEN :L13:
+    	I = I + 1
+    	NEXT X
+:L13:   I = 5 * (I-1):A = A - I
+    	REM: UPIS STROJNOG PROGRAMA
+    	FOR X = 768 TO 781
+    	READ Y:POKE X,Y: NEXT X
+    	RETURN
+    	REM:
+    	REM: STROJNI PROGRAM ZA ZVUK
+    	REM:
+    	DATA 162,128,160,112,140,0
+    	DATA 136,136,208,253,202,208
+    	DATA 245,96
+    	REM: POSTAVLJANJE POZICIJA ZA CRTANJE
+:L5:    P1 = M1
+    	P2 = M2
+    	P3 = M3
+    	P4 = M4
+    	P5 = M5
+    	P6 = M6
+    	RETURN
+    	REM: OSNOVNI PARAMETRI VELIKE KAZALJKE
+:L3:    E = 50
+    	F = R1
+    	G = 10
+    	H = 75
+    	RETURN
+    	REM: OSNOVNI PARAMETRI MALE KAZALJKE
+:L7:    E=30
+    	F=R
+    	G=15
+    	H=45
+    	RETURN
+    	END

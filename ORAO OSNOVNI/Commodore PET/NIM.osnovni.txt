@@ -1,0 +1,598 @@
+	REM
+	REM PROGRAM START
+	REM
+
+	REM **********************
+	REM *                    *
+	REM *     GAME NIM       *
+	REM *                    *
+	REM **********************
+
+	REM **********************
+	REM * Salvaged from old  *
+	REM * Valpo Data General *
+	REM * MV/8000 by RAK     *
+	REM * Apple II version   *
+	REM * RTK, 01/93.        *
+	REM **********************
+
+	REM **********************
+	REM * Adaptation for     *
+	REM * ORAO BASIC by      *
+	REM * Perić Željko       *
+	REM * peraelf@gmail.com  *
+	REM **********************
+
+	REM **********************
+	REM *                    *
+	REM * N                  *   
+	REM * NUMBER OF PILES    *
+	REM *                    *
+	REM * P(I)               * 
+	REM * NUMBER OF          *
+	REM * OBJECTS IN PILE(I) *
+	REM *                    *
+	REM * B(I,J)             *
+	REM * P(I) IN BASE 2     *
+	REM *                    *
+	REM * D(J)               *
+	REM * B(1,J) + ... +     *
+	REM * B(N,J) IN BASE 2   *
+	REM *                    *
+	REM * M                  *
+	REM * MAXIMUM NUMBER     *
+	REM * OF PILES 9         *
+	REM *                    *
+	REM * THE MAXIMUM PILE   * 
+	REM * SIZE IS 9          *
+	REM *                    *
+	REM **********************
+	CLEAR
+	MODE 0 : INV 0
+	VDU 0,31,0,31
+	CLS
+	REM
+	REM INITIALIZE BASIC PARAMETERS
+	REM
+	M=9
+	DIM P(10),B(10,5),D(5)
+
+	REM
+	REM GAME LOGO
+	REM
+	CLS
+	PRINT "********************************";
+	PRINT "*                              *";
+	PRINT "*      G A M E    N I M        *";
+	PRINT "*                              *";
+	PRINT "********************************";
+	VDU 0,31,5,31
+
+	REM
+	REM INSTRUCTIONS PART I
+	REM
+	CLS
+	CUR 0,10
+	
+	PRINT "   Do You need instructions ?"
+	PRINT
+	PRINT "           Yes or No";
+:I1:	INKEYA$	 
+	IF A$="N" OR A$="n" THEN :L0:
+	IF A$<>"Y" AND A$<>"y" THEN :I1:
+
+
+	REM
+	REM INSTRUCTIONS PART II
+	REM
+	CLS
+	CUR 0,6
+	
+	PRINT "   Nim is played with piles"
+	PRINT
+	PRINT "   of stars. You decide how"
+	PRINT
+	PRINT "   many piles and how many"
+	PRINT
+	PRINT "   stars in each pile."
+	PRINT
+	PRINT "   When it is Your turn,"
+	PRINT
+	PRINT "   You may take as many stars"
+	PRINT
+	PRINT "   as You like, but from one"
+	PRINT
+	PRINT "   pile only. The player who"
+	PRINT
+	PRINT "   takes the last star wins."	
+	GOSUB :H0:
+	
+	REM
+	REM INSTRUCTIONS PART III
+	REM
+	CLS
+	CUR 0,6
+	
+	PRINT "   For example,"
+	PRINT
+	PRINT "   suppose the piles are :"
+	PRINT
+	PRINT "   Pile 1:  * *"
+	PRINT
+	PRINT "   Pile 2:  * * *"
+	PRINT
+	PRINT "   Pile 3:  * *"
+	PRINT
+	PRINT "   To take three stars"
+	PRINT
+	PRINT "   from pile 2"
+	PRINT
+	PRINT "   You move 2,3 that leaves"
+	PRINT
+	PRINT "   Pile 1:  * *"
+	PRINT
+	PRINT "   Pile 2:"
+	PRINT
+	PRINT "   Pile 3:  * *"	
+	GOSUB :H0:
+
+
+	REM
+	REM INSTRUCTIONS PART IV
+	REM
+	CLS
+	CUR 0,6
+
+	PRINT "  After Your move 2,3"
+	PRINT
+	PRINT "  piles are :"
+	PRINT
+	PRINT "  Pile 1:  * *"
+	PRINT
+	PRINT "  Pile 2:"
+	PRINT
+	PRINT "  Pile 3:  * *"
+	PRINT
+	PRINT "  Now if I move 3,2"
+	PRINT
+	PRINT "  Taking 2 stars from pile 3"
+	PRINT
+	PRINT "  You win by moving 1,2"
+	PRINT
+	PRINT "  Take all stars from pile 1 !!"
+	PRINT
+	PRINT
+	PRINT "        HERE WE GO ..."	
+	GOSUB :H0:
+
+	CLS
+	REM 
+	REM FOR A NEW PLAYER SET
+	REM N=3 THREE PILES
+	REM P(1)=3 PILE 1 THREE STARS
+	REM P(2)=5 PILE 2 FIVE STARS
+	REM P(3)=7 PILE 3 SEVEN STARS
+	REM 
+	N=3
+	P(1)=3
+	P(2)=5
+	P(3)=7
+	
+	REM
+:L4:	REM PRINT INITIAL PILES
+	REM
+	GOSUB :L30:
+	
+	REM	
+ 	REM WHO MOVES FIRST?
+	REM
+	CUR 0,10+N
+	PRINT "    Do You want to go first"
+	PRINT
+	PRINT "           Yes or No"	
+	
+:I2:	INKEYA$	 
+	IF A$="Y" OR A$="y" THEN :L40:
+	IF A$<>"N" AND A$<>"n" THEN :I2:
+
+	CUR 0,10+N
+	PRINT "                              "
+	PRINT "                              "
+	PRINT "                              "
+
+	REM
+	REM THE COMPUTER MOVES FIRST
+	REM
+	GOTO :L6:
+
+:L40:	CUR 0,10+N
+	PRINT "                              "
+	PRINT "                              "
+	PRINT "                              "
+	CUR 0,7
+	PRINT "                              "
+	CUR 0,7
+ 	PRINT "         You move first       "
+
+	REM
+:L5:	REM THE HUMAN MOVES
+	REM
+	GOSUB :L11:
+
+	GOSUB :LL:
+
+	REM 
+	REM PRINT THE PILES
+	REM
+ 	GOSUB :L24:
+
+	GOSUB :LL:
+
+	REM
+	REM CHECK WHETHER 
+	REM THE HUMAN WON
+	REM
+	GOSUB :L15:
+	IF T1=0 THEN :L16:
+
+	REM
+:L6: 	REM THE COMPUTER MOVES
+	REM
+	GOSUB :L7:
+
+
+	REM
+	REM THE HUMAN MOVES
+	REM
+	GOTO :L5:
+
+	REM 
+:L7:	REM THE COMPUTER MOVES
+	REM 
+	REM INITIALIZE
+	
+	CUR 0,7
+	PRINT "                              "
+	CUR 0,7
+ 	PRINT "   I take                     "
+	
+	CUR 9,7
+ 	PRINT "."
+ 	FOR J=1 TO 5
+	D(J)=0
+	NEXT J
+
+	REM
+	REM ADD P(1) + ... + 
+	REM P(N) IN BASE 2
+	REM
+
+	CX=10
+	CUR CX,7
+ 	PRINT "."
+
+	FOR I=1 TO N
+	T=P(I)
+	FOR J=5 TO 1 STEP -1
+	B(I,J)=INT(T/2^(J-1))
+	D(J)=ABS(D(J)-B(I,J))
+	T=T-B(I,J)*2^(J-1)
+	NEXT J
+	CUR CX+I,7
+ 	PRINT "."
+	NEXT I
+
+	CX=CX+I
+
+	REM
+	REM FIND THE LARGEST I 
+	REM SUCH THAT D(I)=1
+	REM
+	
+
+	T=0
+	FOR I=5 TO 1 STEP -1
+	T=T+I*D(I)*(1-SGN(T))
+	NEXT I
+
+	CUR CX,7
+ 	PRINT "."
+
+	REM
+	REM IF T>0 
+	REM THEN THE WINNING MOVE IS
+	REM D(T)*2^(T-1) +
+	REM D(T-1)*2^(T-2)*
+	REM SGN(B(S,T-1)-.5) 
+	REM + ... + 
+	REM D(1)*SGN(B(S,1)-.5)
+	REM FROM ANY PILE I 
+	REM SUCH THAT B(I,T)=1
+	REM IF T=0 THEN REMOVE 1 
+	REM FROM ANY NON-EMPTY PILE
+	REM
+
+	IF T>0 THEN :L9:
+:L8: 	S=INT(N*RND(1))+1
+	IF P(S)=0 THEN :L8:
+	T=1
+	GOTO :L10:
+
+	REM
+	REM FIND I SO 
+	REM THAT B(I,J)=1
+	REM
+
+:L9: 	S=0
+
+	CUR 14,7
+ 	PRINT "."
+
+	FOR I=1 TO N
+	S=S+I*B(I,T)*(1-SGN(S))
+	NEXT I
+	IF T=1 THEN :L10:
+	W=0
+
+	CUR 15+J,7
+ 	PRINT "."
+
+	FOR J=T-1 TO 1 STEP -1
+	W=W+D(J)*2^(J-1)*SGN(B(S,J)-.5)
+	NEXT J
+	T=2^(T-1)+W
+
+	REM
+:L10:	REM THE COMPUTER MOVES
+	REM
+	P(S)=P(S)-T
+	
+	REM
+	REM CHECK WHEATHER 
+	REM THE COMPUTER WON
+	REM
+	GOSUB :L15:
+	IF T1=0 THEN :L17:
+
+
+	CUR 0,7
+	PRINT "                              "
+	CUR 0,7
+	IF T=1 THEN S$="star"
+	IF T>1 THEN S$="stars"
+ 	PRINT "   I take";T;S$;" from pile";S
+	
+	GOSUB :LL:
+
+	REM 
+	REM PRINT THE PILES
+	REM
+ 	GOSUB :L24:
+	GOSUB :LL:
+	RETURN
+
+	REM 
+:L11:	REM THE HUMAN MOVES
+	REM 
+	CUR 0,11+N
+	PRINT "           Your move          ";
+	CUR 0,13+N
+	PRINT "       Number of pile  :      ";
+	CUR 0,15+N
+	PRINT "       Number of stars :      ";
+
+:P1:	INKEY X	 
+	IF X<1 OR X>N THEN :P1:
+	IF P(X)=0 THEN :P1:
+
+	CUR 24,13+N
+	PRINT X
+	S=X
+	
+	GOSUB :EL:
+	
+:S1:	INKEY Y	 
+	IF Y<1 OR Y>P(S) THEN :S1:
+	CUR 24,15+N
+	PRINT Y
+	T=Y
+
+	GOSUB :EL:
+
+	REM
+ 	REM VALID INPUT
+	REM
+	P(S)=P(S)-T
+	RETURN
+
+	REM 
+:L15:	REM CHECK FOR A WINNER
+	REM 
+ 	T1=0
+	FOR I=1 TO N
+	T1=T1+P(I)
+	NEXT I
+	RETURN
+
+	REM 
+:L16:	REM THE HUMAN WON
+	REM
+	GOSUB :LL:
+	
+	CUR 0,7
+	PRINT "                              "
+	CUR 0,7
+ 	PRINT " You took all stars from pile";S
+	GOSUB :LL:
+	CUR 0,11+N
+	PRINT "********************************";
+	PRINT "*                              *";
+	PRINT "*     ! CONGRATULATIONS !      *";
+	PRINT "*                              *";
+	PRINT "*           YOU WON            *";
+	PRINT "*                              *";
+	PRINT "********************************";
+	GOSUB :H0:
+	GOTO :L18:
+
+	REM
+:L17:	REM THE COMPUTER WON
+	REM
+	CUR 0,7
+	PRINT "                              "
+	CUR 0,7
+ 	PRINT "  I take all stars from pile";S
+	GOSUB :LL:
+
+	REM 
+	REM PRINT THE PILES
+	REM
+ 	GOSUB :L24:
+	GOSUB :LL:
+
+	CUR 0,11+N
+	PRINT "********************************";
+	PRINT "*                              *";
+	PRINT "*           I WON!             *";
+	PRINT "*                              *";
+	PRINT "*    Better luck next time.    *";
+	PRINT "*                              *";
+	PRINT "********************************";
+	GOSUB :H0:
+
+	REM
+:L18:	REM ANOTHER GAME?
+	REM
+	CLS
+	CUR 0,10
+	PRINT "  Do You want to play again ?"
+	PRINT
+	PRINT "           Yes or No";
+:I4:	INKEYA$	 
+	IF A$="N" OR A$="n" THEN :L26:
+	IF A$<>"Y" AND A$<>"y" THEN :I4:
+
+
+	REM
+:L0:	REM SET UP THE PILES
+	REM 
+ 	GOSUB :L19:
+	GOTO :L4:
+
+	REM 
+:L19:	REM INPUT THE NUMBER 
+	REM OF PILES AND THE 
+	REM SIZE OF EACH PILE
+	REM
+
+	CLS
+	CUR 0,7 
+
+ 	PRINT "  How many piles do you want ?"
+	PRINT
+	PRINT "           < 1 - 9 >           "
+	PRINT
+	PRINT "       Number of piles =";
+:N1:	INKEY X
+	N=X
+	IF N<1 OR N>M THEN :N1:
+	
+	PRINT X
+	PRINT
+
+	GOSUB :EL:
+
+	PRINT " How many stars in pile <0-9> ?"
+	PRINT
+
+ 	FOR I=1 TO N
+
+	PRINT "    Pile ";I;"= ";
+:N2:	INKEY X$
+	P(I)=VAL(X$)	
+	IF (X$<>"0" AND P(I)=0) OR P(I)>9 THEN :N2:
+	PRINT X$
+
+	GOSUB :EL:
+
+ 	NEXT I
+
+	REM
+	REM CHECK THAT NOT 
+	REM ALL THE PILES ARE EMPTY
+	REM
+	GOSUB :L15:
+	IF T1>0 THEN :L23:
+	PRINT
+	PRINT "    How can we play if all"
+	PRINT
+	PRINT "    the piles are empty ?"
+	PRINT
+	GOSUB :H0: 
+	GOTO :L19:
+ 	REM
+:L23:	REM
+	REM
+	RETURN 
+
+
+	REM 
+:L24:	REM PRINT THE PILES
+	REM
+ 	FOR I=1 TO N
+	CUR 15,8+I
+	J=0
+	IF P(I)=0 THEN :L25:
+	FOR J=1 TO P(I)
+	PRINT "*";
+	NEXT J
+:L25:	FOR K=J TO 10
+	PRINT " ";
+	NEXT K
+	PRINT 
+	NEXT I
+	PRINT
+	RETURN
+
+
+	REM 
+:L30:	REM PRINT INITIAL PILES
+	REM
+	CLS
+ 	FOR I=1 TO N
+	CUR 0,8+I
+	PRINT TAB(5);"Pile ";I;": ";
+	IF P(I)=0 THEN :L31:
+	FOR J=1 TO P(I)
+	PRINT "*";
+	NEXT J
+:L31:	PRINT 
+	NEXT I
+	PRINT
+	RETURN
+
+	REM
+:H0:	REM
+	REM
+	CUR 0,30 
+	PRINT "    hit any key to continue"
+:H1:	INKEYA$
+	IF A$="" THEN :H1:
+	RETURN
+
+	REM
+:EL: 	REM PAUSE
+	REM
+	FOR Z=0 TO 100:NEXT Z
+	RETURN
+
+	REM
+:LL: 	REM PAUSE
+	REM
+	FOR Z=0 TO 500:NEXT Z
+	RETURN
+
+	REM 
+:L26: 	REM PROGRAM END
+	REM
+	END

@@ -1,0 +1,17 @@
+;*******************
+;PROGRAM BRI^E EKRAN
+;BASIC KOMANDA
+;PRINT CHR$(12)
+;CLS
+;*******************
+
+:START ADDRESS: $1000	; PO[ETNA ADRESA PROGRAMA
+
+	LDA #%0		; A=0, AKUMULATOR
+
+:START:	LDA #%12 	; A=12, 
+	JSR $E762	; PRIKA_I SADR_AJ A
+:END: 	RTS		; Return From Subroutine
+			; U OVOM SLU[AJU
+			; Return to System
+			; VRA\A KONTROLU KORISNIKU

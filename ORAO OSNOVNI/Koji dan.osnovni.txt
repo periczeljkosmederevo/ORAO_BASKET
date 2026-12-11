@@ -1,0 +1,104 @@
+	REM:
+	REM: DAN U TJEDNU
+	REM:
+	REM:
+	REM: FORMIRANJE POLJA
+	REM:
+	CLEAR
+	RESTORE
+	DIM M$(12),W$(7)
+	FOR I = 1 TO 12
+	READ M$(I)
+	NEXT I
+	FOR I = 1 TO 7
+	READ W$(I)
+	NEXT I
+	REM:
+	REM: VRIJEDNOSTI POLJA
+	REM:
+	REM: MESJECI U GODINI
+	REM:
+	DATA JANUAR,FEBRUAR
+	DATA MART,APRL
+	DATA MAJ,JUNI
+	DATA JULI,AUGUST
+	DATA SEPTEMBAR,OKTOBAR
+	DATA NOVEMBAR,DECEMBAR
+	REM:
+	REM: DANI U NEDJELJI
+	REM:
+	DATA NEDJELJA,PONEDJELJAK
+	DATA UTORAK,SRIJEDA
+	DATA ČETVRTAK,PETAK
+	DATA SUBOTA
+	REM:
+:L0:	REM: OČITAVANJE DATUMA
+	REM:
+	PRINT CHR$(12)
+	PRINT
+	PRINT "==============================="
+	PRINT
+	PRINT " Unesite datum dd,mm,gggg :"
+	PRINT
+	PRINT "==============================="
+	PRINT
+	INPUT " ";T,M1,Y
+	PRINT
+	Y1 = Y
+	IF M1 = 2 AND T = 29 THEN :L1:
+	GOTO :L3:
+	REM:
+:L1:	REM: PROVJERA ISPRAVNOSTI DATUMA
+	REM:
+ 	P = Y / 4
+	P1=INT(P)
+	DP = P - P1
+	IF DP = 0 THEN :L3:
+	PRINT
+	PRINT"POGREŠAN UNOS !!! "
+	PRINT"GODINA NIJE PRESTUPNA"
+	PRINT
+:L2:	INKEY O$
+	IF O$ = "" THEN :L2:
+	GOTO :L6:
+	REM:
+:L3:	REM: IZRAČUNAVANJE DANA U TJEDNU
+	REM:
+	M = M1
+	IF M > 2 THEN :L4:
+	M = M + 10
+	Y = Y - 1
+	GOTO :L5:
+:L4: 	M = M - 2
+:L5: 	I = Y - (INT(Y/100) * 100)
+	K = INT(Y/100)
+	J = INT((13*M-1)/5)
+	J = J + INT(I*5/4)
+	J = J + INT(K/4)
+	J = J - (2*K)
+	W = J + T
+	W = W - INT(W/7)*7 + 1
+	REM:
+	REM: NEDJELJA=1,PONEDJELJAK=2, ,..
+	REM:
+	REM: PRIKAZ REZULTATA
+	REM:
+	PRINT "==============================="
+	PRINT
+	PRINT " ";W$(W);" ";T;",";M$(M1);Y1;"."
+	PRINT
+	PRINT "==============================="
+	PRINT
+	REM:
+:L6:	REM: PONOVNO POKRETANJE PRORAČUNA
+	REM:
+	PRINT " Da li želite ponovo <D/N>"
+:L7:	INKEY O$
+	IF O$ = "d" THEN :L0:
+	IF O$ = "n" THEN :L8:
+	GOTO :L7:
+	REM:
+:L8:	REM: KRAJ PROGRAMA
+	REM:
+	END
+	

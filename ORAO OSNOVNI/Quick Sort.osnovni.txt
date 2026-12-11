@@ -1,0 +1,54 @@
+	REM:
+	REM: QUICK SORT
+	REM:
+	INPUT"KOLIKO NAZIVA ŽELITE SORTIRATI";N
+	PRINT
+	DIM I$(N),A(N)
+	FOR I=1 TO N
+	A(I)=I
+	PRINT I;:INPUT I$(I)
+	NEXT I
+	DIM S(30,2)
+	S1=1
+	S(1,1)=1
+	S(1,2)=N
+:L9:    L=S(S1,1)
+    	R=S(S1,2)
+    	S1=S1-1
+:L8:    I=L
+    	J=R
+    	H=A(INT((L+R)/2))
+:L2:    IF I$(A(I))>=I$(H) THEN :L1:
+    	IF I>=R THEN :L1:
+    	I=I+1
+    	GOTO :L2:
+:L1:    IF I$(A(J))<=I$(H) THEN :L3:
+    	IF J<=L THEN :L3:
+    	J=J-1
+    	GOTO :L1:
+:L3:    IF I>J THEN :L4:
+    	Z=A(I)
+    	A(I)=A(J)
+    	A(J)=Z
+    	I=I+1
+    	J=J-1
+	IF I<=J THEN :L2:
+:L4:   	IF (R-I)<=(J-L) THEN :L5:
+    	IF L>=J THEN :L6:
+    	S1=S1+1
+    	S(S1,1)=L
+    	S(S1,2)=J
+:L6:    L=I
+    	GOTO :L10:
+:L5:    IF I>=R THEN :L7:
+    	S1=S1+1
+    	S(S1,1)=I
+    	S(S1,2)=R
+:L7:    R=J
+:L10:   IF R>L THEN :L8:
+    	IF S1<>0 THEN :L9:
+    	PRINT
+    	FOR I=1 TO N
+    	PRINT I;".";" ";I$(A(I))
+    	NEXT I
+    	END

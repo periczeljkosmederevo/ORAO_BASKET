@@ -1,0 +1,30 @@
+	VDU
+	CLS
+	X=5
+	Y=5
+	Z=5
+	T=0
+	S=1/200
+	D=10
+	R=28
+	B=8/3
+:L1:	T=T+0.1
+	DX=D*(Y-X)
+	X1=X+DY*S
+	DY=(R*X-Y)-X*Z
+	Y1=Y+DY*S
+	DZ=X*Y-B*Z
+	Z1=Z+DZ*S
+	X=X1
+	Y=Y1
+	Z=Z1
+	XX=150+4*X
+	YY=20+3*Z
+	RO=INT(YY/8)
+	CH=INT(XX/8)
+	LI=YY AND 7
+	BI=7-(XX AND 7)
+	BY=24576+RO*256+CH*8+LI
+	POKE BY,PEEK(BY) OR 2^BI
+	PLOT RO,CH
+	IF T<1000 GOTO :L1:

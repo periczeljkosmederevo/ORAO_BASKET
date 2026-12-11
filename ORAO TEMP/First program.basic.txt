@@ -1,0 +1,7 @@
+10 REM  Osnovni dokument
+20 CLS
+30 I=0
+40 PRINT I;"."
+50 I=I+1
+60 IF I<10 THEN 40
+70 END

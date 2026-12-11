@@ -1,0 +1,11 @@
+	REM*******************
+	REM*   IZRAČUNAJ n!  *
+	REM*******************
+	INPUT "N=";N
+	FA=1
+	IF N=0 THEN :L1:
+	FOR X = N TO 1 STEP -1
+	FA = FA * X
+	NEXT X
+:L1:	PRINT "N!=";FA
+	END

@@ -1,0 +1,214 @@
+	REM:
+	REM: MESEČNI KALENDAR
+	REM:
+	REM: DAN U TJEDNU
+	REM:
+	REM:
+	REM: FORMIRANJE POLJA
+	REM:
+	CLEAR
+	RESTORE
+	DIM M$(12),D(12),W$(7)
+	FOR I = 1 TO 12
+	READ M$(I)
+	NEXT I
+	FOR I = 1 TO 12
+	READ D(I)
+	NEXT I
+	FOR I = 1 TO 7
+	READ W$(I)
+	NEXT I
+	REM:
+	REM: VRIJEDNOSTI POLJA
+	REM:
+	REM: MESJECI U GODINI
+	REM:
+	DATA JANUAR,FEBRUAR
+	DATA MART,APRL
+	DATA MAJ,JUNI
+	DATA JULI,AUGUST
+	DATA SEPTEMBAR,OKTOBAR
+	DATA NOVEMBAR,DECEMBAR
+	REM:
+	REM: BROJ DANA U MESECU
+	REM:
+	DATA 31,29,31,30,31,30,31,31,30,31,30,31
+	REM:
+	REM: DANI U NEDJELJI
+	REM:
+	DATA NEDJELJA,PONEDJELJAK
+	DATA UTORAK,SRIJEDA
+	DATA ČETVRTAK,PETAK
+	DATA SUBOTA
+	REM:
+:L0:	REM: OČITAVANJE DATUMA
+	REM:
+	CLS
+	PRINT "==============================="
+	PRINT
+	PRINT " Unesite datum dd,mm,gggg :"
+	PRINT
+	PRINT "==============================="
+	PRINT
+	INPUT " ";T,M,Y
+	PRINT
+
+	REM:
+	REM: PROVJERA ISPRAVNOSTI DATUMA
+	REM:
+	IF T = D(M) AND M = 2 THEN :P0:
+	IF T > D(M) THEN :P00:
+	GOSUB :L3:
+	GOTO :P1:	
+
+	REM:
+:P0:	REM: PROVJERA PRESTUPNE GODINE
+	REM:
+ 	P = Y / 4
+	P1=INT(P)
+	DP = P - P1
+	IF DP <> 0 THEN :L1:
+	GOSUB :L3: 
+	GOTO :P1:
+
+
+:L1:	PRINT
+	PRINT"POGREŠAN UNOS !!! "
+	PRINT"GODINA NIJE PRESTUPNA"
+	PRINT
+	GOTO :L2:
+
+:P00:	PRINT
+	PRINT"POGREŠAN UNOS !!! "
+	PRINT"MESEC ";M$(M);" IMA SAMO";D(M);
+	IF D(M) < 31 THEN D$ = "DANA"
+	IF D(M) = 31 THEN D$ = "DAN"
+	PRINT D$
+	PRINT
+	
+:L2:	INKEY O$
+	IF O$ = "" THEN :L2:
+	GOTO :L6:
+	
+	REM:
+:P1:	REM: PRIKAZ REZULTATA
+	REM:	
+	R$ = W$(W)+STR$(T)+"."+" "+M$(M)+STR$(Y)+"."
+	L = INT((31 - LEN(R$))/2)
+	IF L < 0 THEN L = 0
+	CLS
+	PRINT "==============================="
+	PRINT
+	PRINT SPC(L);R$
+	PRINT
+	PRINT "==============================="
+	PRINT
+	PRINT
+
+	REM:
+	REM: ŠTAMPA KALENDARA ZA IZABRANI
+	REM: DATUM
+	REM:
+	Z$ = M$(M) + STR$(Y) + "."
+	L = INT((31 - LEN(Z$))/2)
+	PRINT SPC(L);Z$
+	PRINT
+	PRINT
+
+	
+
+	REM: OFSET
+	F$ = "  "
+
+	REM: PRIKAŽI ZAGLAVLJE
+	PRINT F$;
+	FOR I=1 TO 7
+	PRINT LEFT$(W$(I),3);" ";
+	NEXT I
+	PRINT
+	PRINT
+	PRINT
+
+	REM: PRVI U MESECU
+	TD = T
+	T = 1
+	GOSUB :L3:
+
+	REM: KOLONA I RED ISPISA
+	K = 0
+	R = 13
+
+	REM: DANI
+	PRINT F$;SPC((W-1)*4);
+	D = 0
+	FOR I = 1 TO 7
+	FOR J = W TO 7	
+	D = D + 1
+	IF D > D(M) THEN :L6:
+	IF D = 1 THEN D$ = " " + STR$(D) + " "
+	IF D < 10 THEN D$ = STR$(D) + "  "
+	IF D > 9  THEN D$ = STR$(D)  + " "
+	IF D = TD THEN GOSUB :ID:: GOTO :NJ:
+	PRINT D$;
+:NJ:	NEXT J
+	PRINT
+	PRINT
+	PRINT
+	PRINT F$;
+	W=1
+	R = R + 3
+	NEXT I
+
+	REM:
+:ID:    REM: OBELEŽI IZABRANI DATUM
+	REM:
+	PRINT D$;
+	INV 1
+	K = POS(0)
+	ID$ = "    "
+	IF D < 10 THEN ID$ = "   ": D$ = LEFT$(D$,3)
+	CUR K-4,R-1 : PRINT ID$
+	CUR K-4,R+1 : PRINT ID$	
+	CUR K-4,R : PRINT D$
+	CUR K,R
+	INV 0
+	RETURN
+
+	REM:
+:L6:	REM: PONOVNO POKRETANJE PRORAČUNA
+	REM:
+	CUR 0,31
+	PRINT "   Da li želite ponovo <D/N>";
+:L7:	INKEY O$
+	IF O$ = "d" THEN :L0:
+	IF O$ = "n" THEN :L8:
+	GOTO :L7:
+	REM:
+:L8:	REM: KRAJ PROGRAMA
+	REM:
+	END
+	
+	REM:
+:L3:	REM: IZRAČUNAVANJE DANA U TJEDNU
+	REM: Gauss's algorithm
+	REM:
+	Y1 = Y
+	M1 = M
+	T1 = T
+	IF M1 > 2 THEN :L4:
+	M1 = M1 + 10
+	Y1 = Y1 - 1
+	GOTO :L5:
+:L4: 	M1 = M1 - 2
+:L5: 	I = Y1 - (INT(Y1/100) * 100)
+	K = INT(Y1/100)
+	J = INT((13*M1-1)/5)
+	J = J + INT(I*5/4)
+	J = J + INT(K/4)
+	J = J - (2*K)
+	W = J + T1
+	W = W - INT(W/7)*7 + 1
+	RETURN
+	REM:
+	REM: NEDJELJA=1,PONEDJELJAK=2, ,..
+	REM:

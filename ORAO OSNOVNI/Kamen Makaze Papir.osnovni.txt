@@ -1,0 +1,303 @@
+	REM *********************
+	REM *                   *
+	REM *     IGRICA        *
+	REM *                   *
+	REM * KAMEN-ŠKARE-PAPIR *
+	REM *                   *
+	REM *********************
+	REM
+	REM Globalne Promenljive
+	REM
+
+	REM
+	REM Izbor Orla
+	REM
+	O = 3
+	DIM O$(O)
+	O$(0) = ""
+	O$(1) = "Kamen"
+	O$(2) = "Škare"
+	O$(3) = "Papir"
+
+	REM
+	REM Izbor igrača
+	REM
+	I = 0
+
+	REM
+	REM Mogući ishod igre
+	REM
+	Ri = 3
+	DIM Ri$(Ri)
+	Ri$(0) = "Nerešeno"
+	Ri$(1) = "Papir obavija i zarobi Kamen"
+	Ri$(2) = "Škare seku Papir"
+	Ri$(3) = "Kamen tupi i lomi Makaze"
+
+	REM
+	REM Rezultat igre
+	REM
+	O1 = 10
+	Oy = 12: Ox = 23
+
+	I1 = 10
+	Iy = 12: Ix = 3
+
+	REM
+	REM ponavljanje animacije
+	REM	
+	A1 = 13: A2 = 33
+	A3 = 0 : A4 = 0
+
+	REM
+	REM
+	REM
+	X = 0: Y = 0
+	R = 0: K = 0
+	P = 0
+
+	REM
+	REM Prikaži naslov
+	REM i mogući izbor
+	REM
+	CLS
+	PRINT " ***************************** "
+	PRINT "     KAMEN - ŠKARE - PAPIR"
+	PRINT " ***************************** "
+	PRINT
+	PRINT "       1 - Kamen"
+	PRINT "       2 - Škare"
+        PRINT "       3 - Papir"
+	PRINT
+	PRINT "       4 - Kraj igre"
+	PRINT
+	PRINT " ***************************** "
+	PRINT "   Igrač               Orao"
+	PRINT "    10                  10"
+	PRINT " ***************************** "
+	PRINT "   Vaš izbor : "
+	PRINT " ***************************** "
+	PRINT
+	PRINT
+
+	REM
+:izbor:	REM Izbor igrača
+	REM
+	R = 14: K = 14
+	CUR K,R
+	PRINT "          "
+	CUR K,R
+	I = 0
+	INPUT " ";I
+	IF I = 4 THEN :kraj:
+	IF I < 4 AND I > 0 THEN :igra:
+	GOTO :izbor:
+
+	REM
+:igra:	REM IGRA
+	REM
+
+	REM
+	REM Broj ponavljanja
+	REM animacije
+	REM
+	A3 = INT((A2*RND(7))+A1)
+
+	REM
+	REM Animacija
+	REM
+	FOR A4 = A1 TO A3
+
+	REM
+	REM Prikaži Kamen
+	REM	
+
+	REM
+	REM Prikaži Škare
+	REM
+	
+	REM
+	REM Prikaži Papir
+	REM
+	
+	REM
+	REM Pauza
+	REM
+	
+	REM
+	REM
+	REM
+	NEXT A4
+
+	REM
+	REM Završna animacija
+	REM
+
+	REM
+	REM Izbor Orla
+	REM
+	O = 0
+	O = INT((3*RND(7))+1)
+	
+	REM
+	REM Rezultat
+	REM
+	IF I = O THEN GOSUB :n: : GOTO :novi:
+	IF I = 1 AND O = 2 THEN GOSUB :kš: : GOTO :novi:
+	IF I = 2 AND O = 1 THEN GOSUB :šk: : GOTO :novi:
+	IF I = 1 AND O = 3 THEN GOSUB :kp: : GOTO :novi:
+	IF I = 3 AND O = 1 THEN GOSUB :pk: : GOTO :novi:
+	IF I = 2 AND O = 3 THEN GOSUB :šp: : GOTO :novi:
+	IF I = 3 AND O = 2 THEN GOSUB :pš: : GOTO :novi:
+
+	REM
+:novi:	REM Novi rezultat
+	REM
+	CUR Ix,Iy
+	PRINT "   "
+	CUR Ix,Iy
+	PRINT I1
+	CUR Ox,Oy
+	PRINT "   "
+	CUR Ox,Oy
+	PRINT O1
+
+	REM
+	REM Novi izbor igrača
+	REM
+	I=0
+	IF O1 = 0 OR I1 = 0 THEN :kraj:
+	GOTO :izbor:
+
+	REM
+:kraj:	REM Kraj programa
+	REM
+	CUR 0,25
+	PRINT "    ***   Kraj igre   ***"
+	PRINT
+	PRINT "   ukucajte RUN za novu igru"
+	END
+
+	REM
+:n:	REM Nerešeno
+	REM
+	R = 17 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	PRINT O$(I) + " na " + O$(O)
+	R = 18 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	Ri = 0
+	PRINT Ri$(Ri)
+	RETURN
+
+	REM
+:pk:	REM Papir - Kamen
+	REM
+	R = 17 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	Ri = 1
+	PRINT Ri$(Ri)
+	R = 18 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	PRINT "Orao je izgubio"
+	I1 = I1 + 1
+	O1 = O1 - 1
+	RETURN
+
+	REM
+:kp:	REM Kamen - Papir
+	REM
+	R = 17 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	Ri = 1
+	PRINT Ri$(Ri)
+	R = 18 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	PRINT "Orao je pobedio"
+	I1 = I1 - 1
+	O1 = O1 + 1
+	RETURN
+
+	REM
+:šp:	REM Škare - Papir
+	REM
+	R = 17 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	Ri = 2
+	PRINT Ri$(Ri)
+	R = 18 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	PRINT "Orao je izgubio"
+	I1 = I1 + 1
+	O1 = O1 - 1
+	RETURN
+
+	REM
+:pš:	REM Papir - Škare
+	REM
+	R = 17 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	Ri = 2
+	PRINT Ri$(Ri)
+	R = 18 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	PRINT "Orao je pobedio"
+	I1 = I1 - 1
+	O1 = O1 + 1
+	RETURN
+
+	REM
+:kš:	REM Kamen - Škare
+	REM
+	R = 17 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	Ri = 3
+	PRINT Ri$(Ri)
+	R = 18 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	PRINT "Orao je izgubio"
+	I1 = I1 + 1
+	O1 = O1 - 1
+	RETURN
+
+	REM
+:šk:	REM Škare - Kamen
+	REM
+	R = 17 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	Ri = 3
+	PRINT Ri$(Ri)
+	R = 18 : K = 1
+	CUR K,R
+	PRINT "                             "
+	CUR K,R
+	PRINT "Orao je pobedio"
+	I1 = I1 - 1
+	O1 = O1 + 1
+	RETURN

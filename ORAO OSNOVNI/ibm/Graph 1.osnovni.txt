@@ -1,0 +1,136 @@
+
+	REM ***********************
+	REM *                     *
+	REM * G   R   A   P   H   *
+	REM *                     *
+	REM ***********************
+
+
+
+	REM ***********************
+	REM * Originally written  *
+	REM * for IBM PC          *
+	REM * BY JEFF BRETZ &     *
+	REM * JOHN CLARK CRAIG    *
+	REM * lOO READY-TO-RUN    *
+	REM * PROGRAMS &          *
+	REM * SUBROUTINES FOR THE *
+	REM * IBM PC , 1983       *
+	REM ***********************
+
+	REM ***********************
+	REM * Adaptation for      *
+	REM * ORAO BASIC by       *
+	REM * Perić Željko        *
+	REM * 01.09.2022.         *
+	REM * peraelf@gmail.com   *
+	REM ***********************
+
+:HY:	CLS
+	PRINT
+	PRINT " Enter the number of humps,"
+	PRINT
+	PRINT " in the Y direction, "
+	PRINT
+	PRINT " min zero max ten."
+	PRINT
+	INPUT " HY ";HY
+
+	IF HY<0 OR HY>10 THEN GOSUB :WE: : GOTO :HY:
+
+	XH = ABS(HY * 6.28318) / 120
+
+:HX:	CLS
+	PRINT
+	PRINT " Enter the number of humps,"
+	PRINT
+	PRINT " in the X direction, "
+	PRINT
+	PRINT " min zero max ten."
+	PRINT
+	INPUT " HX ";HX
+
+	IF HX<0 OR HX>10 THEN GOSUB :WE: : GOTO :HX:
+
+	YH = ABS(HX * 6.28318) / 120
+
+:SC:	CLS
+	PRINT
+	PRINT " Enter the scale factor for"
+	PRINT
+	PRINT " the height "
+	PRINT
+	PRINT " min zero max ten."
+	PRINT
+	INPUT " SC ";SC
+
+	IF SC<0 OR SC>10 THEN GOSUB :WE: : GOTO :SC:
+	
+
+:GD:	CLS
+	PRINT
+	PRINT " Enter graph grid density"
+	PRINT
+	PRINT " 1 - 100% "
+	PRINT
+	PRINT " 2 - 50%"
+	PRINT
+	PRINT " 3 - 30%"
+	PRINT
+	PRINT " 4 - 25%"
+	PRINT
+	INPUT " GD ";GD
+
+	IF GD<1 OR GD>4 THEN GOSUB :WE: : GOTO :GD:	
+
+	CLS
+	PRINT
+	PRINT "    Show graph parameters ?"
+	PRINT
+	PRINT "          Yes or No"
+	
+:GP:	INKEY A$
+	IF A$="n" OR A$="N" THEN :GR:
+	IF A$<>"y" AND A$<>"Y" THEN :GP:
+	
+	CUR 24,	21
+	PRINT "HX"; HX
+	CUR 24,	22
+	PRINT "HY"; HY
+	CUR 24,	23
+	PRINT "SC"; SC
+	CUR 24,	24
+	PRINT "GD"; GD
+
+:GR:	CUR 0,0
+	PRINT
+	PRINT "================================";
+	PRINT "     G    R    A    P    H      ";
+	PRINT "================================"
+
+	FOR XD = 0 TO 120
+	I = XD / 5
+	J = INT(XD  / 5)
+	IF (I - J) = 0 THEN A = 1 : GOTO :S1:
+	A = 5
+:S1:	FOR YD = 0 TO 120 STEP A
+	IF YD>120 THEN YD=120
+	XT = SIN(XD * XH) + 1
+	YT = SIN(YD * YH) + 1
+	H = XT * YT * SC
+	D = XD+7
+	X = D + YD
+	Y = D - H
+	IF YD/GD = INT(YD/GD) THEN PLOT X, (Y + 50)
+ 	NEXT YD
+	NEXT XD
+
+	END
+	
+:WE:	PRINT
+	PRINT " WRONG ENTRY !"
+	PRINT
+	PRINT " HIT ANY KEY TO CONTINUE "
+:L1:	INKEY A$
+	IF A$="" GOTO :L1:
+	RETURN

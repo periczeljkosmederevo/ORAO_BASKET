@@ -1,0 +1,32 @@
+     REM *********************
+     REM *     SPRITE CODE   *
+     REM *********************
+     DATA 255,255,128,1,184,29,168,21,184,29,132,33,131,193,130,65
+     DATA 130,65,131,193,132,33,184,29,168,21,184,29,128,1,255,255
+     REM *********************
+     REM *     DRAW SPRITE   *
+     REM *********************
+     REM
+     REM Set sprite code to
+     REM memory, starting at
+     REM address 4096 decimal
+     REM $1000 hexadecimal
+     REM
+     CLEAR
+     RESTORE
+     S=4096
+     FOR I=0 TO 31
+     READ J
+     POKE S+I,J
+     NEXT I
+     REM
+     REM Draw sprite at
+     REM coordinates 100,100
+     REM
+     CLS
+     X=100
+     Y=100
+     MOVE X,Y
+     SMOVE 0,S
+     END
+

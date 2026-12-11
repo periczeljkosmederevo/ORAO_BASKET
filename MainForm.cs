@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
  * Program name  : ORAO BASKET                                                *
- * Program ver.  : 1.0                                                        *
+ * Program ver.  : 2.0                                                        *
  * Created by    : SharpDevelop                                               *
  * Code author   : Perić Željko                                               *
  * Code language : C#                                                         *
@@ -56,6 +56,13 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * Major version 1.0 revision       *
+ * Author : Perić Željko            *
+ * Date   : 11.12.2026              *     
+ * Updated to .NET 10               *
+ * Implemented OraoEmulatorControl  *
+ * for ORAO emulator integration.   *
+ * New version 2.0                  *
  ************************************/
 
 using GOLD;

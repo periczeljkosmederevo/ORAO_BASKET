@@ -1,0 +1,419 @@
+	REM
+	REM SECRET OF THE
+	REM PETALS AROUND THE ROSE
+	REM
+	REM adapted for ORAO BASIC
+	REM by Perić Željko
+	REM peraelf@gmail.com
+	REM 31.03.2019
+	REM
+	REM Intro
+	REM
+	CLEAR
+	VDU
+	CLS
+	CUR 0,0
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "        SECRET OF THE          "
+	PRINT "                               "
+	PRINT "    PETALS AROUND THE ROSE     "
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "    Adapted for ORAO BASIC     "
+	PRINT "                               "
+	PRINT "             by                "
+	PRINT "                               "
+	PRINT "        Perić Željko           "
+	PRINT "                               "
+	PRINT "      peraelf@gmail.com        "
+	PRINT "                               "
+	PRINT "          31.03.2019           "
+	PRINT "                               "
+	FOR I=1 TO 2000
+	NEXT I
+	CUR 0,25
+	PRINT " Do You need instructions <Y/N>"
+:130:	INKEY I$
+    	IF I$="Y" OR I$="y" THEN GOSUB :3000::GOTO :150:
+	IF I$<>"N" AND I$<>"n" THEN :130:
+	REM
+:150:	REM Game clues
+	REM
+	CLS
+	CUR 0,0
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "        SECRET OF THE          "
+	PRINT "                               "
+	PRINT "    PETALS AROUND THE ROSE     "
+	PRINT "                               "
+	PRINT "     The name of the game      "
+	PRINT "                               "
+	PRINT "        is significant         "
+	PRINT "                               "
+	PRINT "   The score is always even    "
+	PRINT "                               "
+	VDU 0,31,12,31
+	REM
+:160: 	REM Main loop
+	REM
+	CLS
+	S=0
+	PX=2
+	PY=14
+	R=INT(RND(1)*6+3)
+	FOR N=1 TO R
+	DN=INT(RND(1)*6+1)
+	GOSUB :5000:
+	NEXT N
+	DZ=INT(SQR(SIN(.80012)*10))+1
+	IF DN=DZ THEN S=S+INT(SIN(.5008)*10)/2
+	DZ=INT(SQR(ATN(1.502)*10))+2
+	IF DN=DZ THEN S=S+INT(COS(.90021)-ATN(.2004))+4
+	PX=8
+	GOSUB :5000:
+	FOR N=1 TO R
+	DN=INT(RND(1)*6+1)
+	GOSUB :5000:
+	NEXT N
+	DZ=INT(SQR(SIN(.80012)*10))+1
+	IF DN=DZ THEN S=S+INT(SIN(.5008)*10)/2
+	DZ=INT(SQR(ATN(1.502)*10))+2
+	IF DN=DZ THEN S=S+INT(COS(.90021)-ATN(.2004))+4
+	PX=14
+	GOSUB :5000:
+	FOR N=1 TO R
+	DN=INT(RND(1)*6+1)
+	GOSUB :5000:
+	NEXT N
+	DZ=INT(SQR(SIN(.80012)*10))+1
+	IF DN=DZ THEN S=S+INT(SIN(.5008)*10)/2
+	DZ=INT(SQR(ATN(1.502)*10))+2
+	IF DN=DZ THEN S=S+INT(COS(.90021)-ATN(.2004))+4
+	PX=20
+	GOSUB :5000:
+	FOR N=1 TO R
+	DN=INT(RND(1)*6+1)
+	GOSUB :5000:
+	NEXT N
+	DZ=INT(SQR(SIN(.80012)*10))+1
+	IF DN=DZ THEN S=S+INT(SIN(.5008)*10)/2
+	DZ=INT(SQR(ATN(1.502)*10))+2
+	IF DN=DZ THEN S=S+INT(COS(.90021)-ATN(.2004))+4
+	PX=26
+	GOSUB :5000:
+	DZ=INT(SQR(ATN(1.502)*10))+2
+	IF DN=DZ THEN S=S+INT(COS(.90021)-ATN(.2004))
+	FOR N=1 TO R
+	DN=INT(RND(1)*6+1)
+	GOSUB :5000:
+	NEXT N
+	DZ=INT(SQR(SIN(.80012)*10))+1
+	IF DN=DZ THEN S=S+INT(SIN(.5008)*10)/2
+	DZ=INT(SQR(ATN(1.502)*10))+2
+	IF DN=DZ THEN S=S+INT(COS(.90021)-ATN(.2004))+4
+:1160: 	CUR 2,19
+	PRINT "                               "
+	CUR 2,19               
+	INPUT "Guess the score ";G
+	IF INT(G/2)=G/2 THEN :1200:
+	FOR I=0 TO 3
+	CUR 3,10
+	INV 1
+	PRINT " The score is always even "
+	FOR J=0 TO 300
+	NEXT J
+	CUR 3,10
+	INV 0
+	PRINT " The score is always even  "
+	FOR J=0 TO 300
+	NEXT J
+	NEXT I
+	GOTO :1160:
+:1200: 	IF G=S THEN T=T+1:GOTO :1220:
+	CUR 2,22
+	PRINT "NO.. This roll's score is";S
+	T=0
+	GOTO :1230:
+:1220: 	CUR 2,22
+	PRINT"...YES..."
+	CUR 2,24
+	PRINT"You now have";T;"in a row"
+	IF T=6 THEN :1300:
+:1230: 	CUR 2,26
+	PRINT "Want me to roll again <Y/N>"
+:1240: 	INKEY I$
+	IF I$="N" OR I$="n" THEN :1250:
+	IF I$<>"Y" AND I$<>"y" THEN :1240:
+	GOTO :160:
+:1250:	CUR 2,28
+	PRINT "Please try again sometime"
+	GOTO :9999:
+	REM
+:1300: 	REM Secret is discovered
+	REM
+	FOR I=1 TO 2000
+	NEXT I
+	VDU
+	CLS
+	CUR 0,0
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "        SECRET OF THE          "
+	PRINT "                               "
+	PRINT "    PETALS AROUND THE ROSE     "
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "       CONGRATULATIONS!        "
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "    You are now qualified to   "
+	PRINT "                               "
+	PRINT "    become a duly certified    "
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "    'POTENTATE OF THE ROSE'    "
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "  Are You ready to learn what  "
+	PRINT "                               "
+	PRINT " your responsibilities will be "
+	PRINT "                               "
+	PRINT "            <Y/N>              "
+	PRINT "                               "
+:1360: 	INKEY I$
+	IF I$="Y" OR I$="y" THEN :1390:
+:1370: 	IF I$="N" OR I$="n" THEN :1380:
+	GOTO :1360:
+:1380:	CLS
+	CUR 0,0
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "        SECRET OF THE          "
+	PRINT "                               "
+	PRINT "    PETALS AROUND THE ROSE     "
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "      You would have made      "
+      	PRINT "                               "
+        PRINT "    a lousy potenate anyway    "
+	PRINT "                               "
+	PRINT "            the end            "
+	PRINT "            =======            "
+	GOTO :9999:	
+	REM
+:1390: 	REM Responsibilities
+	REM
+	CLS
+	CUR 0,0
+	PRINT "                               "
+	PRINT "        SECRET OF THE          "
+	PRINT "                               "
+	PRINT "    PETALS AROUND THE ROSE     "
+	PRINT "                               "
+	PRINT "    Responsibilities           "
+	PRINT "                               "
+	PRINT " 1. Never to reveal the secret "
+	PRINT "    You have learned here today"
+	PRINT "    to any unworthy person,    "
+	PRINT "    no matter what they might  "
+	PRINT "    offer, and may, though even"
+	PRINT "    they treathen bodily injury"
+	PRINT "    or maming.                 "
+	PRINT "                               "
+	FOR I=1 TO 2000
+	NEXT I
+	PRINT " 2. To confer upon worthy      "
+	PRINT "    individuals,the title and  "
+	PRINT "    honours of the office of   "
+	PRINT "    the 'POTENTATE OF THE ROSE'"
+	PRINT "    the worth of a candidate to"
+	PRINT "    be judged in the same      "
+	PRINT "    manner as You have been    "
+	PRINT "    judged on this occasion.   "
+	PRINT "                               "
+	FOR I=1 TO 2000
+	NEXT I
+	PRINT " 3. Oh,and get yourself 5 dices"
+	PRINT "    You can't expect to carry a"
+	PRINT "    computer around with You   "
+	PRINT "    everywhere You go.         "
+	FOR I=1 TO 2000
+	NEXT I
+	PRINT "                               "
+	PRINT "    Are You willing            "
+	PRINT "    to accept the title <Y/N>  "
+:1580: 	INKEY I$
+	IF I$="Y" OR I$="y" THEN :1610:
+	IF I$="N" OR I$="n" THEN :1370:
+	GOTO :1580:
+	REM
+:1610: 	REM Title accepted
+	REM
+	CLS
+	CUR 0,0
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "         SECRET OF THE         "
+	PRINT "                               "
+	PRINT "     PETALS AROUND THE ROSE    "
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "          EXCELLENT!           "
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "      AS A FULLY QUALIFIED     "
+	PRINT "                               "
+	PRINT "         AND CERTIFIED         "
+	PRINT "                               "
+	PRINT "     POTENTATE OF THE ROSE     "
+	PRINT "                               "
+	PRINT "       I HEREBY DUB YOU        "
+	PRINT "                               "
+	PRINT "    A POTENTATE OF THE ROSE,   "
+	PRINT "                               "
+	PRINT "      TO HOLD AND GUARD        "
+	PRINT "                               "
+	PRINT "      THE SECRET OF THE        "
+	PRINT "                               "
+	PRINT "   'PETALS AROUND THE ROSE'    "
+	PRINT "                               "
+	PRINT "           =======             "
+	FOR I=1 TO 1000
+	NEXT I
+	END
+	REM
+:3000: 	REM Instructions
+	REM
+	CLS
+	CUR 0,0
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "        SECRET OF THE          "
+	PRINT "                               "
+	PRINT "    PETALS AROUND THE ROSE     "
+	PRINT "                               "
+	PRINT "  This is a test to determine  "
+	PRINT "    if You are an individua    "
+	PRINT "      worthy of the title      "
+	PRINT "                               "
+	PRINT "    'POTENTATE OF THE ROSE'    "
+	PRINT "                               "
+	PRINT "      Test is as follows:      "
+	PRINT "                               "
+	PRINT " Computer will roll five dices "
+	PRINT " You must guess the score      "
+	PRINT "                               "
+	PRINT " On 6 correct guesses in a row "
+	PRINT " I will assume that You have   "
+	PRINT " discovered the secret and will"
+	PRINT " grant You the honoured title  "
+	PRINT "                               "
+	PRINT "                               "
+	PRINT "                               "
+	PRINT " Hit any key to start the test "
+:4010: 	INKEY I$
+	IF I$="" THEN :4010:
+	RETURN
+	REM
+:5000: 	REM Dice animation
+	REM	
+	INV 1
+	ON DN GOSUB :5100:,:5200:,:5300:,:5400:,:5500:,:5600:
+	FOR I=0 TO 300
+	NEXT I
+	INV 0
+	RETURN
+	REM
+:5100:	REM One
+	REM
+	CUR PX,PY
+	PRINT "   "
+	CUR PX,PY+1
+	PRINT " . "
+	CUR PX,PY+2
+	PRINT "   "
+	RETURN
+	REM
+:5200:	REM Two
+	REM
+	D=RND(1)
+	IF D=>0.5 THEN :5210:	
+	CUR PX,PY
+	PRINT ".  "
+	CUR PX,PY+1
+	PRINT "   "
+	CUR PX,PY+2
+	PRINT "  ."
+	RETURN
+:5210:	CUR PX,PY
+	PRINT "  ."
+	CUR PX,PY+1
+	PRINT "   "
+	CUR PX,PY+2
+	PRINT ".  "
+	RETURN
+	REM
+:5300:	REM Three
+	REM
+	D=RND(1)
+	IF D=>0.5 THEN :5310:
+	CUR PX,PY
+	PRINT ".  "
+	CUR PX,PY+1
+	PRINT " . "
+	CUR PX,PY+2
+	PRINT "  ."
+	RETURN
+:5310:	CUR PX,PY
+	PRINT "  ."
+	CUR PX,PY+1
+	PRINT " . "
+	CUR PX,PY+2
+	PRINT ".  "
+	RETURN
+	REM
+:5400:	REM Four
+	REM
+	CUR PX,PY
+	PRINT ". ."
+	CUR PX,PY+1
+	PRINT "   "
+	CUR PX,PY+2
+	PRINT ". ."
+	RETURN
+	REM
+:5500:	REM Five
+	REM
+	CUR PX,PY
+	PRINT ". ."
+	CUR PX,PY+1
+	PRINT " . "
+	CUR PX,PY+2
+	PRINT ". ."
+	RETURN
+	REM
+:5600:	REM Six
+	REM
+	D=RND(1)
+	IF D=>0.5 THEN :5610:
+	CUR PX,PY
+	PRINT "..."
+	CUR PX,PY+1
+	PRINT "   "
+	CUR PX,PY+2
+	PRINT "..."
+	RETURN
+:5610:	CUR PX,PY
+	PRINT ". ."
+	CUR PX,PY+1
+	PRINT ". ."
+	CUR PX,PY+2
+	PRINT ". ."
+	RETURN
+:9999:	VDU 0,31,0,31
+	CLEAR
+	END

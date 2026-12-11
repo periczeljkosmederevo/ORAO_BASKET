@@ -1,0 +1,27 @@
+:L1:	A=0
+	B=32
+	C=127
+	D=10
+	E=32
+	F=10
+	G=62
+	H=10
+	MOVE A,10
+	DRAW 16,B
+	DRAW E, 10, 48, F
+	DRAW 16, B, C, 10
+	DRAW 48, F, G, 10
+	DRAW C, 10, 16, D
+	DRAW G, 10, 48, H
+	DRAW 16, D, A, 10
+	DRAW 48, H, E, 10
+	A=A+B
+	B=B-0.6
+	C=C-B
+	D=D+0.6
+	E=A+32
+	G=C+32
+	H=D
+	F=B
+	IF G > 32 THEN :L1:
+	END

@@ -1,0 +1,84 @@
+:HY:	CLS
+	PRINT
+	PRINT " Enter the number of humps,"
+	PRINT
+	PRINT " in the Y direction, "
+	PRINT
+	PRINT " min zero max ten."
+	PRINT
+	INPUT " HY ";HY
+
+	IF HY<0 OR HY>10 THEN GOSUB :WE: : GOTO :HY:
+
+	XH = ABS(HY * 6.28318) / 125
+
+:HX:	CLS
+	PRINT
+	PRINT " Enter the number of humps,"
+	PRINT
+	PRINT " in the Y direction, "
+	PRINT
+	PRINT " min zero max ten."
+	PRINT
+	INPUT " HX ";HX
+
+	IF HX<0 OR HX>10 THEN GOSUB :WE: : GOTO :HX:
+
+	YH = ABS(HX * 6.28318) / 130
+
+:SC:	CLS
+	PRINT
+	PRINT " Enter the scale factor for"
+	PRINT
+	PRINT " the height "
+	PRINT
+	PRINT " min zero max ten."
+	PRINT
+	INPUT " SC ";SC
+
+	IF SC<0 OR SC>10 THEN GOSUB :WE: : GOTO :SC:
+	
+	CLS
+	PRINT
+	PRINT " HX"; HX;
+	PRINT " HY"; HY;
+	PRINT " SC"; SC
+
+
+	FOR XD = 0 TO 125
+	I = XD / 5
+	J = INT(XD  / 5)
+	IF (I - J) = 0 THEN A = 1 : GOTO :S1:
+	A = 5
+:S1:	FOR YD = 0 TO 130 STEP A
+	IF YD>130 THEN YD=130
+	XT = SIN(XD * XH) + 1
+	YT = SIN(YD * YH) + 1
+	H = XT * YT * SC
+	D = XD
+	X = D + YD
+	Y = D - H
+	IF YD/2 = INT(YD/2) THEN PLOT X, Y + 50
+ 	NEXT YD
+	NEXT XD
+
+
+	FOR YD = 130 TO 0
+	XT = 1
+	YT = SIN(YD * YH) + 1
+	H = XT * YT * SC
+	X = YD
+	Y = H
+	IF YD/2 = INT(YD/2) THEN MOVE X, Y + 50:DRAW X,50+H
+ 	NEXT YD
+
+
+	END
+	
+:WE:	PRINT
+	PRINT " WRONG ENTRY !"
+	PRINT
+	PRINT " HIT ANY KEY TO CONTINUE "
+:L1:	INKEY A$
+	IF A$="" GOTO :L1:
+	RETURN

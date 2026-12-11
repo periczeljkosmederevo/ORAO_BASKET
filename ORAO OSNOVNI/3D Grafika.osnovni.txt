@@ -1,0 +1,85 @@
+	REM ********************
+	REM * PROGRAM ZA       *
+	REM * ISCRTAVANJE      *
+	REM * 3D FUNKCIJA      *
+	REM ********************
+	REM * IZVOR :          *
+	REM * Svet Kompjutera  *
+	REM * marta 1987       *
+	REM ********************
+	VDU:VDU 0,31,28,31:GOTO :L6:
+:L1:	Z=15*SIN(X*C/2)+(ABS(SIN(X*C))*0.87)*SIN(Y*C)*10+5*SIN(Y*C)
+	Z=Z+(128-Y)/3
+	IF INT(X/16+0.5)=4 AND INT(Y/16+0.5)=4 THEN Z=Z+10
+	RETURN
+:P1:    Z=4096-(X-64)^2-(Y-64)^2
+	IF Z<0 THEN Z=0
+	Z=SQR(Z)+5
+	RETURN
+:P2:	Z=15*SIN((X+32)*C)*SIN((Y+32)*C)
+	Z=-Z+15
+	RETURN
+:P3:	Z=10*SIN(X*C)+20*COS(Y*C)
+	Z=-Z+(128-Y)/3+30
+	RETURN
+:P4:	Z=ABS(20*SIN((X+32)*C)*SIN((Y+32)*C))
+	RETURN
+:P5:	Z=25*SIN(X*C/2)*SIN(Y*C/2)
+	Z=Z+20+10*COS(X+C)*COS(Y*C)
+	RETURN
+:L6:	PRINT CHR$(4);:INPUT"Izaberi funkciju (1-6)";F:CLS
+	IF F<1 OR F>6 THEN :L6:
+:L7:	PRINT CHR$(4);:INPUT"Unesi C za konstantu (1-64)";C:CLS
+	IF C<1 OR C>64 THEN :L7:
+:L8:	PRINT CHR$(4);:INPUT"Unesi N za mrežu NxN (1-64)";A:CLS
+	IF A<1 OR A>64 THEN :L8:
+	PI=3.14159265
+	C=PI/C
+	FOR X=0 TO 128 STEP 127/A
+	Y=0
+	ON F GOSUB :L1:,:P1:,:P2:,:P3:,:P4:,:P5:
+	PLOT X,128+X/2+Z
+	FOR Y=0 TO 128 STEP 127/A
+	ON F GOSUB :L1:,:P1:,:P2:,:P3:,:P4:,:P5:
+	IF X=128 AND Y=128 THEN DRAW 255,Z+128:GOTO :L110:
+	DRAW Y+X,128+X/2-Y/2+Z
+:L110:	NEXT Y
+	NEXT X
+	FOR Y=0 TO 128 STEP 127/A
+	FOR X=0 TO 128 STEP 127/A
+	ON F GOSUB :L1:,:P1:,:P2:,:P3:,:P4:,:P5:
+	IF X=0 THEN PLOT Y,128-Y/2+Z
+	IF X=128 AND Y=128 THEN DRAW 255,Z+128:GOTO :L260:
+	DRAW Y+X,128+X/2-Y/2+Z
+:L260:	NEXT X
+	NEXT Y
+	PRINT CHR$(4);:INPUT"Bela osnova";A$
+	IF LEFT$(A$,1)<>"D" THEN GOTO :L385:
+	A=127/A
+	FOR I=A TO 127 STEP A
+	Y=I:X=0
+	ON F GOSUB :L1:,:P1:,:P2:,:P3:,:P4:,:P5:
+	Z2=Z
+	Y=I-A:X=0
+	ON F GOSUB :L1:,:P1:,:P2:,:P3:,:P4:,:P5:
+	Z3=Z
+	X=I:Y=127
+	ON F GOSUB :L1:,:P1:,:P2:,:P3:,:P4:,:P5:
+	Z4=Z
+	X=I-A:Y=127
+	ON F GOSUB :L1:,:P1:,:P2:,:P3:,:P4:,:P5:
+	Z5=Z
+	FOR J=I-A TO I
+	PP=(J-I+A)*((Z2-Z3)/A)
+	PLOT J,128.5-J/2
+	IF Z3+PP>0 THEN DRAW J,128-J/2+Z3+PP
+	PP=(J-I+A)*((Z4-Z5)/A)
+	PLOT 128+J,64+J/2
+	IF Z5+PP>0 THEN DRAW 128+J,64.5+J/2+Z5+PP
+	NEXT J
+	NEXT I
+:L385: 	PRINT CHR$(4);:INPUT"Snimanje slike";A$
+	IF LEFT$(A$,1)<>"D" THEN RUN
+	CLS:DMEM"3D GRAFIKA",24576,8192
+	RUN
+

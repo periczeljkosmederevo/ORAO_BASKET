@@ -1,0 +1,76 @@
+:START ADDRESS: $1000
+
+:START:  LDA #%12 ;CLEAR SCREEN
+         JSR $E762
+         LDY #$00 ;PRINT MESSAGE 1 AT ADRESS $1100
+         LDA #$11
+         JSR $E63B
+
+         LDX #$00 ;PRINT INITIAL CHAR ARRAY
+	 LDA :DATA CA:,X
+:PRINT1: JSR $E762
+	 INX
+	 LDA :DATA CA:,X
+	 CMP :END DATA CA:
+	 BNE :PRINT1:
+         
+         LDX #$00 ; SORT CHAR ARRAY
+:NEXT X: TXA
+         TAY
+:NEXT Y: INY
+         LDA :DATA CA:,Y
+         CMP :END DATA CA:
+         BEQ :END Y:
+
+         CMP :DATA CA:,X
+         BCC :NEXT Y:
+         BEQ :NEXT Y:
+
+         
+         PHA
+         LDA :DATA CA:,X
+         STA :DATA CA:,Y
+         PLA
+         STA :DATA CA:,X
+
+         JMP :NEXT Y:
+
+:END Y:  INX
+         LDA :DATA CA:,X
+         CMP :END DATA CA:
+         BNE :NEXT X:
+
+
+         LDY #$00 ;PRINT MESSAGE 2 AT ADRESS $1200
+         LDA #$12
+         JSR $E63B
+
+         LDX #$00 ;PRINT SORTED CHAR ARRAY
+	 LDA :DATA CA:,X
+:PRINT2: JSR $E762
+	 INX
+	 LDA :DATA CA:,X
+	 CMP :END DATA CA:
+	 BNE :PRINT2:
+:END: 	 RTS
+
+
+; INITIAL CHAR ARRAY
+:DATA CA:     "ABCDEFGHIJKLMNOPQRSTUVWXYZ"    
+:END DATA CA: "!"
+
+:START ADDRESS: $1100 ; MESSAGE 1
+:DATA MESSAGE 1:     %10
+                     %13
+                     "Initial char array :"
+                     %10
+                     %13
+:END DATA MESSAGE 1: $04
+
+:START ADDRESS: $1200 ; MESSAGE 2
+:DATA MESSAGE 2:     %10
+                     %13
+                     "Sorted char array :"
+                     %10
+                     %13
+:END DATA MESSAGE 2: $04

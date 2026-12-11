@@ -1,0 +1,38 @@
+:START ADDRESS: $2000
+
+:START:     LDA #%12 ; PRINT CHR$(12)
+            JSR $E762
+            LDX #$00 ; PRINT HELLO
+            LDA :DATA:,X
+:PRINT1:    JSR $E762
+            INX
+            LDA :DATA:,X
+            CMP #$00
+            BNE :PRINT1:
+            LDX #$00 ; PRINT EAGLE
+            LDA :DATA1:,X
+:PRINT2:    JSR $E762
+            INX
+            LDA :DATA1:,X
+            CMP #"!"
+            BNE :PRINT2:
+            JSR $E762
+:END:       RTS
+
+:START ADDRESS: $1000
+
+:DATA:
+            %10 ; NEXT LINE
+            "H"
+            "E"
+            "L"
+            "L"
+            "O"
+            $00 ; END CHECK VALUE
+:END DATA:
+
+:START ADDRESS: $3000
+
+:DATA1:
+            " EAGLE !"
+:END DATA1:

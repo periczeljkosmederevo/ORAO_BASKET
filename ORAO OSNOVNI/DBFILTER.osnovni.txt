@@ -1,0 +1,40 @@
+	REM: ====================================
+	REM:
+	REM: DIGITALNI Buttworth FILTER
+	REM: 2-og reda
+	REM:
+	REM:=====================================
+	REM: FREKVENCIJA REZANJA (-3db)=1000 Hz
+	REM: Filter je realiziran
+	REM: BILINEARNOM TRANSFORMACIJOM
+	REM: analognog filtra uz
+	REM: T=40E-6 sec ("mapping factor")
+	REM:
+	REM: Program generira 256 točaka odziva
+	REM: filtra na STEP funkciju
+	REM:=====================================
+	DIM YN(255)
+	X=1:W2=0:W1=0
+	FOR N=0 TO 255
+	W0=X+1.649*W1-0.702*W2
+	Y=1.323E-2*W0+2.646E-2*W1+W2*1.323E-2
+	PRINT N,Y
+	YN(N)=Y
+	REM:
+	REM: REALIZACIJA KAŠNJENJA
+	REM:
+	W2=W1:W1=W0
+	NEXT N
+	REM:
+	REM: CRTANJE ODZIVA
+	REM:
+	PRINTCHR$(12)
+	FOR N=0 TO 50
+	PLOT N,0
+	PLOT N,127
+	NEXT N
+	FOR N=50 TO 255
+	PLOT N,100
+	PLOT N,YN(N-50)*100+127
+	NEXT N
+	END

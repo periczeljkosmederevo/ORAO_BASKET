@@ -1,0 +1,30 @@
+	REM *** Loptica Skočica ***
+	PRINT CHR$(12)
+	REM *** Dole ***
+	CL = 1
+	Y = 1
+	FOR X = 1 TO 30
+	FOR BL = CL TO 30
+	CUR X,BL
+	PRINT "o";
+	FOR TM = 1 TO 20
+	NEXT TM
+	CUR X,BL
+	PRINT " "
+	FOR TM = 1 TO 20
+	NEXT TM
+	NEXT BL
+	REM *** Gore ***
+	Y = Y+1
+	FOR CL = BL TO BL-(BL/Y) STEP -1
+	CUR X,CL
+	PRINT "o";
+	FOR TM = 1 TO 20
+	NEXT TM
+	CUR X,CL
+	PRINT " "
+	FOR TM = 1 TO 20
+	NEXT TM
+	NEXT CL
+	NEXT X
+	
