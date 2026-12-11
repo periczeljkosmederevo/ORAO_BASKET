@@ -2188,7 +2188,7 @@ namespace ORAO_BASKET
             tabPage8.Location = new Point(4, 4);
             tabPage8.Name = "tabPage8";
             tabPage8.Padding = new Padding(3);
-            tabPage8.Size = new Size(1006, 709);
+            tabPage8.Size = new Size(1006, 703);
             tabPage8.TabIndex = 4;
             tabPage8.Text = "FONT DESIGNER";
             // 
@@ -2764,7 +2764,7 @@ namespace ORAO_BASKET
             UPLOAD_FONT_TO_EMULATOR.Name = "UPLOAD_FONT_TO_EMULATOR";
             UPLOAD_FONT_TO_EMULATOR.Size = new Size(388, 26);
             UPLOAD_FONT_TO_EMULATOR.Text = "Upload to Emulator";
-            UPLOAD_FONT_TO_EMULATOR.Click += SAVE_EXPORT_DOCUMENTClick;
+            UPLOAD_FONT_TO_EMULATOR.Click += UPLOAD_TO_EMULATORClick;
             // 
             // toolStripSeparator21
             // 

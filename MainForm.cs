@@ -2447,9 +2447,9 @@ namespace ORAO_BASKET
         #endregion
 
         #region-   I/O   -
-        void UPLOAD_TO_EMULATORClick(object sender, EventArgs e)
+        private void UPLOAD_TO_EMULATORClick(object sender, EventArgs e)
         {
-            RunAssemblerInEmulator(autoStart: false, enterBasic: true);
+            UploadActiveTabToEmulator(autoStart: true);
         }
 
         void SAVE_EXPORT_DOCUMENTClick(object sender, EventArgs e)
@@ -9111,43 +9111,78 @@ namespace ORAO_BASKET
         //
         //
         #region-   EMULATOR   -
-        private void RunAssemblerInEmulator(bool autoStart, bool enterBasic)
+        private void UploadActiveTabToEmulator(bool autoStart)
         {
-            bool ok;
-            if (ASSEMBLER_BASIC_BUTTON.Checked)
+            switch (GLAVNI_TAB.SelectedIndex)
             {
-                if (!ASSEMBLER_SET_LINE_NUMBERS.Checked)
-                {
-                    MessageBox.Show(
-                        " Basic line numbers must be set   \n" +
-                        " before sending program to emulator.   ",
-                        " Error !",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-                    return;
-                }
+                case 0: // MOS_6502 ASSEMBLER
+                    RunAssemblerInEmulator(autoStart);
+                    break;
 
-                ok = BASIC_UPDATE();
-                if (!ok || string.IsNullOrWhiteSpace(BASIC.Text))
-                    return;
+                case 2: // IMAGE IMPORTER
+                    UPDATE_IMAGE_EXPORT_DOCUMENT();
+                    if (IMAGE_BASIC_BUTTON.Checked)
+                    {
+                        UploadBasicFromExportBox(IMAGE_EXPORT_DOCUMENT.Text, IMAGE_SET_LINE_NUMBERS.Checked, autoStart);
+                    }
+                    else
+                    {
+                        UploadHexdumpToEmulator(execAddr: null, autoStart: false, enterBasic: false);
+                    }
+                    break;
 
-                GLAVNI_TAB.SelectedIndex = 5;
-                _emulatorControl.RunBasicCode(BASIC.Text, coldReset: true, autoStart: autoStart);
+                case 3: // SPRITE DESIGNER
+                    UPDATE_SPRITE_EXPORT_DOCUMENT();
+                    if (SPRITE_BASIC_BUTTON.Checked)
+                    {
+                        UploadBasicFromExportBox(SPRITE_EXPORT_DOCUMENT.Text, SPRITE_SET_LINE_NUMBERS.Checked, autoStart);
+                    }
+                    else
+                    {
+                        UploadHexdumpToEmulator(execAddr: null, autoStart: false, enterBasic: false);
+                    }
+                    break;
+
+                case 4: // FONT DESIGNER
+                    UPDATE_FONT_EXPORT_DOCUMENT();
+                    if (FONT_BASIC_BUTTON.Checked)
+                    {
+                        UploadBasicFromExportBox(FONT_EXPORT_DOCUMENT.Text, FONT_SET_LINE_NUMBERS.Checked, autoStart);
+                    }
+                    else
+                    {
+                        UploadHexdumpToEmulator(execAddr: null, autoStart: false, enterBasic: false);
+                    }
+                    break;
+            }
+        }
+
+        private void UploadBasicFromExportBox(string basicText, bool lineNumbersSet, bool autoStart)
+        {
+            if (!lineNumbersSet)
+            {
+                MessageBox.Show(
+                    " Basic line numbers must be set   \n" +
+                    " before sending program to emulator.   ",
+                    " Error !",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
                 return;
             }
 
-            ok = ASSEMBLER_HEXDUMP_BUTTON.Checked
-                ? HEXDUMP_UPDATE()
-                : DISASSEMBLER_UPDATE();
-
-            if (!ok)
+            if (string.IsNullOrWhiteSpace(basicText))
                 return;
 
-            CREATE_HEXDUMP_DOCUMENT();
+            string yusciiText = ConvertToYuscii(basicText);
+            GLAVNI_TAB.SelectedIndex = 5;
+            _emulatorControl.RunBasicCode(yusciiText, coldReset: true, autoStart: autoStart);
+        }
+
+        private void UploadHexdumpToEmulator(ushort? execAddr, bool autoStart, bool enterBasic)
+        {
             if (HEXDUMP.Lines.Length == 0)
                 return;
 
-            // Parsiraj HEXDUMP.Lines ("AAAA BB") u segmente za LoadCodeToMemory
             var segments = new List<(ushort Address, byte[] Bytes)>();
             ushort segStart = 0;
             ushort prevAddr = 0;
@@ -9186,12 +9221,48 @@ namespace ORAO_BASKET
             if (segments.Count == 0)
                 return;
 
-            ushort execAddr = !string.IsNullOrEmpty(Start) && Start != "0"
-        ? Convert.ToUInt16(Start, 16)
-        : segments[0].Address;
+            ushort startAddress = execAddr ?? segments[0].Address;
 
             GLAVNI_TAB.SelectedIndex = 5;
-            _emulatorControl.RunMachineCode(segments, execAddr, coldReset: true, autoStart: false, enterBasic: enterBasic);
+            _emulatorControl.RunMachineCode(segments, startAddress, coldReset: true, autoStart: autoStart, enterBasic: enterBasic);
+        }
+
+        private void RunAssemblerInEmulator(bool autoStart)
+        {
+            if (ASSEMBLER_BASIC_BUTTON.Checked)
+            {
+                if (!ASSEMBLER_SET_LINE_NUMBERS.Checked)
+                {
+                    MessageBox.Show(
+                        " Basic line numbers must be set   \n" +
+                        " before sending program to emulator.   ",
+                        " Error !",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return;
+                }
+
+                if (!BASIC_UPDATE() || string.IsNullOrWhiteSpace(ASSEMBLER_EXPORT_DOCUMENT.Text))
+                    return;
+
+                UploadBasicFromExportBox(ASSEMBLER_EXPORT_DOCUMENT.Text, ASSEMBLER_SET_LINE_NUMBERS.Checked, autoStart);
+                return;
+            }
+
+            bool ok = ASSEMBLER_HEXDUMP_BUTTON.Checked
+                ? HEXDUMP_UPDATE()
+                : DISASSEMBLER_UPDATE();
+
+            if (!ok)
+                return;
+
+            CREATE_HEXDUMP_DOCUMENT();
+
+            ushort? execAddr = !string.IsNullOrEmpty(Start) && Start != "0"
+                ? Convert.ToUInt16(Start, 16)
+                : null;
+
+            UploadHexdumpToEmulator(execAddr, autoStart: autoStart, enterBasic: true);
         }
 
         private void RunBasicInEmulator(bool autoStart)
@@ -9206,7 +9277,15 @@ namespace ORAO_BASKET
             if (string.IsNullOrWhiteSpace(Numerisani_Program.Text))
                 return;
 
-            string yusciiText = Numerisani_Program.Text
+            string yusciiText = ConvertToYuscii(Numerisani_Program.Text);
+
+            GLAVNI_TAB.SelectedIndex = 5;
+            _emulatorControl.RunBasicCode(yusciiText, coldReset: true, autoStart: autoStart);
+        }
+
+        private static string ConvertToYuscii(string text)
+        {
+            return text
                 .Replace("^", "`")
                 .Replace("Ć", "\\")
                 .Replace("ć", "|")
@@ -9218,12 +9297,11 @@ namespace ORAO_BASKET
                 .Replace("š", "~")
                 .Replace("Ž", "_")
                 .Replace("ž", "");
-
-            GLAVNI_TAB.SelectedIndex = 5;
-            _emulatorControl.RunBasicCode(yusciiText, coldReset: true, autoStart: autoStart);
         }
         #endregion
-
+        //
+        //
+        //
         #region-    GLAVNI TAB events   -
         void GLAVNI_TABSelecting(object sender, TabControlCancelEventArgs e)
         {
