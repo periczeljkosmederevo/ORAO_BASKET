@@ -93,6 +93,10 @@ namespace ORAO_BASKET
             #region
             //
             BASIC_PROGRAM = BASIC_PROGRAM.Trim();
+            // BASIC program mora da se završi sa SUB i razmaknicom
+            BASIC_PROGRAM += page_1251[13];     // carriage return
+            BASIC_PROGRAM += page_1251[10];     // line feed
+            BASIC_PROGRAM += page_1251[26];     // 'SUB'
 
             string BASIC_BLOKOVI = string.Empty;
 

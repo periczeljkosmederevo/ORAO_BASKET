@@ -3424,7 +3424,7 @@ namespace ORAO_BASKET
 
                 if (basic == DialogResult.OK)
                 {
-                    string Putanja_Dokumenta = SNIMI_DOKUMENT_DIJALOG.FileName.Split( '.' )[0];
+                    string Putanja_Dokumenta = Path.ChangeExtension(SNIMI_DOKUMENT_DIJALOG.FileName, null);
 
                     // Snimi Osnovni dokument
                     File.WriteAllLines(Putanja_Dokumenta + ".osnovni.txt", Izvorni_Program.Lines);
