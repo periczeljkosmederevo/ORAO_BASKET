@@ -1,0 +1,1892 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <metadata name="FONT_I_O_ERASE_ALL_LETTERS.GenerateMember" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>False</value>
+  </metadata>
+  <metadata name="ASSEMBLER_MENI.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>189, 17</value>
+  </metadata>
+  <metadata name="EXPORT_MENI.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <metadata name="LOAD_DIALOG.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>189, 109</value>
+  </metadata>
+  <metadata name="SAVE_DIALOG.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 109</value>
+  </metadata>
+  <metadata name="BASIC_MENI.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>393, 17</value>
+  </metadata>
+  <metadata name="Učitaj_Dokument_Dijalog.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 155</value>
+  </metadata>
+  <metadata name="SNIMI_DOKUMENT_DIJALOG.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>652, 109</value>
+  </metadata>
+  <metadata name="SAVE_TAP_DIALOG.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>771, 63</value>
+  </metadata>
+  <metadata name="IMAGE_EXPORT_MENU.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>554, 17</value>
+  </metadata>
+  <metadata name="IMAGE_LOAD_DIALOG.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>534, 63</value>
+  </metadata>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="IMAGE_PICTUREBOX.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        Qk0+CAAAAAAAAD4AAAAoAAAAgAAAAIAAAAABAAEAAAAAAAAAAADEDgAAxA4AAAIAAAACAAAAAAAA////
+        ///////////////7/f//AAA/////////////85z//gAAP///////4t8DtgcEx+gAAB///////+YGAbYG
+        AMfAAAAP///////gBjA8DgDHAAAAA///////4GJ4HBwBRkAAAAH///////DgfgQYQWzAAAAA///////w
+        8H+AOOABgAAAAP//////8fD/4DBwAYAAAAD///////n4//hgOIeAAAAA///////5+f//ABiDAAAAAP//
+        ////+f3//+YMAwAAAAD///////n////D/BMAAAAA///////5////A/4SAAAAAP//////8fz//hAGIgAA
+        AAD///////j8+/gxjEMAAAAA///////4///wEBiBgAAAAP//////+P/34DB5ecAAAAD///////h99+Bh
+        P/jAAAAA///////4fffA4R/wYAAAAP//////+D33geIM4mAAAAD///////g99wPGD4YwAAAA///////8
+        He8fjg8cMAAAAP///////B3uHJwEcBgAAAD///////wd/jD8AcAcAAAA///////8H/4weAPgDAAwAMAA
+        AAAABJ9+YOBH/g4H8ACAAAAAAAAOPEHAZ/+PZ/0A///////8D3wDgOQ/y8DHAP///////k/8BgHmAI+A
+        AgD///8Af/4P/AYD4wGHEAwA/////PAABvwMD2P/jzgPgf////7wAAf8DD5h/x54D//////88/wHfAh4
+        YY4Yf8z//////PAOw3wY8GKMYP+YA/////zwDoP4GMDCGGH/DwH////84AYD+BnAwxhA/if//////OAG
+        E5gZgYcwAH53//////zz/pOYGYGGMyA+Z//////88AYT+BkBhiIgAC///////OAGM/gJAQYmMAB/////
+        //zj/jP4A/+GJHAAf+/////84Aaz+If/hix4AP/7/////OAGs/jCAYYcfAD/+/////zj/iP84g4MGH8D
+        /7f////84AYh/HPgDBh////n////+OAGgf45/wwY////7/////ngBuHmHD8MGP/v/tv////54AbB5g8D
+        DBD/j/+f////+eAGwf8HgwwZ/5//p/////nABmHPA8GMOf8/+2f////5wAZhw4DhjDH+P/7n////+cAG
+        YOGAcYYx/n//z/////nABmDhwDjGMfx//y/////zwAJg5MAc1jH8//wv////88ACYGTgDGZx+//AT///
+        //PAB2B04AQzY/4AAF/////zgAEgcOAMO+P0AAKf////84ABuDDwBhnD7AB+P/////OAAJww8A4MA+j/
+        /H/////jgABMOfAeDgfY//B/////54AAcTn4AwMH0H/B/////+eAADwY+HMAD4AAB//////nAAAOGPx7
+        AD+4AB//////5wAAAhn8EwD/X////////8cAAABP/hMB/9/////////PAAAAD/8QHf+f/z//////zwAA
+        AAh/ABx/H9o//////84AAAAcP4DuPj+2f//////OAAAADx+EbwB/9P//////jgAAAAfPjOeB/2j/////
+        /54AAAAfh9z3g/7B//////+eAAAAP+OM/8N/yf//////nAAAAH/1Af+5/Yj//////xwAIAB/+BH/n/vs
+        //////88ACAA/P4L/8//zP//////PAAgAfA/h/+f94x//////jgAIAP//8f/H+8ef/////44ACAD2//n
+        /z//Hj/////+eAAgB4An7/4//E4//////nAAIAf////+f/BPP/////xwAOAH///3/f+Axx/////8cADi
+        P+B/7/8AAYcf/////PAAJg/v//f+AAMnn/////jgACAP///z9AAPI4/////44ABwCD/gO/QAHiPP////
+        +eDv/7/fn9XmAPyzx/////HADnM//z/t5//wecf////xwADoNjcA7M//gHHj////8cABJGQyMObP/w/z
+        4////+PAAgBlADQn7/8AePH////jgALADD+ACk/eAKRx////44AAeA////AP/AEmeP///8cAAC8Ln8/w
+        D/wCIjj////HAAAj4D/gMAP4ACA4f///zxAAIHwH/+QAcAAgHH///44wACAfwH/IAHAAID4///+OeAAg
+        EPwPjABgACAuP///HhAAIB4PwQAAAAAgDx///xwAAAAP4AAAAAAAIwcP//8cAAAAAf//8AAADCMHj//+
+        OAAAAAw//kP/gAAAA4f//jgAAAAPgCYH/wAAAAfH//x4AAAAD/AAB/4AAAAB4//8cAAAAA//wAf8AAAA
+        AOP/+PAAAAAb/+QHuAAAAADz//jgAAAAE/+kD3gAAAAAcf/w4AAAABH/pA/wAAAAADn/8cAAAAAw/6wO
+        4AAAAAA9/+HAAAAAGH+oD+wAAAAAHP/jgAAAABo/QB/AAAAAAA7AA4AAAAAZP1AfgAAAAAAPwAcAAAAA
+        HB+Af4AAAAEAB8AHAAAAAA8eAf8AAAABGCPADgAAAAAPngP+AAAAARADwA4AAAAAB8AP/gAAAAEAAcAc
+        AAAAAAfwj/gABAADAADAHAAAAAADf9/BAA8AGwAAwDgAAAAAAf//gYAOAAlgA8A4AAAAAAH/PwCAAAAH
+        8APAcAAAAAAY/z8AQAAB//8DwPAAwAAAGD5/4AAAAAMAA8DgAMAAAAAf/8AAAAAHAAPB4IAAAAABgsYD
+        gAAAGWADwcGLgAAAAADIB8AAAAMgA8OAC8AAAAAEAAfAAAADAAPnjAuf///8BABj5///8R///x/4H///
+        //7/8+////3//w==
+</value>
+  </data>
+  <data name="IMAGE_EXPORT_DOCUMENT.Text" xml:space="preserve">
+    <value>REM *********************
+REM *     DRAW IMAGE    *
+REM *********************
+CLS
+W=128
+H=128
+XS=0
+YS=255
+X=XS
+Y=YS
+FOR I=0 TO 2538
+MOVE X,Y
+READ J
+X=X+J
+DRAW X,Y
+IF X=XS+W THEN Y=Y-1:X=XS:NEXT I:END
+I=I+1
+READ J
+X=X+J
+IF X=XS+W THEN Y=Y-1:X=XS:NEXT I:END
+NEXT I
+END
+REM *********************
+REM *     IMAGE CODE    *
+REM *********************
+DATA 8,3,10,6,36
+DATA 1,12,2,5,1
+DATA 26,1,17,3,2
+DATA 4,3,2,6,1
+DATA 1,3,2,27,7
+DATA 1,11,2,3,5
+DATA 2,23,3,1,3
+DATA 13,2,4,3,11
+DATA 1,1,4,35,1
+DATA 15,5,28,2,14
+DATA 2,2,5,3,5
+DATA 2,3,1,1,3
+DATA 39,2,2,1,8
+DATA 5,28,2,2,1
+DATA 11,2,2,5,4
+DATA 5,1,38,2,5
+DATA 1,1,2,3,2
+DATA 7,3,26,2,2
+DATA 1,1,2,11,2
+DATA 2,6,3,13,2
+DATA 33,15,35,3,14
+DATA 2,2,6,4,12
+DATA 2,25,2,5,5
+DATA 2,10,35,2,14
+DATA 2,2,7,3,39
+DATA 2,3,8,2,6
+DATA 9,1,21,17,6
+DATA 2,2,8,3,42
+DATA 9,2,6,8,1
+DATA 28,7,10,2,2
+DATA 8,3,42,18,6
+DATA 2,11,3,13,1
+DATA 2,1,1,2,11
+DATA 2,2,9,3,40
+DATA 2,1,9,1,7
+DATA 5,1,12,4,11
+DATA 2,1,2,16,2
+DATA 9,3,39,7,4
+DATA 1,3,9,16,1
+DATA 16,2,16,2,10
+DATA 3,38,5,10,11
+DATA 32,1,15,1,2
+DATA 10,3,37,5,2
+DATA 4,7,9,32,1
+DATA 3,1,10,2,2
+DATA 11,3,36,4,3
+DATA 4,8,9,31,1
+DATA 3,2,5,1,3
+DATA 2,2,11,3,35
+DATA 3,5,6,8,8
+DATA 30,1,13,3,2
+DATA 12,3,34,2,2
+DATA 1,2,6,1,1
+DATA 1,1,7,6,43
+DATA 4,11,3,3,34
+DATA 2,1,1,3,6
+DATA 1,1,9,7,42
+DATA 3,1,11,4,3
+DATA 33,2,4,8,1
+DATA 1,1,1,7,7
+DATA 1,2,37,3,2
+DATA 12,3,3,32,2
+DATA 4,9,1,1,1
+DATA 2,6,3,1,3
+DATA 39,4,1,1,12
+DATA 4,3,32,1,3
+DATA 10,1,1,2,1
+DATA 6,8,38,3,2
+DATA 1,13,3,3,32
+DATA 1,2,11,1,1
+DATA 2,1,6,4,1
+DATA 4,36,3,3,1
+DATA 13,3,4,31,2
+DATA 1,13,2,1,7
+DATA 4,1,3,35,4
+DATA 2,2,14,3,3
+DATA 32,14,11,9,34
+DATA 3,3,2,14,3
+DATA 4,31,8,17,10
+DATA 32,4,3,2,15
+DATA 3,3,31,5,9
+DATA 1,2,2,6,11
+DATA 29,5,3,3,15
+DATA 3,3,31,2,4
+DATA 13,2,1,4,11
+DATA 29,3,4,3,16
+DATA 3,3,33,21,24
+DATA 2,4,1,3,2
+DATA 5,4,3,4,16
+DATA 3,3,30,7,47
+DATA 1,3,2,5,3
+DATA 4,4,16,3,4
+DATA 4,1,14,1,8
+DATA 4,5,6,5,1
+DATA 34,1,9,4,3
+DATA 5,17,3,3,2
+DATA 4,13,1,8,1
+DATA 4,6,6,5,3
+DATA 2,11,2,15,1
+DATA 7,1,1,3,3
+DATA 6,17,3,3,3
+DATA 2,14,1,8,7
+DATA 7,9,2,1,12
+DATA 3,14,1,7,5
+DATA 3,6,18,2,4
+DATA 3,1,14,1,6
+DATA 5,7,14,2,1
+DATA 11,3,14,1,8
+DATA 3,3,7,18,3
+DATA 3,18,1,3,5
+DATA 7,9,7,2,10
+DATA 7,13,1,7,3
+DATA 4,7,18,3,3
+DATA 18,1,1,4,4
+DATA 1,1,3,2,7
+DATA 2,8,8,10,8
+DATA 1,3,1,3,1
+DATA 3,3,3,8,19
+DATA 3,3,16,4,7
+DATA 24,8,10,9,1
+DATA 2,1,2,2,2
+DATA 4,3,8,19,3
+DATA 3,13,1,1,2
+DATA 10,2,4,7,11
+DATA 1,1,1,2,1
+DATA 2,6,1,4,9
+DATA 1,1,1,2,1
+DATA 3,3,3,9,19
+DATA 3,4,12,1,10
+DATA 2,2,1,1,1
+DATA 10,2,1,1,4
+DATA 1,2,6,1,12
+DATA 9,4,3,4,3
+DATA 9,20,3,3,13
+DATA 1,2,1,2,1
+DATA 3,2,2,1,4
+DATA 2,2,1,3,2
+DATA 4,3,2,2,1
+DATA 2,2,12,4,8
+DATA 2,5,3,10,20
+DATA 3,3,14,3,1
+DATA 1,5,2,1,2
+DATA 3,2,1,3,8
+DATA 3,1,2,2,2
+DATA 2,13,8,3,3
+DATA 4,3,10,20,3
+DATA 3,10,3,2,3
+DATA 2,2,2,14,2
+DATA 9,1,2,1,4
+DATA 2,15,5,4,2
+DATA 3,3,11,21,2
+DATA 4,5,3,1,13
+DATA 1,8,1,6,2
+DATA 7,1,1,1,1
+DATA 1,4,2,2,9
+DATA 6,2,1,1,2
+DATA 2,4,3,11,21
+DATA 3,3,14,3,8
+DATA 1,5,9,7,3
+DATA 1,6,1,1,13
+DATA 4,3,1,3,4
+DATA 2,12,21,3,3
+DATA 15,1,9,24,2
+DATA 6,1,1,14,4
+DATA 2,1,3,3,3
+DATA 12,22,2,4,14
+DATA 1,2,2,5,7
+DATA 1,16,1,10,15
+DATA 2,2,1,2,4
+DATA 2,13,22,3,3
+DATA 12,3,3,1,3
+DATA 9,6,10,1,12
+DATA 15,2,4,3,3
+DATA 13,22,3,3,12
+DATA 3,10,23,1,9
+DATA 1,10,7,2,3
+DATA 3,3,13,23,2
+DATA 3,14,1,10,34
+DATA 2,11,5,1,2
+DATA 4,2,14,23,2
+DATA 4,13,1,10,4
+DATA 9,1,2,6,1
+DATA 11,3,12,3,1
+DATA 2,3,3,14,23
+DATA 3,3,13,1,11
+DATA 4,1,2,1,13
+DATA 2,11,2,14,3
+DATA 4,3,14,23,3
+DATA 3,13,1,11,20
+DATA 3,11,3,8,1
+DATA 4,3,4,2,15
+DATA 24,2,4,12,1
+DATA 12,5,6,7,4
+DATA 12,2,9,1,4
+DATA 3,2,3,15,24
+DATA 2,4,12,1,13
+DATA 6,2,7,5,1
+DATA 1,12,2,14,2
+DATA 2,2,16,24,3
+DATA 3,12,1,14,12
+DATA 6,1,3,10,2
+DATA 10,1,5,1,2
+DATA 2,16,25,2,3
+DATA 27,11,1,1,1
+DATA 1,7,10,1,3
+DATA 2,7,1,2,3
+DATA 1,3,16,25,2
+DATA 4,27,9,3,3
+DATA 3,2,2,10,4
+DATA 2,1,9,2,1
+DATA 2,17,25,2,4
+DATA 28,6,4,5,1
+DATA 3,2,4,1,4
+DATA 5,9,1,2,5
+DATA 17,25,3,3,30
+DATA 5,2,5,3,2
+DATA 2,3,2,4,6
+DATA 9,1,2,1,1
+DATA 3,16,26,2,3
+DATA 29,4,3,6,4
+DATA 1,3,2,1,4
+DATA 9,11,1,1,2
+DATA 16,26,2,3,28
+DATA 3,4,7,7,3
+DATA 1,3,3,5,3
+DATA 7,1,2,1,2
+DATA 2,15,26,2,4
+DATA 28,1,4,7,11
+DATA 3,3,7,3,7
+DATA 1,2,1,1,3
+DATA 14,26,2,4,28
+DATA 12,3,1,7,3
+DATA 1,10,2,13,2
+DATA 14,26,3,3,25
+DATA 1,2,11,4,1
+DATA 2,2,7,11,1
+DATA 29,27,2,3,22
+DATA 1,4,2,2,7
+DATA 5,1,2,2,8
+DATA 8,1,1,1,29
+DATA 27,2,3,20,3
+DATA 4,2,3,6,3
+DATA 4,1,2,10,7
+DATA 1,3,14,13,27
+DATA 2,4,17,4,5
+DATA 2,3,5,4,3
+DATA 2,2,12,5,20
+DATA 11,27,2,4,16
+DATA 3,3,1,2,3
+DATA 2,6,9,2,6
+DATA 2,5,5,1,1
+DATA 5,9,5,9,27
+DATA 3,3,16,1,2
+DATA 2,4,3,2,5
+DATA 7,4,5,3,6
+DATA 5,1,2,3,12
+DATA 5,7,28,2,3
+DATA 15,1,2,3,4
+DATA 2,4,4,8,3
+DATA 5,2,8,5,1
+DATA 1,3,14,3,7
+DATA 28,2,3,14,2
+DATA 1,3,5,2,4
+DATA 4,9,2,4,2
+DATA 2,3,4,5,1
+DATA 2,11,6,3,6
+DATA 28,2,3,14,1
+DATA 2,1,6,3,4
+DATA 3,9,2,4,3
+DATA 1,5,3,6,1
+DATA 1,16,1,1,1
+DATA 2,5,28,2,4
+DATA 11,3,1,2,6
+DATA 3,1,1,2,3
+DATA 10,1,4,2,2
+DATA 2,1,2,3,9
+DATA 18,1,1,5,28
+DATA 2,4,12,1,2
+DATA 2,6,2,2,1
+DATA 2,3,9,2,3
+DATA 2,2,2,2,3
+DATA 3,6,1,12,7
+DATA 1,2,4,28,2
+DATA 4,12,1,2,2
+DATA 5,3,2,1,2
+DATA 2,9,3,2,2
+DATA 1,1,1,2,3
+DATA 2,3,7,2,14
+DATA 4,1,1,4,29
+DATA 2,3,11,2,2
+DATA 2,5,3,4,3
+DATA 8,3,3,2,3
+DATA 2,3,2,3,7
+DATA 3,15,2,1,1
+DATA 4,29,2,3,11
+DATA 2,2,2,5,3
+DATA 4,2,8,3,3
+DATA 2,4,2,3,2
+DATA 3,8,2,17,2
+DATA 4,29,2,3,11
+DATA 2,2,2,4,3
+DATA 4,3,7,3,4
+DATA 2,3,2,4,2
+DATA 3,8,3,13,1
+DATA 3,2,3,29,2
+DATA 3,11,2,2,2
+DATA 4,3,2,4,6
+DATA 4,5,2,3,2
+DATA 4,3,2,9,2
+DATA 11,1,2,1,2
+DATA 2,3,29,2,4
+DATA 10,2,1,2,5
+DATA 9,5,4,5,2
+DATA 4,2,5,2,2
+DATA 10,2,14,1,1
+DATA 2,3,29,2,4
+DATA 10,2,1,2,5
+DATA 4,2,2,5,4
+DATA 6,2,4,2,5
+DATA 1,4,9,3,13
+DATA 2,5,29,2,4
+DATA 10,2,1,3,4
+DATA 4,2,2,4,3
+DATA 4,6,4,2,5
+DATA 2,3,11,1,11
+DATA 1,2,1,2,1
+DATA 2,29,3,3,10
+DATA 2,1,1,6,8
+DATA 3,3,2,9,4
+DATA 2,5,2,3,27
+DATA 1,4,30,2,3
+DATA 10,2,3,1,4
+DATA 7,3,3,2,5
+DATA 9,2,5,2,4
+DATA 26,2,3,30,2
+DATA 3,3,9,3,1
+DATA 3,8,2,3,3
+DATA 1,5,3,5,2
+DATA 5,2,4,7,6
+DATA 11,1,2,1,3
+DATA 30,2,3,10,2
+DATA 1,1,1,2,2
+DATA 7,3,2,4,1
+DATA 8,2,4,2,4
+DATA 3,3,5,10,13
+DATA 1,2,30,2,3
+DATA 10,2,1,1,1
+DATA 2,2,7,3,1
+DATA 4,12,4,2,3
+DATA 1,1,2,3,4
+DATA 11,13,1,2,30
+DATA 2,3,3,9,3
+DATA 2,2,7,9,11
+DATA 4,2,3,1,2
+DATA 1,3,3,13,10
+DATA 1,4,30,2,3
+DATA 10,2,3,2,2
+DATA 7,7,1,2,1
+DATA 7,1,5,2,3
+DATA 1,2,2,3,2
+DATA 13,15,30,2,4
+DATA 9,2,4,1,2
+DATA 7,6,2,2,1
+DATA 7,2,4,2,3
+DATA 1,3,1,3,1
+DATA 15,1,1,12,30
+DATA 2,4,2,9,1
+DATA 1,2,1,2,3
+DATA 2,2,6,2,2
+DATA 2,6,2,4,2
+DATA 3,2,2,2,2
+DATA 1,7,5,2,2
+DATA 2,11,30,2,3
+DATA 10,2,4,1,2
+DATA 3,2,2,6,2
+DATA 2,2,6,2,4
+DATA 3,2,2,13,6
+DATA 2,3,1,11,30
+DATA 2,3,10,2,7
+DATA 7,6,2,2,3
+DATA 6,2,4,2,3
+DATA 2,4,1,6,7
+DATA 3,1,2,11,30
+DATA 2,4,8,3,1
+DATA 1,5,7,6,2
+DATA 3,2,6,2,4
+DATA 1,4,2,4,2
+DATA 4,9,4,4,7
+DATA 1,30,2,4,8
+DATA 3,1,2,4,2
+DATA 1,5,5,2,3
+DATA 4,5,2,3,1
+DATA 1,1,3,2,3
+DATA 2,5,9,2,2
+DATA 9,2,30,2,4
+DATA 2,8,7,3,1
+DATA 5,6,1,4,4
+DATA 4,2,4,2,3
+DATA 3,4,2,4,9
+DATA 2,2,2,8,31
+DATA 1,4,17,9,6
+DATA 2,4,5,2,2
+DATA 4,9,3,4,2
+DATA 4,7,12,30,2
+DATA 4,17,2,1,6
+DATA 6,2,6,4,1
+DATA 2,3,11,3,4
+DATA 2,3,7,5,6
+DATA 1,24,9,14,5
+DATA 10,7,2,7,5
+DATA 3,2,7,2,4
+DATA 3,3,1,8,2
+DATA 10,47,2,1,2
+DATA 10,7,2,8,4
+DATA 2,2,9,1,3
+DATA 5,13,1,9,46
+DATA 6,4,1,5,8
+DATA 3,7,3,2,1
+DATA 4,8,2,1,1
+DATA 4,6,2,3,3
+DATA 8,1,51,3,3
+DATA 4,3,1,5,3
+DATA 7,2,2,12,3
+DATA 4,1,2,2,9
+DATA 1,1,8,2,43
+DATA 1,2,1,2,5
+DATA 1,6,2,2,5
+DATA 3,6,1,3,10
+DATA 5,3,6,7,12
+DATA 46,5,12,3,2
+DATA 5,4,9,5,9
+DATA 2,12,2,12,46
+DATA 5,3,1,8,3
+DATA 2,4,6,9,3
+DATA 9,3,26,46,5
+DATA 3,1,4,1,3
+DATA 4,3,2,1,2
+DATA 3,7,1,3,3
+DATA 7,2,27,46,5
+DATA 3,1,4,1,4
+DATA 3,6,3,3,5
+DATA 4,3,3,4,2
+DATA 28,45,5,4,1
+DATA 5,1,3,6,4
+DATA 3,2,5,5,4
+DATA 2,3,2,28,45
+DATA 5,4,1,5,1
+DATA 4,6,4,3,1
+DATA 5,2,2,3,3
+DATA 1,2,2,29,45
+DATA 4,5,1,5,1
+DATA 5,6,3,4,1
+DATA 3,9,5,2,29
+DATA 45,4,5,1,5
+DATA 1,6,6,2,4
+DATA 1,2,11,3,2
+DATA 30,45,3,12,1
+DATA 6,7,2,5,4
+DATA 2,1,1,4,2
+DATA 3,30,45,3,20
+DATA 7,1,7,2,3
+DATA 1,6,2,31,45
+DATA 3,6,2,5,1
+DATA 7,5,2,3,2
+DATA 3,2,3,1,4
+DATA 2,32,44,3,7
+DATA 2,15,4,1,9
+DATA 2,3,1,3,1
+DATA 33,45,2,25,6
+DATA 9,4,1,2,1
+DATA 33,45,2,27,4
+DATA 8,5,1,2,2
+DATA 32,45,2,7,1
+DATA 20,2,2,5,2
+DATA 8,2,32,45,2
+DATA 6,2,17,11,2
+DATA 3,1,5,2,32
+DATA 45,2,6,3,13
+DATA 4,2,7,3,3
+DATA 1,4,4,31,44
+DATA 3,5,4,11,7
+DATA 2,5,3,11,2
+DATA 31,44,4,4,5
+DATA 8,9,3,3,3
+DATA 12,2,31,44,4
+DATA 3,6,6,6,1
+DATA 5,2,4,1,5
+DATA 1,1,2,1,2
+DATA 2,2,30,43,6
+DATA 2,3,1,2,4
+DATA 6,3,5,3,9
+DATA 1,1,1,3,2
+DATA 2,1,29,1,43
+DATA 10,2,3,2,6
+DATA 4,6,3,9,2
+DATA 3,3,30,2,43
+DATA 2,2,6,2,8
+DATA 2,1,2,1,2
+DATA 6,2,9,2,3
+DATA 5,26,4,43,3
+DATA 1,1,2,1,5
+DATA 6,3,1,2,1
+DATA 2,6,3,5,1
+DATA 2,2,3,6,1
+DATA 1,22,5,76,2
+DATA 3,2,3,2,15
+DATA 19,6,77,1,8
+DATA 1,17,18,6</value>
+  </data>
+  <data name="ASSEMBLER_IMPORT_DOCUMENT.Text" xml:space="preserve">
+    <value>:START ADDRESS: $2000
+
+:START:     LDA #%12 ; PRINT CHR$(12)
+            JSR $E762
+            LDX #$00 ; PRINT HELLO
+            LDA :DATA:,X
+:PRINT1:    JSR $E762
+            INX
+            LDA :DATA:,X
+            CMP #$00
+            BNE :PRINT1:
+            LDX #$00 ; PRINT EAGLE
+            LDA :DATA1:,X
+:PRINT2:    JSR $E762
+            INX
+            LDA :DATA1:,X
+            CMP #"!"
+            BNE :PRINT2:
+            JSR $E762
+:END:       RTS
+
+:START ADDRESS: $1000
+
+:DATA:
+            %10 ; NEXT LINE
+            "H"
+            "E"
+            "L"
+            "L"
+            "O"
+            $00 ; END CHECK VALUE
+:END DATA:
+
+:START ADDRESS: $3000
+
+:DATA1:
+            " EAGLE !"
+:END DATA1:</value>
+  </data>
+  <data name="ASSEMBLER_EXPORT_DOCUMENT.Text" xml:space="preserve">
+    <value>1000                0A
+1001                48
+1002                45
+1003                4C
+1004                4C
+1005                4F
+1006                00
+2000  A9 0C     LDA #0C
+2002  20 62 E7  JSR E762
+2005  A2 00     LDX #00
+2007  BD 00 10  LDA 1000,X
+200A  20 62 E7  JSR E762
+200D  E8        INX
+200E  BD 00 10  LDA 1000,X
+2011  C9 00     CMP #00
+2013  D0 F5     BNE 200A
+2015  A2 00     LDX #00
+2017  BD 00 30  LDA 3000,X
+201A  20 62 E7  JSR E762
+201D  E8        INX
+201E  BD 00 30  LDA 3000,X
+2021  C9 21     CMP #21
+2023  D0 F5     BNE 201A
+2025  20 62 E7  JSR E762
+2028  60        RTS
+3000                20
+3001                45
+3002                41
+3003                47
+3004                4C
+3005                45
+3006                20
+3007                21</value>
+  </data>
+  <metadata name="SPRITE_DRAWING_OPTIONS.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 63</value>
+  </metadata>
+  <metadata name="SPRITE_EXPORT_MENU.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>791, 17</value>
+  </metadata>
+  <data name="SPRITE_EXPORT_DOCUMENT.Text" xml:space="preserve">
+    <value>REM *********************
+REM *     DRAW IMAGE    *
+REM *********************
+CLS
+W=128
+H=128
+XS=0
+YS=255
+X=XS
+Y=YS
+FOR I=0 TO 2538
+MOVE X,Y
+READ J
+X=X+J
+DRAW X,Y
+IF X=XS+W THEN Y=Y-1:X=XS:NEXT I:END
+I=I+1
+READ J
+X=X+J
+IF X=XS+W THEN Y=Y-1:X=XS:NEXT I:END
+NEXT I
+END
+REM *********************
+REM *     IMAGE CODE    *
+REM *********************
+DATA 8,3,10,6,36
+DATA 1,12,2,5,1
+DATA 26,1,17,3,2
+DATA 4,3,2,6,1
+DATA 1,3,2,27,7
+DATA 1,11,2,3,5
+DATA 2,23,3,1,3
+DATA 13,2,4,3,11
+DATA 1,1,4,35,1
+DATA 15,5,28,2,14
+DATA 2,2,5,3,5
+DATA 2,3,1,1,3
+DATA 39,2,2,1,8
+DATA 5,28,2,2,1
+DATA 11,2,2,5,4
+DATA 5,1,38,2,5
+DATA 1,1,2,3,2
+DATA 7,3,26,2,2
+DATA 1,1,2,11,2
+DATA 2,6,3,13,2
+DATA 33,15,35,3,14
+DATA 2,2,6,4,12
+DATA 2,25,2,5,5
+DATA 2,10,35,2,14
+DATA 2,2,7,3,39
+DATA 2,3,8,2,6
+DATA 9,1,21,17,6
+DATA 2,2,8,3,42
+DATA 9,2,6,8,1
+DATA 28,7,10,2,2
+DATA 8,3,42,18,6
+DATA 2,11,3,13,1
+DATA 2,1,1,2,11
+DATA 2,2,9,3,40
+DATA 2,1,9,1,7
+DATA 5,1,12,4,11
+DATA 2,1,2,16,2
+DATA 9,3,39,7,4
+DATA 1,3,9,16,1
+DATA 16,2,16,2,10
+DATA 3,38,5,10,11
+DATA 32,1,15,1,2
+DATA 10,3,37,5,2
+DATA 4,7,9,32,1
+DATA 3,1,10,2,2
+DATA 11,3,36,4,3
+DATA 4,8,9,31,1
+DATA 3,2,5,1,3
+DATA 2,2,11,3,35
+DATA 3,5,6,8,8
+DATA 30,1,13,3,2
+DATA 12,3,34,2,2
+DATA 1,2,6,1,1
+DATA 1,1,7,6,43
+DATA 4,11,3,3,34
+DATA 2,1,1,3,6
+DATA 1,1,9,7,42
+DATA 3,1,11,4,3
+DATA 33,2,4,8,1
+DATA 1,1,1,7,7
+DATA 1,2,37,3,2
+DATA 12,3,3,32,2
+DATA 4,9,1,1,1
+DATA 2,6,3,1,3
+DATA 39,4,1,1,12
+DATA 4,3,32,1,3
+DATA 10,1,1,2,1
+DATA 6,8,38,3,2
+DATA 1,13,3,3,32
+DATA 1,2,11,1,1
+DATA 2,1,6,4,1
+DATA 4,36,3,3,1
+DATA 13,3,4,31,2
+DATA 1,13,2,1,7
+DATA 4,1,3,35,4
+DATA 2,2,14,3,3
+DATA 32,14,11,9,34
+DATA 3,3,2,14,3
+DATA 4,31,8,17,10
+DATA 32,4,3,2,15
+DATA 3,3,31,5,9
+DATA 1,2,2,6,11
+DATA 29,5,3,3,15
+DATA 3,3,31,2,4
+DATA 13,2,1,4,11
+DATA 29,3,4,3,16
+DATA 3,3,33,21,24
+DATA 2,4,1,3,2
+DATA 5,4,3,4,16
+DATA 3,3,30,7,47
+DATA 1,3,2,5,3
+DATA 4,4,16,3,4
+DATA 4,1,14,1,8
+DATA 4,5,6,5,1
+DATA 34,1,9,4,3
+DATA 5,17,3,3,2
+DATA 4,13,1,8,1
+DATA 4,6,6,5,3
+DATA 2,11,2,15,1
+DATA 7,1,1,3,3
+DATA 6,17,3,3,3
+DATA 2,14,1,8,7
+DATA 7,9,2,1,12
+DATA 3,14,1,7,5
+DATA 3,6,18,2,4
+DATA 3,1,14,1,6
+DATA 5,7,14,2,1
+DATA 11,3,14,1,8
+DATA 3,3,7,18,3
+DATA 3,18,1,3,5
+DATA 7,9,7,2,10
+DATA 7,13,1,7,3
+DATA 4,7,18,3,3
+DATA 18,1,1,4,4
+DATA 1,1,3,2,7
+DATA 2,8,8,10,8
+DATA 1,3,1,3,1
+DATA 3,3,3,8,19
+DATA 3,3,16,4,7
+DATA 24,8,10,9,1
+DATA 2,1,2,2,2
+DATA 4,3,8,19,3
+DATA 3,13,1,1,2
+DATA 10,2,4,7,11
+DATA 1,1,1,2,1
+DATA 2,6,1,4,9
+DATA 1,1,1,2,1
+DATA 3,3,3,9,19
+DATA 3,4,12,1,10
+DATA 2,2,1,1,1
+DATA 10,2,1,1,4
+DATA 1,2,6,1,12
+DATA 9,4,3,4,3
+DATA 9,20,3,3,13
+DATA 1,2,1,2,1
+DATA 3,2,2,1,4
+DATA 2,2,1,3,2
+DATA 4,3,2,2,1
+DATA 2,2,12,4,8
+DATA 2,5,3,10,20
+DATA 3,3,14,3,1
+DATA 1,5,2,1,2
+DATA 3,2,1,3,8
+DATA 3,1,2,2,2
+DATA 2,13,8,3,3
+DATA 4,3,10,20,3
+DATA 3,10,3,2,3
+DATA 2,2,2,14,2
+DATA 9,1,2,1,4
+DATA 2,15,5,4,2
+DATA 3,3,11,21,2
+DATA 4,5,3,1,13
+DATA 1,8,1,6,2
+DATA 7,1,1,1,1
+DATA 1,4,2,2,9
+DATA 6,2,1,1,2
+DATA 2,4,3,11,21
+DATA 3,3,14,3,8
+DATA 1,5,9,7,3
+DATA 1,6,1,1,13
+DATA 4,3,1,3,4
+DATA 2,12,21,3,3
+DATA 15,1,9,24,2
+DATA 6,1,1,14,4
+DATA 2,1,3,3,3
+DATA 12,22,2,4,14
+DATA 1,2,2,5,7
+DATA 1,16,1,10,15
+DATA 2,2,1,2,4
+DATA 2,13,22,3,3
+DATA 12,3,3,1,3
+DATA 9,6,10,1,12
+DATA 15,2,4,3,3
+DATA 13,22,3,3,12
+DATA 3,10,23,1,9
+DATA 1,10,7,2,3
+DATA 3,3,13,23,2
+DATA 3,14,1,10,34
+DATA 2,11,5,1,2
+DATA 4,2,14,23,2
+DATA 4,13,1,10,4
+DATA 9,1,2,6,1
+DATA 11,3,12,3,1
+DATA 2,3,3,14,23
+DATA 3,3,13,1,11
+DATA 4,1,2,1,13
+DATA 2,11,2,14,3
+DATA 4,3,14,23,3
+DATA 3,13,1,11,20
+DATA 3,11,3,8,1
+DATA 4,3,4,2,15
+DATA 24,2,4,12,1
+DATA 12,5,6,7,4
+DATA 12,2,9,1,4
+DATA 3,2,3,15,24
+DATA 2,4,12,1,13
+DATA 6,2,7,5,1
+DATA 1,12,2,14,2
+DATA 2,2,16,24,3
+DATA 3,12,1,14,12
+DATA 6,1,3,10,2
+DATA 10,1,5,1,2
+DATA 2,16,25,2,3
+DATA 27,11,1,1,1
+DATA 1,7,10,1,3
+DATA 2,7,1,2,3
+DATA 1,3,16,25,2
+DATA 4,27,9,3,3
+DATA 3,2,2,10,4
+DATA 2,1,9,2,1
+DATA 2,17,25,2,4
+DATA 28,6,4,5,1
+DATA 3,2,4,1,4
+DATA 5,9,1,2,5
+DATA 17,25,3,3,30
+DATA 5,2,5,3,2
+DATA 2,3,2,4,6
+DATA 9,1,2,1,1
+DATA 3,16,26,2,3
+DATA 29,4,3,6,4
+DATA 1,3,2,1,4
+DATA 9,11,1,1,2
+DATA 16,26,2,3,28
+DATA 3,4,7,7,3
+DATA 1,3,3,5,3
+DATA 7,1,2,1,2
+DATA 2,15,26,2,4
+DATA 28,1,4,7,11
+DATA 3,3,7,3,7
+DATA 1,2,1,1,3
+DATA 14,26,2,4,28
+DATA 12,3,1,7,3
+DATA 1,10,2,13,2
+DATA 14,26,3,3,25
+DATA 1,2,11,4,1
+DATA 2,2,7,11,1
+DATA 29,27,2,3,22
+DATA 1,4,2,2,7
+DATA 5,1,2,2,8
+DATA 8,1,1,1,29
+DATA 27,2,3,20,3
+DATA 4,2,3,6,3
+DATA 4,1,2,10,7
+DATA 1,3,14,13,27
+DATA 2,4,17,4,5
+DATA 2,3,5,4,3
+DATA 2,2,12,5,20
+DATA 11,27,2,4,16
+DATA 3,3,1,2,3
+DATA 2,6,9,2,6
+DATA 2,5,5,1,1
+DATA 5,9,5,9,27
+DATA 3,3,16,1,2
+DATA 2,4,3,2,5
+DATA 7,4,5,3,6
+DATA 5,1,2,3,12
+DATA 5,7,28,2,3
+DATA 15,1,2,3,4
+DATA 2,4,4,8,3
+DATA 5,2,8,5,1
+DATA 1,3,14,3,7
+DATA 28,2,3,14,2
+DATA 1,3,5,2,4
+DATA 4,9,2,4,2
+DATA 2,3,4,5,1
+DATA 2,11,6,3,6
+DATA 28,2,3,14,1
+DATA 2,1,6,3,4
+DATA 3,9,2,4,3
+DATA 1,5,3,6,1
+DATA 1,16,1,1,1
+DATA 2,5,28,2,4
+DATA 11,3,1,2,6
+DATA 3,1,1,2,3
+DATA 10,1,4,2,2
+DATA 2,1,2,3,9
+DATA 18,1,1,5,28
+DATA 2,4,12,1,2
+DATA 2,6,2,2,1
+DATA 2,3,9,2,3
+DATA 2,2,2,2,3
+DATA 3,6,1,12,7
+DATA 1,2,4,28,2
+DATA 4,12,1,2,2
+DATA 5,3,2,1,2
+DATA 2,9,3,2,2
+DATA 1,1,1,2,3
+DATA 2,3,7,2,14
+DATA 4,1,1,4,29
+DATA 2,3,11,2,2
+DATA 2,5,3,4,3
+DATA 8,3,3,2,3
+DATA 2,3,2,3,7
+DATA 3,15,2,1,1
+DATA 4,29,2,3,11
+DATA 2,2,2,5,3
+DATA 4,2,8,3,3
+DATA 2,4,2,3,2
+DATA 3,8,2,17,2
+DATA 4,29,2,3,11
+DATA 2,2,2,4,3
+DATA 4,3,7,3,4
+DATA 2,3,2,4,2
+DATA 3,8,3,13,1
+DATA 3,2,3,29,2
+DATA 3,11,2,2,2
+DATA 4,3,2,4,6
+DATA 4,5,2,3,2
+DATA 4,3,2,9,2
+DATA 11,1,2,1,2
+DATA 2,3,29,2,4
+DATA 10,2,1,2,5
+DATA 9,5,4,5,2
+DATA 4,2,5,2,2
+DATA 10,2,14,1,1
+DATA 2,3,29,2,4
+DATA 10,2,1,2,5
+DATA 4,2,2,5,4
+DATA 6,2,4,2,5
+DATA 1,4,9,3,13
+DATA 2,5,29,2,4
+DATA 10,2,1,3,4
+DATA 4,2,2,4,3
+DATA 4,6,4,2,5
+DATA 2,3,11,1,11
+DATA 1,2,1,2,1
+DATA 2,29,3,3,10
+DATA 2,1,1,6,8
+DATA 3,3,2,9,4
+DATA 2,5,2,3,27
+DATA 1,4,30,2,3
+DATA 10,2,3,1,4
+DATA 7,3,3,2,5
+DATA 9,2,5,2,4
+DATA 26,2,3,30,2
+DATA 3,3,9,3,1
+DATA 3,8,2,3,3
+DATA 1,5,3,5,2
+DATA 5,2,4,7,6
+DATA 11,1,2,1,3
+DATA 30,2,3,10,2
+DATA 1,1,1,2,2
+DATA 7,3,2,4,1
+DATA 8,2,4,2,4
+DATA 3,3,5,10,13
+DATA 1,2,30,2,3
+DATA 10,2,1,1,1
+DATA 2,2,7,3,1
+DATA 4,12,4,2,3
+DATA 1,1,2,3,4
+DATA 11,13,1,2,30
+DATA 2,3,3,9,3
+DATA 2,2,7,9,11
+DATA 4,2,3,1,2
+DATA 1,3,3,13,10
+DATA 1,4,30,2,3
+DATA 10,2,3,2,2
+DATA 7,7,1,2,1
+DATA 7,1,5,2,3
+DATA 1,2,2,3,2
+DATA 13,15,30,2,4
+DATA 9,2,4,1,2
+DATA 7,6,2,2,1
+DATA 7,2,4,2,3
+DATA 1,3,1,3,1
+DATA 15,1,1,12,30
+DATA 2,4,2,9,1
+DATA 1,2,1,2,3
+DATA 2,2,6,2,2
+DATA 2,6,2,4,2
+DATA 3,2,2,2,2
+DATA 1,7,5,2,2
+DATA 2,11,30,2,3
+DATA 10,2,4,1,2
+DATA 3,2,2,6,2
+DATA 2,2,6,2,4
+DATA 3,2,2,13,6
+DATA 2,3,1,11,30
+DATA 2,3,10,2,7
+DATA 7,6,2,2,3
+DATA 6,2,4,2,3
+DATA 2,4,1,6,7
+DATA 3,1,2,11,30
+DATA 2,4,8,3,1
+DATA 1,5,7,6,2
+DATA 3,2,6,2,4
+DATA 1,4,2,4,2
+DATA 4,9,4,4,7
+DATA 1,30,2,4,8
+DATA 3,1,2,4,2
+DATA 1,5,5,2,3
+DATA 4,5,2,3,1
+DATA 1,1,3,2,3
+DATA 2,5,9,2,2
+DATA 9,2,30,2,4
+DATA 2,8,7,3,1
+DATA 5,6,1,4,4
+DATA 4,2,4,2,3
+DATA 3,4,2,4,9
+DATA 2,2,2,8,31
+DATA 1,4,17,9,6
+DATA 2,4,5,2,2
+DATA 4,9,3,4,2
+DATA 4,7,12,30,2
+DATA 4,17,2,1,6
+DATA 6,2,6,4,1
+DATA 2,3,11,3,4
+DATA 2,3,7,5,6
+DATA 1,24,9,14,5
+DATA 10,7,2,7,5
+DATA 3,2,7,2,4
+DATA 3,3,1,8,2
+DATA 10,47,2,1,2
+DATA 10,7,2,8,4
+DATA 2,2,9,1,3
+DATA 5,13,1,9,46
+DATA 6,4,1,5,8
+DATA 3,7,3,2,1
+DATA 4,8,2,1,1
+DATA 4,6,2,3,3
+DATA 8,1,51,3,3
+DATA 4,3,1,5,3
+DATA 7,2,2,12,3
+DATA 4,1,2,2,9
+DATA 1,1,8,2,43
+DATA 1,2,1,2,5
+DATA 1,6,2,2,5
+DATA 3,6,1,3,10
+DATA 5,3,6,7,12
+DATA 46,5,12,3,2
+DATA 5,4,9,5,9
+DATA 2,12,2,12,46
+DATA 5,3,1,8,3
+DATA 2,4,6,9,3
+DATA 9,3,26,46,5
+DATA 3,1,4,1,3
+DATA 4,3,2,1,2
+DATA 3,7,1,3,3
+DATA 7,2,27,46,5
+DATA 3,1,4,1,4
+DATA 3,6,3,3,5
+DATA 4,3,3,4,2
+DATA 28,45,5,4,1
+DATA 5,1,3,6,4
+DATA 3,2,5,5,4
+DATA 2,3,2,28,45
+DATA 5,4,1,5,1
+DATA 4,6,4,3,1
+DATA 5,2,2,3,3
+DATA 1,2,2,29,45
+DATA 4,5,1,5,1
+DATA 5,6,3,4,1
+DATA 3,9,5,2,29
+DATA 45,4,5,1,5
+DATA 1,6,6,2,4
+DATA 1,2,11,3,2
+DATA 30,45,3,12,1
+DATA 6,7,2,5,4
+DATA 2,1,1,4,2
+DATA 3,30,45,3,20
+DATA 7,1,7,2,3
+DATA 1,6,2,31,45
+DATA 3,6,2,5,1
+DATA 7,5,2,3,2
+DATA 3,2,3,1,4
+DATA 2,32,44,3,7
+DATA 2,15,4,1,9
+DATA 2,3,1,3,1
+DATA 33,45,2,25,6
+DATA 9,4,1,2,1
+DATA 33,45,2,27,4
+DATA 8,5,1,2,2
+DATA 32,45,2,7,1
+DATA 20,2,2,5,2
+DATA 8,2,32,45,2
+DATA 6,2,17,11,2
+DATA 3,1,5,2,32
+DATA 45,2,6,3,13
+DATA 4,2,7,3,3
+DATA 1,4,4,31,44
+DATA 3,5,4,11,7
+DATA 2,5,3,11,2
+DATA 31,44,4,4,5
+DATA 8,9,3,3,3
+DATA 12,2,31,44,4
+DATA 3,6,6,6,1
+DATA 5,2,4,1,5
+DATA 1,1,2,1,2
+DATA 2,2,30,43,6
+DATA 2,3,1,2,4
+DATA 6,3,5,3,9
+DATA 1,1,1,3,2
+DATA 2,1,29,1,43
+DATA 10,2,3,2,6
+DATA 4,6,3,9,2
+DATA 3,3,30,2,43
+DATA 2,2,6,2,8
+DATA 2,1,2,1,2
+DATA 6,2,9,2,3
+DATA 5,26,4,43,3
+DATA 1,1,2,1,5
+DATA 6,3,1,2,1
+DATA 2,6,3,5,1
+DATA 2,2,3,6,1
+DATA 1,22,5,76,2
+DATA 3,2,3,2,15
+DATA 19,6,77,1,8
+DATA 1,17,18,6</value>
+  </data>
+  <metadata name="FONT_I_O.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>318, 155</value>
+  </metadata>
+  <metadata name="LETTER_DRAWING_OPTIONS.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>361, 109</value>
+  </metadata>
+  <metadata name="FONT_EXPORT_MENU.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>308, 63</value>
+  </metadata>
+  <data name="FONT_EXPORT_DOCUMENT.Text" xml:space="preserve">
+    <value>REM *********************
+REM *     DRAW IMAGE    *
+REM *********************
+CLS
+W=128
+H=128
+XS=0
+YS=255
+X=XS
+Y=YS
+FOR I=0 TO 2538
+MOVE X,Y
+READ J
+X=X+J
+DRAW X,Y
+IF X=XS+W THEN Y=Y-1:X=XS:NEXT I:END
+I=I+1
+READ J
+X=X+J
+IF X=XS+W THEN Y=Y-1:X=XS:NEXT I:END
+NEXT I
+END
+REM *********************
+REM *     IMAGE CODE    *
+REM *********************
+DATA 8,3,10,6,36
+DATA 1,12,2,5,1
+DATA 26,1,17,3,2
+DATA 4,3,2,6,1
+DATA 1,3,2,27,7
+DATA 1,11,2,3,5
+DATA 2,23,3,1,3
+DATA 13,2,4,3,11
+DATA 1,1,4,35,1
+DATA 15,5,28,2,14
+DATA 2,2,5,3,5
+DATA 2,3,1,1,3
+DATA 39,2,2,1,8
+DATA 5,28,2,2,1
+DATA 11,2,2,5,4
+DATA 5,1,38,2,5
+DATA 1,1,2,3,2
+DATA 7,3,26,2,2
+DATA 1,1,2,11,2
+DATA 2,6,3,13,2
+DATA 33,15,35,3,14
+DATA 2,2,6,4,12
+DATA 2,25,2,5,5
+DATA 2,10,35,2,14
+DATA 2,2,7,3,39
+DATA 2,3,8,2,6
+DATA 9,1,21,17,6
+DATA 2,2,8,3,42
+DATA 9,2,6,8,1
+DATA 28,7,10,2,2
+DATA 8,3,42,18,6
+DATA 2,11,3,13,1
+DATA 2,1,1,2,11
+DATA 2,2,9,3,40
+DATA 2,1,9,1,7
+DATA 5,1,12,4,11
+DATA 2,1,2,16,2
+DATA 9,3,39,7,4
+DATA 1,3,9,16,1
+DATA 16,2,16,2,10
+DATA 3,38,5,10,11
+DATA 32,1,15,1,2
+DATA 10,3,37,5,2
+DATA 4,7,9,32,1
+DATA 3,1,10,2,2
+DATA 11,3,36,4,3
+DATA 4,8,9,31,1
+DATA 3,2,5,1,3
+DATA 2,2,11,3,35
+DATA 3,5,6,8,8
+DATA 30,1,13,3,2
+DATA 12,3,34,2,2
+DATA 1,2,6,1,1
+DATA 1,1,7,6,43
+DATA 4,11,3,3,34
+DATA 2,1,1,3,6
+DATA 1,1,9,7,42
+DATA 3,1,11,4,3
+DATA 33,2,4,8,1
+DATA 1,1,1,7,7
+DATA 1,2,37,3,2
+DATA 12,3,3,32,2
+DATA 4,9,1,1,1
+DATA 2,6,3,1,3
+DATA 39,4,1,1,12
+DATA 4,3,32,1,3
+DATA 10,1,1,2,1
+DATA 6,8,38,3,2
+DATA 1,13,3,3,32
+DATA 1,2,11,1,1
+DATA 2,1,6,4,1
+DATA 4,36,3,3,1
+DATA 13,3,4,31,2
+DATA 1,13,2,1,7
+DATA 4,1,3,35,4
+DATA 2,2,14,3,3
+DATA 32,14,11,9,34
+DATA 3,3,2,14,3
+DATA 4,31,8,17,10
+DATA 32,4,3,2,15
+DATA 3,3,31,5,9
+DATA 1,2,2,6,11
+DATA 29,5,3,3,15
+DATA 3,3,31,2,4
+DATA 13,2,1,4,11
+DATA 29,3,4,3,16
+DATA 3,3,33,21,24
+DATA 2,4,1,3,2
+DATA 5,4,3,4,16
+DATA 3,3,30,7,47
+DATA 1,3,2,5,3
+DATA 4,4,16,3,4
+DATA 4,1,14,1,8
+DATA 4,5,6,5,1
+DATA 34,1,9,4,3
+DATA 5,17,3,3,2
+DATA 4,13,1,8,1
+DATA 4,6,6,5,3
+DATA 2,11,2,15,1
+DATA 7,1,1,3,3
+DATA 6,17,3,3,3
+DATA 2,14,1,8,7
+DATA 7,9,2,1,12
+DATA 3,14,1,7,5
+DATA 3,6,18,2,4
+DATA 3,1,14,1,6
+DATA 5,7,14,2,1
+DATA 11,3,14,1,8
+DATA 3,3,7,18,3
+DATA 3,18,1,3,5
+DATA 7,9,7,2,10
+DATA 7,13,1,7,3
+DATA 4,7,18,3,3
+DATA 18,1,1,4,4
+DATA 1,1,3,2,7
+DATA 2,8,8,10,8
+DATA 1,3,1,3,1
+DATA 3,3,3,8,19
+DATA 3,3,16,4,7
+DATA 24,8,10,9,1
+DATA 2,1,2,2,2
+DATA 4,3,8,19,3
+DATA 3,13,1,1,2
+DATA 10,2,4,7,11
+DATA 1,1,1,2,1
+DATA 2,6,1,4,9
+DATA 1,1,1,2,1
+DATA 3,3,3,9,19
+DATA 3,4,12,1,10
+DATA 2,2,1,1,1
+DATA 10,2,1,1,4
+DATA 1,2,6,1,12
+DATA 9,4,3,4,3
+DATA 9,20,3,3,13
+DATA 1,2,1,2,1
+DATA 3,2,2,1,4
+DATA 2,2,1,3,2
+DATA 4,3,2,2,1
+DATA 2,2,12,4,8
+DATA 2,5,3,10,20
+DATA 3,3,14,3,1
+DATA 1,5,2,1,2
+DATA 3,2,1,3,8
+DATA 3,1,2,2,2
+DATA 2,13,8,3,3
+DATA 4,3,10,20,3
+DATA 3,10,3,2,3
+DATA 2,2,2,14,2
+DATA 9,1,2,1,4
+DATA 2,15,5,4,2
+DATA 3,3,11,21,2
+DATA 4,5,3,1,13
+DATA 1,8,1,6,2
+DATA 7,1,1,1,1
+DATA 1,4,2,2,9
+DATA 6,2,1,1,2
+DATA 2,4,3,11,21
+DATA 3,3,14,3,8
+DATA 1,5,9,7,3
+DATA 1,6,1,1,13
+DATA 4,3,1,3,4
+DATA 2,12,21,3,3
+DATA 15,1,9,24,2
+DATA 6,1,1,14,4
+DATA 2,1,3,3,3
+DATA 12,22,2,4,14
+DATA 1,2,2,5,7
+DATA 1,16,1,10,15
+DATA 2,2,1,2,4
+DATA 2,13,22,3,3
+DATA 12,3,3,1,3
+DATA 9,6,10,1,12
+DATA 15,2,4,3,3
+DATA 13,22,3,3,12
+DATA 3,10,23,1,9
+DATA 1,10,7,2,3
+DATA 3,3,13,23,2
+DATA 3,14,1,10,34
+DATA 2,11,5,1,2
+DATA 4,2,14,23,2
+DATA 4,13,1,10,4
+DATA 9,1,2,6,1
+DATA 11,3,12,3,1
+DATA 2,3,3,14,23
+DATA 3,3,13,1,11
+DATA 4,1,2,1,13
+DATA 2,11,2,14,3
+DATA 4,3,14,23,3
+DATA 3,13,1,11,20
+DATA 3,11,3,8,1
+DATA 4,3,4,2,15
+DATA 24,2,4,12,1
+DATA 12,5,6,7,4
+DATA 12,2,9,1,4
+DATA 3,2,3,15,24
+DATA 2,4,12,1,13
+DATA 6,2,7,5,1
+DATA 1,12,2,14,2
+DATA 2,2,16,24,3
+DATA 3,12,1,14,12
+DATA 6,1,3,10,2
+DATA 10,1,5,1,2
+DATA 2,16,25,2,3
+DATA 27,11,1,1,1
+DATA 1,7,10,1,3
+DATA 2,7,1,2,3
+DATA 1,3,16,25,2
+DATA 4,27,9,3,3
+DATA 3,2,2,10,4
+DATA 2,1,9,2,1
+DATA 2,17,25,2,4
+DATA 28,6,4,5,1
+DATA 3,2,4,1,4
+DATA 5,9,1,2,5
+DATA 17,25,3,3,30
+DATA 5,2,5,3,2
+DATA 2,3,2,4,6
+DATA 9,1,2,1,1
+DATA 3,16,26,2,3
+DATA 29,4,3,6,4
+DATA 1,3,2,1,4
+DATA 9,11,1,1,2
+DATA 16,26,2,3,28
+DATA 3,4,7,7,3
+DATA 1,3,3,5,3
+DATA 7,1,2,1,2
+DATA 2,15,26,2,4
+DATA 28,1,4,7,11
+DATA 3,3,7,3,7
+DATA 1,2,1,1,3
+DATA 14,26,2,4,28
+DATA 12,3,1,7,3
+DATA 1,10,2,13,2
+DATA 14,26,3,3,25
+DATA 1,2,11,4,1
+DATA 2,2,7,11,1
+DATA 29,27,2,3,22
+DATA 1,4,2,2,7
+DATA 5,1,2,2,8
+DATA 8,1,1,1,29
+DATA 27,2,3,20,3
+DATA 4,2,3,6,3
+DATA 4,1,2,10,7
+DATA 1,3,14,13,27
+DATA 2,4,17,4,5
+DATA 2,3,5,4,3
+DATA 2,2,12,5,20
+DATA 11,27,2,4,16
+DATA 3,3,1,2,3
+DATA 2,6,9,2,6
+DATA 2,5,5,1,1
+DATA 5,9,5,9,27
+DATA 3,3,16,1,2
+DATA 2,4,3,2,5
+DATA 7,4,5,3,6
+DATA 5,1,2,3,12
+DATA 5,7,28,2,3
+DATA 15,1,2,3,4
+DATA 2,4,4,8,3
+DATA 5,2,8,5,1
+DATA 1,3,14,3,7
+DATA 28,2,3,14,2
+DATA 1,3,5,2,4
+DATA 4,9,2,4,2
+DATA 2,3,4,5,1
+DATA 2,11,6,3,6
+DATA 28,2,3,14,1
+DATA 2,1,6,3,4
+DATA 3,9,2,4,3
+DATA 1,5,3,6,1
+DATA 1,16,1,1,1
+DATA 2,5,28,2,4
+DATA 11,3,1,2,6
+DATA 3,1,1,2,3
+DATA 10,1,4,2,2
+DATA 2,1,2,3,9
+DATA 18,1,1,5,28
+DATA 2,4,12,1,2
+DATA 2,6,2,2,1
+DATA 2,3,9,2,3
+DATA 2,2,2,2,3
+DATA 3,6,1,12,7
+DATA 1,2,4,28,2
+DATA 4,12,1,2,2
+DATA 5,3,2,1,2
+DATA 2,9,3,2,2
+DATA 1,1,1,2,3
+DATA 2,3,7,2,14
+DATA 4,1,1,4,29
+DATA 2,3,11,2,2
+DATA 2,5,3,4,3
+DATA 8,3,3,2,3
+DATA 2,3,2,3,7
+DATA 3,15,2,1,1
+DATA 4,29,2,3,11
+DATA 2,2,2,5,3
+DATA 4,2,8,3,3
+DATA 2,4,2,3,2
+DATA 3,8,2,17,2
+DATA 4,29,2,3,11
+DATA 2,2,2,4,3
+DATA 4,3,7,3,4
+DATA 2,3,2,4,2
+DATA 3,8,3,13,1
+DATA 3,2,3,29,2
+DATA 3,11,2,2,2
+DATA 4,3,2,4,6
+DATA 4,5,2,3,2
+DATA 4,3,2,9,2
+DATA 11,1,2,1,2
+DATA 2,3,29,2,4
+DATA 10,2,1,2,5
+DATA 9,5,4,5,2
+DATA 4,2,5,2,2
+DATA 10,2,14,1,1
+DATA 2,3,29,2,4
+DATA 10,2,1,2,5
+DATA 4,2,2,5,4
+DATA 6,2,4,2,5
+DATA 1,4,9,3,13
+DATA 2,5,29,2,4
+DATA 10,2,1,3,4
+DATA 4,2,2,4,3
+DATA 4,6,4,2,5
+DATA 2,3,11,1,11
+DATA 1,2,1,2,1
+DATA 2,29,3,3,10
+DATA 2,1,1,6,8
+DATA 3,3,2,9,4
+DATA 2,5,2,3,27
+DATA 1,4,30,2,3
+DATA 10,2,3,1,4
+DATA 7,3,3,2,5
+DATA 9,2,5,2,4
+DATA 26,2,3,30,2
+DATA 3,3,9,3,1
+DATA 3,8,2,3,3
+DATA 1,5,3,5,2
+DATA 5,2,4,7,6
+DATA 11,1,2,1,3
+DATA 30,2,3,10,2
+DATA 1,1,1,2,2
+DATA 7,3,2,4,1
+DATA 8,2,4,2,4
+DATA 3,3,5,10,13
+DATA 1,2,30,2,3
+DATA 10,2,1,1,1
+DATA 2,2,7,3,1
+DATA 4,12,4,2,3
+DATA 1,1,2,3,4
+DATA 11,13,1,2,30
+DATA 2,3,3,9,3
+DATA 2,2,7,9,11
+DATA 4,2,3,1,2
+DATA 1,3,3,13,10
+DATA 1,4,30,2,3
+DATA 10,2,3,2,2
+DATA 7,7,1,2,1
+DATA 7,1,5,2,3
+DATA 1,2,2,3,2
+DATA 13,15,30,2,4
+DATA 9,2,4,1,2
+DATA 7,6,2,2,1
+DATA 7,2,4,2,3
+DATA 1,3,1,3,1
+DATA 15,1,1,12,30
+DATA 2,4,2,9,1
+DATA 1,2,1,2,3
+DATA 2,2,6,2,2
+DATA 2,6,2,4,2
+DATA 3,2,2,2,2
+DATA 1,7,5,2,2
+DATA 2,11,30,2,3
+DATA 10,2,4,1,2
+DATA 3,2,2,6,2
+DATA 2,2,6,2,4
+DATA 3,2,2,13,6
+DATA 2,3,1,11,30
+DATA 2,3,10,2,7
+DATA 7,6,2,2,3
+DATA 6,2,4,2,3
+DATA 2,4,1,6,7
+DATA 3,1,2,11,30
+DATA 2,4,8,3,1
+DATA 1,5,7,6,2
+DATA 3,2,6,2,4
+DATA 1,4,2,4,2
+DATA 4,9,4,4,7
+DATA 1,30,2,4,8
+DATA 3,1,2,4,2
+DATA 1,5,5,2,3
+DATA 4,5,2,3,1
+DATA 1,1,3,2,3
+DATA 2,5,9,2,2
+DATA 9,2,30,2,4
+DATA 2,8,7,3,1
+DATA 5,6,1,4,4
+DATA 4,2,4,2,3
+DATA 3,4,2,4,9
+DATA 2,2,2,8,31
+DATA 1,4,17,9,6
+DATA 2,4,5,2,2
+DATA 4,9,3,4,2
+DATA 4,7,12,30,2
+DATA 4,17,2,1,6
+DATA 6,2,6,4,1
+DATA 2,3,11,3,4
+DATA 2,3,7,5,6
+DATA 1,24,9,14,5
+DATA 10,7,2,7,5
+DATA 3,2,7,2,4
+DATA 3,3,1,8,2
+DATA 10,47,2,1,2
+DATA 10,7,2,8,4
+DATA 2,2,9,1,3
+DATA 5,13,1,9,46
+DATA 6,4,1,5,8
+DATA 3,7,3,2,1
+DATA 4,8,2,1,1
+DATA 4,6,2,3,3
+DATA 8,1,51,3,3
+DATA 4,3,1,5,3
+DATA 7,2,2,12,3
+DATA 4,1,2,2,9
+DATA 1,1,8,2,43
+DATA 1,2,1,2,5
+DATA 1,6,2,2,5
+DATA 3,6,1,3,10
+DATA 5,3,6,7,12
+DATA 46,5,12,3,2
+DATA 5,4,9,5,9
+DATA 2,12,2,12,46
+DATA 5,3,1,8,3
+DATA 2,4,6,9,3
+DATA 9,3,26,46,5
+DATA 3,1,4,1,3
+DATA 4,3,2,1,2
+DATA 3,7,1,3,3
+DATA 7,2,27,46,5
+DATA 3,1,4,1,4
+DATA 3,6,3,3,5
+DATA 4,3,3,4,2
+DATA 28,45,5,4,1
+DATA 5,1,3,6,4
+DATA 3,2,5,5,4
+DATA 2,3,2,28,45
+DATA 5,4,1,5,1
+DATA 4,6,4,3,1
+DATA 5,2,2,3,3
+DATA 1,2,2,29,45
+DATA 4,5,1,5,1
+DATA 5,6,3,4,1
+DATA 3,9,5,2,29
+DATA 45,4,5,1,5
+DATA 1,6,6,2,4
+DATA 1,2,11,3,2
+DATA 30,45,3,12,1
+DATA 6,7,2,5,4
+DATA 2,1,1,4,2
+DATA 3,30,45,3,20
+DATA 7,1,7,2,3
+DATA 1,6,2,31,45
+DATA 3,6,2,5,1
+DATA 7,5,2,3,2
+DATA 3,2,3,1,4
+DATA 2,32,44,3,7
+DATA 2,15,4,1,9
+DATA 2,3,1,3,1
+DATA 33,45,2,25,6
+DATA 9,4,1,2,1
+DATA 33,45,2,27,4
+DATA 8,5,1,2,2
+DATA 32,45,2,7,1
+DATA 20,2,2,5,2
+DATA 8,2,32,45,2
+DATA 6,2,17,11,2
+DATA 3,1,5,2,32
+DATA 45,2,6,3,13
+DATA 4,2,7,3,3
+DATA 1,4,4,31,44
+DATA 3,5,4,11,7
+DATA 2,5,3,11,2
+DATA 31,44,4,4,5
+DATA 8,9,3,3,3
+DATA 12,2,31,44,4
+DATA 3,6,6,6,1
+DATA 5,2,4,1,5
+DATA 1,1,2,1,2
+DATA 2,2,30,43,6
+DATA 2,3,1,2,4
+DATA 6,3,5,3,9
+DATA 1,1,1,3,2
+DATA 2,1,29,1,43
+DATA 10,2,3,2,6
+DATA 4,6,3,9,2
+DATA 3,3,30,2,43
+DATA 2,2,6,2,8
+DATA 2,1,2,1,2
+DATA 6,2,9,2,3
+DATA 5,26,4,43,3
+DATA 1,1,2,1,5
+DATA 6,3,1,2,1
+DATA 2,6,3,5,1
+DATA 2,2,3,6,1
+DATA 1,22,5,76,2
+DATA 3,2,3,2,15
+DATA 19,6,77,1,8
+DATA 1,17,18,6</value>
+  </data>
+  <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>148</value>
+  </metadata>
+</root>

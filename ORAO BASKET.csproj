@@ -7,6 +7,17 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>TM 128.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="TM 128.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="GOLD Engine">
+      <HintPath>GOLD Engine.dll</HintPath>
+    </Reference>
+  </ItemGroup>
 
 </Project>
