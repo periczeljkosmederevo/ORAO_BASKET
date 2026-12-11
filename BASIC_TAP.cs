@@ -158,7 +158,7 @@ namespace ORAO_BASKET
             BASIC_BLOKOVI += page_1251[32]; // ' ', razmaknica
             BASIC_BLOKOVI += page_1251[32];
             BASIC_BLOKOVI += page_1251[32];
-            BASIC_BLOKOVI += page_1251[32];     
+            BASIC_BLOKOVI += page_1251[32];
             BASIC_BLOKOVI += page_1251[32];
             BASIC_BLOKOVI += page_1251[32];
             BASIC_BLOKOVI += page_1251[32];

@@ -66,10 +66,10 @@
  ************************************/
 
 using GOLD;
+using ORAO_BASKET.EMULATOR.Controls;
 using System.Diagnostics;
 using System.Drawing.Imaging;
 using System.Text;
-using OraoEmulator.WinForms;
 
 namespace ORAO_BASKET
 {

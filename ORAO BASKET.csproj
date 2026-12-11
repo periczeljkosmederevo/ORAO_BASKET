@@ -8,6 +8,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationIcon>TM 128.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>
@@ -25,16 +26,27 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\OraoEmulator.WinForms\OraoEmulator.WinForms.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Reference Include="GOLD Engine">
       <HintPath>GOLD Engine.dll</HintPath>
     </Reference>
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="EPROM\BAS12.ROM">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EPROM\BAS13.ROM">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EPROM\CRT12.ROM">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EPROM\CRT13.ROM">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EPROM\ORAO13.ROM">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="EXTERNAL TOOLS\MAKE ASSEMBLER WAV.BAT">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -1475,6 +1487,15 @@
     <None Update="UPUTSTVO\UPUTSTVO.pdf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="EMULATOR\Controls\OraoEmulatorControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="EMULATOR\Controls\OraoScreenControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
   </ItemGroup>
 
 </Project>
