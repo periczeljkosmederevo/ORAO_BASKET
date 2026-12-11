@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../../OraoEmulator.WinForms/OraoEmulator.WinForms.csproj" />
   <Project Path="ORAO BASKET.csproj" />
 </Solution>

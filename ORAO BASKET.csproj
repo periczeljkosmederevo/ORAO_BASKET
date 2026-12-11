@@ -15,6 +15,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\OraoEmulator.WinForms\OraoEmulator.WinForms.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="GOLD Engine">
       <HintPath>GOLD Engine.dll</HintPath>
     </Reference>
