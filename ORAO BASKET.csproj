@@ -24,4 +24,1438 @@
     </Reference>
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="EXTERNAL TOOLS\MAKE ASSEMBLER WAV.BAT">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EXTERNAL TOOLS\MAKE BASIC WAV.BAT">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EXTERNAL TOOLS\MAKE BIN.BAT">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EXTERNAL TOOLS\MAKE TAP.BAT">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EXTERNAL TOOLS\maketap.exe">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EXTERNAL TOOLS\makewav.exe">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EXTERNAL TOOLS\OraoWavCreator.exe">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EXTERNAL TOOLS\OraoWavCreator.exe.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EXTERNAL TOOLS\OraoWavCreator.pdb">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EXTERNAL TOOLS\wav2orao.exe">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO ASSEMBLER\CIrcle.assembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO ASSEMBLER\CLS.assembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO ASSEMBLER\HelloEagle.assembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO ASSEMBLER\Kopiraj memorijski blok.assembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO ASSEMBLER\Label Bug.assembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO ASSEMBLER\Letter space.assembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO ASSEMBLER\NOVI.assembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO ASSEMBLER\Sort.assembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO ASSEMBLER\Sound Effects.assembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO ASSEMBLER\Sound.assembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO ASSEMBLER\Sprite.assembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO ASSEMBLER\TM.assembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO ASSEMBLER\Unos teksta.assembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC GRAMMAR\GOLD Engine.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC GRAMMAR\GOLD\GOLD-Builder-5.2.0-Setup\setup.exe">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC GRAMMAR\GOLD\GOLD-Builder-5.2.0-Setup\Setup.msi">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC GRAMMAR\GOLD\GOLD-Engine-DLL-5.0.0\GOLD Engine.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\Char 4096.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\Commodore PET\Dragon Island.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\Commodore PET\NIM.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\Commodore PET\Petals Around The Rose.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\Commodore PET\Ukleta Kuća.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\DBFILTER.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\GREBENI.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\Letter space.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\Novi dokument.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\SAT.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\Sort.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\Sprite.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\Tabla.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO BASIC\TM.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO DISASSEMBLER\CLS.disassembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO DISASSEMBLER\HelloEagle.disassembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO DISASSEMBLER\Kopiraj memorijski blok.disassembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO DISASSEMBLER\Novi.disassembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO DISASSEMBLER\Sort.disassembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO DISASSEMBLER\Unos teksta.disassembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO EMULATOR\BAS12.ROM">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO EMULATOR\BAS13.ROM">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO EMULATOR\capture.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO EMULATOR\CRT12.ROM">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO EMULATOR\CRT13.ROM">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO EMULATOR\Emulatori\oraoemu.zip">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO EMULATOR\Emulatori\oraoemu15.zip">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO EMULATOR\oraoemu.exe">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO EMULATOR\OraoEmulator.exe">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO EMULATOR\OraoEmulator.ini">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO EMULATOR\Thumbs.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO FONT IMAGES\ORAO sistem font Mala Slova.font.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO FONT IMAGES\ORAO sistem font Specijalni Znaci.font.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO FONT IMAGES\ORAO sistem font Velika Slova.font.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO FONT IMAGES\Thumbs.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO FONTS\ORAO sistem font Mala Slova.font.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO FONTS\ORAO sistem font Specijalni Znaci.font.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO FONTS\ORAO sistem font Velika Slova.font.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO HEXDUMP\Hello Eahle.hexdump.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO HEXDUMP\Letter space.hexdump.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO HEXDUMP\Sprite.hexdump.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO HEXDUMP\TM.hexdump.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\5T.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\Astro.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\Auto.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\Cube 1.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\Cube.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\Elipse.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\Knight bw.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\Pattern 1.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\T5.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\Thumbs.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\TM 1.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\TM 821.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\TM128.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO IMAGES\w.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\a.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\b.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\c.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\d.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\e.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\f.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\g.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\h.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\i.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\j.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\k.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\l.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\m.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\n.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\o.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\p.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\q.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\r.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\s.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\t.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\Thumbs.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\u.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\v.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\w.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\x.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\y.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\z.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\^.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\ć.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\č.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\đ.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\š.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\ž.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\!.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\#.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\%24.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\%25.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\%27.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\%29.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\&amp;.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\+.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\,.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\-.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\0.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\1.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\2.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\3.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\4.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\5.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\6.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\7.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\8.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\9.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\=.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\column.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\comma.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\left.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\question.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\quotes.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\right.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\semi column.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\slash.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\space.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\star.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Specijalni Znaci\Thumbs.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\%40.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\A.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\B.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\C.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\D.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\E.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\F.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\G.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\H.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\I.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\J.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\K.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\L.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\M.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\N.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\O.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\P.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\Q.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\R.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\T.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\Thumbs.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\U.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\V.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\W.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\X.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\Y.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\Z.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\Ć.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\Č.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\Đ.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\Š.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Velika Slova\Ž.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\Thumbs.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Amazing\-.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Amazing\.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Amazing\Column.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Amazing\Full.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Amazing\I.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Amazing\MaloOkruhlo.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\a.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\b.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\c.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\d.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\e.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\f.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\g.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\h.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\i.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\j.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\k.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\l.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\m.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\n.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\o.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\p.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\q.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\r.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\s.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\s1.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\t.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\u.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\v.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\w.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\x.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\y.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\z.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\^.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\ć.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\č.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\đ.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\š.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Mala Slova\ž.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\!.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\#.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\%24.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\%25.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\%27.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\%28.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\%29.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\&amp;.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\+.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\,.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\-.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\0.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\1.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\2.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\3.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\4.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\5.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\6.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\7.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\8.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\9.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\=.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\column.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\comma.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\left.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\question.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\quotes.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\right.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\semi column.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\slash.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\space.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\star.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\%40.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\A.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\B.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\C.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\D.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\E.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\F.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\G.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\H.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\I.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\J.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\K.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\L.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\M.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\N.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\O.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\P.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\Q.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\R.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\S.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\T.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\U.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\V.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\W.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\X.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\Y.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\Z.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\Ć.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\Č.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\Đ.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\Š.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\Ž.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\3D Grafika.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Amazing.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Animacija1.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Char 4096.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Commodore PET\Acey Ducey.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Commodore PET\Acey Ducey.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Commodore PET\Amazing 2.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Commodore PET\Amazing.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Commodore PET\Cube.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Commodore PET\Dragon Island.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Commodore PET\Dragon Island.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Commodore PET\Iks-Oks.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Commodore PET\Lunar.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Commodore PET\NIM.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Commodore PET\NIM.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Commodore PET\Petals Around The Rose.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Commodore PET\Ukleta kuća.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Cube.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\DBFILTER.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Filtriranje.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\GRAF.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\GRAF.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Graph 1.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Grebeni.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\HelloEagle.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\histogram.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\ibm\Graph 1.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\ibm\Graph 2.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\ibm\Kalendar.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Iks-Oks.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Izaberite dokument.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Kalendar.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Kamen Makaze Papir.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Koji dan.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Letter space.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Loptica Skočica.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Lunar.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\n!.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\ORAO SYSTEM FONT.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Prazan font.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Quick Sort.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\RBP.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\RBP.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Sat.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Sort.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Specijalni znaci u Velika slova.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Sprite.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Tabla.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\TM.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\TM1.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\Toranj.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\WAND.basic.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\WAND.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\x=sin%28y%29.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO OSNOVNI\x=sin%28y%29x3.osnovni.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\desktop.ini">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\pet.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Select document.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Sprite 0.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Sprite 1.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Sprite 10.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Sprite 11.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Sprite 2.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Sprite 3.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Sprite 4.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Sprite 5.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Sprite 6.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Sprite 7.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Sprite 8.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Sprite 9.sprite.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITE IMAGES\Thumbs.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Select document.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Sprite 0.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Sprite 1.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Sprite 10.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Sprite 11.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Sprite 12.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Sprite 2.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Sprite 3.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Sprite 4.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Sprite 5.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Sprite 6.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Sprite 7.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Sprite 8.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Sprite 9.sprite.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\ASSEMBLER\Circle.assembler.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\ASSEMBLER\CLS.assembler.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\ASSEMBLER\HelloEagle.assembler.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\ASSEMBLER\Input Text.assembler.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\ASSEMBLER\MemCopy.assembler.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\ASSEMBLER\NOVI.assembler.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\ASSEMBLER\Sort.assembler.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\ASSEMBLER\Sound.assembler.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\ASSEMBLER\SoundEff.assembler.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\3D Grafika.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\A1.dmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Animacija1.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Astro.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Char 4096.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\DBFILTER.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Elipsa.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Empty font.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Filtriranj.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Font 1.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Font 2.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\function 1.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\function 2.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\graph.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Grebeni.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\HelloEagle.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Histogram.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Igra.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Kalendar.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\KamMakPap.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Koji dan.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\KSP.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Loptica S.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\n!.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Novi.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Orao Font.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Pet.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Quck Sort.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\RBP.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\RS.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\SAT.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Slovo W.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Slovo z.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Sort.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Sprite.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Star.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\TABLA.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\TM.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\TM1.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\Toranj.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\TypeWriter.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\w.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\BASIC\WAND.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\COMMODORE PET\AD.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\COMMODORE PET\Amazing 2.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\COMMODORE PET\Amazing.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\COMMODORE PET\Cube.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\COMMODORE PET\Dragon Isl.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\COMMODORE PET\Graph 1.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\COMMODORE PET\IKS OKS.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\COMMODORE PET\Lunar.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\COMMODORE PET\NIM.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\COMMODORE PET\Petals Sec.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\COMMODORE PET\UkletaKuca.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\IBM\Graph 1.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\IBM\Graph 2.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\IMAGES\Cartoom 1.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\IMAGES\Cartoon 1.assembler.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\IMAGES\PETICA.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\IMAGES\Portrait 1.assembler.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\IMAGES\Portrait 1.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\oraoigre\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TEMP\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\orao_manual.pdf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\Orao_prirucnik_102_103.pdf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 1.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 10.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 11.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 12.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 13.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 14.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 15.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 16.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 17.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 171.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 172.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 18.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 181.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 182.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 19 .jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 2.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 3.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 4.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 5.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 6.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 7.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 8.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 81.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 9.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO EMULATOR SCREEN SHOT 1.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO EMULATOR SCREEN SHOT 2.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO EMULATOR SCREEN SHOT 3.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO EMULATOR SCREEN SHOT 4.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\README.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\README2.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\PROGRAM SCREEN SHOTS\Thumbs.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\Thumbs.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\Uputstvo.odt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="UPUTSTVO\UPUTSTVO.pdf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

@@ -1,7 +1,0 @@
-        REM  Osnovni dokument
-        CLS
-        I=0
-:L1:    PRINT I;"."
-        I=I+1
-        IF I<10 THEN :L1:
-        END
