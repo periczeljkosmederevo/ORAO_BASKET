@@ -80,2986 +80,2742 @@ namespace ORAO_BASKET
 			}
 			base.Dispose(disposing);
 		}
-		
-		/// <summary>
-		/// This method is required for Windows Forms designer support.
-		/// Do not change the method contents inside the source code editor. The Forms designer might
-		/// not be able to load this method if it was changed manually.
-		/// </summary>
-		private void InitializeComponent()
-		{
-            this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.ToolStripMenuItem FONT_I_O_ERASE_ALL_LETTERS;
+
+        /// <summary>
+        /// This method is required for Windows Forms designer support.
+        /// Do not change the method contents inside the source code editor. The Forms designer might
+        /// not be able to load this method if it was changed manually.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            components = new System.ComponentModel.Container();
+            ToolStripMenuItem FONT_I_O_ERASE_ALL_LETTERS;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-            this.ASSEMBLER_MENI = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.SAVE_ASSEMBLER_DOCUMENT = new System.Windows.Forms.ToolStripMenuItem();
-            this.LOAD_ASSEMBLER_DOCUMENT = new System.Windows.Forms.ToolStripMenuItem();
-            this.EXPORT_MENI = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.SAVE_EXPORT_DOCUMENT = new System.Windows.Forms.ToolStripMenuItem();
-            this.SAVE_TAP_DOCUMENT = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator11 = new System.Windows.Forms.ToolStripSeparator();
-            this.CREATE_WAV = new System.Windows.Forms.ToolStripMenuItem();
-            this.LOAD_DIALOG = new System.Windows.Forms.OpenFileDialog();
-            this.SAVE_DIALOG = new System.Windows.Forms.SaveFileDialog();
-            this.BASIC_MENI = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.Izvezi_U_TAP_Dokument_Opcija = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
-            this.Kreiraj_WAV_Opcija = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator13 = new System.Windows.Forms.ToolStripSeparator();
-            this.Učitaj_Osnovni_Dokument_Opcija = new System.Windows.Forms.ToolStripMenuItem();
-            this.Snimi_Osnovni_Dokument_Opcija = new System.Windows.Forms.ToolStripMenuItem();
-            this.Snimi_Finalni_Dokument_Opcija = new System.Windows.Forms.ToolStripMenuItem();
-            this.Učitaj_Dokument_Dijalog = new System.Windows.Forms.OpenFileDialog();
-            this.SNIMI_DOKUMENT_DIJALOG = new System.Windows.Forms.SaveFileDialog();
-            this.SAVE_TAP_DIALOG = new System.Windows.Forms.SaveFileDialog();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
-            this.numericUpDown2 = new System.Windows.Forms.NumericUpDown();
-            this.label8 = new System.Windows.Forms.Label();
-            this.numericUpDown3 = new System.Windows.Forms.NumericUpDown();
-            this.IMAGE_EXPORT_MENU = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.IMAGE_SAVE_EXPORT_DOCUMENT = new System.Windows.Forms.ToolStripMenuItem();
-            this.IMAGE_SAVE_TAP_DOCUMENT = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator14 = new System.Windows.Forms.ToolStripSeparator();
-            this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
-            this.IMAGE_LOAD_DIALOG = new System.Windows.Forms.OpenFileDialog();
-            this.tabPage6 = new System.Windows.Forms.TabPage();
-            this.IMAGE_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.IMAGE_BIT_NUMBERING_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.IMAGE_LSB_0 = new System.Windows.Forms.RadioButton();
-            this.IMAGE_MSB_0 = new System.Windows.Forms.RadioButton();
-            this.IMAGE_BACKGROUND_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.IMAGE_BACKGORUND_WHITE_BUTTON = new System.Windows.Forms.RadioButton();
-            this.IMAGE_BACKGROUND_BLACK_BUTTON = new System.Windows.Forms.RadioButton();
-            this.COMPRESSION_METHOD_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.ASSEMBLER_COMPRESION_METHOD = new System.Windows.Forms.RadioButton();
-            this.IMAGE_COMPRESSION = new System.Windows.Forms.CheckBox();
-            this.BASIC_COMPRESSION_METHOD = new System.Windows.Forms.RadioButton();
-            this.CONVERSION_METHOD_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.IMAGE_CONVERSION_METHOD_LINE_ARRAY = new System.Windows.Forms.RadioButton();
-            this.IMAGE_CONVERSION_METHOD_BYTE_ARRAY = new System.Windows.Forms.RadioButton();
-            this.IMAGE_PICTUREBOX = new System.Windows.Forms.PictureBox();
-            this.LOAD_IMAGE_BUTTON = new System.Windows.Forms.Button();
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.label12 = new System.Windows.Forms.Label();
-            this.IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS = new System.Windows.Forms.TextBox();
-            this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS = new System.Windows.Forms.NumericUpDown();
-            this.label11 = new System.Windows.Forms.Label();
-            this.IMAGE_SET_LINE_NUMBERS = new System.Windows.Forms.CheckBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.IMAGE_STEP = new System.Windows.Forms.NumericUpDown();
-            this.IMAGE_FIRST_LINE_NUMBER = new System.Windows.Forms.NumericUpDown();
-            this.label10 = new System.Windows.Forms.Label();
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.IMAGE_ASSEMBLER_BUTTON = new System.Windows.Forms.RadioButton();
-            this.IMAGE_HEXDUMP_BUTTON = new System.Windows.Forms.RadioButton();
-            this.IMAGE_BASIC_BUTTON = new System.Windows.Forms.RadioButton();
-            this.IMAGE_UPDATE_BUTTON = new System.Windows.Forms.Button();
-            this.IMAGE_EXPORT_GROUP_BOX = new System.Windows.Forms.GroupBox();
-            this.IMAGE_EXPORT_DOCUMENT = new System.Windows.Forms.TextBox();
-            this.tabPage2 = new System.Windows.Forms.TabPage();
-            this.BASIC_TAB = new System.Windows.Forms.TabControl();
-            this.tabPage3 = new System.Windows.Forms.TabPage();
-            this.Provera_Sintakse_Brojač_1 = new System.Windows.Forms.ProgressBar();
-            this.Labela_Provera_Sintakse_1 = new System.Windows.Forms.Label();
-            this.Izvorni_Program = new System.Windows.Forms.TextBox();
-            this.tabPage4 = new System.Windows.Forms.TabPage();
-            this.Numerisani_Program = new System.Windows.Forms.TextBox();
-            this.tabPage5 = new System.Windows.Forms.TabPage();
-            this.Provera_Sintakse_Brojač = new System.Windows.Forms.ProgressBar();
-            this.Labela_Provera_Sintakse = new System.Windows.Forms.Label();
-            this.groupBox6 = new System.Windows.Forms.GroupBox();
-            this.Ukloni_REM_Komentare = new System.Windows.Forms.CheckBox();
-            this.Ukloni_Space_Karaktere = new System.Windows.Forms.CheckBox();
-            this.groupBox4 = new System.Windows.Forms.GroupBox();
-            this.Proveri_Sintaksu_Finalnog_Dokumenta = new System.Windows.Forms.CheckBox();
-            this.Proveri_Sintaksu_Osnovnog_Dokumenta = new System.Windows.Forms.CheckBox();
-            this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.BASIC_YUSCII_CODE_TABLE_CHECKBOX = new System.Windows.Forms.CheckBox();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.Maksimalno_Karaktera = new System.Windows.Forms.NumericUpDown();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.Numeriši_Linije = new System.Windows.Forms.CheckBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.Korak = new System.Windows.Forms.NumericUpDown();
-            this.Broj_Prve_Linije = new System.Windows.Forms.NumericUpDown();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.ASSEMBLER_SET_LINE_NUMBERS = new System.Windows.Forms.CheckBox();
-            this.ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX = new System.Windows.Forms.CheckBox();
-            this.IGNORE_WARNINGS = new System.Windows.Forms.CheckBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.ASSEMBLER_STEP = new System.Windows.Forms.NumericUpDown();
-            this.ASSEMBLER_FIRST_LINE_NUMBER = new System.Windows.Forms.NumericUpDown();
-            this.label1 = new System.Windows.Forms.Label();
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.ASSEMBLER_HEXDUMP_BUTTON = new System.Windows.Forms.RadioButton();
-            this.ASSEMBLER_BASIC_BUTTON = new System.Windows.Forms.RadioButton();
-            this.ASSEMBLER_DISASSEMBLER_BUTTON = new System.Windows.Forms.RadioButton();
-            this.ASSEMBLER_UPDATE_BUTTON = new System.Windows.Forms.Button();
-            this.ASSEMBLER_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.ASSEMBLER_IMPORT_DOCUMENT = new System.Windows.Forms.TextBox();
-            this.ASSEMBLER_EXPORT_GROUP_BOX = new System.Windows.Forms.GroupBox();
-            this.ASSEMBLER_EXPORT_DOCUMENT = new System.Windows.Forms.TextBox();
-            this.GLAVNI_TAB = new System.Windows.Forms.TabControl();
-            this.tabPage7 = new System.Windows.Forms.TabPage();
-            this.SPRITE_PREVIEW_GROUP_BOX = new System.Windows.Forms.GroupBox();
-            this.SPRITE_PREVIEW_IMAGE = new System.Windows.Forms.PictureBox();
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS = new System.Windows.Forms.TextBox();
-            this.label13 = new System.Windows.Forms.Label();
-            this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS = new System.Windows.Forms.NumericUpDown();
-            this.label14 = new System.Windows.Forms.Label();
-            this.SPRITE_SET_LINE_NUMBERS = new System.Windows.Forms.CheckBox();
-            this.label15 = new System.Windows.Forms.Label();
-            this.SPRITE_STEP = new System.Windows.Forms.NumericUpDown();
-            this.SPRITE_FIRST_LINE_NUMBER = new System.Windows.Forms.NumericUpDown();
-            this.label16 = new System.Windows.Forms.Label();
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.SPRITE_ASSEMBLER_BUTTON = new System.Windows.Forms.RadioButton();
-            this.SPRITE_HEXDUMP_BUTTON = new System.Windows.Forms.RadioButton();
-            this.SPRITE_BASIC_BUTTON = new System.Windows.Forms.RadioButton();
-            this.SPRITE_UPDATE_BUTTON = new System.Windows.Forms.Button();
-            this.SPRITE_GROUP_BOX = new System.Windows.Forms.GroupBox();
-            this.SPRITE = new System.Windows.Forms.Panel();
-            this.SPRITE_DRAWING_OPTIONS = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.SPRITE_Point = new System.Windows.Forms.ToolStripMenuItem();
-            this.SPRITE_Line = new System.Windows.Forms.ToolStripMenuItem();
-            this.SPRITE_Rectangle = new System.Windows.Forms.ToolStripMenuItem();
-            this.SPRITE_Filled_Rectangle = new System.Windows.Forms.ToolStripMenuItem();
-            this.SPRITE_Fill_Area = new System.Windows.Forms.ToolStripMenuItem();
-            this.SPRITE_Rubber = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            this.SPRITE_Inverse = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
-            this.SPRITE_SAVE = new System.Windows.Forms.ToolStripMenuItem();
-            this.SPRITE_LOAD = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
-            this.SPRITE_SAVE_IMAGE = new System.Windows.Forms.ToolStripMenuItem();
-            this.SPRITE_LOAD_IMAGE = new System.Windows.Forms.ToolStripMenuItem();
-            this.SPRITE_EXPORT_GROUP_BOX = new System.Windows.Forms.GroupBox();
-            this.SPRITE_EXPORT_DOCUMENT = new System.Windows.Forms.TextBox();
-            this.SPRITE_EXPORT_MENU = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.SPRITE_SAVE_EXPORT_DOCUMENT = new System.Windows.Forms.ToolStripMenuItem();
-            this.SPRITE_SAVE_TAP_DOCUMENT = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator17 = new System.Windows.Forms.ToolStripSeparator();
-            this.toolStripMenuItem3 = new System.Windows.Forms.ToolStripMenuItem();
-            this.tabPage8 = new System.Windows.Forms.TabPage();
-            this.FONT_GROUP_BOX = new System.Windows.Forms.GroupBox();
-            this.FONT_I_O = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.FONT_I_O_LOAD_LETTER = new System.Windows.Forms.ToolStripMenuItem();
-            this.FONT_I_O_ERASE_LETTER = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator8 = new System.Windows.Forms.ToolStripSeparator();
-            this.toolStripSeparator10 = new System.Windows.Forms.ToolStripSeparator();
-            this.FONT_I_O_SAVE = new System.Windows.Forms.ToolStripMenuItem();
-            this.FONT_I_O_LOAD = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator9 = new System.Windows.Forms.ToolStripSeparator();
-            this.FONT_I_O_SAVE_IMAGE = new System.Windows.Forms.ToolStripMenuItem();
-            this.FONT_I_O_LOAD_IMAGE = new System.Windows.Forms.ToolStripMenuItem();
-            this.groupBox7 = new System.Windows.Forms.GroupBox();
-            this.FONT_LETTERS = new System.Windows.Forms.PictureBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.groupBox5 = new System.Windows.Forms.GroupBox();
-            this.FONT_UPPER_CASE = new System.Windows.Forms.RadioButton();
-            this.FONT_SPECIAL_CHAR = new System.Windows.Forms.RadioButton();
-            this.FONT_LOWER_CASE = new System.Windows.Forms.RadioButton();
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.label17 = new System.Windows.Forms.Label();
-            this.FONT_ASSEMBLER_HEXADECIMAL_ADDRESS = new System.Windows.Forms.TextBox();
-            this.FONT_ASSEMBLER_DECIMAL_ADDRESS = new System.Windows.Forms.NumericUpDown();
-            this.label18 = new System.Windows.Forms.Label();
-            this.FONT_SET_LINE_NUMBERS = new System.Windows.Forms.CheckBox();
-            this.label19 = new System.Windows.Forms.Label();
-            this.FONT_STEP = new System.Windows.Forms.NumericUpDown();
-            this.FONT_FIRST_LINE_NUMBER = new System.Windows.Forms.NumericUpDown();
-            this.label20 = new System.Windows.Forms.Label();
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX = new System.Windows.Forms.GroupBox();
-            this.groupBox8 = new System.Windows.Forms.GroupBox();
-            this.Font_Button = new System.Windows.Forms.RadioButton();
-            this.Letter_Button = new System.Windows.Forms.RadioButton();
-            this.FONT_ASSEMBLER_BUTTON = new System.Windows.Forms.RadioButton();
-            this.FONT_HEXDUMP_BUTTON = new System.Windows.Forms.RadioButton();
-            this.FONT_BASIC_BUTTON = new System.Windows.Forms.RadioButton();
-            this.FONT_UPDATE_BUTTON = new System.Windows.Forms.Button();
-            this.LETTER_GROUP_BOX = new System.Windows.Forms.GroupBox();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.LETTER_PREVIEW_IMAGE = new System.Windows.Forms.PictureBox();
-            this.LETTER = new System.Windows.Forms.Panel();
-            this.LETTER_DRAWING_OPTIONS = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.LETTER_Point = new System.Windows.Forms.ToolStripMenuItem();
-            this.LETTER_Line = new System.Windows.Forms.ToolStripMenuItem();
-            this.LETTER_Rectangle = new System.Windows.Forms.ToolStripMenuItem();
-            this.LETTER_Filled_Rectangle = new System.Windows.Forms.ToolStripMenuItem();
-            this.LETTER_Fill_Area = new System.Windows.Forms.ToolStripMenuItem();
-            this.LETTER_Ruber = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
-            this.LETTER_Inverse = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
-            this.LETTER_Save = new System.Windows.Forms.ToolStripMenuItem();
-            this.LETTER_Load = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
-            this.LETTER_SAVE_IMAGE = new System.Windows.Forms.ToolStripMenuItem();
-            this.LETTER_LOAD_IMAGE = new System.Windows.Forms.ToolStripMenuItem();
-            this.FONT_EXPORT_GROUP_BOX = new System.Windows.Forms.GroupBox();
-            this.FONT_EXPORT_DOCUMENT = new System.Windows.Forms.TextBox();
-            this.FONT_EXPORT_MENU = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.FONT_SAVE_EXPORT_DOCUMENT = new System.Windows.Forms.ToolStripMenuItem();
-            this.FONT_SAVE_TAP_DOCUMENT = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator19 = new System.Windows.Forms.ToolStripSeparator();
-            this.toolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
-            this.tabPage9 = new System.Windows.Forms.TabPage();
-            FONT_I_O_ERASE_ALL_LETTERS = new System.Windows.Forms.ToolStripMenuItem();
-            this.ASSEMBLER_MENI.SuspendLayout();
-            this.EXPORT_MENI.SuspendLayout();
-            this.BASIC_MENI.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown3)).BeginInit();
-            this.IMAGE_EXPORT_MENU.SuspendLayout();
-            this.tabPage6.SuspendLayout();
-            this.IMAGE_GROUPBOX.SuspendLayout();
-            this.IMAGE_BIT_NUMBERING_GROUPBOX.SuspendLayout();
-            this.IMAGE_BACKGROUND_GROUPBOX.SuspendLayout();
-            this.COMPRESSION_METHOD_GROUPBOX.SuspendLayout();
-            this.CONVERSION_METHOD_GROUPBOX.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.IMAGE_PICTUREBOX)).BeginInit();
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.IMAGE_STEP)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.IMAGE_FIRST_LINE_NUMBER)).BeginInit();
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.SuspendLayout();
-            this.IMAGE_EXPORT_GROUP_BOX.SuspendLayout();
-            this.tabPage2.SuspendLayout();
-            this.BASIC_TAB.SuspendLayout();
-            this.tabPage3.SuspendLayout();
-            this.tabPage4.SuspendLayout();
-            this.tabPage5.SuspendLayout();
-            this.groupBox6.SuspendLayout();
-            this.groupBox4.SuspendLayout();
-            this.groupBox3.SuspendLayout();
-            this.groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.Maksimalno_Karaktera)).BeginInit();
-            this.groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.Korak)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Broj_Prve_Linije)).BeginInit();
-            this.tabPage1.SuspendLayout();
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ASSEMBLER_STEP)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ASSEMBLER_FIRST_LINE_NUMBER)).BeginInit();
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.SuspendLayout();
-            this.ASSEMBLER_GROUPBOX.SuspendLayout();
-            this.ASSEMBLER_EXPORT_GROUP_BOX.SuspendLayout();
-            this.GLAVNI_TAB.SuspendLayout();
-            this.tabPage7.SuspendLayout();
-            this.SPRITE_PREVIEW_GROUP_BOX.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.SPRITE_PREVIEW_IMAGE)).BeginInit();
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.SPRITE_STEP)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.SPRITE_FIRST_LINE_NUMBER)).BeginInit();
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX.SuspendLayout();
-            this.SPRITE_GROUP_BOX.SuspendLayout();
-            this.SPRITE_DRAWING_OPTIONS.SuspendLayout();
-            this.SPRITE_EXPORT_GROUP_BOX.SuspendLayout();
-            this.SPRITE_EXPORT_MENU.SuspendLayout();
-            this.tabPage8.SuspendLayout();
-            this.FONT_GROUP_BOX.SuspendLayout();
-            this.FONT_I_O.SuspendLayout();
-            this.groupBox7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.FONT_LETTERS)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.groupBox5.SuspendLayout();
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.FONT_ASSEMBLER_DECIMAL_ADDRESS)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.FONT_STEP)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.FONT_FIRST_LINE_NUMBER)).BeginInit();
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.SuspendLayout();
-            this.groupBox8.SuspendLayout();
-            this.LETTER_GROUP_BOX.SuspendLayout();
-            this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.LETTER_PREVIEW_IMAGE)).BeginInit();
-            this.LETTER_DRAWING_OPTIONS.SuspendLayout();
-            this.FONT_EXPORT_GROUP_BOX.SuspendLayout();
-            this.FONT_EXPORT_MENU.SuspendLayout();
-            this.SuspendLayout();
+            ASSEMBLER_MENI = new ContextMenuStrip(components);
+            SAVE_ASSEMBLER_DOCUMENT = new ToolStripMenuItem();
+            LOAD_ASSEMBLER_DOCUMENT = new ToolStripMenuItem();
+            EXPORT_MENI = new ContextMenuStrip(components);
+            SAVE_EXPORT_DOCUMENT = new ToolStripMenuItem();
+            SAVE_TAP_DOCUMENT = new ToolStripMenuItem();
+            toolStripSeparator11 = new ToolStripSeparator();
+            CREATE_WAV = new ToolStripMenuItem();
+            LOAD_DIALOG = new OpenFileDialog();
+            SAVE_DIALOG = new SaveFileDialog();
+            BASIC_MENI = new ContextMenuStrip(components);
+            Izvezi_U_TAP_Dokument_Opcija = new ToolStripMenuItem();
+            toolStripSeparator4 = new ToolStripSeparator();
+            Kreiraj_WAV_Opcija = new ToolStripMenuItem();
+            toolStripSeparator13 = new ToolStripSeparator();
+            Učitaj_Osnovni_Dokument_Opcija = new ToolStripMenuItem();
+            Snimi_Osnovni_Dokument_Opcija = new ToolStripMenuItem();
+            Snimi_Finalni_Dokument_Opcija = new ToolStripMenuItem();
+            Učitaj_Dokument_Dijalog = new OpenFileDialog();
+            SNIMI_DOKUMENT_DIJALOG = new SaveFileDialog();
+            SAVE_TAP_DIALOG = new SaveFileDialog();
+            label6 = new Label();
+            label7 = new Label();
+            numericUpDown1 = new NumericUpDown();
+            numericUpDown2 = new NumericUpDown();
+            label8 = new Label();
+            numericUpDown3 = new NumericUpDown();
+            IMAGE_EXPORT_MENU = new ContextMenuStrip(components);
+            IMAGE_SAVE_EXPORT_DOCUMENT = new ToolStripMenuItem();
+            IMAGE_SAVE_TAP_DOCUMENT = new ToolStripMenuItem();
+            toolStripSeparator14 = new ToolStripSeparator();
+            toolStripMenuItem2 = new ToolStripMenuItem();
+            IMAGE_LOAD_DIALOG = new OpenFileDialog();
+            tabPage6 = new TabPage();
+            IMAGE_GROUPBOX = new GroupBox();
+            IMAGE_BIT_NUMBERING_GROUPBOX = new GroupBox();
+            IMAGE_LSB_0 = new RadioButton();
+            IMAGE_MSB_0 = new RadioButton();
+            IMAGE_BACKGROUND_GROUPBOX = new GroupBox();
+            IMAGE_BACKGORUND_WHITE_BUTTON = new RadioButton();
+            IMAGE_BACKGROUND_BLACK_BUTTON = new RadioButton();
+            COMPRESSION_METHOD_GROUPBOX = new GroupBox();
+            ASSEMBLER_COMPRESION_METHOD = new RadioButton();
+            IMAGE_COMPRESSION = new CheckBox();
+            BASIC_COMPRESSION_METHOD = new RadioButton();
+            CONVERSION_METHOD_GROUPBOX = new GroupBox();
+            IMAGE_CONVERSION_METHOD_LINE_ARRAY = new RadioButton();
+            IMAGE_CONVERSION_METHOD_BYTE_ARRAY = new RadioButton();
+            IMAGE_PICTUREBOX = new PictureBox();
+            LOAD_IMAGE_BUTTON = new Button();
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX = new GroupBox();
+            label12 = new Label();
+            IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS = new TextBox();
+            IMAGE_ASSEMBLER_DECIMAL_ADDRESS = new NumericUpDown();
+            label11 = new Label();
+            IMAGE_SET_LINE_NUMBERS = new CheckBox();
+            label9 = new Label();
+            IMAGE_STEP = new NumericUpDown();
+            IMAGE_FIRST_LINE_NUMBER = new NumericUpDown();
+            label10 = new Label();
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX = new GroupBox();
+            IMAGE_ASSEMBLER_BUTTON = new RadioButton();
+            IMAGE_HEXDUMP_BUTTON = new RadioButton();
+            IMAGE_BASIC_BUTTON = new RadioButton();
+            IMAGE_UPDATE_BUTTON = new Button();
+            IMAGE_EXPORT_GROUP_BOX = new GroupBox();
+            IMAGE_EXPORT_DOCUMENT = new TextBox();
+            tabPage2 = new TabPage();
+            BASIC_TAB = new TabControl();
+            tabPage3 = new TabPage();
+            Provera_Sintakse_Brojač_1 = new ProgressBar();
+            Labela_Provera_Sintakse_1 = new Label();
+            Izvorni_Program = new TextBox();
+            tabPage4 = new TabPage();
+            Numerisani_Program = new TextBox();
+            tabPage5 = new TabPage();
+            Provera_Sintakse_Brojač = new ProgressBar();
+            Labela_Provera_Sintakse = new Label();
+            groupBox6 = new GroupBox();
+            Ukloni_REM_Komentare = new CheckBox();
+            Ukloni_Space_Karaktere = new CheckBox();
+            groupBox4 = new GroupBox();
+            Proveri_Sintaksu_Finalnog_Dokumenta = new CheckBox();
+            Proveri_Sintaksu_Osnovnog_Dokumenta = new CheckBox();
+            groupBox3 = new GroupBox();
+            BASIC_YUSCII_CODE_TABLE_CHECKBOX = new CheckBox();
+            groupBox2 = new GroupBox();
+            label5 = new Label();
+            Maksimalno_Karaktera = new NumericUpDown();
+            groupBox1 = new GroupBox();
+            Numeriši_Linije = new CheckBox();
+            label3 = new Label();
+            label4 = new Label();
+            Korak = new NumericUpDown();
+            Broj_Prve_Linije = new NumericUpDown();
+            tabPage1 = new TabPage();
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX = new GroupBox();
+            ASSEMBLER_SET_LINE_NUMBERS = new CheckBox();
+            ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX = new CheckBox();
+            IGNORE_WARNINGS = new CheckBox();
+            label2 = new Label();
+            ASSEMBLER_STEP = new NumericUpDown();
+            ASSEMBLER_FIRST_LINE_NUMBER = new NumericUpDown();
+            label1 = new Label();
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX = new GroupBox();
+            ASSEMBLER_HEXDUMP_BUTTON = new RadioButton();
+            ASSEMBLER_BASIC_BUTTON = new RadioButton();
+            ASSEMBLER_DISASSEMBLER_BUTTON = new RadioButton();
+            ASSEMBLER_UPDATE_BUTTON = new Button();
+            ASSEMBLER_GROUPBOX = new GroupBox();
+            ASSEMBLER_IMPORT_DOCUMENT = new TextBox();
+            ASSEMBLER_EXPORT_GROUP_BOX = new GroupBox();
+            ASSEMBLER_EXPORT_DOCUMENT = new TextBox();
+            GLAVNI_TAB = new TabControl();
+            tabPage7 = new TabPage();
+            SPRITE_PREVIEW_GROUP_BOX = new GroupBox();
+            SPRITE_PREVIEW_IMAGE = new PictureBox();
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX = new GroupBox();
+            SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS = new TextBox();
+            label13 = new Label();
+            SPRITE_ASSEMBLER_DECIMAL_ADDRESS = new NumericUpDown();
+            label14 = new Label();
+            SPRITE_SET_LINE_NUMBERS = new CheckBox();
+            label15 = new Label();
+            SPRITE_STEP = new NumericUpDown();
+            SPRITE_FIRST_LINE_NUMBER = new NumericUpDown();
+            label16 = new Label();
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX = new GroupBox();
+            SPRITE_ASSEMBLER_BUTTON = new RadioButton();
+            SPRITE_HEXDUMP_BUTTON = new RadioButton();
+            SPRITE_BASIC_BUTTON = new RadioButton();
+            SPRITE_UPDATE_BUTTON = new Button();
+            SPRITE_GROUP_BOX = new GroupBox();
+            SPRITE = new Panel();
+            SPRITE_DRAWING_OPTIONS = new ContextMenuStrip(components);
+            SPRITE_Point = new ToolStripMenuItem();
+            SPRITE_Line = new ToolStripMenuItem();
+            SPRITE_Rectangle = new ToolStripMenuItem();
+            SPRITE_Filled_Rectangle = new ToolStripMenuItem();
+            SPRITE_Fill_Area = new ToolStripMenuItem();
+            SPRITE_Rubber = new ToolStripMenuItem();
+            toolStripSeparator1 = new ToolStripSeparator();
+            SPRITE_Inverse = new ToolStripMenuItem();
+            toolStripSeparator3 = new ToolStripSeparator();
+            SPRITE_SAVE = new ToolStripMenuItem();
+            SPRITE_LOAD = new ToolStripMenuItem();
+            toolStripSeparator5 = new ToolStripSeparator();
+            SPRITE_SAVE_IMAGE = new ToolStripMenuItem();
+            SPRITE_LOAD_IMAGE = new ToolStripMenuItem();
+            SPRITE_EXPORT_GROUP_BOX = new GroupBox();
+            SPRITE_EXPORT_DOCUMENT = new TextBox();
+            SPRITE_EXPORT_MENU = new ContextMenuStrip(components);
+            SPRITE_SAVE_EXPORT_DOCUMENT = new ToolStripMenuItem();
+            SPRITE_SAVE_TAP_DOCUMENT = new ToolStripMenuItem();
+            toolStripSeparator17 = new ToolStripSeparator();
+            toolStripMenuItem3 = new ToolStripMenuItem();
+            tabPage8 = new TabPage();
+            FONT_GROUP_BOX = new GroupBox();
+            FONT_I_O = new ContextMenuStrip(components);
+            FONT_I_O_LOAD_LETTER = new ToolStripMenuItem();
+            FONT_I_O_ERASE_LETTER = new ToolStripMenuItem();
+            toolStripSeparator8 = new ToolStripSeparator();
+            toolStripSeparator10 = new ToolStripSeparator();
+            FONT_I_O_SAVE = new ToolStripMenuItem();
+            FONT_I_O_LOAD = new ToolStripMenuItem();
+            toolStripSeparator9 = new ToolStripSeparator();
+            FONT_I_O_SAVE_IMAGE = new ToolStripMenuItem();
+            FONT_I_O_LOAD_IMAGE = new ToolStripMenuItem();
+            groupBox7 = new GroupBox();
+            FONT_LETTERS = new PictureBox();
+            pictureBox1 = new PictureBox();
+            groupBox5 = new GroupBox();
+            FONT_UPPER_CASE = new RadioButton();
+            FONT_SPECIAL_CHAR = new RadioButton();
+            FONT_LOWER_CASE = new RadioButton();
+            FONT_DOCUMENT_OPTIONS_GROUPBOX = new GroupBox();
+            label17 = new Label();
+            FONT_ASSEMBLER_HEXADECIMAL_ADDRESS = new TextBox();
+            FONT_ASSEMBLER_DECIMAL_ADDRESS = new NumericUpDown();
+            label18 = new Label();
+            FONT_SET_LINE_NUMBERS = new CheckBox();
+            label19 = new Label();
+            FONT_STEP = new NumericUpDown();
+            FONT_FIRST_LINE_NUMBER = new NumericUpDown();
+            label20 = new Label();
+            FONT_EXPORT_DOCUMENT_GROUPBOX = new GroupBox();
+            groupBox8 = new GroupBox();
+            Font_Button = new RadioButton();
+            Letter_Button = new RadioButton();
+            FONT_ASSEMBLER_BUTTON = new RadioButton();
+            FONT_HEXDUMP_BUTTON = new RadioButton();
+            FONT_BASIC_BUTTON = new RadioButton();
+            FONT_UPDATE_BUTTON = new Button();
+            LETTER_GROUP_BOX = new GroupBox();
+            panel1 = new Panel();
+            LETTER_PREVIEW_IMAGE = new PictureBox();
+            LETTER = new Panel();
+            LETTER_DRAWING_OPTIONS = new ContextMenuStrip(components);
+            LETTER_Point = new ToolStripMenuItem();
+            LETTER_Line = new ToolStripMenuItem();
+            LETTER_Rectangle = new ToolStripMenuItem();
+            LETTER_Filled_Rectangle = new ToolStripMenuItem();
+            LETTER_Fill_Area = new ToolStripMenuItem();
+            LETTER_Ruber = new ToolStripMenuItem();
+            toolStripSeparator2 = new ToolStripSeparator();
+            LETTER_Inverse = new ToolStripMenuItem();
+            toolStripSeparator6 = new ToolStripSeparator();
+            LETTER_Save = new ToolStripMenuItem();
+            LETTER_Load = new ToolStripMenuItem();
+            toolStripSeparator7 = new ToolStripSeparator();
+            LETTER_SAVE_IMAGE = new ToolStripMenuItem();
+            LETTER_LOAD_IMAGE = new ToolStripMenuItem();
+            FONT_EXPORT_GROUP_BOX = new GroupBox();
+            FONT_EXPORT_DOCUMENT = new TextBox();
+            FONT_EXPORT_MENU = new ContextMenuStrip(components);
+            FONT_SAVE_EXPORT_DOCUMENT = new ToolStripMenuItem();
+            FONT_SAVE_TAP_DOCUMENT = new ToolStripMenuItem();
+            toolStripSeparator19 = new ToolStripSeparator();
+            toolStripMenuItem4 = new ToolStripMenuItem();
+            tabPage9 = new TabPage();
+            FONT_I_O_ERASE_ALL_LETTERS = new ToolStripMenuItem();
+            ASSEMBLER_MENI.SuspendLayout();
+            EXPORT_MENI.SuspendLayout();
+            BASIC_MENI.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numericUpDown2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numericUpDown3).BeginInit();
+            IMAGE_EXPORT_MENU.SuspendLayout();
+            tabPage6.SuspendLayout();
+            IMAGE_GROUPBOX.SuspendLayout();
+            IMAGE_BIT_NUMBERING_GROUPBOX.SuspendLayout();
+            IMAGE_BACKGROUND_GROUPBOX.SuspendLayout();
+            COMPRESSION_METHOD_GROUPBOX.SuspendLayout();
+            CONVERSION_METHOD_GROUPBOX.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)IMAGE_PICTUREBOX).BeginInit();
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)IMAGE_ASSEMBLER_DECIMAL_ADDRESS).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)IMAGE_STEP).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)IMAGE_FIRST_LINE_NUMBER).BeginInit();
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.SuspendLayout();
+            IMAGE_EXPORT_GROUP_BOX.SuspendLayout();
+            tabPage2.SuspendLayout();
+            BASIC_TAB.SuspendLayout();
+            tabPage3.SuspendLayout();
+            tabPage4.SuspendLayout();
+            tabPage5.SuspendLayout();
+            groupBox6.SuspendLayout();
+            groupBox4.SuspendLayout();
+            groupBox3.SuspendLayout();
+            groupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)Maksimalno_Karaktera).BeginInit();
+            groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)Korak).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Broj_Prve_Linije).BeginInit();
+            tabPage1.SuspendLayout();
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)ASSEMBLER_STEP).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)ASSEMBLER_FIRST_LINE_NUMBER).BeginInit();
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.SuspendLayout();
+            ASSEMBLER_GROUPBOX.SuspendLayout();
+            ASSEMBLER_EXPORT_GROUP_BOX.SuspendLayout();
+            GLAVNI_TAB.SuspendLayout();
+            tabPage7.SuspendLayout();
+            SPRITE_PREVIEW_GROUP_BOX.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)SPRITE_PREVIEW_IMAGE).BeginInit();
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)SPRITE_ASSEMBLER_DECIMAL_ADDRESS).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)SPRITE_STEP).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)SPRITE_FIRST_LINE_NUMBER).BeginInit();
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX.SuspendLayout();
+            SPRITE_GROUP_BOX.SuspendLayout();
+            SPRITE_DRAWING_OPTIONS.SuspendLayout();
+            SPRITE_EXPORT_GROUP_BOX.SuspendLayout();
+            SPRITE_EXPORT_MENU.SuspendLayout();
+            tabPage8.SuspendLayout();
+            FONT_GROUP_BOX.SuspendLayout();
+            FONT_I_O.SuspendLayout();
+            groupBox7.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)FONT_LETTERS).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            groupBox5.SuspendLayout();
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)FONT_ASSEMBLER_DECIMAL_ADDRESS).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)FONT_STEP).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)FONT_FIRST_LINE_NUMBER).BeginInit();
+            FONT_EXPORT_DOCUMENT_GROUPBOX.SuspendLayout();
+            groupBox8.SuspendLayout();
+            LETTER_GROUP_BOX.SuspendLayout();
+            panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)LETTER_PREVIEW_IMAGE).BeginInit();
+            LETTER_DRAWING_OPTIONS.SuspendLayout();
+            FONT_EXPORT_GROUP_BOX.SuspendLayout();
+            FONT_EXPORT_MENU.SuspendLayout();
+            SuspendLayout();
             // 
             // FONT_I_O_ERASE_ALL_LETTERS
             // 
             FONT_I_O_ERASE_ALL_LETTERS.Name = "FONT_I_O_ERASE_ALL_LETTERS";
-            FONT_I_O_ERASE_ALL_LETTERS.Size = new System.Drawing.Size(267, 26);
+            FONT_I_O_ERASE_ALL_LETTERS.Size = new Size(267, 26);
             FONT_I_O_ERASE_ALL_LETTERS.Text = "Erase all letters";
-            FONT_I_O_ERASE_ALL_LETTERS.Click += new System.EventHandler(this.FONT_I_O_ERASE_ALL_LETTERSClick);
+            FONT_I_O_ERASE_ALL_LETTERS.Click += FONT_I_O_ERASE_ALL_LETTERSClick;
             // 
             // ASSEMBLER_MENI
             // 
-            this.ASSEMBLER_MENI.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.ASSEMBLER_MENI.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.SAVE_ASSEMBLER_DOCUMENT,
-            this.LOAD_ASSEMBLER_DOCUMENT});
-            this.ASSEMBLER_MENI.Name = "EXPORT_MENI";
-            this.ASSEMBLER_MENI.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.ASSEMBLER_MENI.Size = new System.Drawing.Size(356, 56);
+            ASSEMBLER_MENI.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            ASSEMBLER_MENI.Items.AddRange(new ToolStripItem[] { SAVE_ASSEMBLER_DOCUMENT, LOAD_ASSEMBLER_DOCUMENT });
+            ASSEMBLER_MENI.Name = "EXPORT_MENI";
+            ASSEMBLER_MENI.RenderMode = ToolStripRenderMode.System;
+            ASSEMBLER_MENI.Size = new Size(356, 56);
             // 
             // SAVE_ASSEMBLER_DOCUMENT
             // 
-            this.SAVE_ASSEMBLER_DOCUMENT.Name = "SAVE_ASSEMBLER_DOCUMENT";
-            this.SAVE_ASSEMBLER_DOCUMENT.Size = new System.Drawing.Size(355, 26);
-            this.SAVE_ASSEMBLER_DOCUMENT.Text = "Export to text document";
-            this.SAVE_ASSEMBLER_DOCUMENT.Click += new System.EventHandler(this.SAVE_ASSEMBLER_DOCUMENTClick);
+            SAVE_ASSEMBLER_DOCUMENT.Name = "SAVE_ASSEMBLER_DOCUMENT";
+            SAVE_ASSEMBLER_DOCUMENT.Size = new Size(355, 26);
+            SAVE_ASSEMBLER_DOCUMENT.Text = "Export to text document";
+            SAVE_ASSEMBLER_DOCUMENT.Click += SAVE_ASSEMBLER_DOCUMENTClick;
             // 
             // LOAD_ASSEMBLER_DOCUMENT
             // 
-            this.LOAD_ASSEMBLER_DOCUMENT.Name = "LOAD_ASSEMBLER_DOCUMENT";
-            this.LOAD_ASSEMBLER_DOCUMENT.Size = new System.Drawing.Size(355, 26);
-            this.LOAD_ASSEMBLER_DOCUMENT.Text = "Import from text document";
-            this.LOAD_ASSEMBLER_DOCUMENT.Click += new System.EventHandler(this.LOAD_ASSEMBLER_DOCUMENTClick);
+            LOAD_ASSEMBLER_DOCUMENT.Name = "LOAD_ASSEMBLER_DOCUMENT";
+            LOAD_ASSEMBLER_DOCUMENT.Size = new Size(355, 26);
+            LOAD_ASSEMBLER_DOCUMENT.Text = "Import from text document";
+            LOAD_ASSEMBLER_DOCUMENT.Click += LOAD_ASSEMBLER_DOCUMENTClick;
             // 
             // EXPORT_MENI
             // 
-            this.EXPORT_MENI.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.EXPORT_MENI.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.SAVE_EXPORT_DOCUMENT,
-            this.SAVE_TAP_DOCUMENT,
-            this.toolStripSeparator11,
-            this.CREATE_WAV});
-            this.EXPORT_MENI.Name = "EXPORT_MENI";
-            this.EXPORT_MENI.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.EXPORT_MENI.Size = new System.Drawing.Size(433, 88);
+            EXPORT_MENI.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            EXPORT_MENI.Items.AddRange(new ToolStripItem[] { SAVE_EXPORT_DOCUMENT, SAVE_TAP_DOCUMENT, toolStripSeparator11, CREATE_WAV });
+            EXPORT_MENI.Name = "EXPORT_MENI";
+            EXPORT_MENI.RenderMode = ToolStripRenderMode.System;
+            EXPORT_MENI.Size = new Size(433, 88);
             // 
             // SAVE_EXPORT_DOCUMENT
             // 
-            this.SAVE_EXPORT_DOCUMENT.Name = "SAVE_EXPORT_DOCUMENT";
-            this.SAVE_EXPORT_DOCUMENT.Size = new System.Drawing.Size(432, 26);
-            this.SAVE_EXPORT_DOCUMENT.Text = "Export to text document";
-            this.SAVE_EXPORT_DOCUMENT.Click += new System.EventHandler(this.SAVE_EXPORT_DOCUMENTClick);
+            SAVE_EXPORT_DOCUMENT.Name = "SAVE_EXPORT_DOCUMENT";
+            SAVE_EXPORT_DOCUMENT.Size = new Size(432, 26);
+            SAVE_EXPORT_DOCUMENT.Text = "Export to text document";
+            SAVE_EXPORT_DOCUMENT.Click += SAVE_EXPORT_DOCUMENTClick;
             // 
             // SAVE_TAP_DOCUMENT
             // 
-            this.SAVE_TAP_DOCUMENT.Name = "SAVE_TAP_DOCUMENT";
-            this.SAVE_TAP_DOCUMENT.Size = new System.Drawing.Size(432, 26);
-            this.SAVE_TAP_DOCUMENT.Text = "Export to assembler TAP document";
-            this.SAVE_TAP_DOCUMENT.Click += new System.EventHandler(this.SAVE_TAP_DOCUMENTClick);
+            SAVE_TAP_DOCUMENT.Name = "SAVE_TAP_DOCUMENT";
+            SAVE_TAP_DOCUMENT.Size = new Size(432, 26);
+            SAVE_TAP_DOCUMENT.Text = "Export to assembler TAP document";
+            SAVE_TAP_DOCUMENT.Click += SAVE_TAP_DOCUMENTClick;
             // 
             // toolStripSeparator11
             // 
-            this.toolStripSeparator11.Name = "toolStripSeparator11";
-            this.toolStripSeparator11.Size = new System.Drawing.Size(429, 6);
+            toolStripSeparator11.Name = "toolStripSeparator11";
+            toolStripSeparator11.Size = new Size(429, 6);
             // 
             // CREATE_WAV
             // 
-            this.CREATE_WAV.Name = "CREATE_WAV";
-            this.CREATE_WAV.Size = new System.Drawing.Size(432, 26);
-            this.CREATE_WAV.Text = "Create WAV";
-            this.CREATE_WAV.Click += new System.EventHandler(this.CREATE_WAV_ARCHIVE_Click);
+            CREATE_WAV.Name = "CREATE_WAV";
+            CREATE_WAV.Size = new Size(432, 26);
+            CREATE_WAV.Text = "Create WAV";
+            CREATE_WAV.Click += CREATE_WAV_ARCHIVE_Click;
             // 
             // LOAD_DIALOG
             // 
-            this.LOAD_DIALOG.DefaultExt = "txt";
-            this.LOAD_DIALOG.FileName = "Select document";
-            this.LOAD_DIALOG.Filter = "Assembler documents|*.assembler.txt|Text documents|*.txt|All files|*.*";
-            this.LOAD_DIALOG.InitialDirectory = "My documents";
-            this.LOAD_DIALOG.RestoreDirectory = true;
-            this.LOAD_DIALOG.SupportMultiDottedExtensions = true;
+            LOAD_DIALOG.DefaultExt = "txt";
+            LOAD_DIALOG.FileName = "Select document";
+            LOAD_DIALOG.Filter = "Assembler documents|*.assembler.txt|Text documents|*.txt|All files|*.*";
+            LOAD_DIALOG.InitialDirectory = "My documents";
+            LOAD_DIALOG.RestoreDirectory = true;
+            LOAD_DIALOG.SupportMultiDottedExtensions = true;
             // 
             // SAVE_DIALOG
             // 
-            this.SAVE_DIALOG.DefaultExt = "txt";
-            this.SAVE_DIALOG.FileName = "Select  document";
-            this.SAVE_DIALOG.Filter = "Assembler documents|*.assembler.txt|Text documents|*.txt|All files|*.*";
-            this.SAVE_DIALOG.InitialDirectory = "My documents";
-            this.SAVE_DIALOG.RestoreDirectory = true;
-            this.SAVE_DIALOG.SupportMultiDottedExtensions = true;
+            SAVE_DIALOG.DefaultExt = "txt";
+            SAVE_DIALOG.FileName = "Select  document";
+            SAVE_DIALOG.Filter = "Assembler documents|*.assembler.txt|Text documents|*.txt|All files|*.*";
+            SAVE_DIALOG.InitialDirectory = "My documents";
+            SAVE_DIALOG.RestoreDirectory = true;
+            SAVE_DIALOG.SupportMultiDottedExtensions = true;
             // 
             // BASIC_MENI
             // 
-            this.BASIC_MENI.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.BASIC_MENI.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.Izvezi_U_TAP_Dokument_Opcija,
-            this.toolStripSeparator4,
-            this.Kreiraj_WAV_Opcija,
-            this.toolStripSeparator13,
-            this.Učitaj_Osnovni_Dokument_Opcija,
-            this.Snimi_Osnovni_Dokument_Opcija,
-            this.Snimi_Finalni_Dokument_Opcija});
-            this.BASIC_MENI.Name = "Osnovni_Dokument_Meni";
-            this.BASIC_MENI.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.BASIC_MENI.ShowImageMargin = false;
-            this.BASIC_MENI.Size = new System.Drawing.Size(309, 146);
+            BASIC_MENI.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            BASIC_MENI.Items.AddRange(new ToolStripItem[] { Izvezi_U_TAP_Dokument_Opcija, toolStripSeparator4, Kreiraj_WAV_Opcija, toolStripSeparator13, Učitaj_Osnovni_Dokument_Opcija, Snimi_Osnovni_Dokument_Opcija, Snimi_Finalni_Dokument_Opcija });
+            BASIC_MENI.Name = "Osnovni_Dokument_Meni";
+            BASIC_MENI.RenderMode = ToolStripRenderMode.System;
+            BASIC_MENI.ShowImageMargin = false;
+            BASIC_MENI.Size = new Size(309, 168);
             // 
             // Izvezi_U_TAP_Dokument_Opcija
             // 
-            this.Izvezi_U_TAP_Dokument_Opcija.Name = "Izvezi_U_TAP_Dokument_Opcija";
-            this.Izvezi_U_TAP_Dokument_Opcija.Size = new System.Drawing.Size(308, 26);
-            this.Izvezi_U_TAP_Dokument_Opcija.Text = "Izvezi u TAP dokument";
-            this.Izvezi_U_TAP_Dokument_Opcija.ToolTipText = " \r\n   PRVO POKREĆE OPCIJU ZA SNIMANJE OBA DOKUMENTA,   \r\n   A ZATIM I KONVERZIJU " +
-    "FINALNOG BASIC PROGRAMA         \r\n   U  TAP DOKUMENT.\r\n\r\n";
-            this.Izvezi_U_TAP_Dokument_Opcija.Visible = false;
-            this.Izvezi_U_TAP_Dokument_Opcija.Click += new System.EventHandler(this.Izvezi_U_TAP_Dokument_OpcijaClick);
+            Izvezi_U_TAP_Dokument_Opcija.Name = "Izvezi_U_TAP_Dokument_Opcija";
+            Izvezi_U_TAP_Dokument_Opcija.Size = new Size(308, 26);
+            Izvezi_U_TAP_Dokument_Opcija.Text = "Izvezi u TAP dokument";
+            Izvezi_U_TAP_Dokument_Opcija.ToolTipText = " \r\n   PRVO POKREĆE OPCIJU ZA SNIMANJE OBA DOKUMENTA,   \r\n   A ZATIM I KONVERZIJU FINALNOG BASIC PROGRAMA         \r\n   U  TAP DOKUMENT.\r\n\r\n";
+            Izvezi_U_TAP_Dokument_Opcija.Visible = false;
+            Izvezi_U_TAP_Dokument_Opcija.Click += Izvezi_U_TAP_Dokument_OpcijaClick;
             // 
             // toolStripSeparator4
             // 
-            this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(305, 6);
-            this.toolStripSeparator4.Visible = false;
+            toolStripSeparator4.Name = "toolStripSeparator4";
+            toolStripSeparator4.Size = new Size(305, 6);
+            toolStripSeparator4.Visible = false;
             // 
             // Kreiraj_WAV_Opcija
             // 
-            this.Kreiraj_WAV_Opcija.Name = "Kreiraj_WAV_Opcija";
-            this.Kreiraj_WAV_Opcija.Size = new System.Drawing.Size(308, 26);
-            this.Kreiraj_WAV_Opcija.Text = "Kreiraj WAV";
-            this.Kreiraj_WAV_Opcija.Visible = false;
-            this.Kreiraj_WAV_Opcija.Click += new System.EventHandler(this.CREATE_WAV_ARCHIVE_Click);
+            Kreiraj_WAV_Opcija.Name = "Kreiraj_WAV_Opcija";
+            Kreiraj_WAV_Opcija.Size = new Size(308, 26);
+            Kreiraj_WAV_Opcija.Text = "Kreiraj WAV";
+            Kreiraj_WAV_Opcija.Visible = false;
+            Kreiraj_WAV_Opcija.Click += CREATE_WAV_ARCHIVE_Click;
             // 
             // toolStripSeparator13
             // 
-            this.toolStripSeparator13.Name = "toolStripSeparator13";
-            this.toolStripSeparator13.Size = new System.Drawing.Size(305, 6);
-            this.toolStripSeparator13.Visible = false;
+            toolStripSeparator13.Name = "toolStripSeparator13";
+            toolStripSeparator13.Size = new Size(305, 6);
+            toolStripSeparator13.Visible = false;
             // 
             // Učitaj_Osnovni_Dokument_Opcija
             // 
-            this.Učitaj_Osnovni_Dokument_Opcija.Name = "Učitaj_Osnovni_Dokument_Opcija";
-            this.Učitaj_Osnovni_Dokument_Opcija.Size = new System.Drawing.Size(308, 26);
-            this.Učitaj_Osnovni_Dokument_Opcija.Text = "Učitaj osnovni dokument";
-            this.Učitaj_Osnovni_Dokument_Opcija.Click += new System.EventHandler(this.Učitaj_Osnovni_Dokument_OpcijaClick);
+            Učitaj_Osnovni_Dokument_Opcija.Name = "Učitaj_Osnovni_Dokument_Opcija";
+            Učitaj_Osnovni_Dokument_Opcija.Size = new Size(308, 26);
+            Učitaj_Osnovni_Dokument_Opcija.Text = "Učitaj osnovni dokument";
+            Učitaj_Osnovni_Dokument_Opcija.Click += Učitaj_Osnovni_Dokument_OpcijaClick;
             // 
             // Snimi_Osnovni_Dokument_Opcija
             // 
-            this.Snimi_Osnovni_Dokument_Opcija.Name = "Snimi_Osnovni_Dokument_Opcija";
-            this.Snimi_Osnovni_Dokument_Opcija.Size = new System.Drawing.Size(308, 26);
-            this.Snimi_Osnovni_Dokument_Opcija.Text = "Snimi osnovni dokument";
-            this.Snimi_Osnovni_Dokument_Opcija.Click += new System.EventHandler(this.Snimi_Osnovni_Dokument_OpcijaClick);
+            Snimi_Osnovni_Dokument_Opcija.Name = "Snimi_Osnovni_Dokument_Opcija";
+            Snimi_Osnovni_Dokument_Opcija.Size = new Size(308, 26);
+            Snimi_Osnovni_Dokument_Opcija.Text = "Snimi osnovni dokument";
+            Snimi_Osnovni_Dokument_Opcija.Click += Snimi_Osnovni_Dokument_OpcijaClick;
             // 
             // Snimi_Finalni_Dokument_Opcija
             // 
-            this.Snimi_Finalni_Dokument_Opcija.Name = "Snimi_Finalni_Dokument_Opcija";
-            this.Snimi_Finalni_Dokument_Opcija.Size = new System.Drawing.Size(308, 26);
-            this.Snimi_Finalni_Dokument_Opcija.Text = "Snimi finalni dokument";
-            this.Snimi_Finalni_Dokument_Opcija.Visible = false;
-            this.Snimi_Finalni_Dokument_Opcija.Click += new System.EventHandler(this.Snimi_Numerisani_Dokument_OpcijaClick);
+            Snimi_Finalni_Dokument_Opcija.Name = "Snimi_Finalni_Dokument_Opcija";
+            Snimi_Finalni_Dokument_Opcija.Size = new Size(308, 26);
+            Snimi_Finalni_Dokument_Opcija.Text = "Snimi finalni dokument";
+            Snimi_Finalni_Dokument_Opcija.Visible = false;
+            Snimi_Finalni_Dokument_Opcija.Click += Snimi_Numerisani_Dokument_OpcijaClick;
             // 
             // Učitaj_Dokument_Dijalog
             // 
-            this.Učitaj_Dokument_Dijalog.DefaultExt = "txt";
-            this.Učitaj_Dokument_Dijalog.FileName = "Novi dokument";
-            this.Učitaj_Dokument_Dijalog.Filter = "Tekstualni dokumenti|*.txt|Svi dokumenti|*.*";
-            this.Učitaj_Dokument_Dijalog.InitialDirectory = "My documents";
-            this.Učitaj_Dokument_Dijalog.RestoreDirectory = true;
-            this.Učitaj_Dokument_Dijalog.SupportMultiDottedExtensions = true;
+            Učitaj_Dokument_Dijalog.DefaultExt = "txt";
+            Učitaj_Dokument_Dijalog.FileName = "Novi dokument";
+            Učitaj_Dokument_Dijalog.Filter = "Tekstualni dokumenti|*.txt|Svi dokumenti|*.*";
+            Učitaj_Dokument_Dijalog.InitialDirectory = "My documents";
+            Učitaj_Dokument_Dijalog.RestoreDirectory = true;
+            Učitaj_Dokument_Dijalog.SupportMultiDottedExtensions = true;
             // 
             // SNIMI_DOKUMENT_DIJALOG
             // 
-            this.SNIMI_DOKUMENT_DIJALOG.DefaultExt = "txt";
-            this.SNIMI_DOKUMENT_DIJALOG.FileName = "Novi dokument";
-            this.SNIMI_DOKUMENT_DIJALOG.Filter = "Tekstualni dokumenti|*.txt|Svi dokumenti|*.*";
-            this.SNIMI_DOKUMENT_DIJALOG.InitialDirectory = "My documents";
-            this.SNIMI_DOKUMENT_DIJALOG.RestoreDirectory = true;
-            this.SNIMI_DOKUMENT_DIJALOG.SupportMultiDottedExtensions = true;
+            SNIMI_DOKUMENT_DIJALOG.DefaultExt = "txt";
+            SNIMI_DOKUMENT_DIJALOG.FileName = "Novi dokument";
+            SNIMI_DOKUMENT_DIJALOG.Filter = "Tekstualni dokumenti|*.txt|Svi dokumenti|*.*";
+            SNIMI_DOKUMENT_DIJALOG.InitialDirectory = "My documents";
+            SNIMI_DOKUMENT_DIJALOG.RestoreDirectory = true;
+            SNIMI_DOKUMENT_DIJALOG.SupportMultiDottedExtensions = true;
             // 
             // SAVE_TAP_DIALOG
             // 
-            this.SAVE_TAP_DIALOG.DefaultExt = "tap";
-            this.SAVE_TAP_DIALOG.FileName = "Select  document";
-            this.SAVE_TAP_DIALOG.Filter = "Assembler TAP documents|*.assembler.tap|Text documents|*.txt|All documents|*.*";
-            this.SAVE_TAP_DIALOG.InitialDirectory = "My documents";
-            this.SAVE_TAP_DIALOG.RestoreDirectory = true;
-            this.SAVE_TAP_DIALOG.SupportMultiDottedExtensions = true;
+            SAVE_TAP_DIALOG.DefaultExt = "tap";
+            SAVE_TAP_DIALOG.FileName = "Select  document";
+            SAVE_TAP_DIALOG.Filter = "Assembler TAP documents|*.assembler.tap|Text documents|*.txt|All documents|*.*";
+            SAVE_TAP_DIALOG.InitialDirectory = "My documents";
+            SAVE_TAP_DIALOG.RestoreDirectory = true;
+            SAVE_TAP_DIALOG.SupportMultiDottedExtensions = true;
             // 
             // label6
             // 
-            this.label6.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label6.Location = new System.Drawing.Point(6, 35);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(186, 26);
-            this.label6.TabIndex = 1;
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label6.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label6.Location = new Point(6, 35);
+            label6.Name = "label6";
+            label6.Size = new Size(186, 26);
+            label6.TabIndex = 1;
+            label6.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label7
             // 
-            this.label7.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label7.Location = new System.Drawing.Point(6, 67);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(186, 26);
-            this.label7.TabIndex = 3;
-            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            label7.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label7.Location = new Point(6, 67);
+            label7.Name = "label7";
+            label7.Size = new Size(186, 26);
+            label7.TabIndex = 3;
+            label7.TextAlign = ContentAlignment.MiddleRight;
             // 
             // numericUpDown1
             // 
-            this.numericUpDown1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.numericUpDown1.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.numericUpDown1.Location = new System.Drawing.Point(198, 35);
-            this.numericUpDown1.Maximum = new decimal(new int[] {
-            63999,
-            0,
-            0,
-            0});
-            this.numericUpDown1.Name = "numericUpDown1";
-            this.numericUpDown1.Size = new System.Drawing.Size(77, 29);
-            this.numericUpDown1.TabIndex = 0;
-            this.numericUpDown1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.numericUpDown1.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
+            numericUpDown1.BorderStyle = BorderStyle.FixedSingle;
+            numericUpDown1.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            numericUpDown1.Location = new Point(198, 35);
+            numericUpDown1.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
+            numericUpDown1.Name = "numericUpDown1";
+            numericUpDown1.Size = new Size(77, 29);
+            numericUpDown1.TabIndex = 0;
+            numericUpDown1.TextAlign = HorizontalAlignment.Right;
+            numericUpDown1.Value = new decimal(new int[] { 10, 0, 0, 0 });
             // 
             // numericUpDown2
             // 
-            this.numericUpDown2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.numericUpDown2.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.numericUpDown2.Location = new System.Drawing.Point(198, 67);
-            this.numericUpDown2.Maximum = new decimal(new int[] {
-            63999,
-            0,
-            0,
-            0});
-            this.numericUpDown2.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.numericUpDown2.Name = "numericUpDown2";
-            this.numericUpDown2.Size = new System.Drawing.Size(77, 29);
-            this.numericUpDown2.TabIndex = 2;
-            this.numericUpDown2.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.numericUpDown2.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
+            numericUpDown2.BorderStyle = BorderStyle.FixedSingle;
+            numericUpDown2.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            numericUpDown2.Location = new Point(198, 67);
+            numericUpDown2.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
+            numericUpDown2.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numericUpDown2.Name = "numericUpDown2";
+            numericUpDown2.Size = new Size(77, 29);
+            numericUpDown2.TabIndex = 2;
+            numericUpDown2.TextAlign = HorizontalAlignment.Right;
+            numericUpDown2.Value = new decimal(new int[] { 10, 0, 0, 0 });
             // 
             // label8
             // 
-            this.label8.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label8.Location = new System.Drawing.Point(6, 35);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(232, 26);
-            this.label8.TabIndex = 1;
-            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label8.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label8.Location = new Point(6, 35);
+            label8.Name = "label8";
+            label8.Size = new Size(232, 26);
+            label8.TabIndex = 1;
+            label8.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // numericUpDown3
             // 
-            this.numericUpDown3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.numericUpDown3.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.numericUpDown3.Location = new System.Drawing.Point(244, 35);
-            this.numericUpDown3.Maximum = new decimal(new int[] {
-            72,
-            0,
-            0,
-            0});
-            this.numericUpDown3.Name = "numericUpDown3";
-            this.numericUpDown3.Size = new System.Drawing.Size(77, 29);
-            this.numericUpDown3.TabIndex = 0;
-            this.numericUpDown3.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.numericUpDown3.Value = new decimal(new int[] {
-            72,
-            0,
-            0,
-            0});
+            numericUpDown3.BorderStyle = BorderStyle.FixedSingle;
+            numericUpDown3.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            numericUpDown3.Location = new Point(244, 35);
+            numericUpDown3.Maximum = new decimal(new int[] { 72, 0, 0, 0 });
+            numericUpDown3.Name = "numericUpDown3";
+            numericUpDown3.Size = new Size(77, 29);
+            numericUpDown3.TabIndex = 0;
+            numericUpDown3.TextAlign = HorizontalAlignment.Right;
+            numericUpDown3.Value = new decimal(new int[] { 72, 0, 0, 0 });
             // 
             // IMAGE_EXPORT_MENU
             // 
-            this.IMAGE_EXPORT_MENU.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.IMAGE_EXPORT_MENU.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.IMAGE_SAVE_EXPORT_DOCUMENT,
-            this.IMAGE_SAVE_TAP_DOCUMENT,
-            this.toolStripSeparator14,
-            this.toolStripMenuItem2});
-            this.IMAGE_EXPORT_MENU.Name = "EXPORT_MENI";
-            this.IMAGE_EXPORT_MENU.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.IMAGE_EXPORT_MENU.Size = new System.Drawing.Size(389, 88);
+            IMAGE_EXPORT_MENU.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            IMAGE_EXPORT_MENU.Items.AddRange(new ToolStripItem[] { IMAGE_SAVE_EXPORT_DOCUMENT, IMAGE_SAVE_TAP_DOCUMENT, toolStripSeparator14, toolStripMenuItem2 });
+            IMAGE_EXPORT_MENU.Name = "EXPORT_MENI";
+            IMAGE_EXPORT_MENU.RenderMode = ToolStripRenderMode.System;
+            IMAGE_EXPORT_MENU.Size = new Size(389, 88);
             // 
             // IMAGE_SAVE_EXPORT_DOCUMENT
             // 
-            this.IMAGE_SAVE_EXPORT_DOCUMENT.Name = "IMAGE_SAVE_EXPORT_DOCUMENT";
-            this.IMAGE_SAVE_EXPORT_DOCUMENT.Size = new System.Drawing.Size(388, 26);
-            this.IMAGE_SAVE_EXPORT_DOCUMENT.Text = "Export to text document";
-            this.IMAGE_SAVE_EXPORT_DOCUMENT.Click += new System.EventHandler(this.IMAGE_SAVE_EXPORT_DOCUMENTClick);
+            IMAGE_SAVE_EXPORT_DOCUMENT.Name = "IMAGE_SAVE_EXPORT_DOCUMENT";
+            IMAGE_SAVE_EXPORT_DOCUMENT.Size = new Size(388, 26);
+            IMAGE_SAVE_EXPORT_DOCUMENT.Text = "Export to text document";
+            IMAGE_SAVE_EXPORT_DOCUMENT.Click += IMAGE_SAVE_EXPORT_DOCUMENTClick;
             // 
             // IMAGE_SAVE_TAP_DOCUMENT
             // 
-            this.IMAGE_SAVE_TAP_DOCUMENT.Name = "IMAGE_SAVE_TAP_DOCUMENT";
-            this.IMAGE_SAVE_TAP_DOCUMENT.Size = new System.Drawing.Size(388, 26);
-            this.IMAGE_SAVE_TAP_DOCUMENT.Text = "Export to basic TAP document";
-            this.IMAGE_SAVE_TAP_DOCUMENT.Click += new System.EventHandler(this.IMAGE_SAVE_TAP_DOCUMENTClick);
+            IMAGE_SAVE_TAP_DOCUMENT.Name = "IMAGE_SAVE_TAP_DOCUMENT";
+            IMAGE_SAVE_TAP_DOCUMENT.Size = new Size(388, 26);
+            IMAGE_SAVE_TAP_DOCUMENT.Text = "Export to basic TAP document";
+            IMAGE_SAVE_TAP_DOCUMENT.Click += IMAGE_SAVE_TAP_DOCUMENTClick;
             // 
             // toolStripSeparator14
             // 
-            this.toolStripSeparator14.Name = "toolStripSeparator14";
-            this.toolStripSeparator14.Size = new System.Drawing.Size(385, 6);
+            toolStripSeparator14.Name = "toolStripSeparator14";
+            toolStripSeparator14.Size = new Size(385, 6);
             // 
             // toolStripMenuItem2
             // 
-            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(388, 26);
-            this.toolStripMenuItem2.Text = "Create WAV";
-            this.toolStripMenuItem2.Click += new System.EventHandler(this.CREATE_WAV_ARCHIVE_Click);
+            toolStripMenuItem2.Name = "toolStripMenuItem2";
+            toolStripMenuItem2.Size = new Size(388, 26);
+            toolStripMenuItem2.Text = "Create WAV";
+            toolStripMenuItem2.Click += CREATE_WAV_ARCHIVE_Click;
             // 
             // IMAGE_LOAD_DIALOG
             // 
-            this.IMAGE_LOAD_DIALOG.DefaultExt = "bmp";
-            this.IMAGE_LOAD_DIALOG.FileName = "Select image";
-            this.IMAGE_LOAD_DIALOG.Filter = "Monochrome bitmap images|*.bmp|All files|*.*";
-            this.IMAGE_LOAD_DIALOG.InitialDirectory = "ORAO IMAGES";
-            this.IMAGE_LOAD_DIALOG.SupportMultiDottedExtensions = true;
-            this.IMAGE_LOAD_DIALOG.Title = "Select monochrome image";
+            IMAGE_LOAD_DIALOG.DefaultExt = "bmp";
+            IMAGE_LOAD_DIALOG.FileName = "Select image";
+            IMAGE_LOAD_DIALOG.Filter = "Monochrome bitmap images|*.bmp|All files|*.*";
+            IMAGE_LOAD_DIALOG.InitialDirectory = "ORAO IMAGES";
+            IMAGE_LOAD_DIALOG.SupportMultiDottedExtensions = true;
+            IMAGE_LOAD_DIALOG.Title = "Select monochrome image";
             // 
             // tabPage6
             // 
-            this.tabPage6.BackColor = System.Drawing.Color.White;
-            this.tabPage6.Controls.Add(this.IMAGE_GROUPBOX);
-            this.tabPage6.Controls.Add(this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX);
-            this.tabPage6.Controls.Add(this.IMAGE_EXPORT_DOCUMENT_GROUPBOX);
-            this.tabPage6.Controls.Add(this.IMAGE_EXPORT_GROUP_BOX);
-            this.tabPage6.Location = new System.Drawing.Point(4, 4);
-            this.tabPage6.Name = "tabPage6";
-            this.tabPage6.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage6.Size = new System.Drawing.Size(1006, 703);
-            this.tabPage6.TabIndex = 2;
-            this.tabPage6.Text = "IMAGE IMPORTER";
+            tabPage6.BackColor = Color.White;
+            tabPage6.Controls.Add(IMAGE_GROUPBOX);
+            tabPage6.Controls.Add(IMAGE_DOCUMENT_OPTIONS_GROUPBOX);
+            tabPage6.Controls.Add(IMAGE_EXPORT_DOCUMENT_GROUPBOX);
+            tabPage6.Controls.Add(IMAGE_EXPORT_GROUP_BOX);
+            tabPage6.Location = new Point(4, 4);
+            tabPage6.Name = "tabPage6";
+            tabPage6.Padding = new Padding(3);
+            tabPage6.Size = new Size(1006, 709);
+            tabPage6.TabIndex = 2;
+            tabPage6.Text = "IMAGE IMPORTER";
             // 
             // IMAGE_GROUPBOX
             // 
-            this.IMAGE_GROUPBOX.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.IMAGE_GROUPBOX.Controls.Add(this.IMAGE_BIT_NUMBERING_GROUPBOX);
-            this.IMAGE_GROUPBOX.Controls.Add(this.IMAGE_BACKGROUND_GROUPBOX);
-            this.IMAGE_GROUPBOX.Controls.Add(this.COMPRESSION_METHOD_GROUPBOX);
-            this.IMAGE_GROUPBOX.Controls.Add(this.CONVERSION_METHOD_GROUPBOX);
-            this.IMAGE_GROUPBOX.Controls.Add(this.IMAGE_PICTUREBOX);
-            this.IMAGE_GROUPBOX.Controls.Add(this.LOAD_IMAGE_BUTTON);
-            this.IMAGE_GROUPBOX.Location = new System.Drawing.Point(478, 6);
-            this.IMAGE_GROUPBOX.MinimumSize = new System.Drawing.Size(313, 691);
-            this.IMAGE_GROUPBOX.Name = "IMAGE_GROUPBOX";
-            this.IMAGE_GROUPBOX.Size = new System.Drawing.Size(315, 691);
-            this.IMAGE_GROUPBOX.TabIndex = 11;
-            this.IMAGE_GROUPBOX.TabStop = false;
-            this.IMAGE_GROUPBOX.Text = "IMAGE";
+            IMAGE_GROUPBOX.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            IMAGE_GROUPBOX.Controls.Add(IMAGE_BIT_NUMBERING_GROUPBOX);
+            IMAGE_GROUPBOX.Controls.Add(IMAGE_BACKGROUND_GROUPBOX);
+            IMAGE_GROUPBOX.Controls.Add(COMPRESSION_METHOD_GROUPBOX);
+            IMAGE_GROUPBOX.Controls.Add(CONVERSION_METHOD_GROUPBOX);
+            IMAGE_GROUPBOX.Controls.Add(IMAGE_PICTUREBOX);
+            IMAGE_GROUPBOX.Controls.Add(LOAD_IMAGE_BUTTON);
+            IMAGE_GROUPBOX.Location = new Point(478, 6);
+            IMAGE_GROUPBOX.MinimumSize = new Size(313, 691);
+            IMAGE_GROUPBOX.Name = "IMAGE_GROUPBOX";
+            IMAGE_GROUPBOX.Size = new Size(315, 691);
+            IMAGE_GROUPBOX.TabIndex = 11;
+            IMAGE_GROUPBOX.TabStop = false;
+            IMAGE_GROUPBOX.Text = "IMAGE";
             // 
             // IMAGE_BIT_NUMBERING_GROUPBOX
             // 
-            this.IMAGE_BIT_NUMBERING_GROUPBOX.Controls.Add(this.IMAGE_LSB_0);
-            this.IMAGE_BIT_NUMBERING_GROUPBOX.Controls.Add(this.IMAGE_MSB_0);
-            this.IMAGE_BIT_NUMBERING_GROUPBOX.Location = new System.Drawing.Point(31, 416);
-            this.IMAGE_BIT_NUMBERING_GROUPBOX.Name = "IMAGE_BIT_NUMBERING_GROUPBOX";
-            this.IMAGE_BIT_NUMBERING_GROUPBOX.Size = new System.Drawing.Size(255, 81);
-            this.IMAGE_BIT_NUMBERING_GROUPBOX.TabIndex = 8;
-            this.IMAGE_BIT_NUMBERING_GROUPBOX.TabStop = false;
-            this.IMAGE_BIT_NUMBERING_GROUPBOX.Text = "Bit numbering";
+            IMAGE_BIT_NUMBERING_GROUPBOX.Controls.Add(IMAGE_LSB_0);
+            IMAGE_BIT_NUMBERING_GROUPBOX.Controls.Add(IMAGE_MSB_0);
+            IMAGE_BIT_NUMBERING_GROUPBOX.Location = new Point(31, 416);
+            IMAGE_BIT_NUMBERING_GROUPBOX.Name = "IMAGE_BIT_NUMBERING_GROUPBOX";
+            IMAGE_BIT_NUMBERING_GROUPBOX.Size = new Size(255, 81);
+            IMAGE_BIT_NUMBERING_GROUPBOX.TabIndex = 8;
+            IMAGE_BIT_NUMBERING_GROUPBOX.TabStop = false;
+            IMAGE_BIT_NUMBERING_GROUPBOX.Text = "Bit numbering";
             // 
             // IMAGE_LSB_0
             // 
-            this.IMAGE_LSB_0.Location = new System.Drawing.Point(19, 48);
-            this.IMAGE_LSB_0.Name = "IMAGE_LSB_0";
-            this.IMAGE_LSB_0.Size = new System.Drawing.Size(214, 24);
-            this.IMAGE_LSB_0.TabIndex = 1;
-            this.IMAGE_LSB_0.Text = "LSBo - sprite";
-            this.IMAGE_LSB_0.UseVisualStyleBackColor = true;
+            IMAGE_LSB_0.Location = new Point(19, 48);
+            IMAGE_LSB_0.Name = "IMAGE_LSB_0";
+            IMAGE_LSB_0.Size = new Size(214, 24);
+            IMAGE_LSB_0.TabIndex = 1;
+            IMAGE_LSB_0.Text = "LSBo - sprite";
+            IMAGE_LSB_0.UseVisualStyleBackColor = true;
             // 
             // IMAGE_MSB_0
             // 
-            this.IMAGE_MSB_0.Checked = true;
-            this.IMAGE_MSB_0.Location = new System.Drawing.Point(19, 22);
-            this.IMAGE_MSB_0.Name = "IMAGE_MSB_0";
-            this.IMAGE_MSB_0.Size = new System.Drawing.Size(230, 24);
-            this.IMAGE_MSB_0.TabIndex = 0;
-            this.IMAGE_MSB_0.TabStop = true;
-            this.IMAGE_MSB_0.Text = "MSBo - raster,font";
-            this.IMAGE_MSB_0.UseVisualStyleBackColor = true;
-            this.IMAGE_MSB_0.CheckedChanged += new System.EventHandler(this.IMAGE_MSB_0CheckedChanged);
+            IMAGE_MSB_0.Checked = true;
+            IMAGE_MSB_0.Location = new Point(19, 22);
+            IMAGE_MSB_0.Name = "IMAGE_MSB_0";
+            IMAGE_MSB_0.Size = new Size(230, 24);
+            IMAGE_MSB_0.TabIndex = 0;
+            IMAGE_MSB_0.TabStop = true;
+            IMAGE_MSB_0.Text = "MSBo - raster,font";
+            IMAGE_MSB_0.UseVisualStyleBackColor = true;
+            IMAGE_MSB_0.CheckedChanged += IMAGE_MSB_0CheckedChanged;
             // 
             // IMAGE_BACKGROUND_GROUPBOX
             // 
-            this.IMAGE_BACKGROUND_GROUPBOX.Controls.Add(this.IMAGE_BACKGORUND_WHITE_BUTTON);
-            this.IMAGE_BACKGROUND_GROUPBOX.Controls.Add(this.IMAGE_BACKGROUND_BLACK_BUTTON);
-            this.IMAGE_BACKGROUND_GROUPBOX.Enabled = false;
-            this.IMAGE_BACKGROUND_GROUPBOX.Location = new System.Drawing.Point(31, 608);
-            this.IMAGE_BACKGROUND_GROUPBOX.Name = "IMAGE_BACKGROUND_GROUPBOX";
-            this.IMAGE_BACKGROUND_GROUPBOX.Size = new System.Drawing.Size(254, 75);
-            this.IMAGE_BACKGROUND_GROUPBOX.TabIndex = 2;
-            this.IMAGE_BACKGROUND_GROUPBOX.TabStop = false;
-            this.IMAGE_BACKGROUND_GROUPBOX.Text = "Image background";
+            IMAGE_BACKGROUND_GROUPBOX.Controls.Add(IMAGE_BACKGORUND_WHITE_BUTTON);
+            IMAGE_BACKGROUND_GROUPBOX.Controls.Add(IMAGE_BACKGROUND_BLACK_BUTTON);
+            IMAGE_BACKGROUND_GROUPBOX.Enabled = false;
+            IMAGE_BACKGROUND_GROUPBOX.Location = new Point(31, 608);
+            IMAGE_BACKGROUND_GROUPBOX.Name = "IMAGE_BACKGROUND_GROUPBOX";
+            IMAGE_BACKGROUND_GROUPBOX.Size = new Size(254, 75);
+            IMAGE_BACKGROUND_GROUPBOX.TabIndex = 2;
+            IMAGE_BACKGROUND_GROUPBOX.TabStop = false;
+            IMAGE_BACKGROUND_GROUPBOX.Text = "Image background";
             // 
             // IMAGE_BACKGORUND_WHITE_BUTTON
             // 
-            this.IMAGE_BACKGORUND_WHITE_BUTTON.Checked = true;
-            this.IMAGE_BACKGORUND_WHITE_BUTTON.Location = new System.Drawing.Point(27, 45);
-            this.IMAGE_BACKGORUND_WHITE_BUTTON.Name = "IMAGE_BACKGORUND_WHITE_BUTTON";
-            this.IMAGE_BACKGORUND_WHITE_BUTTON.Size = new System.Drawing.Size(189, 24);
-            this.IMAGE_BACKGORUND_WHITE_BUTTON.TabIndex = 1;
-            this.IMAGE_BACKGORUND_WHITE_BUTTON.TabStop = true;
-            this.IMAGE_BACKGORUND_WHITE_BUTTON.Text = "white";
-            this.IMAGE_BACKGORUND_WHITE_BUTTON.UseVisualStyleBackColor = true;
+            IMAGE_BACKGORUND_WHITE_BUTTON.Checked = true;
+            IMAGE_BACKGORUND_WHITE_BUTTON.Location = new Point(27, 45);
+            IMAGE_BACKGORUND_WHITE_BUTTON.Name = "IMAGE_BACKGORUND_WHITE_BUTTON";
+            IMAGE_BACKGORUND_WHITE_BUTTON.Size = new Size(189, 24);
+            IMAGE_BACKGORUND_WHITE_BUTTON.TabIndex = 1;
+            IMAGE_BACKGORUND_WHITE_BUTTON.TabStop = true;
+            IMAGE_BACKGORUND_WHITE_BUTTON.Text = "white";
+            IMAGE_BACKGORUND_WHITE_BUTTON.UseVisualStyleBackColor = true;
             // 
             // IMAGE_BACKGROUND_BLACK_BUTTON
             // 
-            this.IMAGE_BACKGROUND_BLACK_BUTTON.Location = new System.Drawing.Point(27, 20);
-            this.IMAGE_BACKGROUND_BLACK_BUTTON.Name = "IMAGE_BACKGROUND_BLACK_BUTTON";
-            this.IMAGE_BACKGROUND_BLACK_BUTTON.Size = new System.Drawing.Size(189, 24);
-            this.IMAGE_BACKGROUND_BLACK_BUTTON.TabIndex = 0;
-            this.IMAGE_BACKGROUND_BLACK_BUTTON.Text = "black";
-            this.IMAGE_BACKGROUND_BLACK_BUTTON.UseVisualStyleBackColor = true;
-            this.IMAGE_BACKGROUND_BLACK_BUTTON.CheckedChanged += new System.EventHandler(this.IMAGE_BACKGROUND_BLACK_BUTTONCheckedChanged);
+            IMAGE_BACKGROUND_BLACK_BUTTON.Location = new Point(27, 20);
+            IMAGE_BACKGROUND_BLACK_BUTTON.Name = "IMAGE_BACKGROUND_BLACK_BUTTON";
+            IMAGE_BACKGROUND_BLACK_BUTTON.Size = new Size(189, 24);
+            IMAGE_BACKGROUND_BLACK_BUTTON.TabIndex = 0;
+            IMAGE_BACKGROUND_BLACK_BUTTON.Text = "black";
+            IMAGE_BACKGROUND_BLACK_BUTTON.UseVisualStyleBackColor = true;
+            IMAGE_BACKGROUND_BLACK_BUTTON.CheckedChanged += IMAGE_BACKGROUND_BLACK_BUTTONCheckedChanged;
             // 
             // COMPRESSION_METHOD_GROUPBOX
             // 
-            this.COMPRESSION_METHOD_GROUPBOX.Controls.Add(this.ASSEMBLER_COMPRESION_METHOD);
-            this.COMPRESSION_METHOD_GROUPBOX.Controls.Add(this.IMAGE_COMPRESSION);
-            this.COMPRESSION_METHOD_GROUPBOX.Controls.Add(this.BASIC_COMPRESSION_METHOD);
-            this.COMPRESSION_METHOD_GROUPBOX.Location = new System.Drawing.Point(30, 503);
-            this.COMPRESSION_METHOD_GROUPBOX.Name = "COMPRESSION_METHOD_GROUPBOX";
-            this.COMPRESSION_METHOD_GROUPBOX.Size = new System.Drawing.Size(255, 92);
-            this.COMPRESSION_METHOD_GROUPBOX.TabIndex = 2;
-            this.COMPRESSION_METHOD_GROUPBOX.TabStop = false;
-            this.COMPRESSION_METHOD_GROUPBOX.Text = "Compression method";
+            COMPRESSION_METHOD_GROUPBOX.Controls.Add(ASSEMBLER_COMPRESION_METHOD);
+            COMPRESSION_METHOD_GROUPBOX.Controls.Add(IMAGE_COMPRESSION);
+            COMPRESSION_METHOD_GROUPBOX.Controls.Add(BASIC_COMPRESSION_METHOD);
+            COMPRESSION_METHOD_GROUPBOX.Location = new Point(30, 503);
+            COMPRESSION_METHOD_GROUPBOX.Name = "COMPRESSION_METHOD_GROUPBOX";
+            COMPRESSION_METHOD_GROUPBOX.Size = new Size(255, 92);
+            COMPRESSION_METHOD_GROUPBOX.TabIndex = 2;
+            COMPRESSION_METHOD_GROUPBOX.TabStop = false;
+            COMPRESSION_METHOD_GROUPBOX.Text = "Compression method";
             // 
             // ASSEMBLER_COMPRESION_METHOD
             // 
-            this.ASSEMBLER_COMPRESION_METHOD.Location = new System.Drawing.Point(25, 43);
-            this.ASSEMBLER_COMPRESION_METHOD.Name = "ASSEMBLER_COMPRESION_METHOD";
-            this.ASSEMBLER_COMPRESION_METHOD.Size = new System.Drawing.Size(189, 24);
-            this.ASSEMBLER_COMPRESION_METHOD.TabIndex = 3;
-            this.ASSEMBLER_COMPRESION_METHOD.Text = "assembler";
-            this.ASSEMBLER_COMPRESION_METHOD.UseVisualStyleBackColor = true;
+            ASSEMBLER_COMPRESION_METHOD.Location = new Point(25, 43);
+            ASSEMBLER_COMPRESION_METHOD.Name = "ASSEMBLER_COMPRESION_METHOD";
+            ASSEMBLER_COMPRESION_METHOD.Size = new Size(189, 24);
+            ASSEMBLER_COMPRESION_METHOD.TabIndex = 3;
+            ASSEMBLER_COMPRESION_METHOD.Text = "assembler";
+            ASSEMBLER_COMPRESION_METHOD.UseVisualStyleBackColor = true;
             // 
             // IMAGE_COMPRESSION
             // 
-            this.IMAGE_COMPRESSION.Location = new System.Drawing.Point(25, 66);
-            this.IMAGE_COMPRESSION.Name = "IMAGE_COMPRESSION";
-            this.IMAGE_COMPRESSION.Size = new System.Drawing.Size(198, 24);
-            this.IMAGE_COMPRESSION.TabIndex = 1;
-            this.IMAGE_COMPRESSION.Text = "use compression";
-            this.IMAGE_COMPRESSION.UseVisualStyleBackColor = true;
-            this.IMAGE_COMPRESSION.CheckedChanged += new System.EventHandler(this.IMAGE_COMPRESSIONCheckedChanged);
+            IMAGE_COMPRESSION.Location = new Point(25, 66);
+            IMAGE_COMPRESSION.Name = "IMAGE_COMPRESSION";
+            IMAGE_COMPRESSION.Size = new Size(198, 24);
+            IMAGE_COMPRESSION.TabIndex = 1;
+            IMAGE_COMPRESSION.Text = "use compression";
+            IMAGE_COMPRESSION.UseVisualStyleBackColor = true;
+            IMAGE_COMPRESSION.CheckedChanged += IMAGE_COMPRESSIONCheckedChanged;
             // 
             // BASIC_COMPRESSION_METHOD
             // 
-            this.BASIC_COMPRESSION_METHOD.Checked = true;
-            this.BASIC_COMPRESSION_METHOD.Location = new System.Drawing.Point(25, 20);
-            this.BASIC_COMPRESSION_METHOD.Name = "BASIC_COMPRESSION_METHOD";
-            this.BASIC_COMPRESSION_METHOD.Size = new System.Drawing.Size(189, 24);
-            this.BASIC_COMPRESSION_METHOD.TabIndex = 2;
-            this.BASIC_COMPRESSION_METHOD.TabStop = true;
-            this.BASIC_COMPRESSION_METHOD.Text = "basic";
-            this.BASIC_COMPRESSION_METHOD.UseVisualStyleBackColor = true;
-            this.BASIC_COMPRESSION_METHOD.CheckedChanged += new System.EventHandler(this.BASIC_COMPRESSION_METHODCheckedChanged);
+            BASIC_COMPRESSION_METHOD.Checked = true;
+            BASIC_COMPRESSION_METHOD.Location = new Point(25, 20);
+            BASIC_COMPRESSION_METHOD.Name = "BASIC_COMPRESSION_METHOD";
+            BASIC_COMPRESSION_METHOD.Size = new Size(189, 24);
+            BASIC_COMPRESSION_METHOD.TabIndex = 2;
+            BASIC_COMPRESSION_METHOD.TabStop = true;
+            BASIC_COMPRESSION_METHOD.Text = "basic";
+            BASIC_COMPRESSION_METHOD.UseVisualStyleBackColor = true;
+            BASIC_COMPRESSION_METHOD.CheckedChanged += BASIC_COMPRESSION_METHODCheckedChanged;
             // 
             // CONVERSION_METHOD_GROUPBOX
             // 
-            this.CONVERSION_METHOD_GROUPBOX.Controls.Add(this.IMAGE_CONVERSION_METHOD_LINE_ARRAY);
-            this.CONVERSION_METHOD_GROUPBOX.Controls.Add(this.IMAGE_CONVERSION_METHOD_BYTE_ARRAY);
-            this.CONVERSION_METHOD_GROUPBOX.Location = new System.Drawing.Point(31, 329);
-            this.CONVERSION_METHOD_GROUPBOX.Name = "CONVERSION_METHOD_GROUPBOX";
-            this.CONVERSION_METHOD_GROUPBOX.Size = new System.Drawing.Size(255, 74);
-            this.CONVERSION_METHOD_GROUPBOX.TabIndex = 7;
-            this.CONVERSION_METHOD_GROUPBOX.TabStop = false;
-            this.CONVERSION_METHOD_GROUPBOX.Text = "Conversion method";
+            CONVERSION_METHOD_GROUPBOX.Controls.Add(IMAGE_CONVERSION_METHOD_LINE_ARRAY);
+            CONVERSION_METHOD_GROUPBOX.Controls.Add(IMAGE_CONVERSION_METHOD_BYTE_ARRAY);
+            CONVERSION_METHOD_GROUPBOX.Location = new Point(31, 329);
+            CONVERSION_METHOD_GROUPBOX.Name = "CONVERSION_METHOD_GROUPBOX";
+            CONVERSION_METHOD_GROUPBOX.Size = new Size(255, 74);
+            CONVERSION_METHOD_GROUPBOX.TabIndex = 7;
+            CONVERSION_METHOD_GROUPBOX.TabStop = false;
+            CONVERSION_METHOD_GROUPBOX.Text = "Conversion method";
             // 
             // IMAGE_CONVERSION_METHOD_LINE_ARRAY
             // 
-            this.IMAGE_CONVERSION_METHOD_LINE_ARRAY.Location = new System.Drawing.Point(19, 45);
-            this.IMAGE_CONVERSION_METHOD_LINE_ARRAY.Name = "IMAGE_CONVERSION_METHOD_LINE_ARRAY";
-            this.IMAGE_CONVERSION_METHOD_LINE_ARRAY.Size = new System.Drawing.Size(189, 24);
-            this.IMAGE_CONVERSION_METHOD_LINE_ARRAY.TabIndex = 1;
-            this.IMAGE_CONVERSION_METHOD_LINE_ARRAY.Text = "line array";
-            this.IMAGE_CONVERSION_METHOD_LINE_ARRAY.UseVisualStyleBackColor = true;
+            IMAGE_CONVERSION_METHOD_LINE_ARRAY.Location = new Point(19, 45);
+            IMAGE_CONVERSION_METHOD_LINE_ARRAY.Name = "IMAGE_CONVERSION_METHOD_LINE_ARRAY";
+            IMAGE_CONVERSION_METHOD_LINE_ARRAY.Size = new Size(189, 24);
+            IMAGE_CONVERSION_METHOD_LINE_ARRAY.TabIndex = 1;
+            IMAGE_CONVERSION_METHOD_LINE_ARRAY.Text = "line array";
+            IMAGE_CONVERSION_METHOD_LINE_ARRAY.UseVisualStyleBackColor = true;
             // 
             // IMAGE_CONVERSION_METHOD_BYTE_ARRAY
             // 
-            this.IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Checked = true;
-            this.IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Location = new System.Drawing.Point(19, 19);
-            this.IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Name = "IMAGE_CONVERSION_METHOD_BYTE_ARRAY";
-            this.IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Size = new System.Drawing.Size(189, 24);
-            this.IMAGE_CONVERSION_METHOD_BYTE_ARRAY.TabIndex = 0;
-            this.IMAGE_CONVERSION_METHOD_BYTE_ARRAY.TabStop = true;
-            this.IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Text = "byte array";
-            this.IMAGE_CONVERSION_METHOD_BYTE_ARRAY.UseVisualStyleBackColor = true;
-            this.IMAGE_CONVERSION_METHOD_BYTE_ARRAY.CheckedChanged += new System.EventHandler(this.IMAGE_CONVERSION_METHOD_BYTE_ARRAYCheckedChanged);
+            IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Checked = true;
+            IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Location = new Point(19, 19);
+            IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Name = "IMAGE_CONVERSION_METHOD_BYTE_ARRAY";
+            IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Size = new Size(189, 24);
+            IMAGE_CONVERSION_METHOD_BYTE_ARRAY.TabIndex = 0;
+            IMAGE_CONVERSION_METHOD_BYTE_ARRAY.TabStop = true;
+            IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Text = "byte array";
+            IMAGE_CONVERSION_METHOD_BYTE_ARRAY.UseVisualStyleBackColor = true;
+            IMAGE_CONVERSION_METHOD_BYTE_ARRAY.CheckedChanged += IMAGE_CONVERSION_METHOD_BYTE_ARRAYCheckedChanged;
             // 
             // IMAGE_PICTUREBOX
             // 
-            this.IMAGE_PICTUREBOX.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.IMAGE_PICTUREBOX.BackColor = System.Drawing.Color.White;
-            this.IMAGE_PICTUREBOX.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.IMAGE_PICTUREBOX.Image = ((System.Drawing.Image)(resources.GetObject("IMAGE_PICTUREBOX.Image")));
-            this.IMAGE_PICTUREBOX.Location = new System.Drawing.Point(29, 28);
-            this.IMAGE_PICTUREBOX.MaximumSize = new System.Drawing.Size(255, 255);
-            this.IMAGE_PICTUREBOX.MinimumSize = new System.Drawing.Size(255, 255);
-            this.IMAGE_PICTUREBOX.Name = "IMAGE_PICTUREBOX";
-            this.IMAGE_PICTUREBOX.Size = new System.Drawing.Size(255, 255);
-            this.IMAGE_PICTUREBOX.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
-            this.IMAGE_PICTUREBOX.TabIndex = 0;
-            this.IMAGE_PICTUREBOX.TabStop = false;
+            IMAGE_PICTUREBOX.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            IMAGE_PICTUREBOX.BackColor = Color.White;
+            IMAGE_PICTUREBOX.BorderStyle = BorderStyle.FixedSingle;
+            IMAGE_PICTUREBOX.Image = (Image)resources.GetObject("IMAGE_PICTUREBOX.Image");
+            IMAGE_PICTUREBOX.Location = new Point(29, 28);
+            IMAGE_PICTUREBOX.MaximumSize = new Size(255, 255);
+            IMAGE_PICTUREBOX.MinimumSize = new Size(255, 255);
+            IMAGE_PICTUREBOX.Name = "IMAGE_PICTUREBOX";
+            IMAGE_PICTUREBOX.Size = new Size(255, 255);
+            IMAGE_PICTUREBOX.SizeMode = PictureBoxSizeMode.CenterImage;
+            IMAGE_PICTUREBOX.TabIndex = 0;
+            IMAGE_PICTUREBOX.TabStop = false;
             // 
             // LOAD_IMAGE_BUTTON
             // 
-            this.LOAD_IMAGE_BUTTON.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.LOAD_IMAGE_BUTTON.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.LOAD_IMAGE_BUTTON.Location = new System.Drawing.Point(30, 289);
-            this.LOAD_IMAGE_BUTTON.Name = "LOAD_IMAGE_BUTTON";
-            this.LOAD_IMAGE_BUTTON.Size = new System.Drawing.Size(255, 27);
-            this.LOAD_IMAGE_BUTTON.TabIndex = 1;
-            this.LOAD_IMAGE_BUTTON.Text = "LOAD IMAGE";
-            this.LOAD_IMAGE_BUTTON.UseVisualStyleBackColor = true;
-            this.LOAD_IMAGE_BUTTON.Click += new System.EventHandler(this.LOAD_IMAGE_BUTTONClick);
+            LOAD_IMAGE_BUTTON.Anchor = AnchorStyles.Top;
+            LOAD_IMAGE_BUTTON.FlatStyle = FlatStyle.System;
+            LOAD_IMAGE_BUTTON.Location = new Point(30, 289);
+            LOAD_IMAGE_BUTTON.Name = "LOAD_IMAGE_BUTTON";
+            LOAD_IMAGE_BUTTON.Size = new Size(255, 27);
+            LOAD_IMAGE_BUTTON.TabIndex = 1;
+            LOAD_IMAGE_BUTTON.Text = "LOAD IMAGE";
+            LOAD_IMAGE_BUTTON.UseVisualStyleBackColor = true;
+            LOAD_IMAGE_BUTTON.Click += LOAD_IMAGE_BUTTONClick;
             // 
             // IMAGE_DOCUMENT_OPTIONS_GROUPBOX
             // 
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label12);
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS);
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS);
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label11);
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.IMAGE_SET_LINE_NUMBERS);
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label9);
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.IMAGE_STEP);
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.IMAGE_FIRST_LINE_NUMBER);
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label10);
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Location = new System.Drawing.Point(797, 193);
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.MinimumSize = new System.Drawing.Size(201, 503);
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Name = "IMAGE_DOCUMENT_OPTIONS_GROUPBOX";
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Size = new System.Drawing.Size(201, 503);
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 10;
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label12);
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS);
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(IMAGE_ASSEMBLER_DECIMAL_ADDRESS);
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label11);
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(IMAGE_SET_LINE_NUMBERS);
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label9);
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(IMAGE_STEP);
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(IMAGE_FIRST_LINE_NUMBER);
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label10);
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Location = new Point(797, 193);
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.MinimumSize = new Size(201, 503);
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Name = "IMAGE_DOCUMENT_OPTIONS_GROUPBOX";
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(201, 503);
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 10;
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
             // 
             // label12
             // 
-            this.label12.Enabled = false;
-            this.label12.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label12.Location = new System.Drawing.Point(6, 366);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(194, 85);
-            this.label12.TabIndex = 17;
-            this.label12.Text = "ASSEMBLER first line decimal ADDRESS value";
-            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            label12.Enabled = false;
+            label12.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label12.Location = new Point(6, 366);
+            label12.Name = "label12";
+            label12.Size = new Size(194, 85);
+            label12.TabIndex = 17;
+            label12.Text = "ASSEMBLER first line decimal ADDRESS value";
+            label12.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS
             // 
-            this.IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Enabled = false;
-            this.IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Location = new System.Drawing.Point(65, 331);
-            this.IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.MaxLength = 4;
-            this.IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Name = "IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS";
-            this.IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Size = new System.Drawing.Size(90, 26);
-            this.IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.TabIndex = 16;
-            this.IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Text = "6000";
-            this.IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.IMAGE_HEXDUMP_HEXADECIMAL_ADDRESSKeyPress);
+            IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Enabled = false;
+            IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Location = new Point(65, 331);
+            IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.MaxLength = 4;
+            IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Name = "IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS";
+            IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Size = new Size(90, 26);
+            IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.TabIndex = 16;
+            IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Text = "6000";
+            IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.TextAlign = HorizontalAlignment.Center;
+            IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.KeyPress += IMAGE_HEXDUMP_HEXADECIMAL_ADDRESSKeyPress;
             // 
             // IMAGE_ASSEMBLER_DECIMAL_ADDRESS
             // 
-            this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Enabled = false;
-            this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Location = new System.Drawing.Point(65, 454);
-            this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Name = "IMAGE_ASSEMBLER_DECIMAL_ADDRESS";
-            this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Size = new System.Drawing.Size(108, 26);
-            this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS.TabIndex = 14;
-            this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Value = new decimal(new int[] {
-            24576,
-            0,
-            0,
-            0});
-            this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS.ValueChanged += new System.EventHandler(this.IMAGE_HEXDUMP_DECIMAL_ADDRESSValueChanged);
+            IMAGE_ASSEMBLER_DECIMAL_ADDRESS.BorderStyle = BorderStyle.FixedSingle;
+            IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Enabled = false;
+            IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Location = new Point(65, 454);
+            IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Name = "IMAGE_ASSEMBLER_DECIMAL_ADDRESS";
+            IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Size = new Size(108, 26);
+            IMAGE_ASSEMBLER_DECIMAL_ADDRESS.TabIndex = 14;
+            IMAGE_ASSEMBLER_DECIMAL_ADDRESS.TextAlign = HorizontalAlignment.Center;
+            IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Value = new decimal(new int[] { 24576, 0, 0, 0 });
+            IMAGE_ASSEMBLER_DECIMAL_ADDRESS.ValueChanged += IMAGE_HEXDUMP_DECIMAL_ADDRESSValueChanged;
             // 
             // label11
             // 
-            this.label11.Enabled = false;
-            this.label11.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label11.Location = new System.Drawing.Point(6, 246);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(194, 85);
-            this.label11.TabIndex = 15;
-            this.label11.Text = "ASSEMBLER first line hexadecimal ADDRESS value";
-            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            label11.Enabled = false;
+            label11.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label11.Location = new Point(6, 246);
+            label11.Name = "label11";
+            label11.Size = new Size(194, 85);
+            label11.TabIndex = 15;
+            label11.Text = "ASSEMBLER first line hexadecimal ADDRESS value";
+            label11.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // IMAGE_SET_LINE_NUMBERS
             // 
-            this.IMAGE_SET_LINE_NUMBERS.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.IMAGE_SET_LINE_NUMBERS.Location = new System.Drawing.Point(16, 28);
-            this.IMAGE_SET_LINE_NUMBERS.Name = "IMAGE_SET_LINE_NUMBERS";
-            this.IMAGE_SET_LINE_NUMBERS.Size = new System.Drawing.Size(167, 44);
-            this.IMAGE_SET_LINE_NUMBERS.TabIndex = 13;
-            this.IMAGE_SET_LINE_NUMBERS.Text = "Set BASIC  line numbers";
-            this.IMAGE_SET_LINE_NUMBERS.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.IMAGE_SET_LINE_NUMBERS.UseVisualStyleBackColor = true;
-            this.IMAGE_SET_LINE_NUMBERS.CheckedChanged += new System.EventHandler(this.IMAGE_SET_LINE_NUMBERSCheckedChanged);
+            IMAGE_SET_LINE_NUMBERS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            IMAGE_SET_LINE_NUMBERS.Location = new Point(16, 28);
+            IMAGE_SET_LINE_NUMBERS.Name = "IMAGE_SET_LINE_NUMBERS";
+            IMAGE_SET_LINE_NUMBERS.Size = new Size(167, 44);
+            IMAGE_SET_LINE_NUMBERS.TabIndex = 13;
+            IMAGE_SET_LINE_NUMBERS.Text = "Set BASIC  line numbers";
+            IMAGE_SET_LINE_NUMBERS.TextAlign = ContentAlignment.MiddleCenter;
+            IMAGE_SET_LINE_NUMBERS.UseVisualStyleBackColor = true;
+            IMAGE_SET_LINE_NUMBERS.CheckedChanged += IMAGE_SET_LINE_NUMBERSCheckedChanged;
             // 
             // label9
             // 
-            this.label9.Enabled = false;
-            this.label9.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label9.Location = new System.Drawing.Point(62, 167);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(53, 22);
-            this.label9.TabIndex = 6;
-            this.label9.Text = "Step";
+            label9.Enabled = false;
+            label9.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label9.Location = new Point(62, 167);
+            label9.Name = "label9";
+            label9.Size = new Size(53, 22);
+            label9.TabIndex = 6;
+            label9.Text = "Step";
             // 
             // IMAGE_STEP
             // 
-            this.IMAGE_STEP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.IMAGE_STEP.Enabled = false;
-            this.IMAGE_STEP.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.IMAGE_STEP.Location = new System.Drawing.Point(96, 192);
-            this.IMAGE_STEP.Maximum = new decimal(new int[] {
-            63999,
-            0,
-            0,
-            0});
-            this.IMAGE_STEP.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.IMAGE_STEP.Name = "IMAGE_STEP";
-            this.IMAGE_STEP.Size = new System.Drawing.Size(77, 26);
-            this.IMAGE_STEP.TabIndex = 4;
-            this.IMAGE_STEP.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.IMAGE_STEP.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.IMAGE_STEP.ValueChanged += new System.EventHandler(this.IMAGE_STEPValueChanged);
+            IMAGE_STEP.BorderStyle = BorderStyle.FixedSingle;
+            IMAGE_STEP.Enabled = false;
+            IMAGE_STEP.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            IMAGE_STEP.Location = new Point(96, 192);
+            IMAGE_STEP.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
+            IMAGE_STEP.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            IMAGE_STEP.Name = "IMAGE_STEP";
+            IMAGE_STEP.Size = new Size(77, 26);
+            IMAGE_STEP.TabIndex = 4;
+            IMAGE_STEP.TextAlign = HorizontalAlignment.Right;
+            IMAGE_STEP.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            IMAGE_STEP.ValueChanged += IMAGE_STEPValueChanged;
             // 
             // IMAGE_FIRST_LINE_NUMBER
             // 
-            this.IMAGE_FIRST_LINE_NUMBER.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.IMAGE_FIRST_LINE_NUMBER.Enabled = false;
-            this.IMAGE_FIRST_LINE_NUMBER.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.IMAGE_FIRST_LINE_NUMBER.Location = new System.Drawing.Point(96, 122);
-            this.IMAGE_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] {
-            63999,
-            0,
-            0,
-            0});
-            this.IMAGE_FIRST_LINE_NUMBER.Name = "IMAGE_FIRST_LINE_NUMBER";
-            this.IMAGE_FIRST_LINE_NUMBER.Size = new System.Drawing.Size(77, 26);
-            this.IMAGE_FIRST_LINE_NUMBER.TabIndex = 3;
-            this.IMAGE_FIRST_LINE_NUMBER.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.IMAGE_FIRST_LINE_NUMBER.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            this.IMAGE_FIRST_LINE_NUMBER.ValueChanged += new System.EventHandler(this.IMAGE_FIRST_LINE_NUMBERValueChanged);
+            IMAGE_FIRST_LINE_NUMBER.BorderStyle = BorderStyle.FixedSingle;
+            IMAGE_FIRST_LINE_NUMBER.Enabled = false;
+            IMAGE_FIRST_LINE_NUMBER.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            IMAGE_FIRST_LINE_NUMBER.Location = new Point(96, 122);
+            IMAGE_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
+            IMAGE_FIRST_LINE_NUMBER.Name = "IMAGE_FIRST_LINE_NUMBER";
+            IMAGE_FIRST_LINE_NUMBER.Size = new Size(77, 26);
+            IMAGE_FIRST_LINE_NUMBER.TabIndex = 3;
+            IMAGE_FIRST_LINE_NUMBER.TextAlign = HorizontalAlignment.Right;
+            IMAGE_FIRST_LINE_NUMBER.Value = new decimal(new int[] { 10, 0, 0, 0 });
+            IMAGE_FIRST_LINE_NUMBER.ValueChanged += IMAGE_FIRST_LINE_NUMBERValueChanged;
             // 
             // label10
             // 
-            this.label10.Enabled = false;
-            this.label10.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label10.Location = new System.Drawing.Point(62, 75);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(121, 44);
-            this.label10.TabIndex = 5;
-            this.label10.Text = "First line number";
-            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            label10.Enabled = false;
+            label10.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label10.Location = new Point(62, 75);
+            label10.Name = "label10";
+            label10.Size = new Size(121, 44);
+            label10.TabIndex = 5;
+            label10.Text = "First line number";
+            label10.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // IMAGE_EXPORT_DOCUMENT_GROUPBOX
             // 
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.IMAGE_ASSEMBLER_BUTTON);
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.IMAGE_HEXDUMP_BUTTON);
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.IMAGE_BASIC_BUTTON);
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.IMAGE_UPDATE_BUTTON);
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.Location = new System.Drawing.Point(797, 6);
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.MinimumSize = new System.Drawing.Size(201, 180);
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.Name = "IMAGE_EXPORT_DOCUMENT_GROUPBOX";
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.Size = new System.Drawing.Size(201, 180);
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.TabIndex = 9;
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.TabStop = false;
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.Text = "EXPORT DOCUMENT";
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(IMAGE_ASSEMBLER_BUTTON);
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(IMAGE_HEXDUMP_BUTTON);
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(IMAGE_BASIC_BUTTON);
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(IMAGE_UPDATE_BUTTON);
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.Location = new Point(797, 6);
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.MinimumSize = new Size(201, 180);
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.Name = "IMAGE_EXPORT_DOCUMENT_GROUPBOX";
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.Size = new Size(201, 180);
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.TabIndex = 9;
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.TabStop = false;
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.Text = "EXPORT DOCUMENT";
             // 
             // IMAGE_ASSEMBLER_BUTTON
             // 
-            this.IMAGE_ASSEMBLER_BUTTON.Location = new System.Drawing.Point(16, 54);
-            this.IMAGE_ASSEMBLER_BUTTON.Name = "IMAGE_ASSEMBLER_BUTTON";
-            this.IMAGE_ASSEMBLER_BUTTON.Size = new System.Drawing.Size(167, 22);
-            this.IMAGE_ASSEMBLER_BUTTON.TabIndex = 1;
-            this.IMAGE_ASSEMBLER_BUTTON.Text = "ASSEMBLER";
-            this.IMAGE_ASSEMBLER_BUTTON.UseVisualStyleBackColor = true;
-            this.IMAGE_ASSEMBLER_BUTTON.CheckedChanged += new System.EventHandler(this.IMAGE_ASSEMBLER_BUTTONCheckedChanged);
+            IMAGE_ASSEMBLER_BUTTON.Location = new Point(16, 54);
+            IMAGE_ASSEMBLER_BUTTON.Name = "IMAGE_ASSEMBLER_BUTTON";
+            IMAGE_ASSEMBLER_BUTTON.Size = new Size(167, 22);
+            IMAGE_ASSEMBLER_BUTTON.TabIndex = 1;
+            IMAGE_ASSEMBLER_BUTTON.Text = "ASSEMBLER";
+            IMAGE_ASSEMBLER_BUTTON.UseVisualStyleBackColor = true;
+            IMAGE_ASSEMBLER_BUTTON.CheckedChanged += IMAGE_ASSEMBLER_BUTTONCheckedChanged;
             // 
             // IMAGE_HEXDUMP_BUTTON
             // 
-            this.IMAGE_HEXDUMP_BUTTON.Location = new System.Drawing.Point(16, 80);
-            this.IMAGE_HEXDUMP_BUTTON.Name = "IMAGE_HEXDUMP_BUTTON";
-            this.IMAGE_HEXDUMP_BUTTON.Size = new System.Drawing.Size(167, 22);
-            this.IMAGE_HEXDUMP_BUTTON.TabIndex = 0;
-            this.IMAGE_HEXDUMP_BUTTON.Text = "HEX DUMP";
-            this.IMAGE_HEXDUMP_BUTTON.UseVisualStyleBackColor = true;
-            this.IMAGE_HEXDUMP_BUTTON.CheckedChanged += new System.EventHandler(this.IMAGE_HEXDUMP_BUTTONCheckedChanged);
+            IMAGE_HEXDUMP_BUTTON.Location = new Point(16, 80);
+            IMAGE_HEXDUMP_BUTTON.Name = "IMAGE_HEXDUMP_BUTTON";
+            IMAGE_HEXDUMP_BUTTON.Size = new Size(167, 22);
+            IMAGE_HEXDUMP_BUTTON.TabIndex = 0;
+            IMAGE_HEXDUMP_BUTTON.Text = "HEX DUMP";
+            IMAGE_HEXDUMP_BUTTON.UseVisualStyleBackColor = true;
+            IMAGE_HEXDUMP_BUTTON.CheckedChanged += IMAGE_HEXDUMP_BUTTONCheckedChanged;
             // 
             // IMAGE_BASIC_BUTTON
             // 
-            this.IMAGE_BASIC_BUTTON.Checked = true;
-            this.IMAGE_BASIC_BUTTON.Location = new System.Drawing.Point(16, 28);
-            this.IMAGE_BASIC_BUTTON.Name = "IMAGE_BASIC_BUTTON";
-            this.IMAGE_BASIC_BUTTON.Size = new System.Drawing.Size(167, 22);
-            this.IMAGE_BASIC_BUTTON.TabIndex = 0;
-            this.IMAGE_BASIC_BUTTON.TabStop = true;
-            this.IMAGE_BASIC_BUTTON.Text = "BASIC";
-            this.IMAGE_BASIC_BUTTON.UseVisualStyleBackColor = true;
-            this.IMAGE_BASIC_BUTTON.CheckedChanged += new System.EventHandler(this.IMAGE_BASIC_BUTTONCheckedChanged);
+            IMAGE_BASIC_BUTTON.Checked = true;
+            IMAGE_BASIC_BUTTON.Location = new Point(16, 28);
+            IMAGE_BASIC_BUTTON.Name = "IMAGE_BASIC_BUTTON";
+            IMAGE_BASIC_BUTTON.Size = new Size(167, 22);
+            IMAGE_BASIC_BUTTON.TabIndex = 0;
+            IMAGE_BASIC_BUTTON.TabStop = true;
+            IMAGE_BASIC_BUTTON.Text = "BASIC";
+            IMAGE_BASIC_BUTTON.UseVisualStyleBackColor = true;
+            IMAGE_BASIC_BUTTON.CheckedChanged += IMAGE_BASIC_BUTTONCheckedChanged;
             // 
             // IMAGE_UPDATE_BUTTON
             // 
-            this.IMAGE_UPDATE_BUTTON.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.IMAGE_UPDATE_BUTTON.Location = new System.Drawing.Point(16, 119);
-            this.IMAGE_UPDATE_BUTTON.Name = "IMAGE_UPDATE_BUTTON";
-            this.IMAGE_UPDATE_BUTTON.Size = new System.Drawing.Size(177, 50);
-            this.IMAGE_UPDATE_BUTTON.TabIndex = 0;
-            this.IMAGE_UPDATE_BUTTON.TabStop = false;
-            this.IMAGE_UPDATE_BUTTON.Text = "UPDATE EXPORT DOCUMENT";
-            this.IMAGE_UPDATE_BUTTON.UseVisualStyleBackColor = true;
-            this.IMAGE_UPDATE_BUTTON.Click += new System.EventHandler(this.IMAGE_UPDATE_BUTTONClick);
+            IMAGE_UPDATE_BUTTON.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            IMAGE_UPDATE_BUTTON.Location = new Point(16, 119);
+            IMAGE_UPDATE_BUTTON.Name = "IMAGE_UPDATE_BUTTON";
+            IMAGE_UPDATE_BUTTON.Size = new Size(177, 50);
+            IMAGE_UPDATE_BUTTON.TabIndex = 0;
+            IMAGE_UPDATE_BUTTON.TabStop = false;
+            IMAGE_UPDATE_BUTTON.Text = "UPDATE EXPORT DOCUMENT";
+            IMAGE_UPDATE_BUTTON.UseVisualStyleBackColor = true;
+            IMAGE_UPDATE_BUTTON.Click += IMAGE_UPDATE_BUTTONClick;
             // 
             // IMAGE_EXPORT_GROUP_BOX
             // 
-            this.IMAGE_EXPORT_GROUP_BOX.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.IMAGE_EXPORT_GROUP_BOX.Controls.Add(this.IMAGE_EXPORT_DOCUMENT);
-            this.IMAGE_EXPORT_GROUP_BOX.Location = new System.Drawing.Point(8, 6);
-            this.IMAGE_EXPORT_GROUP_BOX.MinimumSize = new System.Drawing.Size(464, 691);
-            this.IMAGE_EXPORT_GROUP_BOX.Name = "IMAGE_EXPORT_GROUP_BOX";
-            this.IMAGE_EXPORT_GROUP_BOX.Size = new System.Drawing.Size(464, 691);
-            this.IMAGE_EXPORT_GROUP_BOX.TabIndex = 5;
-            this.IMAGE_EXPORT_GROUP_BOX.TabStop = false;
-            this.IMAGE_EXPORT_GROUP_BOX.Text = "BASIC";
+            IMAGE_EXPORT_GROUP_BOX.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            IMAGE_EXPORT_GROUP_BOX.Controls.Add(IMAGE_EXPORT_DOCUMENT);
+            IMAGE_EXPORT_GROUP_BOX.Location = new Point(8, 6);
+            IMAGE_EXPORT_GROUP_BOX.MinimumSize = new Size(464, 691);
+            IMAGE_EXPORT_GROUP_BOX.Name = "IMAGE_EXPORT_GROUP_BOX";
+            IMAGE_EXPORT_GROUP_BOX.Size = new Size(464, 691);
+            IMAGE_EXPORT_GROUP_BOX.TabIndex = 5;
+            IMAGE_EXPORT_GROUP_BOX.TabStop = false;
+            IMAGE_EXPORT_GROUP_BOX.Text = "BASIC";
             // 
             // IMAGE_EXPORT_DOCUMENT
             // 
-            this.IMAGE_EXPORT_DOCUMENT.AcceptsReturn = true;
-            this.IMAGE_EXPORT_DOCUMENT.AcceptsTab = true;
-            this.IMAGE_EXPORT_DOCUMENT.BackColor = System.Drawing.Color.White;
-            this.IMAGE_EXPORT_DOCUMENT.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.IMAGE_EXPORT_DOCUMENT.ContextMenuStrip = this.IMAGE_EXPORT_MENU;
-            this.IMAGE_EXPORT_DOCUMENT.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.IMAGE_EXPORT_DOCUMENT.Location = new System.Drawing.Point(3, 25);
-            this.IMAGE_EXPORT_DOCUMENT.MaxLength = 65536;
-            this.IMAGE_EXPORT_DOCUMENT.Multiline = true;
-            this.IMAGE_EXPORT_DOCUMENT.Name = "IMAGE_EXPORT_DOCUMENT";
-            this.IMAGE_EXPORT_DOCUMENT.ReadOnly = true;
-            this.IMAGE_EXPORT_DOCUMENT.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-            this.IMAGE_EXPORT_DOCUMENT.Size = new System.Drawing.Size(458, 663);
-            this.IMAGE_EXPORT_DOCUMENT.TabIndex = 0;
-            this.IMAGE_EXPORT_DOCUMENT.TabStop = false;
-            this.IMAGE_EXPORT_DOCUMENT.Text = resources.GetString("IMAGE_EXPORT_DOCUMENT.Text");
-            this.IMAGE_EXPORT_DOCUMENT.WordWrap = false;
-            this.IMAGE_EXPORT_DOCUMENT.KeyDown += new System.Windows.Forms.KeyEventHandler(this.IMAGE_EXPORT_DOCUMENTKeyDown);
+            IMAGE_EXPORT_DOCUMENT.AcceptsReturn = true;
+            IMAGE_EXPORT_DOCUMENT.AcceptsTab = true;
+            IMAGE_EXPORT_DOCUMENT.BackColor = Color.White;
+            IMAGE_EXPORT_DOCUMENT.BorderStyle = BorderStyle.None;
+            IMAGE_EXPORT_DOCUMENT.ContextMenuStrip = IMAGE_EXPORT_MENU;
+            IMAGE_EXPORT_DOCUMENT.Dock = DockStyle.Fill;
+            IMAGE_EXPORT_DOCUMENT.Location = new Point(3, 25);
+            IMAGE_EXPORT_DOCUMENT.MaxLength = 65536;
+            IMAGE_EXPORT_DOCUMENT.Multiline = true;
+            IMAGE_EXPORT_DOCUMENT.Name = "IMAGE_EXPORT_DOCUMENT";
+            IMAGE_EXPORT_DOCUMENT.ReadOnly = true;
+            IMAGE_EXPORT_DOCUMENT.ScrollBars = ScrollBars.Both;
+            IMAGE_EXPORT_DOCUMENT.Size = new Size(458, 663);
+            IMAGE_EXPORT_DOCUMENT.TabIndex = 0;
+            IMAGE_EXPORT_DOCUMENT.TabStop = false;
+            IMAGE_EXPORT_DOCUMENT.Text = resources.GetString("IMAGE_EXPORT_DOCUMENT.Text");
+            IMAGE_EXPORT_DOCUMENT.WordWrap = false;
+            IMAGE_EXPORT_DOCUMENT.KeyDown += IMAGE_EXPORT_DOCUMENTKeyDown;
             // 
             // tabPage2
             // 
-            this.tabPage2.BackColor = System.Drawing.Color.White;
-            this.tabPage2.Controls.Add(this.BASIC_TAB);
-            this.tabPage2.Location = new System.Drawing.Point(4, 4);
-            this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(1006, 711);
-            this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = " BASIC ";
+            tabPage2.BackColor = Color.White;
+            tabPage2.Controls.Add(BASIC_TAB);
+            tabPage2.Location = new Point(4, 4);
+            tabPage2.Name = "tabPage2";
+            tabPage2.Padding = new Padding(3);
+            tabPage2.Size = new Size(1006, 703);
+            tabPage2.TabIndex = 1;
+            tabPage2.Text = " BASIC ";
             // 
             // BASIC_TAB
             // 
-            this.BASIC_TAB.Controls.Add(this.tabPage3);
-            this.BASIC_TAB.Controls.Add(this.tabPage4);
-            this.BASIC_TAB.Controls.Add(this.tabPage5);
-            this.BASIC_TAB.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.BASIC_TAB.HotTrack = true;
-            this.BASIC_TAB.Location = new System.Drawing.Point(3, 3);
-            this.BASIC_TAB.Name = "BASIC_TAB";
-            this.BASIC_TAB.SelectedIndex = 0;
-            this.BASIC_TAB.Size = new System.Drawing.Size(1000, 705);
-            this.BASIC_TAB.TabIndex = 1;
-            this.BASIC_TAB.SelectedIndexChanged += new System.EventHandler(this.BASIC_TABSelectedIndexChanged);
-            this.BASIC_TAB.Selecting += new System.Windows.Forms.TabControlCancelEventHandler(this.BASIC_TABSelecting);
+            BASIC_TAB.Controls.Add(tabPage3);
+            BASIC_TAB.Controls.Add(tabPage4);
+            BASIC_TAB.Controls.Add(tabPage5);
+            BASIC_TAB.Dock = DockStyle.Fill;
+            BASIC_TAB.HotTrack = true;
+            BASIC_TAB.Location = new Point(3, 3);
+            BASIC_TAB.Name = "BASIC_TAB";
+            BASIC_TAB.SelectedIndex = 0;
+            BASIC_TAB.Size = new Size(1000, 697);
+            BASIC_TAB.TabIndex = 1;
+            BASIC_TAB.SelectedIndexChanged += BASIC_TABSelectedIndexChanged;
+            BASIC_TAB.Selecting += BASIC_TABSelecting;
             // 
             // tabPage3
             // 
-            this.tabPage3.Controls.Add(this.Provera_Sintakse_Brojač_1);
-            this.tabPage3.Controls.Add(this.Labela_Provera_Sintakse_1);
-            this.tabPage3.Controls.Add(this.Izvorni_Program);
-            this.tabPage3.Location = new System.Drawing.Point(4, 30);
-            this.tabPage3.Name = "tabPage3";
-            this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage3.Size = new System.Drawing.Size(992, 671);
-            this.tabPage3.TabIndex = 1;
-            this.tabPage3.Text = " Pregled osnovnog dokumenta ";
-            this.tabPage3.UseVisualStyleBackColor = true;
+            tabPage3.Controls.Add(Provera_Sintakse_Brojač_1);
+            tabPage3.Controls.Add(Labela_Provera_Sintakse_1);
+            tabPage3.Controls.Add(Izvorni_Program);
+            tabPage3.Location = new Point(4, 30);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Padding = new Padding(3);
+            tabPage3.Size = new Size(992, 663);
+            tabPage3.TabIndex = 1;
+            tabPage3.Text = " Pregled osnovnog dokumenta ";
+            tabPage3.UseVisualStyleBackColor = true;
             // 
             // Provera_Sintakse_Brojač_1
             // 
-            this.Provera_Sintakse_Brojač_1.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.Provera_Sintakse_Brojač_1.Location = new System.Drawing.Point(326, 329);
-            this.Provera_Sintakse_Brojač_1.Name = "Provera_Sintakse_Brojač_1";
-            this.Provera_Sintakse_Brojač_1.Size = new System.Drawing.Size(339, 23);
-            this.Provera_Sintakse_Brojač_1.Step = 1;
-            this.Provera_Sintakse_Brojač_1.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
-            this.Provera_Sintakse_Brojač_1.TabIndex = 11;
-            this.Provera_Sintakse_Brojač_1.Visible = false;
+            Provera_Sintakse_Brojač_1.Anchor = AnchorStyles.None;
+            Provera_Sintakse_Brojač_1.Location = new Point(326, 325);
+            Provera_Sintakse_Brojač_1.Name = "Provera_Sintakse_Brojač_1";
+            Provera_Sintakse_Brojač_1.Size = new Size(339, 23);
+            Provera_Sintakse_Brojač_1.Step = 1;
+            Provera_Sintakse_Brojač_1.Style = ProgressBarStyle.Continuous;
+            Provera_Sintakse_Brojač_1.TabIndex = 11;
+            Provera_Sintakse_Brojač_1.Visible = false;
             // 
             // Labela_Provera_Sintakse_1
             // 
-            this.Labela_Provera_Sintakse_1.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.Labela_Provera_Sintakse_1.BackColor = System.Drawing.Color.White;
-            this.Labela_Provera_Sintakse_1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Labela_Provera_Sintakse_1.Cursor = System.Windows.Forms.Cursors.WaitCursor;
-            this.Labela_Provera_Sintakse_1.Location = new System.Drawing.Point(312, 304);
-            this.Labela_Provera_Sintakse_1.Name = "Labela_Provera_Sintakse_1";
-            this.Labela_Provera_Sintakse_1.Size = new System.Drawing.Size(368, 62);
-            this.Labela_Provera_Sintakse_1.TabIndex = 12;
-            this.Labela_Provera_Sintakse_1.Text = "Provera Sintakse";
-            this.Labela_Provera_Sintakse_1.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.Labela_Provera_Sintakse_1.Visible = false;
+            Labela_Provera_Sintakse_1.Anchor = AnchorStyles.None;
+            Labela_Provera_Sintakse_1.BackColor = Color.White;
+            Labela_Provera_Sintakse_1.BorderStyle = BorderStyle.FixedSingle;
+            Labela_Provera_Sintakse_1.Cursor = Cursors.WaitCursor;
+            Labela_Provera_Sintakse_1.Location = new Point(312, 300);
+            Labela_Provera_Sintakse_1.Name = "Labela_Provera_Sintakse_1";
+            Labela_Provera_Sintakse_1.Size = new Size(368, 62);
+            Labela_Provera_Sintakse_1.TabIndex = 12;
+            Labela_Provera_Sintakse_1.Text = "Provera Sintakse";
+            Labela_Provera_Sintakse_1.TextAlign = ContentAlignment.TopCenter;
+            Labela_Provera_Sintakse_1.Visible = false;
             // 
             // Izvorni_Program
             // 
-            this.Izvorni_Program.AcceptsTab = true;
-            this.Izvorni_Program.AllowDrop = true;
-            this.Izvorni_Program.ContextMenuStrip = this.BASIC_MENI;
-            this.Izvorni_Program.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.Izvorni_Program.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.Izvorni_Program.Location = new System.Drawing.Point(3, 3);
-            this.Izvorni_Program.Multiline = true;
-            this.Izvorni_Program.Name = "Izvorni_Program";
-            this.Izvorni_Program.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.Izvorni_Program.Size = new System.Drawing.Size(986, 665);
-            this.Izvorni_Program.TabIndex = 0;
-            this.Izvorni_Program.Text = "        REM  Osnovni dokument\r\n        CLS\r\n        I=0\r\n:L1:    PRINT I;\".\"\r\n   " +
-    "     I=I+1\r\n        IF I<10 THEN :L1:\r\n        END";
-            this.Izvorni_Program.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Osnovni_DokumentKeyDown);
-            this.Izvorni_Program.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.Osnovni_DokumentKeyPress);
+            Izvorni_Program.AcceptsTab = true;
+            Izvorni_Program.AllowDrop = true;
+            Izvorni_Program.ContextMenuStrip = BASIC_MENI;
+            Izvorni_Program.Dock = DockStyle.Fill;
+            Izvorni_Program.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Izvorni_Program.Location = new Point(3, 3);
+            Izvorni_Program.Multiline = true;
+            Izvorni_Program.Name = "Izvorni_Program";
+            Izvorni_Program.ScrollBars = ScrollBars.Vertical;
+            Izvorni_Program.Size = new Size(986, 657);
+            Izvorni_Program.TabIndex = 0;
+            Izvorni_Program.Text = "        REM  Osnovni dokument\r\n        CLS\r\n        I=0\r\n:L1:    PRINT I;\".\"\r\n        I=I+1\r\n        IF I<10 THEN :L1:\r\n        END";
+            Izvorni_Program.KeyDown += Osnovni_DokumentKeyDown;
+            Izvorni_Program.KeyPress += Osnovni_DokumentKeyPress;
             // 
             // tabPage4
             // 
-            this.tabPage4.Controls.Add(this.Numerisani_Program);
-            this.tabPage4.Location = new System.Drawing.Point(4, 22);
-            this.tabPage4.Name = "tabPage4";
-            this.tabPage4.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage4.Size = new System.Drawing.Size(992, 679);
-            this.tabPage4.TabIndex = 2;
-            this.tabPage4.Text = " Pregled finalnog dokumenta ";
-            this.tabPage4.UseVisualStyleBackColor = true;
+            tabPage4.Controls.Add(Numerisani_Program);
+            tabPage4.Location = new Point(4, 30);
+            tabPage4.Name = "tabPage4";
+            tabPage4.Padding = new Padding(3);
+            tabPage4.Size = new Size(992, 663);
+            tabPage4.TabIndex = 2;
+            tabPage4.Text = " Pregled finalnog dokumenta ";
+            tabPage4.UseVisualStyleBackColor = true;
             // 
             // Numerisani_Program
             // 
-            this.Numerisani_Program.AcceptsTab = true;
-            this.Numerisani_Program.BackColor = System.Drawing.Color.White;
-            this.Numerisani_Program.ContextMenuStrip = this.BASIC_MENI;
-            this.Numerisani_Program.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.Numerisani_Program.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.Numerisani_Program.Location = new System.Drawing.Point(3, 3);
-            this.Numerisani_Program.Multiline = true;
-            this.Numerisani_Program.Name = "Numerisani_Program";
-            this.Numerisani_Program.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.Numerisani_Program.Size = new System.Drawing.Size(986, 673);
-            this.Numerisani_Program.TabIndex = 1;
-            this.Numerisani_Program.Text = "10 REM  Obrađeni dokument\r\n20 CLS\r\n30 I=0\r\n40 PRINT I;\".\"\r\n50 I=I+1\r\n60 IF I=10 T" +
-    "HEN 40\r\n70 END";
-            this.Numerisani_Program.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Numerisani_ProgramKeyDown);
-            this.Numerisani_Program.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.Numerisani_ProgramKeyPress);
+            Numerisani_Program.AcceptsTab = true;
+            Numerisani_Program.BackColor = Color.White;
+            Numerisani_Program.ContextMenuStrip = BASIC_MENI;
+            Numerisani_Program.Dock = DockStyle.Fill;
+            Numerisani_Program.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Numerisani_Program.Location = new Point(3, 3);
+            Numerisani_Program.Multiline = true;
+            Numerisani_Program.Name = "Numerisani_Program";
+            Numerisani_Program.ScrollBars = ScrollBars.Vertical;
+            Numerisani_Program.Size = new Size(986, 657);
+            Numerisani_Program.TabIndex = 1;
+            Numerisani_Program.Text = "10 REM  Obrađeni dokument\r\n20 CLS\r\n30 I=0\r\n40 PRINT I;\".\"\r\n50 I=I+1\r\n60 IF I=10 THEN 40\r\n70 END";
+            Numerisani_Program.KeyDown += Numerisani_ProgramKeyDown;
+            Numerisani_Program.KeyPress += Numerisani_ProgramKeyPress;
             // 
             // tabPage5
             // 
-            this.tabPage5.Controls.Add(this.Provera_Sintakse_Brojač);
-            this.tabPage5.Controls.Add(this.Labela_Provera_Sintakse);
-            this.tabPage5.Controls.Add(this.groupBox6);
-            this.tabPage5.Controls.Add(this.groupBox4);
-            this.tabPage5.Controls.Add(this.groupBox3);
-            this.tabPage5.Controls.Add(this.groupBox2);
-            this.tabPage5.Controls.Add(this.groupBox1);
-            this.tabPage5.Location = new System.Drawing.Point(4, 22);
-            this.tabPage5.Name = "tabPage5";
-            this.tabPage5.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage5.Size = new System.Drawing.Size(992, 679);
-            this.tabPage5.TabIndex = 3;
-            this.tabPage5.Text = " Opcije ";
-            this.tabPage5.UseVisualStyleBackColor = true;
+            tabPage5.Controls.Add(Provera_Sintakse_Brojač);
+            tabPage5.Controls.Add(Labela_Provera_Sintakse);
+            tabPage5.Controls.Add(groupBox6);
+            tabPage5.Controls.Add(groupBox4);
+            tabPage5.Controls.Add(groupBox3);
+            tabPage5.Controls.Add(groupBox2);
+            tabPage5.Controls.Add(groupBox1);
+            tabPage5.Location = new Point(4, 24);
+            tabPage5.Name = "tabPage5";
+            tabPage5.Padding = new Padding(3);
+            tabPage5.Size = new Size(992, 677);
+            tabPage5.TabIndex = 3;
+            tabPage5.Text = " Opcije ";
+            tabPage5.UseVisualStyleBackColor = true;
             // 
             // Provera_Sintakse_Brojač
             // 
-            this.Provera_Sintakse_Brojač.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.Provera_Sintakse_Brojač.Location = new System.Drawing.Point(326, 333);
-            this.Provera_Sintakse_Brojač.Name = "Provera_Sintakse_Brojač";
-            this.Provera_Sintakse_Brojač.Size = new System.Drawing.Size(339, 23);
-            this.Provera_Sintakse_Brojač.Step = 1;
-            this.Provera_Sintakse_Brojač.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
-            this.Provera_Sintakse_Brojač.TabIndex = 9;
-            this.Provera_Sintakse_Brojač.Visible = false;
+            Provera_Sintakse_Brojač.Anchor = AnchorStyles.None;
+            Provera_Sintakse_Brojač.Location = new Point(326, 332);
+            Provera_Sintakse_Brojač.Name = "Provera_Sintakse_Brojač";
+            Provera_Sintakse_Brojač.Size = new Size(339, 23);
+            Provera_Sintakse_Brojač.Step = 1;
+            Provera_Sintakse_Brojač.Style = ProgressBarStyle.Continuous;
+            Provera_Sintakse_Brojač.TabIndex = 9;
+            Provera_Sintakse_Brojač.Visible = false;
             // 
             // Labela_Provera_Sintakse
             // 
-            this.Labela_Provera_Sintakse.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.Labela_Provera_Sintakse.BackColor = System.Drawing.Color.White;
-            this.Labela_Provera_Sintakse.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Labela_Provera_Sintakse.Cursor = System.Windows.Forms.Cursors.WaitCursor;
-            this.Labela_Provera_Sintakse.Location = new System.Drawing.Point(312, 308);
-            this.Labela_Provera_Sintakse.Name = "Labela_Provera_Sintakse";
-            this.Labela_Provera_Sintakse.Size = new System.Drawing.Size(368, 62);
-            this.Labela_Provera_Sintakse.TabIndex = 10;
-            this.Labela_Provera_Sintakse.Text = "Provera Sintakse";
-            this.Labela_Provera_Sintakse.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.Labela_Provera_Sintakse.Visible = false;
+            Labela_Provera_Sintakse.Anchor = AnchorStyles.None;
+            Labela_Provera_Sintakse.BackColor = Color.White;
+            Labela_Provera_Sintakse.BorderStyle = BorderStyle.FixedSingle;
+            Labela_Provera_Sintakse.Cursor = Cursors.WaitCursor;
+            Labela_Provera_Sintakse.Location = new Point(312, 307);
+            Labela_Provera_Sintakse.Name = "Labela_Provera_Sintakse";
+            Labela_Provera_Sintakse.Size = new Size(368, 62);
+            Labela_Provera_Sintakse.TabIndex = 10;
+            Labela_Provera_Sintakse.Text = "Provera Sintakse";
+            Labela_Provera_Sintakse.TextAlign = ContentAlignment.TopCenter;
+            Labela_Provera_Sintakse.Visible = false;
             // 
             // groupBox6
             // 
-            this.groupBox6.Controls.Add(this.Ukloni_REM_Komentare);
-            this.groupBox6.Controls.Add(this.Ukloni_Space_Karaktere);
-            this.groupBox6.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.groupBox6.Location = new System.Drawing.Point(302, 179);
-            this.groupBox6.Name = "groupBox6";
-            this.groupBox6.Size = new System.Drawing.Size(333, 108);
-            this.groupBox6.TabIndex = 8;
-            this.groupBox6.TabStop = false;
-            this.groupBox6.Text = "Kompresija programskog koda";
+            groupBox6.Controls.Add(Ukloni_REM_Komentare);
+            groupBox6.Controls.Add(Ukloni_Space_Karaktere);
+            groupBox6.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            groupBox6.Location = new Point(302, 179);
+            groupBox6.Name = "groupBox6";
+            groupBox6.Size = new Size(333, 108);
+            groupBox6.TabIndex = 8;
+            groupBox6.TabStop = false;
+            groupBox6.Text = "Kompresija programskog koda";
             // 
             // Ukloni_REM_Komentare
             // 
-            this.Ukloni_REM_Komentare.Location = new System.Drawing.Point(12, 64);
-            this.Ukloni_REM_Komentare.Name = "Ukloni_REM_Komentare";
-            this.Ukloni_REM_Komentare.Size = new System.Drawing.Size(303, 30);
-            this.Ukloni_REM_Komentare.TabIndex = 8;
-            this.Ukloni_REM_Komentare.Text = "Zameni REM komentare \':\'";
-            this.Ukloni_REM_Komentare.UseVisualStyleBackColor = true;
+            Ukloni_REM_Komentare.Location = new Point(12, 64);
+            Ukloni_REM_Komentare.Name = "Ukloni_REM_Komentare";
+            Ukloni_REM_Komentare.Size = new Size(303, 30);
+            Ukloni_REM_Komentare.TabIndex = 8;
+            Ukloni_REM_Komentare.Text = "Zameni REM komentare ':'";
+            Ukloni_REM_Komentare.UseVisualStyleBackColor = true;
             // 
             // Ukloni_Space_Karaktere
             // 
-            this.Ukloni_Space_Karaktere.Location = new System.Drawing.Point(12, 28);
-            this.Ukloni_Space_Karaktere.Name = "Ukloni_Space_Karaktere";
-            this.Ukloni_Space_Karaktere.Size = new System.Drawing.Size(309, 30);
-            this.Ukloni_Space_Karaktere.TabIndex = 2;
-            this.Ukloni_Space_Karaktere.Text = "Ukloni \'space\' karaktere";
-            this.Ukloni_Space_Karaktere.UseVisualStyleBackColor = true;
+            Ukloni_Space_Karaktere.Location = new Point(12, 28);
+            Ukloni_Space_Karaktere.Name = "Ukloni_Space_Karaktere";
+            Ukloni_Space_Karaktere.Size = new Size(309, 30);
+            Ukloni_Space_Karaktere.TabIndex = 2;
+            Ukloni_Space_Karaktere.Text = "Ukloni 'space' karaktere";
+            Ukloni_Space_Karaktere.UseVisualStyleBackColor = true;
             // 
             // groupBox4
             // 
-            this.groupBox4.Controls.Add(this.Proveri_Sintaksu_Finalnog_Dokumenta);
-            this.groupBox4.Controls.Add(this.Proveri_Sintaksu_Osnovnog_Dokumenta);
-            this.groupBox4.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.groupBox4.Location = new System.Drawing.Point(6, 179);
-            this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(290, 108);
-            this.groupBox4.TabIndex = 7;
-            this.groupBox4.TabStop = false;
-            this.groupBox4.Text = "Provera BASIC sintakse";
+            groupBox4.Controls.Add(Proveri_Sintaksu_Finalnog_Dokumenta);
+            groupBox4.Controls.Add(Proveri_Sintaksu_Osnovnog_Dokumenta);
+            groupBox4.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            groupBox4.Location = new Point(6, 179);
+            groupBox4.Name = "groupBox4";
+            groupBox4.Size = new Size(290, 108);
+            groupBox4.TabIndex = 7;
+            groupBox4.TabStop = false;
+            groupBox4.Text = "Provera BASIC sintakse";
             // 
             // Proveri_Sintaksu_Finalnog_Dokumenta
             // 
-            this.Proveri_Sintaksu_Finalnog_Dokumenta.Checked = true;
-            this.Proveri_Sintaksu_Finalnog_Dokumenta.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.Proveri_Sintaksu_Finalnog_Dokumenta.Location = new System.Drawing.Point(38, 64);
-            this.Proveri_Sintaksu_Finalnog_Dokumenta.Name = "Proveri_Sintaksu_Finalnog_Dokumenta";
-            this.Proveri_Sintaksu_Finalnog_Dokumenta.Size = new System.Drawing.Size(237, 30);
-            this.Proveri_Sintaksu_Finalnog_Dokumenta.TabIndex = 8;
-            this.Proveri_Sintaksu_Finalnog_Dokumenta.Text = "Finalni dokument";
-            this.Proveri_Sintaksu_Finalnog_Dokumenta.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.Proveri_Sintaksu_Finalnog_Dokumenta.UseVisualStyleBackColor = true;
+            Proveri_Sintaksu_Finalnog_Dokumenta.Checked = true;
+            Proveri_Sintaksu_Finalnog_Dokumenta.CheckState = CheckState.Checked;
+            Proveri_Sintaksu_Finalnog_Dokumenta.Location = new Point(38, 64);
+            Proveri_Sintaksu_Finalnog_Dokumenta.Name = "Proveri_Sintaksu_Finalnog_Dokumenta";
+            Proveri_Sintaksu_Finalnog_Dokumenta.Size = new Size(237, 30);
+            Proveri_Sintaksu_Finalnog_Dokumenta.TabIndex = 8;
+            Proveri_Sintaksu_Finalnog_Dokumenta.Text = "Finalni dokument";
+            Proveri_Sintaksu_Finalnog_Dokumenta.TextAlign = ContentAlignment.MiddleCenter;
+            Proveri_Sintaksu_Finalnog_Dokumenta.UseVisualStyleBackColor = true;
             // 
             // Proveri_Sintaksu_Osnovnog_Dokumenta
             // 
-            this.Proveri_Sintaksu_Osnovnog_Dokumenta.Location = new System.Drawing.Point(38, 28);
-            this.Proveri_Sintaksu_Osnovnog_Dokumenta.Name = "Proveri_Sintaksu_Osnovnog_Dokumenta";
-            this.Proveri_Sintaksu_Osnovnog_Dokumenta.Size = new System.Drawing.Size(237, 30);
-            this.Proveri_Sintaksu_Osnovnog_Dokumenta.TabIndex = 2;
-            this.Proveri_Sintaksu_Osnovnog_Dokumenta.Text = "Osnovni dokument";
-            this.Proveri_Sintaksu_Osnovnog_Dokumenta.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.Proveri_Sintaksu_Osnovnog_Dokumenta.UseVisualStyleBackColor = true;
+            Proveri_Sintaksu_Osnovnog_Dokumenta.Location = new Point(38, 28);
+            Proveri_Sintaksu_Osnovnog_Dokumenta.Name = "Proveri_Sintaksu_Osnovnog_Dokumenta";
+            Proveri_Sintaksu_Osnovnog_Dokumenta.Size = new Size(237, 30);
+            Proveri_Sintaksu_Osnovnog_Dokumenta.TabIndex = 2;
+            Proveri_Sintaksu_Osnovnog_Dokumenta.Text = "Osnovni dokument";
+            Proveri_Sintaksu_Osnovnog_Dokumenta.TextAlign = ContentAlignment.MiddleCenter;
+            Proveri_Sintaksu_Osnovnog_Dokumenta.UseVisualStyleBackColor = true;
             // 
             // groupBox3
             // 
-            this.groupBox3.Controls.Add(this.BASIC_YUSCII_CODE_TABLE_CHECKBOX);
-            this.groupBox3.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.groupBox3.Location = new System.Drawing.Point(641, 23);
-            this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(345, 108);
-            this.groupBox3.TabIndex = 6;
-            this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "Kodna strana finalnog dokumenta";
+            groupBox3.Controls.Add(BASIC_YUSCII_CODE_TABLE_CHECKBOX);
+            groupBox3.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            groupBox3.Location = new Point(641, 23);
+            groupBox3.Name = "groupBox3";
+            groupBox3.Size = new Size(345, 108);
+            groupBox3.TabIndex = 6;
+            groupBox3.TabStop = false;
+            groupBox3.Text = "Kodna strana finalnog dokumenta";
             // 
             // BASIC_YUSCII_CODE_TABLE_CHECKBOX
             // 
-            this.BASIC_YUSCII_CODE_TABLE_CHECKBOX.Checked = true;
-            this.BASIC_YUSCII_CODE_TABLE_CHECKBOX.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.BASIC_YUSCII_CODE_TABLE_CHECKBOX.Location = new System.Drawing.Point(137, 41);
-            this.BASIC_YUSCII_CODE_TABLE_CHECKBOX.Name = "BASIC_YUSCII_CODE_TABLE_CHECKBOX";
-            this.BASIC_YUSCII_CODE_TABLE_CHECKBOX.Size = new System.Drawing.Size(202, 52);
-            this.BASIC_YUSCII_CODE_TABLE_CHECKBOX.TabIndex = 2;
-            this.BASIC_YUSCII_CODE_TABLE_CHECKBOX.Text = "YUSCII windows-1251";
-            this.BASIC_YUSCII_CODE_TABLE_CHECKBOX.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.BASIC_YUSCII_CODE_TABLE_CHECKBOX.UseVisualStyleBackColor = true;
+            BASIC_YUSCII_CODE_TABLE_CHECKBOX.Checked = true;
+            BASIC_YUSCII_CODE_TABLE_CHECKBOX.CheckState = CheckState.Checked;
+            BASIC_YUSCII_CODE_TABLE_CHECKBOX.Location = new Point(137, 41);
+            BASIC_YUSCII_CODE_TABLE_CHECKBOX.Name = "BASIC_YUSCII_CODE_TABLE_CHECKBOX";
+            BASIC_YUSCII_CODE_TABLE_CHECKBOX.Size = new Size(202, 52);
+            BASIC_YUSCII_CODE_TABLE_CHECKBOX.TabIndex = 2;
+            BASIC_YUSCII_CODE_TABLE_CHECKBOX.Text = "YUSCII windows-1251";
+            BASIC_YUSCII_CODE_TABLE_CHECKBOX.TextAlign = ContentAlignment.MiddleCenter;
+            BASIC_YUSCII_CODE_TABLE_CHECKBOX.UseVisualStyleBackColor = true;
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.label5);
-            this.groupBox2.Controls.Add(this.Maksimalno_Karaktera);
-            this.groupBox2.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.groupBox2.Location = new System.Drawing.Point(302, 23);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(333, 108);
-            this.groupBox2.TabIndex = 5;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Provera dužine linija";
+            groupBox2.Controls.Add(label5);
+            groupBox2.Controls.Add(Maksimalno_Karaktera);
+            groupBox2.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            groupBox2.Location = new Point(302, 23);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Size = new Size(333, 108);
+            groupBox2.TabIndex = 5;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "Provera dužine linija";
             // 
             // label5
             // 
-            this.label5.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label5.Location = new System.Drawing.Point(6, 35);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(232, 26);
-            this.label5.TabIndex = 1;
-            this.label5.Text = "Maksimalno karaktera";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label5.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label5.Location = new Point(6, 35);
+            label5.Name = "label5";
+            label5.Size = new Size(232, 26);
+            label5.TabIndex = 1;
+            label5.Text = "Maksimalno karaktera";
+            label5.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // Maksimalno_Karaktera
             // 
-            this.Maksimalno_Karaktera.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Maksimalno_Karaktera.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.Maksimalno_Karaktera.Location = new System.Drawing.Point(244, 35);
-            this.Maksimalno_Karaktera.Maximum = new decimal(new int[] {
-            72,
-            0,
-            0,
-            0});
-            this.Maksimalno_Karaktera.Name = "Maksimalno_Karaktera";
-            this.Maksimalno_Karaktera.Size = new System.Drawing.Size(77, 29);
-            this.Maksimalno_Karaktera.TabIndex = 0;
-            this.Maksimalno_Karaktera.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.Maksimalno_Karaktera.Value = new decimal(new int[] {
-            72,
-            0,
-            0,
-            0});
+            Maksimalno_Karaktera.BorderStyle = BorderStyle.FixedSingle;
+            Maksimalno_Karaktera.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Maksimalno_Karaktera.Location = new Point(244, 35);
+            Maksimalno_Karaktera.Maximum = new decimal(new int[] { 72, 0, 0, 0 });
+            Maksimalno_Karaktera.Name = "Maksimalno_Karaktera";
+            Maksimalno_Karaktera.Size = new Size(77, 29);
+            Maksimalno_Karaktera.TabIndex = 0;
+            Maksimalno_Karaktera.TextAlign = HorizontalAlignment.Right;
+            Maksimalno_Karaktera.Value = new decimal(new int[] { 72, 0, 0, 0 });
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.Numeriši_Linije);
-            this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Controls.Add(this.label4);
-            this.groupBox1.Controls.Add(this.Korak);
-            this.groupBox1.Controls.Add(this.Broj_Prve_Linije);
-            this.groupBox1.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.groupBox1.Location = new System.Drawing.Point(6, 23);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(290, 150);
-            this.groupBox1.TabIndex = 4;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Opcije numeracije linija";
+            groupBox1.Controls.Add(Numeriši_Linije);
+            groupBox1.Controls.Add(label3);
+            groupBox1.Controls.Add(label4);
+            groupBox1.Controls.Add(Korak);
+            groupBox1.Controls.Add(Broj_Prve_Linije);
+            groupBox1.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            groupBox1.Location = new Point(6, 23);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(290, 150);
+            groupBox1.TabIndex = 4;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Opcije numeracije linija";
             // 
             // Numeriši_Linije
             // 
-            this.Numeriši_Linije.Checked = true;
-            this.Numeriši_Linije.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.Numeriši_Linije.Location = new System.Drawing.Point(32, 34);
-            this.Numeriši_Linije.Name = "Numeriši_Linije";
-            this.Numeriši_Linije.Size = new System.Drawing.Size(237, 30);
-            this.Numeriši_Linije.TabIndex = 4;
-            this.Numeriši_Linije.Text = "Numeriši linije";
-            this.Numeriši_Linije.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.Numeriši_Linije.UseVisualStyleBackColor = true;
+            Numeriši_Linije.Checked = true;
+            Numeriši_Linije.CheckState = CheckState.Checked;
+            Numeriši_Linije.Location = new Point(32, 34);
+            Numeriši_Linije.Name = "Numeriši_Linije";
+            Numeriši_Linije.Size = new Size(237, 30);
+            Numeriši_Linije.TabIndex = 4;
+            Numeriši_Linije.Text = "Numeriši linije";
+            Numeriši_Linije.TextAlign = ContentAlignment.MiddleCenter;
+            Numeriši_Linije.UseVisualStyleBackColor = true;
             // 
             // label3
             // 
-            this.label3.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label3.Location = new System.Drawing.Point(11, 72);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(186, 26);
-            this.label3.TabIndex = 1;
-            this.label3.Text = "Broj prve linije";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label3.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label3.Location = new Point(11, 72);
+            label3.Name = "label3";
+            label3.Size = new Size(186, 26);
+            label3.TabIndex = 1;
+            label3.Text = "Broj prve linije";
+            label3.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label4
             // 
-            this.label4.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label4.Location = new System.Drawing.Point(11, 104);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(186, 26);
-            this.label4.TabIndex = 3;
-            this.label4.Text = "Korak";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            label4.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label4.Location = new Point(11, 104);
+            label4.Name = "label4";
+            label4.Size = new Size(186, 26);
+            label4.TabIndex = 3;
+            label4.Text = "Korak";
+            label4.TextAlign = ContentAlignment.MiddleRight;
             // 
             // Korak
             // 
-            this.Korak.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Korak.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.Korak.Location = new System.Drawing.Point(203, 104);
-            this.Korak.Maximum = new decimal(new int[] {
-            63999,
-            0,
-            0,
-            0});
-            this.Korak.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.Korak.Name = "Korak";
-            this.Korak.Size = new System.Drawing.Size(77, 29);
-            this.Korak.TabIndex = 2;
-            this.Korak.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.Korak.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
+            Korak.BorderStyle = BorderStyle.FixedSingle;
+            Korak.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Korak.Location = new Point(203, 104);
+            Korak.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
+            Korak.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            Korak.Name = "Korak";
+            Korak.Size = new Size(77, 29);
+            Korak.TabIndex = 2;
+            Korak.TextAlign = HorizontalAlignment.Right;
+            Korak.Value = new decimal(new int[] { 10, 0, 0, 0 });
             // 
             // Broj_Prve_Linije
             // 
-            this.Broj_Prve_Linije.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Broj_Prve_Linije.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.Broj_Prve_Linije.Location = new System.Drawing.Point(203, 72);
-            this.Broj_Prve_Linije.Maximum = new decimal(new int[] {
-            63999,
-            0,
-            0,
-            0});
-            this.Broj_Prve_Linije.Name = "Broj_Prve_Linije";
-            this.Broj_Prve_Linije.Size = new System.Drawing.Size(77, 29);
-            this.Broj_Prve_Linije.TabIndex = 0;
-            this.Broj_Prve_Linije.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.Broj_Prve_Linije.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
+            Broj_Prve_Linije.BorderStyle = BorderStyle.FixedSingle;
+            Broj_Prve_Linije.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Broj_Prve_Linije.Location = new Point(203, 72);
+            Broj_Prve_Linije.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
+            Broj_Prve_Linije.Name = "Broj_Prve_Linije";
+            Broj_Prve_Linije.Size = new Size(77, 29);
+            Broj_Prve_Linije.TabIndex = 0;
+            Broj_Prve_Linije.TextAlign = HorizontalAlignment.Right;
+            Broj_Prve_Linije.Value = new decimal(new int[] { 10, 0, 0, 0 });
             // 
             // tabPage1
             // 
-            this.tabPage1.BackColor = System.Drawing.Color.White;
-            this.tabPage1.Controls.Add(this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX);
-            this.tabPage1.Controls.Add(this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX);
-            this.tabPage1.Controls.Add(this.ASSEMBLER_GROUPBOX);
-            this.tabPage1.Controls.Add(this.ASSEMBLER_EXPORT_GROUP_BOX);
-            this.tabPage1.Location = new System.Drawing.Point(4, 4);
-            this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(1006, 703);
-            this.tabPage1.TabIndex = 0;
-            this.tabPage1.Text = " MOS_6502 ASSEMBLER ";
+            tabPage1.BackColor = Color.White;
+            tabPage1.Controls.Add(ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX);
+            tabPage1.Controls.Add(ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX);
+            tabPage1.Controls.Add(ASSEMBLER_GROUPBOX);
+            tabPage1.Controls.Add(ASSEMBLER_EXPORT_GROUP_BOX);
+            tabPage1.Location = new Point(4, 4);
+            tabPage1.Name = "tabPage1";
+            tabPage1.Padding = new Padding(3);
+            tabPage1.Size = new Size(1006, 703);
+            tabPage1.TabIndex = 0;
+            tabPage1.Text = " MOS_6502 ASSEMBLER ";
             // 
             // ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX
             // 
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.ASSEMBLER_SET_LINE_NUMBERS);
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX);
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.IGNORE_WARNINGS);
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label2);
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.ASSEMBLER_STEP);
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.ASSEMBLER_FIRST_LINE_NUMBER);
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label1);
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Location = new System.Drawing.Point(797, 192);
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Name = "ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX";
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Size = new System.Drawing.Size(203, 505);
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 8;
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(ASSEMBLER_SET_LINE_NUMBERS);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(IGNORE_WARNINGS);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label2);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(ASSEMBLER_STEP);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(ASSEMBLER_FIRST_LINE_NUMBER);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label1);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Location = new Point(797, 192);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Name = "ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX";
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(203, 499);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 8;
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
             // 
             // ASSEMBLER_SET_LINE_NUMBERS
             // 
-            this.ASSEMBLER_SET_LINE_NUMBERS.Enabled = false;
-            this.ASSEMBLER_SET_LINE_NUMBERS.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.ASSEMBLER_SET_LINE_NUMBERS.Location = new System.Drawing.Point(16, 162);
-            this.ASSEMBLER_SET_LINE_NUMBERS.Name = "ASSEMBLER_SET_LINE_NUMBERS";
-            this.ASSEMBLER_SET_LINE_NUMBERS.Size = new System.Drawing.Size(167, 44);
-            this.ASSEMBLER_SET_LINE_NUMBERS.TabIndex = 13;
-            this.ASSEMBLER_SET_LINE_NUMBERS.Text = "Set BASIC  line numbers";
-            this.ASSEMBLER_SET_LINE_NUMBERS.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.ASSEMBLER_SET_LINE_NUMBERS.UseVisualStyleBackColor = true;
-            this.ASSEMBLER_SET_LINE_NUMBERS.CheckedChanged += new System.EventHandler(this.ASSEMBLER_SET_LINE_NUMBERSCheckedChanged);
+            ASSEMBLER_SET_LINE_NUMBERS.Enabled = false;
+            ASSEMBLER_SET_LINE_NUMBERS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            ASSEMBLER_SET_LINE_NUMBERS.Location = new Point(16, 162);
+            ASSEMBLER_SET_LINE_NUMBERS.Name = "ASSEMBLER_SET_LINE_NUMBERS";
+            ASSEMBLER_SET_LINE_NUMBERS.Size = new Size(167, 44);
+            ASSEMBLER_SET_LINE_NUMBERS.TabIndex = 13;
+            ASSEMBLER_SET_LINE_NUMBERS.Text = "Set BASIC  line numbers";
+            ASSEMBLER_SET_LINE_NUMBERS.TextAlign = ContentAlignment.MiddleCenter;
+            ASSEMBLER_SET_LINE_NUMBERS.UseVisualStyleBackColor = true;
+            ASSEMBLER_SET_LINE_NUMBERS.CheckedChanged += ASSEMBLER_SET_LINE_NUMBERSCheckedChanged;
             // 
             // ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX
             // 
-            this.ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked = true;
-            this.ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Location = new System.Drawing.Point(16, 62);
-            this.ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Name = "ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX";
-            this.ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Size = new System.Drawing.Size(167, 44);
-            this.ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.TabIndex = 12;
-            this.ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Text = "Use YUSCII code table";
-            this.ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.UseVisualStyleBackColor = true;
-            this.ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.CheckedChanged += new System.EventHandler(this.YUSCII_CODE_TABLE_CHECKBOXCheckedChanged);
+            ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked = true;
+            ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.CheckState = CheckState.Checked;
+            ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Location = new Point(16, 62);
+            ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Name = "ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX";
+            ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Size = new Size(167, 44);
+            ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.TabIndex = 12;
+            ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Text = "Use YUSCII code table";
+            ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.TextAlign = ContentAlignment.MiddleCenter;
+            ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.UseVisualStyleBackColor = true;
+            ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.CheckedChanged += YUSCII_CODE_TABLE_CHECKBOXCheckedChanged;
             // 
             // IGNORE_WARNINGS
             // 
-            this.IGNORE_WARNINGS.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.IGNORE_WARNINGS.Location = new System.Drawing.Point(16, 112);
-            this.IGNORE_WARNINGS.Name = "IGNORE_WARNINGS";
-            this.IGNORE_WARNINGS.Size = new System.Drawing.Size(167, 44);
-            this.IGNORE_WARNINGS.TabIndex = 11;
-            this.IGNORE_WARNINGS.Text = "   Ignore    Warnings";
-            this.IGNORE_WARNINGS.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.IGNORE_WARNINGS.UseVisualStyleBackColor = true;
+            IGNORE_WARNINGS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            IGNORE_WARNINGS.Location = new Point(16, 112);
+            IGNORE_WARNINGS.Name = "IGNORE_WARNINGS";
+            IGNORE_WARNINGS.Size = new Size(167, 44);
+            IGNORE_WARNINGS.TabIndex = 11;
+            IGNORE_WARNINGS.Text = "   Ignore    Warnings";
+            IGNORE_WARNINGS.TextAlign = ContentAlignment.MiddleCenter;
+            IGNORE_WARNINGS.UseVisualStyleBackColor = true;
             // 
             // label2
             // 
-            this.label2.Enabled = false;
-            this.label2.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label2.Location = new System.Drawing.Point(72, 317);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(53, 22);
-            this.label2.TabIndex = 6;
-            this.label2.Text = "Step";
+            label2.Enabled = false;
+            label2.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label2.Location = new Point(72, 317);
+            label2.Name = "label2";
+            label2.Size = new Size(53, 22);
+            label2.TabIndex = 6;
+            label2.Text = "Step";
             // 
             // ASSEMBLER_STEP
             // 
-            this.ASSEMBLER_STEP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.ASSEMBLER_STEP.Enabled = false;
-            this.ASSEMBLER_STEP.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.ASSEMBLER_STEP.Location = new System.Drawing.Point(106, 342);
-            this.ASSEMBLER_STEP.Maximum = new decimal(new int[] {
-            63999,
-            0,
-            0,
-            0});
-            this.ASSEMBLER_STEP.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.ASSEMBLER_STEP.Name = "ASSEMBLER_STEP";
-            this.ASSEMBLER_STEP.Size = new System.Drawing.Size(77, 26);
-            this.ASSEMBLER_STEP.TabIndex = 4;
-            this.ASSEMBLER_STEP.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.ASSEMBLER_STEP.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.ASSEMBLER_STEP.ValueChanged += new System.EventHandler(this.STEPValueChanged);
+            ASSEMBLER_STEP.BorderStyle = BorderStyle.FixedSingle;
+            ASSEMBLER_STEP.Enabled = false;
+            ASSEMBLER_STEP.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            ASSEMBLER_STEP.Location = new Point(106, 342);
+            ASSEMBLER_STEP.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
+            ASSEMBLER_STEP.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            ASSEMBLER_STEP.Name = "ASSEMBLER_STEP";
+            ASSEMBLER_STEP.Size = new Size(77, 26);
+            ASSEMBLER_STEP.TabIndex = 4;
+            ASSEMBLER_STEP.TextAlign = HorizontalAlignment.Right;
+            ASSEMBLER_STEP.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            ASSEMBLER_STEP.ValueChanged += STEPValueChanged;
             // 
             // ASSEMBLER_FIRST_LINE_NUMBER
             // 
-            this.ASSEMBLER_FIRST_LINE_NUMBER.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.ASSEMBLER_FIRST_LINE_NUMBER.Enabled = false;
-            this.ASSEMBLER_FIRST_LINE_NUMBER.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.ASSEMBLER_FIRST_LINE_NUMBER.Location = new System.Drawing.Point(106, 272);
-            this.ASSEMBLER_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] {
-            63999,
-            0,
-            0,
-            0});
-            this.ASSEMBLER_FIRST_LINE_NUMBER.Name = "ASSEMBLER_FIRST_LINE_NUMBER";
-            this.ASSEMBLER_FIRST_LINE_NUMBER.Size = new System.Drawing.Size(77, 26);
-            this.ASSEMBLER_FIRST_LINE_NUMBER.TabIndex = 3;
-            this.ASSEMBLER_FIRST_LINE_NUMBER.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.ASSEMBLER_FIRST_LINE_NUMBER.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            this.ASSEMBLER_FIRST_LINE_NUMBER.ValueChanged += new System.EventHandler(this.FIRST_LINE_NUMBERValueChanged);
+            ASSEMBLER_FIRST_LINE_NUMBER.BorderStyle = BorderStyle.FixedSingle;
+            ASSEMBLER_FIRST_LINE_NUMBER.Enabled = false;
+            ASSEMBLER_FIRST_LINE_NUMBER.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            ASSEMBLER_FIRST_LINE_NUMBER.Location = new Point(106, 272);
+            ASSEMBLER_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
+            ASSEMBLER_FIRST_LINE_NUMBER.Name = "ASSEMBLER_FIRST_LINE_NUMBER";
+            ASSEMBLER_FIRST_LINE_NUMBER.Size = new Size(77, 26);
+            ASSEMBLER_FIRST_LINE_NUMBER.TabIndex = 3;
+            ASSEMBLER_FIRST_LINE_NUMBER.TextAlign = HorizontalAlignment.Right;
+            ASSEMBLER_FIRST_LINE_NUMBER.Value = new decimal(new int[] { 10, 0, 0, 0 });
+            ASSEMBLER_FIRST_LINE_NUMBER.ValueChanged += FIRST_LINE_NUMBERValueChanged;
             // 
             // label1
             // 
-            this.label1.Enabled = false;
-            this.label1.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label1.Location = new System.Drawing.Point(72, 225);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(121, 44);
-            this.label1.TabIndex = 5;
-            this.label1.Text = "First line number";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            label1.Enabled = false;
+            label1.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label1.Location = new Point(72, 225);
+            label1.Name = "label1";
+            label1.Size = new Size(121, 44);
+            label1.TabIndex = 5;
+            label1.Text = "First line number";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX
             // 
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.ASSEMBLER_HEXDUMP_BUTTON);
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.ASSEMBLER_BASIC_BUTTON);
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.ASSEMBLER_DISASSEMBLER_BUTTON);
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.ASSEMBLER_UPDATE_BUTTON);
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Location = new System.Drawing.Point(797, 6);
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Name = "ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX";
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Size = new System.Drawing.Size(201, 180);
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.TabIndex = 7;
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.TabStop = false;
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Text = "EXPORT DOCUMENT";
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(ASSEMBLER_HEXDUMP_BUTTON);
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(ASSEMBLER_BASIC_BUTTON);
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(ASSEMBLER_DISASSEMBLER_BUTTON);
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(ASSEMBLER_UPDATE_BUTTON);
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Location = new Point(797, 6);
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Name = "ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX";
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Size = new Size(201, 180);
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.TabIndex = 7;
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.TabStop = false;
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.Text = "EXPORT DOCUMENT";
             // 
             // ASSEMBLER_HEXDUMP_BUTTON
             // 
-            this.ASSEMBLER_HEXDUMP_BUTTON.Location = new System.Drawing.Point(16, 54);
-            this.ASSEMBLER_HEXDUMP_BUTTON.Name = "ASSEMBLER_HEXDUMP_BUTTON";
-            this.ASSEMBLER_HEXDUMP_BUTTON.Size = new System.Drawing.Size(167, 22);
-            this.ASSEMBLER_HEXDUMP_BUTTON.TabIndex = 0;
-            this.ASSEMBLER_HEXDUMP_BUTTON.Text = "HEX DUMP";
-            this.ASSEMBLER_HEXDUMP_BUTTON.UseVisualStyleBackColor = true;
-            this.ASSEMBLER_HEXDUMP_BUTTON.CheckedChanged += new System.EventHandler(this.HEXDUMP_BUTTONCheckedChanged);
+            ASSEMBLER_HEXDUMP_BUTTON.Location = new Point(16, 54);
+            ASSEMBLER_HEXDUMP_BUTTON.Name = "ASSEMBLER_HEXDUMP_BUTTON";
+            ASSEMBLER_HEXDUMP_BUTTON.Size = new Size(167, 22);
+            ASSEMBLER_HEXDUMP_BUTTON.TabIndex = 0;
+            ASSEMBLER_HEXDUMP_BUTTON.Text = "HEX DUMP";
+            ASSEMBLER_HEXDUMP_BUTTON.UseVisualStyleBackColor = true;
+            ASSEMBLER_HEXDUMP_BUTTON.CheckedChanged += HEXDUMP_BUTTONCheckedChanged;
             // 
             // ASSEMBLER_BASIC_BUTTON
             // 
-            this.ASSEMBLER_BASIC_BUTTON.Location = new System.Drawing.Point(16, 81);
-            this.ASSEMBLER_BASIC_BUTTON.Name = "ASSEMBLER_BASIC_BUTTON";
-            this.ASSEMBLER_BASIC_BUTTON.Size = new System.Drawing.Size(167, 22);
-            this.ASSEMBLER_BASIC_BUTTON.TabIndex = 0;
-            this.ASSEMBLER_BASIC_BUTTON.Text = "BASIC";
-            this.ASSEMBLER_BASIC_BUTTON.UseVisualStyleBackColor = true;
-            this.ASSEMBLER_BASIC_BUTTON.CheckedChanged += new System.EventHandler(this.BASIC_BUTTONCheckedChanged);
+            ASSEMBLER_BASIC_BUTTON.Location = new Point(16, 81);
+            ASSEMBLER_BASIC_BUTTON.Name = "ASSEMBLER_BASIC_BUTTON";
+            ASSEMBLER_BASIC_BUTTON.Size = new Size(167, 22);
+            ASSEMBLER_BASIC_BUTTON.TabIndex = 0;
+            ASSEMBLER_BASIC_BUTTON.Text = "BASIC";
+            ASSEMBLER_BASIC_BUTTON.UseVisualStyleBackColor = true;
+            ASSEMBLER_BASIC_BUTTON.CheckedChanged += BASIC_BUTTONCheckedChanged;
             // 
             // ASSEMBLER_DISASSEMBLER_BUTTON
             // 
-            this.ASSEMBLER_DISASSEMBLER_BUTTON.Checked = true;
-            this.ASSEMBLER_DISASSEMBLER_BUTTON.Location = new System.Drawing.Point(16, 28);
-            this.ASSEMBLER_DISASSEMBLER_BUTTON.Name = "ASSEMBLER_DISASSEMBLER_BUTTON";
-            this.ASSEMBLER_DISASSEMBLER_BUTTON.Size = new System.Drawing.Size(167, 22);
-            this.ASSEMBLER_DISASSEMBLER_BUTTON.TabIndex = 0;
-            this.ASSEMBLER_DISASSEMBLER_BUTTON.TabStop = true;
-            this.ASSEMBLER_DISASSEMBLER_BUTTON.Text = "DISASSEMBLER";
-            this.ASSEMBLER_DISASSEMBLER_BUTTON.UseVisualStyleBackColor = true;
-            this.ASSEMBLER_DISASSEMBLER_BUTTON.CheckedChanged += new System.EventHandler(this.DISASSEMBLER_BUTTONCheckedChanged);
+            ASSEMBLER_DISASSEMBLER_BUTTON.Checked = true;
+            ASSEMBLER_DISASSEMBLER_BUTTON.Location = new Point(16, 28);
+            ASSEMBLER_DISASSEMBLER_BUTTON.Name = "ASSEMBLER_DISASSEMBLER_BUTTON";
+            ASSEMBLER_DISASSEMBLER_BUTTON.Size = new Size(167, 22);
+            ASSEMBLER_DISASSEMBLER_BUTTON.TabIndex = 0;
+            ASSEMBLER_DISASSEMBLER_BUTTON.TabStop = true;
+            ASSEMBLER_DISASSEMBLER_BUTTON.Text = "DISASSEMBLER";
+            ASSEMBLER_DISASSEMBLER_BUTTON.UseVisualStyleBackColor = true;
+            ASSEMBLER_DISASSEMBLER_BUTTON.CheckedChanged += DISASSEMBLER_BUTTONCheckedChanged;
             // 
             // ASSEMBLER_UPDATE_BUTTON
             // 
-            this.ASSEMBLER_UPDATE_BUTTON.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.ASSEMBLER_UPDATE_BUTTON.Location = new System.Drawing.Point(16, 119);
-            this.ASSEMBLER_UPDATE_BUTTON.Name = "ASSEMBLER_UPDATE_BUTTON";
-            this.ASSEMBLER_UPDATE_BUTTON.Size = new System.Drawing.Size(177, 50);
-            this.ASSEMBLER_UPDATE_BUTTON.TabIndex = 0;
-            this.ASSEMBLER_UPDATE_BUTTON.TabStop = false;
-            this.ASSEMBLER_UPDATE_BUTTON.Text = "UPDATE EXPORT DOCUMENT";
-            this.ASSEMBLER_UPDATE_BUTTON.UseVisualStyleBackColor = true;
-            this.ASSEMBLER_UPDATE_BUTTON.Click += new System.EventHandler(this.UPDATE_BUTTONClick);
+            ASSEMBLER_UPDATE_BUTTON.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            ASSEMBLER_UPDATE_BUTTON.Location = new Point(16, 119);
+            ASSEMBLER_UPDATE_BUTTON.Name = "ASSEMBLER_UPDATE_BUTTON";
+            ASSEMBLER_UPDATE_BUTTON.Size = new Size(177, 50);
+            ASSEMBLER_UPDATE_BUTTON.TabIndex = 0;
+            ASSEMBLER_UPDATE_BUTTON.TabStop = false;
+            ASSEMBLER_UPDATE_BUTTON.Text = "UPDATE EXPORT DOCUMENT";
+            ASSEMBLER_UPDATE_BUTTON.UseVisualStyleBackColor = true;
+            ASSEMBLER_UPDATE_BUTTON.Click += UPDATE_BUTTONClick;
             // 
             // ASSEMBLER_GROUPBOX
             // 
-            this.ASSEMBLER_GROUPBOX.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.ASSEMBLER_GROUPBOX.Controls.Add(this.ASSEMBLER_IMPORT_DOCUMENT);
-            this.ASSEMBLER_GROUPBOX.Location = new System.Drawing.Point(387, 6);
-            this.ASSEMBLER_GROUPBOX.Name = "ASSEMBLER_GROUPBOX";
-            this.ASSEMBLER_GROUPBOX.Size = new System.Drawing.Size(404, 691);
-            this.ASSEMBLER_GROUPBOX.TabIndex = 3;
-            this.ASSEMBLER_GROUPBOX.TabStop = false;
-            this.ASSEMBLER_GROUPBOX.Text = "ASSEMBLER";
+            ASSEMBLER_GROUPBOX.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            ASSEMBLER_GROUPBOX.Controls.Add(ASSEMBLER_IMPORT_DOCUMENT);
+            ASSEMBLER_GROUPBOX.Location = new Point(387, 6);
+            ASSEMBLER_GROUPBOX.Name = "ASSEMBLER_GROUPBOX";
+            ASSEMBLER_GROUPBOX.Size = new Size(404, 685);
+            ASSEMBLER_GROUPBOX.TabIndex = 3;
+            ASSEMBLER_GROUPBOX.TabStop = false;
+            ASSEMBLER_GROUPBOX.Text = "ASSEMBLER";
             // 
             // ASSEMBLER_IMPORT_DOCUMENT
             // 
-            this.ASSEMBLER_IMPORT_DOCUMENT.AcceptsReturn = true;
-            this.ASSEMBLER_IMPORT_DOCUMENT.AcceptsTab = true;
-            this.ASSEMBLER_IMPORT_DOCUMENT.BackColor = System.Drawing.Color.White;
-            this.ASSEMBLER_IMPORT_DOCUMENT.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.ASSEMBLER_IMPORT_DOCUMENT.ContextMenuStrip = this.ASSEMBLER_MENI;
-            this.ASSEMBLER_IMPORT_DOCUMENT.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.ASSEMBLER_IMPORT_DOCUMENT.Location = new System.Drawing.Point(3, 25);
-            this.ASSEMBLER_IMPORT_DOCUMENT.MaxLength = 65536;
-            this.ASSEMBLER_IMPORT_DOCUMENT.Multiline = true;
-            this.ASSEMBLER_IMPORT_DOCUMENT.Name = "ASSEMBLER_IMPORT_DOCUMENT";
-            this.ASSEMBLER_IMPORT_DOCUMENT.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-            this.ASSEMBLER_IMPORT_DOCUMENT.Size = new System.Drawing.Size(398, 663);
-            this.ASSEMBLER_IMPORT_DOCUMENT.TabIndex = 3;
-            this.ASSEMBLER_IMPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_IMPORT_DOCUMENT.Text");
-            this.ASSEMBLER_IMPORT_DOCUMENT.WordWrap = false;
-            this.ASSEMBLER_IMPORT_DOCUMENT.KeyDown += new System.Windows.Forms.KeyEventHandler(this.ASSEMBLERKeyDown);
-            this.ASSEMBLER_IMPORT_DOCUMENT.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.ASSEMBLERKeyPress);
+            ASSEMBLER_IMPORT_DOCUMENT.AcceptsReturn = true;
+            ASSEMBLER_IMPORT_DOCUMENT.AcceptsTab = true;
+            ASSEMBLER_IMPORT_DOCUMENT.BackColor = Color.White;
+            ASSEMBLER_IMPORT_DOCUMENT.BorderStyle = BorderStyle.None;
+            ASSEMBLER_IMPORT_DOCUMENT.ContextMenuStrip = ASSEMBLER_MENI;
+            ASSEMBLER_IMPORT_DOCUMENT.Dock = DockStyle.Fill;
+            ASSEMBLER_IMPORT_DOCUMENT.Location = new Point(3, 25);
+            ASSEMBLER_IMPORT_DOCUMENT.MaxLength = 65536;
+            ASSEMBLER_IMPORT_DOCUMENT.Multiline = true;
+            ASSEMBLER_IMPORT_DOCUMENT.Name = "ASSEMBLER_IMPORT_DOCUMENT";
+            ASSEMBLER_IMPORT_DOCUMENT.ScrollBars = ScrollBars.Both;
+            ASSEMBLER_IMPORT_DOCUMENT.Size = new Size(398, 657);
+            ASSEMBLER_IMPORT_DOCUMENT.TabIndex = 3;
+            ASSEMBLER_IMPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_IMPORT_DOCUMENT.Text");
+            ASSEMBLER_IMPORT_DOCUMENT.WordWrap = false;
+            ASSEMBLER_IMPORT_DOCUMENT.KeyDown += ASSEMBLERKeyDown;
+            ASSEMBLER_IMPORT_DOCUMENT.KeyPress += ASSEMBLERKeyPress;
             // 
             // ASSEMBLER_EXPORT_GROUP_BOX
             // 
-            this.ASSEMBLER_EXPORT_GROUP_BOX.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
-            this.ASSEMBLER_EXPORT_GROUP_BOX.Controls.Add(this.ASSEMBLER_EXPORT_DOCUMENT);
-            this.ASSEMBLER_EXPORT_GROUP_BOX.Location = new System.Drawing.Point(6, 6);
-            this.ASSEMBLER_EXPORT_GROUP_BOX.Name = "ASSEMBLER_EXPORT_GROUP_BOX";
-            this.ASSEMBLER_EXPORT_GROUP_BOX.Size = new System.Drawing.Size(375, 691);
-            this.ASSEMBLER_EXPORT_GROUP_BOX.TabIndex = 4;
-            this.ASSEMBLER_EXPORT_GROUP_BOX.TabStop = false;
-            this.ASSEMBLER_EXPORT_GROUP_BOX.Text = "DISASSEMBLER";
+            ASSEMBLER_EXPORT_GROUP_BOX.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            ASSEMBLER_EXPORT_GROUP_BOX.Controls.Add(ASSEMBLER_EXPORT_DOCUMENT);
+            ASSEMBLER_EXPORT_GROUP_BOX.Location = new Point(6, 6);
+            ASSEMBLER_EXPORT_GROUP_BOX.Name = "ASSEMBLER_EXPORT_GROUP_BOX";
+            ASSEMBLER_EXPORT_GROUP_BOX.Size = new Size(375, 685);
+            ASSEMBLER_EXPORT_GROUP_BOX.TabIndex = 4;
+            ASSEMBLER_EXPORT_GROUP_BOX.TabStop = false;
+            ASSEMBLER_EXPORT_GROUP_BOX.Text = "DISASSEMBLER";
             // 
             // ASSEMBLER_EXPORT_DOCUMENT
             // 
-            this.ASSEMBLER_EXPORT_DOCUMENT.AcceptsReturn = true;
-            this.ASSEMBLER_EXPORT_DOCUMENT.AcceptsTab = true;
-            this.ASSEMBLER_EXPORT_DOCUMENT.BackColor = System.Drawing.Color.White;
-            this.ASSEMBLER_EXPORT_DOCUMENT.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.ASSEMBLER_EXPORT_DOCUMENT.ContextMenuStrip = this.EXPORT_MENI;
-            this.ASSEMBLER_EXPORT_DOCUMENT.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.ASSEMBLER_EXPORT_DOCUMENT.Location = new System.Drawing.Point(3, 25);
-            this.ASSEMBLER_EXPORT_DOCUMENT.MaxLength = 65536;
-            this.ASSEMBLER_EXPORT_DOCUMENT.Multiline = true;
-            this.ASSEMBLER_EXPORT_DOCUMENT.Name = "ASSEMBLER_EXPORT_DOCUMENT";
-            this.ASSEMBLER_EXPORT_DOCUMENT.ReadOnly = true;
-            this.ASSEMBLER_EXPORT_DOCUMENT.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.ASSEMBLER_EXPORT_DOCUMENT.Size = new System.Drawing.Size(369, 663);
-            this.ASSEMBLER_EXPORT_DOCUMENT.TabIndex = 0;
-            this.ASSEMBLER_EXPORT_DOCUMENT.TabStop = false;
-            this.ASSEMBLER_EXPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_EXPORT_DOCUMENT.Text");
-            this.ASSEMBLER_EXPORT_DOCUMENT.WordWrap = false;
-            this.ASSEMBLER_EXPORT_DOCUMENT.KeyDown += new System.Windows.Forms.KeyEventHandler(this.ASSEMBLER_EXPORT_DOCUMENTKeyDown);
+            ASSEMBLER_EXPORT_DOCUMENT.AcceptsReturn = true;
+            ASSEMBLER_EXPORT_DOCUMENT.AcceptsTab = true;
+            ASSEMBLER_EXPORT_DOCUMENT.BackColor = Color.White;
+            ASSEMBLER_EXPORT_DOCUMENT.BorderStyle = BorderStyle.None;
+            ASSEMBLER_EXPORT_DOCUMENT.ContextMenuStrip = EXPORT_MENI;
+            ASSEMBLER_EXPORT_DOCUMENT.Dock = DockStyle.Fill;
+            ASSEMBLER_EXPORT_DOCUMENT.Location = new Point(3, 25);
+            ASSEMBLER_EXPORT_DOCUMENT.MaxLength = 65536;
+            ASSEMBLER_EXPORT_DOCUMENT.Multiline = true;
+            ASSEMBLER_EXPORT_DOCUMENT.Name = "ASSEMBLER_EXPORT_DOCUMENT";
+            ASSEMBLER_EXPORT_DOCUMENT.ReadOnly = true;
+            ASSEMBLER_EXPORT_DOCUMENT.ScrollBars = ScrollBars.Vertical;
+            ASSEMBLER_EXPORT_DOCUMENT.Size = new Size(369, 657);
+            ASSEMBLER_EXPORT_DOCUMENT.TabIndex = 0;
+            ASSEMBLER_EXPORT_DOCUMENT.TabStop = false;
+            ASSEMBLER_EXPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_EXPORT_DOCUMENT.Text");
+            ASSEMBLER_EXPORT_DOCUMENT.WordWrap = false;
+            ASSEMBLER_EXPORT_DOCUMENT.KeyDown += ASSEMBLER_EXPORT_DOCUMENTKeyDown;
             // 
             // GLAVNI_TAB
             // 
-            this.GLAVNI_TAB.Alignment = System.Windows.Forms.TabAlignment.Bottom;
-            this.GLAVNI_TAB.Controls.Add(this.tabPage1);
-            this.GLAVNI_TAB.Controls.Add(this.tabPage2);
-            this.GLAVNI_TAB.Controls.Add(this.tabPage6);
-            this.GLAVNI_TAB.Controls.Add(this.tabPage7);
-            this.GLAVNI_TAB.Controls.Add(this.tabPage8);
-            this.GLAVNI_TAB.Controls.Add(this.tabPage9);
-            this.GLAVNI_TAB.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.GLAVNI_TAB.Location = new System.Drawing.Point(0, 0);
-            this.GLAVNI_TAB.Name = "GLAVNI_TAB";
-            this.GLAVNI_TAB.SelectedIndex = 0;
-            this.GLAVNI_TAB.Size = new System.Drawing.Size(1014, 737);
-            this.GLAVNI_TAB.TabIndex = 0;
-            this.GLAVNI_TAB.SelectedIndexChanged += new System.EventHandler(this.GLAVNI_TABSelectedIndexChanged);
-            this.GLAVNI_TAB.Selecting += new System.Windows.Forms.TabControlCancelEventHandler(this.GLAVNI_TABSelecting);
+            GLAVNI_TAB.Alignment = TabAlignment.Bottom;
+            GLAVNI_TAB.Controls.Add(tabPage1);
+            GLAVNI_TAB.Controls.Add(tabPage2);
+            GLAVNI_TAB.Controls.Add(tabPage6);
+            GLAVNI_TAB.Controls.Add(tabPage7);
+            GLAVNI_TAB.Controls.Add(tabPage8);
+            GLAVNI_TAB.Controls.Add(tabPage9);
+            GLAVNI_TAB.Dock = DockStyle.Fill;
+            GLAVNI_TAB.Location = new Point(0, 0);
+            GLAVNI_TAB.Name = "GLAVNI_TAB";
+            GLAVNI_TAB.SelectedIndex = 0;
+            GLAVNI_TAB.Size = new Size(1014, 737);
+            GLAVNI_TAB.TabIndex = 0;
+            GLAVNI_TAB.SelectedIndexChanged += GLAVNI_TABSelectedIndexChanged;
+            GLAVNI_TAB.Selecting += GLAVNI_TABSelecting;
             // 
             // tabPage7
             // 
-            this.tabPage7.BackColor = System.Drawing.Color.White;
-            this.tabPage7.Controls.Add(this.SPRITE_PREVIEW_GROUP_BOX);
-            this.tabPage7.Controls.Add(this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX);
-            this.tabPage7.Controls.Add(this.SPRITE_EXPORT_DOCUMENT_GROUPBOX);
-            this.tabPage7.Controls.Add(this.SPRITE_GROUP_BOX);
-            this.tabPage7.Controls.Add(this.SPRITE_EXPORT_GROUP_BOX);
-            this.tabPage7.Location = new System.Drawing.Point(4, 4);
-            this.tabPage7.Name = "tabPage7";
-            this.tabPage7.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage7.Size = new System.Drawing.Size(1006, 703);
-            this.tabPage7.TabIndex = 3;
-            this.tabPage7.Text = "SPRITE DESIGNER";
+            tabPage7.BackColor = Color.White;
+            tabPage7.Controls.Add(SPRITE_PREVIEW_GROUP_BOX);
+            tabPage7.Controls.Add(SPRITE_DOCUMENT_OPTIONS_GROUPBOX);
+            tabPage7.Controls.Add(SPRITE_EXPORT_DOCUMENT_GROUPBOX);
+            tabPage7.Controls.Add(SPRITE_GROUP_BOX);
+            tabPage7.Controls.Add(SPRITE_EXPORT_GROUP_BOX);
+            tabPage7.Location = new Point(4, 4);
+            tabPage7.Name = "tabPage7";
+            tabPage7.Padding = new Padding(3);
+            tabPage7.Size = new Size(1006, 709);
+            tabPage7.TabIndex = 3;
+            tabPage7.Text = "SPRITE DESIGNER";
             // 
             // SPRITE_PREVIEW_GROUP_BOX
             // 
-            this.SPRITE_PREVIEW_GROUP_BOX.BackColor = System.Drawing.Color.White;
-            this.SPRITE_PREVIEW_GROUP_BOX.Controls.Add(this.SPRITE_PREVIEW_IMAGE);
-            this.SPRITE_PREVIEW_GROUP_BOX.Location = new System.Drawing.Point(212, 533);
-            this.SPRITE_PREVIEW_GROUP_BOX.Name = "SPRITE_PREVIEW_GROUP_BOX";
-            this.SPRITE_PREVIEW_GROUP_BOX.Size = new System.Drawing.Size(153, 164);
-            this.SPRITE_PREVIEW_GROUP_BOX.TabIndex = 12;
-            this.SPRITE_PREVIEW_GROUP_BOX.TabStop = false;
-            this.SPRITE_PREVIEW_GROUP_BOX.Text = "SPRITE PREVIEW";
+            SPRITE_PREVIEW_GROUP_BOX.BackColor = Color.White;
+            SPRITE_PREVIEW_GROUP_BOX.Controls.Add(SPRITE_PREVIEW_IMAGE);
+            SPRITE_PREVIEW_GROUP_BOX.Location = new Point(212, 533);
+            SPRITE_PREVIEW_GROUP_BOX.Name = "SPRITE_PREVIEW_GROUP_BOX";
+            SPRITE_PREVIEW_GROUP_BOX.Size = new Size(153, 164);
+            SPRITE_PREVIEW_GROUP_BOX.TabIndex = 12;
+            SPRITE_PREVIEW_GROUP_BOX.TabStop = false;
+            SPRITE_PREVIEW_GROUP_BOX.Text = "SPRITE PREVIEW";
             // 
             // SPRITE_PREVIEW_IMAGE
             // 
-            this.SPRITE_PREVIEW_IMAGE.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.SPRITE_PREVIEW_IMAGE.Location = new System.Drawing.Point(60, 66);
-            this.SPRITE_PREVIEW_IMAGE.MaximumSize = new System.Drawing.Size(32, 32);
-            this.SPRITE_PREVIEW_IMAGE.MinimumSize = new System.Drawing.Size(32, 32);
-            this.SPRITE_PREVIEW_IMAGE.Name = "SPRITE_PREVIEW_IMAGE";
-            this.SPRITE_PREVIEW_IMAGE.Size = new System.Drawing.Size(32, 32);
-            this.SPRITE_PREVIEW_IMAGE.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.SPRITE_PREVIEW_IMAGE.TabIndex = 0;
-            this.SPRITE_PREVIEW_IMAGE.TabStop = false;
+            SPRITE_PREVIEW_IMAGE.BorderStyle = BorderStyle.FixedSingle;
+            SPRITE_PREVIEW_IMAGE.Location = new Point(60, 66);
+            SPRITE_PREVIEW_IMAGE.MaximumSize = new Size(32, 32);
+            SPRITE_PREVIEW_IMAGE.MinimumSize = new Size(32, 32);
+            SPRITE_PREVIEW_IMAGE.Name = "SPRITE_PREVIEW_IMAGE";
+            SPRITE_PREVIEW_IMAGE.Size = new Size(32, 32);
+            SPRITE_PREVIEW_IMAGE.SizeMode = PictureBoxSizeMode.StretchImage;
+            SPRITE_PREVIEW_IMAGE.TabIndex = 0;
+            SPRITE_PREVIEW_IMAGE.TabStop = false;
             // 
             // SPRITE_DOCUMENT_OPTIONS_GROUPBOX
             // 
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS);
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label13);
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS);
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label14);
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.SPRITE_SET_LINE_NUMBERS);
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label15);
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.SPRITE_STEP);
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.SPRITE_FIRST_LINE_NUMBER);
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label16);
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Location = new System.Drawing.Point(371, 533);
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.MinimumSize = new System.Drawing.Size(631, 164);
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Name = "SPRITE_DOCUMENT_OPTIONS_GROUPBOX";
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Size = new System.Drawing.Size(631, 164);
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 11;
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS);
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label13);
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(SPRITE_ASSEMBLER_DECIMAL_ADDRESS);
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label14);
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(SPRITE_SET_LINE_NUMBERS);
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label15);
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(SPRITE_STEP);
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(SPRITE_FIRST_LINE_NUMBER);
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label16);
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Location = new Point(371, 533);
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.MinimumSize = new Size(631, 164);
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Name = "SPRITE_DOCUMENT_OPTIONS_GROUPBOX";
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(631, 164);
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 11;
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
             // 
             // SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS
             // 
-            this.SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Enabled = false;
-            this.SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Location = new System.Drawing.Point(517, 37);
-            this.SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.MaxLength = 4;
-            this.SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Name = "SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS";
-            this.SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Size = new System.Drawing.Size(90, 26);
-            this.SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.TabIndex = 16;
-            this.SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Text = "6000";
-            this.SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESSKeyPress);
+            SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Enabled = false;
+            SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Location = new Point(517, 37);
+            SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.MaxLength = 4;
+            SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Name = "SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS";
+            SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Size = new Size(90, 26);
+            SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.TabIndex = 16;
+            SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Text = "6000";
+            SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.TextAlign = HorizontalAlignment.Center;
+            SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.KeyPress += SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESSKeyPress;
             // 
             // label13
             // 
-            this.label13.Enabled = false;
-            this.label13.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label13.Location = new System.Drawing.Point(252, 106);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(259, 54);
-            this.label13.TabIndex = 17;
-            this.label13.Text = "ASSEMBLER first line decimal ADDRESS value";
-            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            label13.Enabled = false;
+            label13.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label13.Location = new Point(252, 106);
+            label13.Name = "label13";
+            label13.Size = new Size(259, 54);
+            label13.TabIndex = 17;
+            label13.Text = "ASSEMBLER first line decimal ADDRESS value";
+            label13.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // SPRITE_ASSEMBLER_DECIMAL_ADDRESS
             // 
-            this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Enabled = false;
-            this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Location = new System.Drawing.Point(517, 118);
-            this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Name = "SPRITE_ASSEMBLER_DECIMAL_ADDRESS";
-            this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Size = new System.Drawing.Size(108, 26);
-            this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS.TabIndex = 14;
-            this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Value = new decimal(new int[] {
-            24576,
-            0,
-            0,
-            0});
-            this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS.ValueChanged += new System.EventHandler(this.SPRITE_ASSEMBLER_DECIMAL_ADDRESSValueChanged);
+            SPRITE_ASSEMBLER_DECIMAL_ADDRESS.BorderStyle = BorderStyle.FixedSingle;
+            SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Enabled = false;
+            SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Location = new Point(517, 118);
+            SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Name = "SPRITE_ASSEMBLER_DECIMAL_ADDRESS";
+            SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Size = new Size(108, 26);
+            SPRITE_ASSEMBLER_DECIMAL_ADDRESS.TabIndex = 14;
+            SPRITE_ASSEMBLER_DECIMAL_ADDRESS.TextAlign = HorizontalAlignment.Center;
+            SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Value = new decimal(new int[] { 24576, 0, 0, 0 });
+            SPRITE_ASSEMBLER_DECIMAL_ADDRESS.ValueChanged += SPRITE_ASSEMBLER_DECIMAL_ADDRESSValueChanged;
             // 
             // label14
             // 
-            this.label14.Enabled = false;
-            this.label14.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label14.Location = new System.Drawing.Point(252, 21);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(259, 60);
-            this.label14.TabIndex = 15;
-            this.label14.Text = "ASSEMBLER first line hexadecimal ADDRESS value";
-            this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            label14.Enabled = false;
+            label14.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label14.Location = new Point(252, 21);
+            label14.Name = "label14";
+            label14.Size = new Size(259, 60);
+            label14.TabIndex = 15;
+            label14.Text = "ASSEMBLER first line hexadecimal ADDRESS value";
+            label14.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // SPRITE_SET_LINE_NUMBERS
             // 
-            this.SPRITE_SET_LINE_NUMBERS.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.SPRITE_SET_LINE_NUMBERS.Location = new System.Drawing.Point(16, 28);
-            this.SPRITE_SET_LINE_NUMBERS.Name = "SPRITE_SET_LINE_NUMBERS";
-            this.SPRITE_SET_LINE_NUMBERS.Size = new System.Drawing.Size(167, 44);
-            this.SPRITE_SET_LINE_NUMBERS.TabIndex = 13;
-            this.SPRITE_SET_LINE_NUMBERS.Text = "Set BASIC  line numbers";
-            this.SPRITE_SET_LINE_NUMBERS.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.SPRITE_SET_LINE_NUMBERS.UseVisualStyleBackColor = true;
-            this.SPRITE_SET_LINE_NUMBERS.CheckedChanged += new System.EventHandler(this.SPRITE_SET_LINE_NUMBERSCheckedChanged);
+            SPRITE_SET_LINE_NUMBERS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            SPRITE_SET_LINE_NUMBERS.Location = new Point(16, 28);
+            SPRITE_SET_LINE_NUMBERS.Name = "SPRITE_SET_LINE_NUMBERS";
+            SPRITE_SET_LINE_NUMBERS.Size = new Size(167, 44);
+            SPRITE_SET_LINE_NUMBERS.TabIndex = 13;
+            SPRITE_SET_LINE_NUMBERS.Text = "Set BASIC  line numbers";
+            SPRITE_SET_LINE_NUMBERS.TextAlign = ContentAlignment.MiddleCenter;
+            SPRITE_SET_LINE_NUMBERS.UseVisualStyleBackColor = true;
+            SPRITE_SET_LINE_NUMBERS.CheckedChanged += SPRITE_SET_LINE_NUMBERSCheckedChanged;
             // 
             // label15
             // 
-            this.label15.Enabled = false;
-            this.label15.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label15.Location = new System.Drawing.Point(84, 132);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(53, 22);
-            this.label15.TabIndex = 6;
-            this.label15.Text = "Step";
+            label15.Enabled = false;
+            label15.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label15.Location = new Point(84, 132);
+            label15.Name = "label15";
+            label15.Size = new Size(53, 22);
+            label15.TabIndex = 6;
+            label15.Text = "Step";
             // 
             // SPRITE_STEP
             // 
-            this.SPRITE_STEP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.SPRITE_STEP.Enabled = false;
-            this.SPRITE_STEP.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.SPRITE_STEP.Location = new System.Drawing.Point(143, 128);
-            this.SPRITE_STEP.Maximum = new decimal(new int[] {
-            63999,
-            0,
-            0,
-            0});
-            this.SPRITE_STEP.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.SPRITE_STEP.Name = "SPRITE_STEP";
-            this.SPRITE_STEP.Size = new System.Drawing.Size(77, 26);
-            this.SPRITE_STEP.TabIndex = 4;
-            this.SPRITE_STEP.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.SPRITE_STEP.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.SPRITE_STEP.ValueChanged += new System.EventHandler(this.SPRITE_STEPValueChanged);
+            SPRITE_STEP.BorderStyle = BorderStyle.FixedSingle;
+            SPRITE_STEP.Enabled = false;
+            SPRITE_STEP.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            SPRITE_STEP.Location = new Point(143, 128);
+            SPRITE_STEP.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
+            SPRITE_STEP.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            SPRITE_STEP.Name = "SPRITE_STEP";
+            SPRITE_STEP.Size = new Size(77, 26);
+            SPRITE_STEP.TabIndex = 4;
+            SPRITE_STEP.TextAlign = HorizontalAlignment.Right;
+            SPRITE_STEP.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            SPRITE_STEP.ValueChanged += SPRITE_STEPValueChanged;
             // 
             // SPRITE_FIRST_LINE_NUMBER
             // 
-            this.SPRITE_FIRST_LINE_NUMBER.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.SPRITE_FIRST_LINE_NUMBER.Enabled = false;
-            this.SPRITE_FIRST_LINE_NUMBER.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.SPRITE_FIRST_LINE_NUMBER.Location = new System.Drawing.Point(143, 86);
-            this.SPRITE_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] {
-            63999,
-            0,
-            0,
-            0});
-            this.SPRITE_FIRST_LINE_NUMBER.Name = "SPRITE_FIRST_LINE_NUMBER";
-            this.SPRITE_FIRST_LINE_NUMBER.Size = new System.Drawing.Size(77, 26);
-            this.SPRITE_FIRST_LINE_NUMBER.TabIndex = 3;
-            this.SPRITE_FIRST_LINE_NUMBER.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.SPRITE_FIRST_LINE_NUMBER.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            this.SPRITE_FIRST_LINE_NUMBER.ValueChanged += new System.EventHandler(this.SPRITE_FIRST_LINE_NUMBERValueChanged);
+            SPRITE_FIRST_LINE_NUMBER.BorderStyle = BorderStyle.FixedSingle;
+            SPRITE_FIRST_LINE_NUMBER.Enabled = false;
+            SPRITE_FIRST_LINE_NUMBER.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            SPRITE_FIRST_LINE_NUMBER.Location = new Point(143, 86);
+            SPRITE_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
+            SPRITE_FIRST_LINE_NUMBER.Name = "SPRITE_FIRST_LINE_NUMBER";
+            SPRITE_FIRST_LINE_NUMBER.Size = new Size(77, 26);
+            SPRITE_FIRST_LINE_NUMBER.TabIndex = 3;
+            SPRITE_FIRST_LINE_NUMBER.TextAlign = HorizontalAlignment.Right;
+            SPRITE_FIRST_LINE_NUMBER.Value = new decimal(new int[] { 10, 0, 0, 0 });
+            SPRITE_FIRST_LINE_NUMBER.ValueChanged += SPRITE_FIRST_LINE_NUMBERValueChanged;
             // 
             // label16
             // 
-            this.label16.Enabled = false;
-            this.label16.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label16.Location = new System.Drawing.Point(17, 75);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(121, 44);
-            this.label16.TabIndex = 5;
-            this.label16.Text = "First line number";
-            this.label16.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            label16.Enabled = false;
+            label16.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label16.Location = new Point(17, 75);
+            label16.Name = "label16";
+            label16.Size = new Size(121, 44);
+            label16.TabIndex = 5;
+            label16.Text = "First line number";
+            label16.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // SPRITE_EXPORT_DOCUMENT_GROUPBOX
             // 
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.SPRITE_ASSEMBLER_BUTTON);
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.SPRITE_HEXDUMP_BUTTON);
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.SPRITE_BASIC_BUTTON);
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.SPRITE_UPDATE_BUTTON);
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX.Location = new System.Drawing.Point(5, 533);
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX.MinimumSize = new System.Drawing.Size(201, 163);
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX.Name = "SPRITE_EXPORT_DOCUMENT_GROUPBOX";
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX.Size = new System.Drawing.Size(201, 163);
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX.TabIndex = 10;
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX.TabStop = false;
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX.Text = "EXPORT DOCUMENT";
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(SPRITE_ASSEMBLER_BUTTON);
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(SPRITE_HEXDUMP_BUTTON);
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(SPRITE_BASIC_BUTTON);
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(SPRITE_UPDATE_BUTTON);
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX.Location = new Point(5, 533);
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX.MinimumSize = new Size(201, 163);
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX.Name = "SPRITE_EXPORT_DOCUMENT_GROUPBOX";
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX.Size = new Size(201, 163);
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX.TabIndex = 10;
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX.TabStop = false;
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX.Text = "EXPORT DOCUMENT";
             // 
             // SPRITE_ASSEMBLER_BUTTON
             // 
-            this.SPRITE_ASSEMBLER_BUTTON.Location = new System.Drawing.Point(16, 47);
-            this.SPRITE_ASSEMBLER_BUTTON.Name = "SPRITE_ASSEMBLER_BUTTON";
-            this.SPRITE_ASSEMBLER_BUTTON.Size = new System.Drawing.Size(167, 22);
-            this.SPRITE_ASSEMBLER_BUTTON.TabIndex = 1;
-            this.SPRITE_ASSEMBLER_BUTTON.Text = "ASSEMBLER";
-            this.SPRITE_ASSEMBLER_BUTTON.UseVisualStyleBackColor = true;
-            this.SPRITE_ASSEMBLER_BUTTON.CheckedChanged += new System.EventHandler(this.SPRITE_ASSEMBLER_BUTTONCheckedChanged);
+            SPRITE_ASSEMBLER_BUTTON.Location = new Point(16, 47);
+            SPRITE_ASSEMBLER_BUTTON.Name = "SPRITE_ASSEMBLER_BUTTON";
+            SPRITE_ASSEMBLER_BUTTON.Size = new Size(167, 22);
+            SPRITE_ASSEMBLER_BUTTON.TabIndex = 1;
+            SPRITE_ASSEMBLER_BUTTON.Text = "ASSEMBLER";
+            SPRITE_ASSEMBLER_BUTTON.UseVisualStyleBackColor = true;
+            SPRITE_ASSEMBLER_BUTTON.CheckedChanged += SPRITE_ASSEMBLER_BUTTONCheckedChanged;
             // 
             // SPRITE_HEXDUMP_BUTTON
             // 
-            this.SPRITE_HEXDUMP_BUTTON.Location = new System.Drawing.Point(16, 73);
-            this.SPRITE_HEXDUMP_BUTTON.Name = "SPRITE_HEXDUMP_BUTTON";
-            this.SPRITE_HEXDUMP_BUTTON.Size = new System.Drawing.Size(167, 22);
-            this.SPRITE_HEXDUMP_BUTTON.TabIndex = 0;
-            this.SPRITE_HEXDUMP_BUTTON.Text = "HEX DUMP";
-            this.SPRITE_HEXDUMP_BUTTON.UseVisualStyleBackColor = true;
-            this.SPRITE_HEXDUMP_BUTTON.CheckedChanged += new System.EventHandler(this.SPRITE_HEXDUMP_BUTTONCheckedChanged);
+            SPRITE_HEXDUMP_BUTTON.Location = new Point(16, 73);
+            SPRITE_HEXDUMP_BUTTON.Name = "SPRITE_HEXDUMP_BUTTON";
+            SPRITE_HEXDUMP_BUTTON.Size = new Size(167, 22);
+            SPRITE_HEXDUMP_BUTTON.TabIndex = 0;
+            SPRITE_HEXDUMP_BUTTON.Text = "HEX DUMP";
+            SPRITE_HEXDUMP_BUTTON.UseVisualStyleBackColor = true;
+            SPRITE_HEXDUMP_BUTTON.CheckedChanged += SPRITE_HEXDUMP_BUTTONCheckedChanged;
             // 
             // SPRITE_BASIC_BUTTON
             // 
-            this.SPRITE_BASIC_BUTTON.Checked = true;
-            this.SPRITE_BASIC_BUTTON.Location = new System.Drawing.Point(16, 21);
-            this.SPRITE_BASIC_BUTTON.Name = "SPRITE_BASIC_BUTTON";
-            this.SPRITE_BASIC_BUTTON.Size = new System.Drawing.Size(167, 22);
-            this.SPRITE_BASIC_BUTTON.TabIndex = 0;
-            this.SPRITE_BASIC_BUTTON.TabStop = true;
-            this.SPRITE_BASIC_BUTTON.Text = "BASIC";
-            this.SPRITE_BASIC_BUTTON.UseVisualStyleBackColor = true;
-            this.SPRITE_BASIC_BUTTON.CheckedChanged += new System.EventHandler(this.SPRITE_BASIC_BUTTONCheckedChanged);
+            SPRITE_BASIC_BUTTON.Checked = true;
+            SPRITE_BASIC_BUTTON.Location = new Point(16, 21);
+            SPRITE_BASIC_BUTTON.Name = "SPRITE_BASIC_BUTTON";
+            SPRITE_BASIC_BUTTON.Size = new Size(167, 22);
+            SPRITE_BASIC_BUTTON.TabIndex = 0;
+            SPRITE_BASIC_BUTTON.TabStop = true;
+            SPRITE_BASIC_BUTTON.Text = "BASIC";
+            SPRITE_BASIC_BUTTON.UseVisualStyleBackColor = true;
+            SPRITE_BASIC_BUTTON.CheckedChanged += SPRITE_BASIC_BUTTONCheckedChanged;
             // 
             // SPRITE_UPDATE_BUTTON
             // 
-            this.SPRITE_UPDATE_BUTTON.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.SPRITE_UPDATE_BUTTON.Location = new System.Drawing.Point(12, 104);
-            this.SPRITE_UPDATE_BUTTON.Name = "SPRITE_UPDATE_BUTTON";
-            this.SPRITE_UPDATE_BUTTON.Size = new System.Drawing.Size(177, 50);
-            this.SPRITE_UPDATE_BUTTON.TabIndex = 0;
-            this.SPRITE_UPDATE_BUTTON.TabStop = false;
-            this.SPRITE_UPDATE_BUTTON.Text = "UPDATE EXPORT DOCUMENT";
-            this.SPRITE_UPDATE_BUTTON.UseVisualStyleBackColor = true;
-            this.SPRITE_UPDATE_BUTTON.Click += new System.EventHandler(this.SPRITE_UPDATE_BUTTONClick);
+            SPRITE_UPDATE_BUTTON.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            SPRITE_UPDATE_BUTTON.Location = new Point(12, 104);
+            SPRITE_UPDATE_BUTTON.Name = "SPRITE_UPDATE_BUTTON";
+            SPRITE_UPDATE_BUTTON.Size = new Size(177, 50);
+            SPRITE_UPDATE_BUTTON.TabIndex = 0;
+            SPRITE_UPDATE_BUTTON.TabStop = false;
+            SPRITE_UPDATE_BUTTON.Text = "UPDATE EXPORT DOCUMENT";
+            SPRITE_UPDATE_BUTTON.UseVisualStyleBackColor = true;
+            SPRITE_UPDATE_BUTTON.Click += SPRITE_UPDATE_BUTTONClick;
             // 
             // SPRITE_GROUP_BOX
             // 
-            this.SPRITE_GROUP_BOX.Controls.Add(this.SPRITE);
-            this.SPRITE_GROUP_BOX.Location = new System.Drawing.Point(8, 7);
-            this.SPRITE_GROUP_BOX.Name = "SPRITE_GROUP_BOX";
-            this.SPRITE_GROUP_BOX.Size = new System.Drawing.Size(515, 520);
-            this.SPRITE_GROUP_BOX.TabIndex = 7;
-            this.SPRITE_GROUP_BOX.TabStop = false;
-            this.SPRITE_GROUP_BOX.Text = "SPRITE";
+            SPRITE_GROUP_BOX.Controls.Add(SPRITE);
+            SPRITE_GROUP_BOX.Location = new Point(8, 7);
+            SPRITE_GROUP_BOX.Name = "SPRITE_GROUP_BOX";
+            SPRITE_GROUP_BOX.Size = new Size(515, 520);
+            SPRITE_GROUP_BOX.TabIndex = 7;
+            SPRITE_GROUP_BOX.TabStop = false;
+            SPRITE_GROUP_BOX.Text = "SPRITE";
             // 
             // SPRITE
             // 
-            this.SPRITE.BackColor = System.Drawing.Color.White;
-            this.SPRITE.ContextMenuStrip = this.SPRITE_DRAWING_OPTIONS;
-            this.SPRITE.Location = new System.Drawing.Point(20, 28);
-            this.SPRITE.Name = "SPRITE";
-            this.SPRITE.Size = new System.Drawing.Size(481, 481);
-            this.SPRITE.TabIndex = 0;
-            this.SPRITE.Paint += new System.Windows.Forms.PaintEventHandler(this.SPRITEPaint);
-            this.SPRITE.MouseDown += new System.Windows.Forms.MouseEventHandler(this.SPRITEMouseDown);
-            this.SPRITE.MouseMove += new System.Windows.Forms.MouseEventHandler(this.SPRITEMouseMove);
-            this.SPRITE.MouseUp += new System.Windows.Forms.MouseEventHandler(this.SPRITEMouseUp);
+            SPRITE.BackColor = Color.White;
+            SPRITE.ContextMenuStrip = SPRITE_DRAWING_OPTIONS;
+            SPRITE.Location = new Point(20, 28);
+            SPRITE.Name = "SPRITE";
+            SPRITE.Size = new Size(481, 481);
+            SPRITE.TabIndex = 0;
+            SPRITE.Paint += SPRITEPaint;
+            SPRITE.MouseDown += SPRITEMouseDown;
+            SPRITE.MouseMove += SPRITEMouseMove;
+            SPRITE.MouseUp += SPRITEMouseUp;
             // 
             // SPRITE_DRAWING_OPTIONS
             // 
-            this.SPRITE_DRAWING_OPTIONS.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.SPRITE_DRAWING_OPTIONS.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.SPRITE_Point,
-            this.SPRITE_Line,
-            this.SPRITE_Rectangle,
-            this.SPRITE_Filled_Rectangle,
-            this.SPRITE_Fill_Area,
-            this.SPRITE_Rubber,
-            this.toolStripSeparator1,
-            this.SPRITE_Inverse,
-            this.toolStripSeparator3,
-            this.SPRITE_SAVE,
-            this.SPRITE_LOAD,
-            this.toolStripSeparator5,
-            this.SPRITE_SAVE_IMAGE,
-            this.SPRITE_LOAD_IMAGE});
-            this.SPRITE_DRAWING_OPTIONS.Name = "EXPORT_MENI";
-            this.SPRITE_DRAWING_OPTIONS.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.SPRITE_DRAWING_OPTIONS.ShowCheckMargin = true;
-            this.SPRITE_DRAWING_OPTIONS.ShowImageMargin = false;
-            this.SPRITE_DRAWING_OPTIONS.Size = new System.Drawing.Size(257, 308);
-            this.SPRITE_DRAWING_OPTIONS.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.SPRITE_DRAWING_OPTIONSItemClicked);
+            SPRITE_DRAWING_OPTIONS.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            SPRITE_DRAWING_OPTIONS.Items.AddRange(new ToolStripItem[] { SPRITE_Point, SPRITE_Line, SPRITE_Rectangle, SPRITE_Filled_Rectangle, SPRITE_Fill_Area, SPRITE_Rubber, toolStripSeparator1, SPRITE_Inverse, toolStripSeparator3, SPRITE_SAVE, SPRITE_LOAD, toolStripSeparator5, SPRITE_SAVE_IMAGE, SPRITE_LOAD_IMAGE });
+            SPRITE_DRAWING_OPTIONS.Name = "EXPORT_MENI";
+            SPRITE_DRAWING_OPTIONS.RenderMode = ToolStripRenderMode.System;
+            SPRITE_DRAWING_OPTIONS.ShowCheckMargin = true;
+            SPRITE_DRAWING_OPTIONS.ShowImageMargin = false;
+            SPRITE_DRAWING_OPTIONS.Size = new Size(257, 308);
+            SPRITE_DRAWING_OPTIONS.ItemClicked += SPRITE_DRAWING_OPTIONSItemClicked;
             // 
             // SPRITE_Point
             // 
-            this.SPRITE_Point.Checked = true;
-            this.SPRITE_Point.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.SPRITE_Point.Name = "SPRITE_Point";
-            this.SPRITE_Point.Size = new System.Drawing.Size(256, 26);
-            this.SPRITE_Point.Text = "Point";
+            SPRITE_Point.Checked = true;
+            SPRITE_Point.CheckState = CheckState.Checked;
+            SPRITE_Point.Name = "SPRITE_Point";
+            SPRITE_Point.Size = new Size(256, 26);
+            SPRITE_Point.Text = "Point";
             // 
             // SPRITE_Line
             // 
-            this.SPRITE_Line.Name = "SPRITE_Line";
-            this.SPRITE_Line.Size = new System.Drawing.Size(256, 26);
-            this.SPRITE_Line.Text = "Line";
+            SPRITE_Line.Name = "SPRITE_Line";
+            SPRITE_Line.Size = new Size(256, 26);
+            SPRITE_Line.Text = "Line";
             // 
             // SPRITE_Rectangle
             // 
-            this.SPRITE_Rectangle.Name = "SPRITE_Rectangle";
-            this.SPRITE_Rectangle.Size = new System.Drawing.Size(256, 26);
-            this.SPRITE_Rectangle.Text = "Rectangle";
+            SPRITE_Rectangle.Name = "SPRITE_Rectangle";
+            SPRITE_Rectangle.Size = new Size(256, 26);
+            SPRITE_Rectangle.Text = "Rectangle";
             // 
             // SPRITE_Filled_Rectangle
             // 
-            this.SPRITE_Filled_Rectangle.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
-            this.SPRITE_Filled_Rectangle.Name = "SPRITE_Filled_Rectangle";
-            this.SPRITE_Filled_Rectangle.Size = new System.Drawing.Size(256, 26);
-            this.SPRITE_Filled_Rectangle.Text = "Filled Rectangle";
-            this.SPRITE_Filled_Rectangle.TextImageRelation = System.Windows.Forms.TextImageRelation.TextBeforeImage;
+            SPRITE_Filled_Rectangle.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            SPRITE_Filled_Rectangle.Name = "SPRITE_Filled_Rectangle";
+            SPRITE_Filled_Rectangle.Size = new Size(256, 26);
+            SPRITE_Filled_Rectangle.Text = "Filled Rectangle";
+            SPRITE_Filled_Rectangle.TextImageRelation = TextImageRelation.TextBeforeImage;
             // 
             // SPRITE_Fill_Area
             // 
-            this.SPRITE_Fill_Area.Name = "SPRITE_Fill_Area";
-            this.SPRITE_Fill_Area.Size = new System.Drawing.Size(256, 26);
-            this.SPRITE_Fill_Area.Text = "Fill Area";
+            SPRITE_Fill_Area.Name = "SPRITE_Fill_Area";
+            SPRITE_Fill_Area.Size = new Size(256, 26);
+            SPRITE_Fill_Area.Text = "Fill Area";
             // 
             // SPRITE_Rubber
             // 
-            this.SPRITE_Rubber.Name = "SPRITE_Rubber";
-            this.SPRITE_Rubber.Size = new System.Drawing.Size(256, 26);
-            this.SPRITE_Rubber.Text = "Rubber";
+            SPRITE_Rubber.Name = "SPRITE_Rubber";
+            SPRITE_Rubber.Size = new Size(256, 26);
+            SPRITE_Rubber.Text = "Rubber";
             // 
             // toolStripSeparator1
             // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(253, 6);
+            toolStripSeparator1.Name = "toolStripSeparator1";
+            toolStripSeparator1.Size = new Size(253, 6);
             // 
             // SPRITE_Inverse
             // 
-            this.SPRITE_Inverse.CheckOnClick = true;
-            this.SPRITE_Inverse.Name = "SPRITE_Inverse";
-            this.SPRITE_Inverse.Size = new System.Drawing.Size(256, 26);
-            this.SPRITE_Inverse.Text = "Inverse";
+            SPRITE_Inverse.CheckOnClick = true;
+            SPRITE_Inverse.Name = "SPRITE_Inverse";
+            SPRITE_Inverse.Size = new Size(256, 26);
+            SPRITE_Inverse.Text = "Inverse";
             // 
             // toolStripSeparator3
             // 
-            this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(253, 6);
+            toolStripSeparator3.Name = "toolStripSeparator3";
+            toolStripSeparator3.Size = new Size(253, 6);
             // 
             // SPRITE_SAVE
             // 
-            this.SPRITE_SAVE.Name = "SPRITE_SAVE";
-            this.SPRITE_SAVE.Size = new System.Drawing.Size(256, 26);
-            this.SPRITE_SAVE.Text = "Save sprite";
-            this.SPRITE_SAVE.Click += new System.EventHandler(this.SPRITE_SAVEClick);
+            SPRITE_SAVE.Name = "SPRITE_SAVE";
+            SPRITE_SAVE.Size = new Size(256, 26);
+            SPRITE_SAVE.Text = "Save sprite";
+            SPRITE_SAVE.Click += SPRITE_SAVEClick;
             // 
             // SPRITE_LOAD
             // 
-            this.SPRITE_LOAD.Name = "SPRITE_LOAD";
-            this.SPRITE_LOAD.Size = new System.Drawing.Size(256, 26);
-            this.SPRITE_LOAD.Text = "Load sprite";
-            this.SPRITE_LOAD.Click += new System.EventHandler(this.SPRITE_LOADClick);
+            SPRITE_LOAD.Name = "SPRITE_LOAD";
+            SPRITE_LOAD.Size = new Size(256, 26);
+            SPRITE_LOAD.Text = "Load sprite";
+            SPRITE_LOAD.Click += SPRITE_LOADClick;
             // 
             // toolStripSeparator5
             // 
-            this.toolStripSeparator5.Name = "toolStripSeparator5";
-            this.toolStripSeparator5.Size = new System.Drawing.Size(253, 6);
+            toolStripSeparator5.Name = "toolStripSeparator5";
+            toolStripSeparator5.Size = new Size(253, 6);
             // 
             // SPRITE_SAVE_IMAGE
             // 
-            this.SPRITE_SAVE_IMAGE.Name = "SPRITE_SAVE_IMAGE";
-            this.SPRITE_SAVE_IMAGE.Size = new System.Drawing.Size(256, 26);
-            this.SPRITE_SAVE_IMAGE.Text = "Save image";
-            this.SPRITE_SAVE_IMAGE.Click += new System.EventHandler(this.SPRITE_SAVE_IMAGEClick);
+            SPRITE_SAVE_IMAGE.Name = "SPRITE_SAVE_IMAGE";
+            SPRITE_SAVE_IMAGE.Size = new Size(256, 26);
+            SPRITE_SAVE_IMAGE.Text = "Save image";
+            SPRITE_SAVE_IMAGE.Click += SPRITE_SAVE_IMAGEClick;
             // 
             // SPRITE_LOAD_IMAGE
             // 
-            this.SPRITE_LOAD_IMAGE.Name = "SPRITE_LOAD_IMAGE";
-            this.SPRITE_LOAD_IMAGE.Size = new System.Drawing.Size(256, 26);
-            this.SPRITE_LOAD_IMAGE.Text = "Load image";
-            this.SPRITE_LOAD_IMAGE.Click += new System.EventHandler(this.SPRITE_LOAD_IMAGEClick);
+            SPRITE_LOAD_IMAGE.Name = "SPRITE_LOAD_IMAGE";
+            SPRITE_LOAD_IMAGE.Size = new Size(256, 26);
+            SPRITE_LOAD_IMAGE.Text = "Load image";
+            SPRITE_LOAD_IMAGE.Click += SPRITE_LOAD_IMAGEClick;
             // 
             // SPRITE_EXPORT_GROUP_BOX
             // 
-            this.SPRITE_EXPORT_GROUP_BOX.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.SPRITE_EXPORT_GROUP_BOX.Controls.Add(this.SPRITE_EXPORT_DOCUMENT);
-            this.SPRITE_EXPORT_GROUP_BOX.Location = new System.Drawing.Point(529, 7);
-            this.SPRITE_EXPORT_GROUP_BOX.Name = "SPRITE_EXPORT_GROUP_BOX";
-            this.SPRITE_EXPORT_GROUP_BOX.Size = new System.Drawing.Size(473, 520);
-            this.SPRITE_EXPORT_GROUP_BOX.TabIndex = 6;
-            this.SPRITE_EXPORT_GROUP_BOX.TabStop = false;
-            this.SPRITE_EXPORT_GROUP_BOX.Text = "BASIC";
+            SPRITE_EXPORT_GROUP_BOX.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            SPRITE_EXPORT_GROUP_BOX.Controls.Add(SPRITE_EXPORT_DOCUMENT);
+            SPRITE_EXPORT_GROUP_BOX.Location = new Point(529, 7);
+            SPRITE_EXPORT_GROUP_BOX.Name = "SPRITE_EXPORT_GROUP_BOX";
+            SPRITE_EXPORT_GROUP_BOX.Size = new Size(473, 520);
+            SPRITE_EXPORT_GROUP_BOX.TabIndex = 6;
+            SPRITE_EXPORT_GROUP_BOX.TabStop = false;
+            SPRITE_EXPORT_GROUP_BOX.Text = "BASIC";
             // 
             // SPRITE_EXPORT_DOCUMENT
             // 
-            this.SPRITE_EXPORT_DOCUMENT.AcceptsReturn = true;
-            this.SPRITE_EXPORT_DOCUMENT.AcceptsTab = true;
-            this.SPRITE_EXPORT_DOCUMENT.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.SPRITE_EXPORT_DOCUMENT.BackColor = System.Drawing.Color.White;
-            this.SPRITE_EXPORT_DOCUMENT.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.SPRITE_EXPORT_DOCUMENT.ContextMenuStrip = this.SPRITE_EXPORT_MENU;
-            this.SPRITE_EXPORT_DOCUMENT.Location = new System.Drawing.Point(3, 26);
-            this.SPRITE_EXPORT_DOCUMENT.MaxLength = 65536;
-            this.SPRITE_EXPORT_DOCUMENT.Multiline = true;
-            this.SPRITE_EXPORT_DOCUMENT.Name = "SPRITE_EXPORT_DOCUMENT";
-            this.SPRITE_EXPORT_DOCUMENT.ReadOnly = true;
-            this.SPRITE_EXPORT_DOCUMENT.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-            this.SPRITE_EXPORT_DOCUMENT.Size = new System.Drawing.Size(467, 488);
-            this.SPRITE_EXPORT_DOCUMENT.TabIndex = 0;
-            this.SPRITE_EXPORT_DOCUMENT.TabStop = false;
-            this.SPRITE_EXPORT_DOCUMENT.Text = resources.GetString("SPRITE_EXPORT_DOCUMENT.Text");
-            this.SPRITE_EXPORT_DOCUMENT.WordWrap = false;
-            this.SPRITE_EXPORT_DOCUMENT.KeyDown += new System.Windows.Forms.KeyEventHandler(this.SPRITE_EXPORT_DOCUMENTKeyDown);
+            SPRITE_EXPORT_DOCUMENT.AcceptsReturn = true;
+            SPRITE_EXPORT_DOCUMENT.AcceptsTab = true;
+            SPRITE_EXPORT_DOCUMENT.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            SPRITE_EXPORT_DOCUMENT.BackColor = Color.White;
+            SPRITE_EXPORT_DOCUMENT.BorderStyle = BorderStyle.None;
+            SPRITE_EXPORT_DOCUMENT.ContextMenuStrip = SPRITE_EXPORT_MENU;
+            SPRITE_EXPORT_DOCUMENT.Location = new Point(3, 26);
+            SPRITE_EXPORT_DOCUMENT.MaxLength = 65536;
+            SPRITE_EXPORT_DOCUMENT.Multiline = true;
+            SPRITE_EXPORT_DOCUMENT.Name = "SPRITE_EXPORT_DOCUMENT";
+            SPRITE_EXPORT_DOCUMENT.ReadOnly = true;
+            SPRITE_EXPORT_DOCUMENT.ScrollBars = ScrollBars.Both;
+            SPRITE_EXPORT_DOCUMENT.Size = new Size(467, 488);
+            SPRITE_EXPORT_DOCUMENT.TabIndex = 0;
+            SPRITE_EXPORT_DOCUMENT.TabStop = false;
+            SPRITE_EXPORT_DOCUMENT.Text = resources.GetString("SPRITE_EXPORT_DOCUMENT.Text");
+            SPRITE_EXPORT_DOCUMENT.WordWrap = false;
+            SPRITE_EXPORT_DOCUMENT.KeyDown += SPRITE_EXPORT_DOCUMENTKeyDown;
             // 
             // SPRITE_EXPORT_MENU
             // 
-            this.SPRITE_EXPORT_MENU.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.SPRITE_EXPORT_MENU.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.SPRITE_SAVE_EXPORT_DOCUMENT,
-            this.SPRITE_SAVE_TAP_DOCUMENT,
-            this.toolStripSeparator17,
-            this.toolStripMenuItem3});
-            this.SPRITE_EXPORT_MENU.Name = "EXPORT_MENI";
-            this.SPRITE_EXPORT_MENU.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.SPRITE_EXPORT_MENU.Size = new System.Drawing.Size(389, 88);
+            SPRITE_EXPORT_MENU.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            SPRITE_EXPORT_MENU.Items.AddRange(new ToolStripItem[] { SPRITE_SAVE_EXPORT_DOCUMENT, SPRITE_SAVE_TAP_DOCUMENT, toolStripSeparator17, toolStripMenuItem3 });
+            SPRITE_EXPORT_MENU.Name = "EXPORT_MENI";
+            SPRITE_EXPORT_MENU.RenderMode = ToolStripRenderMode.System;
+            SPRITE_EXPORT_MENU.Size = new Size(389, 88);
             // 
             // SPRITE_SAVE_EXPORT_DOCUMENT
             // 
-            this.SPRITE_SAVE_EXPORT_DOCUMENT.Name = "SPRITE_SAVE_EXPORT_DOCUMENT";
-            this.SPRITE_SAVE_EXPORT_DOCUMENT.Size = new System.Drawing.Size(388, 26);
-            this.SPRITE_SAVE_EXPORT_DOCUMENT.Text = "Export to text document";
-            this.SPRITE_SAVE_EXPORT_DOCUMENT.Click += new System.EventHandler(this.SPRITE_SAVE_EXPORT_DOCUMENTClick);
+            SPRITE_SAVE_EXPORT_DOCUMENT.Name = "SPRITE_SAVE_EXPORT_DOCUMENT";
+            SPRITE_SAVE_EXPORT_DOCUMENT.Size = new Size(388, 26);
+            SPRITE_SAVE_EXPORT_DOCUMENT.Text = "Export to text document";
+            SPRITE_SAVE_EXPORT_DOCUMENT.Click += SPRITE_SAVE_EXPORT_DOCUMENTClick;
             // 
             // SPRITE_SAVE_TAP_DOCUMENT
             // 
-            this.SPRITE_SAVE_TAP_DOCUMENT.Name = "SPRITE_SAVE_TAP_DOCUMENT";
-            this.SPRITE_SAVE_TAP_DOCUMENT.Size = new System.Drawing.Size(388, 26);
-            this.SPRITE_SAVE_TAP_DOCUMENT.Text = "Export to basic TAP document";
-            this.SPRITE_SAVE_TAP_DOCUMENT.Click += new System.EventHandler(this.SPRITE_SAVE_TAP_DOCUMENTClick);
+            SPRITE_SAVE_TAP_DOCUMENT.Name = "SPRITE_SAVE_TAP_DOCUMENT";
+            SPRITE_SAVE_TAP_DOCUMENT.Size = new Size(388, 26);
+            SPRITE_SAVE_TAP_DOCUMENT.Text = "Export to basic TAP document";
+            SPRITE_SAVE_TAP_DOCUMENT.Click += SPRITE_SAVE_TAP_DOCUMENTClick;
             // 
             // toolStripSeparator17
             // 
-            this.toolStripSeparator17.Name = "toolStripSeparator17";
-            this.toolStripSeparator17.Size = new System.Drawing.Size(385, 6);
+            toolStripSeparator17.Name = "toolStripSeparator17";
+            toolStripSeparator17.Size = new Size(385, 6);
             // 
             // toolStripMenuItem3
             // 
-            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
-            this.toolStripMenuItem3.Size = new System.Drawing.Size(388, 26);
-            this.toolStripMenuItem3.Text = "Create WAV";
-            this.toolStripMenuItem3.Click += new System.EventHandler(this.CREATE_WAV_ARCHIVE_Click);
+            toolStripMenuItem3.Name = "toolStripMenuItem3";
+            toolStripMenuItem3.Size = new Size(388, 26);
+            toolStripMenuItem3.Text = "Create WAV";
+            toolStripMenuItem3.Click += CREATE_WAV_ARCHIVE_Click;
             // 
             // tabPage8
             // 
-            this.tabPage8.BackColor = System.Drawing.Color.White;
-            this.tabPage8.Controls.Add(this.FONT_GROUP_BOX);
-            this.tabPage8.Controls.Add(this.FONT_DOCUMENT_OPTIONS_GROUPBOX);
-            this.tabPage8.Controls.Add(this.FONT_EXPORT_DOCUMENT_GROUPBOX);
-            this.tabPage8.Controls.Add(this.LETTER_GROUP_BOX);
-            this.tabPage8.Controls.Add(this.FONT_EXPORT_GROUP_BOX);
-            this.tabPage8.Location = new System.Drawing.Point(4, 4);
-            this.tabPage8.Name = "tabPage8";
-            this.tabPage8.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage8.Size = new System.Drawing.Size(1006, 711);
-            this.tabPage8.TabIndex = 4;
-            this.tabPage8.Text = "FONT DESIGNER";
+            tabPage8.BackColor = Color.White;
+            tabPage8.Controls.Add(FONT_GROUP_BOX);
+            tabPage8.Controls.Add(FONT_DOCUMENT_OPTIONS_GROUPBOX);
+            tabPage8.Controls.Add(FONT_EXPORT_DOCUMENT_GROUPBOX);
+            tabPage8.Controls.Add(LETTER_GROUP_BOX);
+            tabPage8.Controls.Add(FONT_EXPORT_GROUP_BOX);
+            tabPage8.Location = new Point(4, 4);
+            tabPage8.Name = "tabPage8";
+            tabPage8.Padding = new Padding(3);
+            tabPage8.Size = new Size(1006, 709);
+            tabPage8.TabIndex = 4;
+            tabPage8.Text = "FONT DESIGNER";
             // 
             // FONT_GROUP_BOX
             // 
-            this.FONT_GROUP_BOX.ContextMenuStrip = this.FONT_I_O;
-            this.FONT_GROUP_BOX.Controls.Add(this.groupBox7);
-            this.FONT_GROUP_BOX.Controls.Add(this.groupBox5);
-            this.FONT_GROUP_BOX.Location = new System.Drawing.Point(8, 408);
-            this.FONT_GROUP_BOX.Name = "FONT_GROUP_BOX";
-            this.FONT_GROUP_BOX.Size = new System.Drawing.Size(648, 163);
-            this.FONT_GROUP_BOX.TabIndex = 14;
-            this.FONT_GROUP_BOX.TabStop = false;
-            this.FONT_GROUP_BOX.Text = "FONT DESIGNER";
+            FONT_GROUP_BOX.ContextMenuStrip = FONT_I_O;
+            FONT_GROUP_BOX.Controls.Add(groupBox7);
+            FONT_GROUP_BOX.Controls.Add(groupBox5);
+            FONT_GROUP_BOX.Location = new Point(8, 408);
+            FONT_GROUP_BOX.Name = "FONT_GROUP_BOX";
+            FONT_GROUP_BOX.Size = new Size(648, 163);
+            FONT_GROUP_BOX.TabIndex = 14;
+            FONT_GROUP_BOX.TabStop = false;
+            FONT_GROUP_BOX.Text = "FONT DESIGNER";
             // 
             // FONT_I_O
             // 
-            this.FONT_I_O.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.FONT_I_O.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.FONT_I_O_LOAD_LETTER,
-            this.FONT_I_O_ERASE_LETTER,
-            this.toolStripSeparator8,
-            FONT_I_O_ERASE_ALL_LETTERS,
-            this.toolStripSeparator10,
-            this.FONT_I_O_SAVE,
-            this.FONT_I_O_LOAD,
-            this.toolStripSeparator9,
-            this.FONT_I_O_SAVE_IMAGE,
-            this.FONT_I_O_LOAD_IMAGE});
-            this.FONT_I_O.Name = "EXPORT_MENI";
-            this.FONT_I_O.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.FONT_I_O.Size = new System.Drawing.Size(268, 204);
+            FONT_I_O.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FONT_I_O.Items.AddRange(new ToolStripItem[] { FONT_I_O_LOAD_LETTER, FONT_I_O_ERASE_LETTER, toolStripSeparator8, FONT_I_O_ERASE_ALL_LETTERS, toolStripSeparator10, FONT_I_O_SAVE, FONT_I_O_LOAD, toolStripSeparator9, FONT_I_O_SAVE_IMAGE, FONT_I_O_LOAD_IMAGE });
+            FONT_I_O.Name = "EXPORT_MENI";
+            FONT_I_O.RenderMode = ToolStripRenderMode.System;
+            FONT_I_O.Size = new Size(268, 204);
             // 
             // FONT_I_O_LOAD_LETTER
             // 
-            this.FONT_I_O_LOAD_LETTER.Name = "FONT_I_O_LOAD_LETTER";
-            this.FONT_I_O_LOAD_LETTER.Size = new System.Drawing.Size(267, 26);
-            this.FONT_I_O_LOAD_LETTER.Text = "Load letter";
-            this.FONT_I_O_LOAD_LETTER.Click += new System.EventHandler(this.FONT_I_O_LOAD_LETTERClick);
+            FONT_I_O_LOAD_LETTER.Name = "FONT_I_O_LOAD_LETTER";
+            FONT_I_O_LOAD_LETTER.Size = new Size(267, 26);
+            FONT_I_O_LOAD_LETTER.Text = "Load letter";
+            FONT_I_O_LOAD_LETTER.Click += FONT_I_O_LOAD_LETTERClick;
             // 
             // FONT_I_O_ERASE_LETTER
             // 
-            this.FONT_I_O_ERASE_LETTER.Name = "FONT_I_O_ERASE_LETTER";
-            this.FONT_I_O_ERASE_LETTER.Size = new System.Drawing.Size(267, 26);
-            this.FONT_I_O_ERASE_LETTER.Text = "Erase letter";
-            this.FONT_I_O_ERASE_LETTER.Click += new System.EventHandler(this.FONT_I_O_ERASE_LETTERClick);
+            FONT_I_O_ERASE_LETTER.Name = "FONT_I_O_ERASE_LETTER";
+            FONT_I_O_ERASE_LETTER.Size = new Size(267, 26);
+            FONT_I_O_ERASE_LETTER.Text = "Erase letter";
+            FONT_I_O_ERASE_LETTER.Click += FONT_I_O_ERASE_LETTERClick;
             // 
             // toolStripSeparator8
             // 
-            this.toolStripSeparator8.Name = "toolStripSeparator8";
-            this.toolStripSeparator8.Size = new System.Drawing.Size(264, 6);
+            toolStripSeparator8.Name = "toolStripSeparator8";
+            toolStripSeparator8.Size = new Size(264, 6);
             // 
             // toolStripSeparator10
             // 
-            this.toolStripSeparator10.Name = "toolStripSeparator10";
-            this.toolStripSeparator10.Size = new System.Drawing.Size(264, 6);
+            toolStripSeparator10.Name = "toolStripSeparator10";
+            toolStripSeparator10.Size = new Size(264, 6);
             // 
             // FONT_I_O_SAVE
             // 
-            this.FONT_I_O_SAVE.Name = "FONT_I_O_SAVE";
-            this.FONT_I_O_SAVE.Size = new System.Drawing.Size(267, 26);
-            this.FONT_I_O_SAVE.Text = "Save font";
-            this.FONT_I_O_SAVE.Click += new System.EventHandler(this.FONT_I_O_SAVEClick);
+            FONT_I_O_SAVE.Name = "FONT_I_O_SAVE";
+            FONT_I_O_SAVE.Size = new Size(267, 26);
+            FONT_I_O_SAVE.Text = "Save font";
+            FONT_I_O_SAVE.Click += FONT_I_O_SAVEClick;
             // 
             // FONT_I_O_LOAD
             // 
-            this.FONT_I_O_LOAD.Name = "FONT_I_O_LOAD";
-            this.FONT_I_O_LOAD.Size = new System.Drawing.Size(267, 26);
-            this.FONT_I_O_LOAD.Text = "Load font";
-            this.FONT_I_O_LOAD.Click += new System.EventHandler(this.FONT_I_O_LOADClick);
+            FONT_I_O_LOAD.Name = "FONT_I_O_LOAD";
+            FONT_I_O_LOAD.Size = new Size(267, 26);
+            FONT_I_O_LOAD.Text = "Load font";
+            FONT_I_O_LOAD.Click += FONT_I_O_LOADClick;
             // 
             // toolStripSeparator9
             // 
-            this.toolStripSeparator9.Name = "toolStripSeparator9";
-            this.toolStripSeparator9.Size = new System.Drawing.Size(264, 6);
+            toolStripSeparator9.Name = "toolStripSeparator9";
+            toolStripSeparator9.Size = new Size(264, 6);
             // 
             // FONT_I_O_SAVE_IMAGE
             // 
-            this.FONT_I_O_SAVE_IMAGE.Name = "FONT_I_O_SAVE_IMAGE";
-            this.FONT_I_O_SAVE_IMAGE.Size = new System.Drawing.Size(267, 26);
-            this.FONT_I_O_SAVE_IMAGE.Text = "Save font image";
-            this.FONT_I_O_SAVE_IMAGE.Click += new System.EventHandler(this.FONT_I_O_SAVE_IMAGEClick);
+            FONT_I_O_SAVE_IMAGE.Name = "FONT_I_O_SAVE_IMAGE";
+            FONT_I_O_SAVE_IMAGE.Size = new Size(267, 26);
+            FONT_I_O_SAVE_IMAGE.Text = "Save font image";
+            FONT_I_O_SAVE_IMAGE.Click += FONT_I_O_SAVE_IMAGEClick;
             // 
             // FONT_I_O_LOAD_IMAGE
             // 
-            this.FONT_I_O_LOAD_IMAGE.Name = "FONT_I_O_LOAD_IMAGE";
-            this.FONT_I_O_LOAD_IMAGE.Size = new System.Drawing.Size(267, 26);
-            this.FONT_I_O_LOAD_IMAGE.Text = "Load font image";
-            this.FONT_I_O_LOAD_IMAGE.Click += new System.EventHandler(this.FONT_I_O_LOAD_IMAGEClick);
+            FONT_I_O_LOAD_IMAGE.Name = "FONT_I_O_LOAD_IMAGE";
+            FONT_I_O_LOAD_IMAGE.Size = new Size(267, 26);
+            FONT_I_O_LOAD_IMAGE.Text = "Load font image";
+            FONT_I_O_LOAD_IMAGE.Click += FONT_I_O_LOAD_IMAGEClick;
             // 
             // groupBox7
             // 
-            this.groupBox7.Controls.Add(this.FONT_LETTERS);
-            this.groupBox7.Controls.Add(this.pictureBox1);
-            this.groupBox7.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.groupBox7.Location = new System.Drawing.Point(6, 28);
-            this.groupBox7.Name = "groupBox7";
-            this.groupBox7.Size = new System.Drawing.Size(617, 59);
-            this.groupBox7.TabIndex = 18;
-            this.groupBox7.TabStop = false;
-            this.groupBox7.Text = "Font characters";
+            groupBox7.Controls.Add(FONT_LETTERS);
+            groupBox7.Controls.Add(pictureBox1);
+            groupBox7.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            groupBox7.Location = new Point(6, 28);
+            groupBox7.Name = "groupBox7";
+            groupBox7.Size = new Size(617, 59);
+            groupBox7.TabIndex = 18;
+            groupBox7.TabStop = false;
+            groupBox7.Text = "Font characters";
             // 
             // FONT_LETTERS
             // 
-            this.FONT_LETTERS.BackColor = System.Drawing.Color.Black;
-            this.FONT_LETTERS.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.FONT_LETTERS.Location = new System.Drawing.Point(61, 27);
-            this.FONT_LETTERS.Name = "FONT_LETTERS";
-            this.FONT_LETTERS.Size = new System.Drawing.Size(512, 16);
-            this.FONT_LETTERS.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.FONT_LETTERS.TabIndex = 4;
-            this.FONT_LETTERS.TabStop = false;
+            FONT_LETTERS.BackColor = Color.Black;
+            FONT_LETTERS.BackgroundImageLayout = ImageLayout.Stretch;
+            FONT_LETTERS.Location = new Point(61, 27);
+            FONT_LETTERS.Name = "FONT_LETTERS";
+            FONT_LETTERS.Size = new Size(512, 16);
+            FONT_LETTERS.SizeMode = PictureBoxSizeMode.StretchImage;
+            FONT_LETTERS.TabIndex = 4;
+            FONT_LETTERS.TabStop = false;
             // 
             // pictureBox1
             // 
-            this.pictureBox1.BackColor = System.Drawing.Color.Black;
-            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.pictureBox1.Location = new System.Drawing.Point(54, 23);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(526, 24);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 5;
-            this.pictureBox1.TabStop = false;
+            pictureBox1.BackColor = Color.Black;
+            pictureBox1.BackgroundImageLayout = ImageLayout.Stretch;
+            pictureBox1.Location = new Point(54, 23);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(526, 24);
+            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox1.TabIndex = 5;
+            pictureBox1.TabStop = false;
             // 
             // groupBox5
             // 
-            this.groupBox5.Controls.Add(this.FONT_UPPER_CASE);
-            this.groupBox5.Controls.Add(this.FONT_SPECIAL_CHAR);
-            this.groupBox5.Controls.Add(this.FONT_LOWER_CASE);
-            this.groupBox5.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.groupBox5.Location = new System.Drawing.Point(6, 93);
-            this.groupBox5.Name = "groupBox5";
-            this.groupBox5.Size = new System.Drawing.Size(635, 58);
-            this.groupBox5.TabIndex = 17;
-            this.groupBox5.TabStop = false;
-            this.groupBox5.Text = "Export font to ORAO character set";
+            groupBox5.Controls.Add(FONT_UPPER_CASE);
+            groupBox5.Controls.Add(FONT_SPECIAL_CHAR);
+            groupBox5.Controls.Add(FONT_LOWER_CASE);
+            groupBox5.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            groupBox5.Location = new Point(6, 93);
+            groupBox5.Name = "groupBox5";
+            groupBox5.Size = new Size(635, 58);
+            groupBox5.TabIndex = 17;
+            groupBox5.TabStop = false;
+            groupBox5.Text = "Export font to ORAO character set";
             // 
             // FONT_UPPER_CASE
             // 
-            this.FONT_UPPER_CASE.Checked = true;
-            this.FONT_UPPER_CASE.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.FONT_UPPER_CASE.Location = new System.Drawing.Point(213, 25);
-            this.FONT_UPPER_CASE.Name = "FONT_UPPER_CASE";
-            this.FONT_UPPER_CASE.Size = new System.Drawing.Size(207, 24);
-            this.FONT_UPPER_CASE.TabIndex = 14;
-            this.FONT_UPPER_CASE.TabStop = true;
-            this.FONT_UPPER_CASE.Text = "Upper case letters";
-            this.FONT_UPPER_CASE.UseVisualStyleBackColor = true;
-            this.FONT_UPPER_CASE.CheckedChanged += new System.EventHandler(this.FONT_UPPER_CASECheckedChanged);
+            FONT_UPPER_CASE.Checked = true;
+            FONT_UPPER_CASE.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FONT_UPPER_CASE.Location = new Point(213, 25);
+            FONT_UPPER_CASE.Name = "FONT_UPPER_CASE";
+            FONT_UPPER_CASE.Size = new Size(207, 24);
+            FONT_UPPER_CASE.TabIndex = 14;
+            FONT_UPPER_CASE.TabStop = true;
+            FONT_UPPER_CASE.Text = "Upper case letters";
+            FONT_UPPER_CASE.UseVisualStyleBackColor = true;
+            FONT_UPPER_CASE.CheckedChanged += FONT_UPPER_CASECheckedChanged;
             // 
             // FONT_SPECIAL_CHAR
             // 
-            this.FONT_SPECIAL_CHAR.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.FONT_SPECIAL_CHAR.Location = new System.Drawing.Point(6, 25);
-            this.FONT_SPECIAL_CHAR.Name = "FONT_SPECIAL_CHAR";
-            this.FONT_SPECIAL_CHAR.Size = new System.Drawing.Size(201, 24);
-            this.FONT_SPECIAL_CHAR.TabIndex = 16;
-            this.FONT_SPECIAL_CHAR.Text = "Special charaters";
-            this.FONT_SPECIAL_CHAR.UseVisualStyleBackColor = true;
-            this.FONT_SPECIAL_CHAR.CheckedChanged += new System.EventHandler(this.FONT_SPECIAL_CHARCheckedChanged);
+            FONT_SPECIAL_CHAR.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FONT_SPECIAL_CHAR.Location = new Point(6, 25);
+            FONT_SPECIAL_CHAR.Name = "FONT_SPECIAL_CHAR";
+            FONT_SPECIAL_CHAR.Size = new Size(201, 24);
+            FONT_SPECIAL_CHAR.TabIndex = 16;
+            FONT_SPECIAL_CHAR.Text = "Special charaters";
+            FONT_SPECIAL_CHAR.UseVisualStyleBackColor = true;
+            FONT_SPECIAL_CHAR.CheckedChanged += FONT_SPECIAL_CHARCheckedChanged;
             // 
             // FONT_LOWER_CASE
             // 
-            this.FONT_LOWER_CASE.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.FONT_LOWER_CASE.Location = new System.Drawing.Point(426, 25);
-            this.FONT_LOWER_CASE.Name = "FONT_LOWER_CASE";
-            this.FONT_LOWER_CASE.Size = new System.Drawing.Size(208, 24);
-            this.FONT_LOWER_CASE.TabIndex = 15;
-            this.FONT_LOWER_CASE.Text = "Lower case letters";
-            this.FONT_LOWER_CASE.UseVisualStyleBackColor = true;
-            this.FONT_LOWER_CASE.CheckedChanged += new System.EventHandler(this.FONT_LOWER_CASECheckedChanged);
+            FONT_LOWER_CASE.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FONT_LOWER_CASE.Location = new Point(426, 25);
+            FONT_LOWER_CASE.Name = "FONT_LOWER_CASE";
+            FONT_LOWER_CASE.Size = new Size(208, 24);
+            FONT_LOWER_CASE.TabIndex = 15;
+            FONT_LOWER_CASE.Text = "Lower case letters";
+            FONT_LOWER_CASE.UseVisualStyleBackColor = true;
+            FONT_LOWER_CASE.CheckedChanged += FONT_LOWER_CASECheckedChanged;
             // 
             // FONT_DOCUMENT_OPTIONS_GROUPBOX
             // 
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label17);
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.FONT_ASSEMBLER_HEXADECIMAL_ADDRESS);
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.FONT_ASSEMBLER_DECIMAL_ADDRESS);
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label18);
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.FONT_SET_LINE_NUMBERS);
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label19);
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.FONT_STEP);
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.FONT_FIRST_LINE_NUMBER);
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(this.label20);
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Location = new System.Drawing.Point(6, 577);
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Name = "FONT_DOCUMENT_OPTIONS_GROUPBOX";
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Size = new System.Drawing.Size(992, 120);
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 15;
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label17);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(FONT_ASSEMBLER_HEXADECIMAL_ADDRESS);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(FONT_ASSEMBLER_DECIMAL_ADDRESS);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label18);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(FONT_SET_LINE_NUMBERS);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label19);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(FONT_STEP);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(FONT_FIRST_LINE_NUMBER);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label20);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Location = new Point(6, 577);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Name = "FONT_DOCUMENT_OPTIONS_GROUPBOX";
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(992, 120);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 15;
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
             // 
             // label17
             // 
-            this.label17.Enabled = false;
-            this.label17.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label17.Location = new System.Drawing.Point(678, 27);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(194, 85);
-            this.label17.TabIndex = 17;
-            this.label17.Text = "ASSEMBLER first line decimal ADDRESS value";
-            this.label17.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            label17.Enabled = false;
+            label17.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label17.Location = new Point(678, 27);
+            label17.Name = "label17";
+            label17.Size = new Size(194, 85);
+            label17.TabIndex = 17;
+            label17.Text = "ASSEMBLER first line decimal ADDRESS value";
+            label17.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // FONT_ASSEMBLER_HEXADECIMAL_ADDRESS
             // 
-            this.FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Enabled = false;
-            this.FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Location = new System.Drawing.Point(582, 57);
-            this.FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.MaxLength = 4;
-            this.FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Name = "FONT_ASSEMBLER_HEXADECIMAL_ADDRESS";
-            this.FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Size = new System.Drawing.Size(90, 26);
-            this.FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.TabIndex = 16;
-            this.FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Text = "6000";
-            this.FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.FONT_ASSEMBLER_HEXADECIMAL_ADDRESSKeyPress);
+            FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Enabled = false;
+            FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Location = new Point(582, 57);
+            FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.MaxLength = 4;
+            FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Name = "FONT_ASSEMBLER_HEXADECIMAL_ADDRESS";
+            FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Size = new Size(90, 26);
+            FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.TabIndex = 16;
+            FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Text = "6000";
+            FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.TextAlign = HorizontalAlignment.Center;
+            FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.KeyPress += FONT_ASSEMBLER_HEXADECIMAL_ADDRESSKeyPress;
             // 
             // FONT_ASSEMBLER_DECIMAL_ADDRESS
             // 
-            this.FONT_ASSEMBLER_DECIMAL_ADDRESS.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.FONT_ASSEMBLER_DECIMAL_ADDRESS.Enabled = false;
-            this.FONT_ASSEMBLER_DECIMAL_ADDRESS.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.FONT_ASSEMBLER_DECIMAL_ADDRESS.Location = new System.Drawing.Point(877, 58);
-            this.FONT_ASSEMBLER_DECIMAL_ADDRESS.Maximum = new decimal(new int[] {
-            65535,
-            0,
-            0,
-            0});
-            this.FONT_ASSEMBLER_DECIMAL_ADDRESS.Name = "FONT_ASSEMBLER_DECIMAL_ADDRESS";
-            this.FONT_ASSEMBLER_DECIMAL_ADDRESS.Size = new System.Drawing.Size(108, 26);
-            this.FONT_ASSEMBLER_DECIMAL_ADDRESS.TabIndex = 14;
-            this.FONT_ASSEMBLER_DECIMAL_ADDRESS.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.FONT_ASSEMBLER_DECIMAL_ADDRESS.Value = new decimal(new int[] {
-            24576,
-            0,
-            0,
-            0});
-            this.FONT_ASSEMBLER_DECIMAL_ADDRESS.ValueChanged += new System.EventHandler(this.FONT_ASSEMBLER_DECIMAL_ADDRESSValueChanged);
+            FONT_ASSEMBLER_DECIMAL_ADDRESS.BorderStyle = BorderStyle.FixedSingle;
+            FONT_ASSEMBLER_DECIMAL_ADDRESS.Enabled = false;
+            FONT_ASSEMBLER_DECIMAL_ADDRESS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FONT_ASSEMBLER_DECIMAL_ADDRESS.Location = new Point(877, 58);
+            FONT_ASSEMBLER_DECIMAL_ADDRESS.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            FONT_ASSEMBLER_DECIMAL_ADDRESS.Name = "FONT_ASSEMBLER_DECIMAL_ADDRESS";
+            FONT_ASSEMBLER_DECIMAL_ADDRESS.Size = new Size(108, 26);
+            FONT_ASSEMBLER_DECIMAL_ADDRESS.TabIndex = 14;
+            FONT_ASSEMBLER_DECIMAL_ADDRESS.TextAlign = HorizontalAlignment.Center;
+            FONT_ASSEMBLER_DECIMAL_ADDRESS.Value = new decimal(new int[] { 24576, 0, 0, 0 });
+            FONT_ASSEMBLER_DECIMAL_ADDRESS.ValueChanged += FONT_ASSEMBLER_DECIMAL_ADDRESSValueChanged;
             // 
             // label18
             // 
-            this.label18.Enabled = false;
-            this.label18.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label18.Location = new System.Drawing.Point(382, 27);
-            this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(194, 85);
-            this.label18.TabIndex = 15;
-            this.label18.Text = "ASSEMBLER first line hexadecimal ADDRESS value";
-            this.label18.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            label18.Enabled = false;
+            label18.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label18.Location = new Point(382, 27);
+            label18.Name = "label18";
+            label18.Size = new Size(194, 85);
+            label18.TabIndex = 15;
+            label18.Text = "ASSEMBLER first line hexadecimal ADDRESS value";
+            label18.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // FONT_SET_LINE_NUMBERS
             // 
-            this.FONT_SET_LINE_NUMBERS.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.FONT_SET_LINE_NUMBERS.Location = new System.Drawing.Point(11, 29);
-            this.FONT_SET_LINE_NUMBERS.Name = "FONT_SET_LINE_NUMBERS";
-            this.FONT_SET_LINE_NUMBERS.Size = new System.Drawing.Size(144, 83);
-            this.FONT_SET_LINE_NUMBERS.TabIndex = 13;
-            this.FONT_SET_LINE_NUMBERS.Text = "Set BASIC  line numbers";
-            this.FONT_SET_LINE_NUMBERS.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.FONT_SET_LINE_NUMBERS.UseVisualStyleBackColor = true;
-            this.FONT_SET_LINE_NUMBERS.CheckedChanged += new System.EventHandler(this.FONT_SET_LINE_NUMBERSCheckedChanged);
+            FONT_SET_LINE_NUMBERS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FONT_SET_LINE_NUMBERS.Location = new Point(11, 29);
+            FONT_SET_LINE_NUMBERS.Name = "FONT_SET_LINE_NUMBERS";
+            FONT_SET_LINE_NUMBERS.Size = new Size(144, 83);
+            FONT_SET_LINE_NUMBERS.TabIndex = 13;
+            FONT_SET_LINE_NUMBERS.Text = "Set BASIC  line numbers";
+            FONT_SET_LINE_NUMBERS.TextAlign = ContentAlignment.MiddleCenter;
+            FONT_SET_LINE_NUMBERS.UseVisualStyleBackColor = true;
+            FONT_SET_LINE_NUMBERS.CheckedChanged += FONT_SET_LINE_NUMBERSCheckedChanged;
             // 
             // label19
             // 
-            this.label19.Enabled = false;
-            this.label19.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label19.Location = new System.Drawing.Point(286, 51);
-            this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(53, 22);
-            this.label19.TabIndex = 6;
-            this.label19.Text = "Step";
+            label19.Enabled = false;
+            label19.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label19.Location = new Point(286, 51);
+            label19.Name = "label19";
+            label19.Size = new Size(53, 22);
+            label19.TabIndex = 6;
+            label19.Text = "Step";
             // 
             // FONT_STEP
             // 
-            this.FONT_STEP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.FONT_STEP.Enabled = false;
-            this.FONT_STEP.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.FONT_STEP.Location = new System.Drawing.Point(286, 86);
-            this.FONT_STEP.Maximum = new decimal(new int[] {
-            63999,
-            0,
-            0,
-            0});
-            this.FONT_STEP.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.FONT_STEP.Name = "FONT_STEP";
-            this.FONT_STEP.Size = new System.Drawing.Size(77, 26);
-            this.FONT_STEP.TabIndex = 4;
-            this.FONT_STEP.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.FONT_STEP.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.FONT_STEP.ValueChanged += new System.EventHandler(this.FONT_STEPValueChanged);
+            FONT_STEP.BorderStyle = BorderStyle.FixedSingle;
+            FONT_STEP.Enabled = false;
+            FONT_STEP.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FONT_STEP.Location = new Point(286, 86);
+            FONT_STEP.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
+            FONT_STEP.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            FONT_STEP.Name = "FONT_STEP";
+            FONT_STEP.Size = new Size(77, 26);
+            FONT_STEP.TabIndex = 4;
+            FONT_STEP.TextAlign = HorizontalAlignment.Right;
+            FONT_STEP.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            FONT_STEP.ValueChanged += FONT_STEPValueChanged;
             // 
             // FONT_FIRST_LINE_NUMBER
             // 
-            this.FONT_FIRST_LINE_NUMBER.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.FONT_FIRST_LINE_NUMBER.Enabled = false;
-            this.FONT_FIRST_LINE_NUMBER.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.FONT_FIRST_LINE_NUMBER.Location = new System.Drawing.Point(161, 86);
-            this.FONT_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] {
-            63999,
-            0,
-            0,
-            0});
-            this.FONT_FIRST_LINE_NUMBER.Name = "FONT_FIRST_LINE_NUMBER";
-            this.FONT_FIRST_LINE_NUMBER.Size = new System.Drawing.Size(77, 26);
-            this.FONT_FIRST_LINE_NUMBER.TabIndex = 3;
-            this.FONT_FIRST_LINE_NUMBER.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.FONT_FIRST_LINE_NUMBER.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            this.FONT_FIRST_LINE_NUMBER.ValueChanged += new System.EventHandler(this.FONT_FIRST_LINE_NUMBERValueChanged);
+            FONT_FIRST_LINE_NUMBER.BorderStyle = BorderStyle.FixedSingle;
+            FONT_FIRST_LINE_NUMBER.Enabled = false;
+            FONT_FIRST_LINE_NUMBER.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FONT_FIRST_LINE_NUMBER.Location = new Point(161, 86);
+            FONT_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
+            FONT_FIRST_LINE_NUMBER.Name = "FONT_FIRST_LINE_NUMBER";
+            FONT_FIRST_LINE_NUMBER.Size = new Size(77, 26);
+            FONT_FIRST_LINE_NUMBER.TabIndex = 3;
+            FONT_FIRST_LINE_NUMBER.TextAlign = HorizontalAlignment.Right;
+            FONT_FIRST_LINE_NUMBER.Value = new decimal(new int[] { 10, 0, 0, 0 });
+            FONT_FIRST_LINE_NUMBER.ValueChanged += FONT_FIRST_LINE_NUMBERValueChanged;
             // 
             // label20
             // 
-            this.label20.Enabled = false;
-            this.label20.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label20.Location = new System.Drawing.Point(159, 29);
-            this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(121, 44);
-            this.label20.TabIndex = 5;
-            this.label20.Text = "First line number";
-            this.label20.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            label20.Enabled = false;
+            label20.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label20.Location = new Point(159, 29);
+            label20.Name = "label20";
+            label20.Size = new Size(121, 44);
+            label20.TabIndex = 5;
+            label20.Text = "First line number";
+            label20.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // FONT_EXPORT_DOCUMENT_GROUPBOX
             // 
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.groupBox8);
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.FONT_ASSEMBLER_BUTTON);
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.FONT_HEXDUMP_BUTTON);
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.FONT_BASIC_BUTTON);
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(this.FONT_UPDATE_BUTTON);
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.Location = new System.Drawing.Point(665, 408);
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.MinimumSize = new System.Drawing.Size(201, 163);
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.Name = "FONT_EXPORT_DOCUMENT_GROUPBOX";
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.Size = new System.Drawing.Size(335, 163);
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.TabIndex = 14;
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.TabStop = false;
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.Text = "EXPORT DOCUMENT";
+            FONT_EXPORT_DOCUMENT_GROUPBOX.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            FONT_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(groupBox8);
+            FONT_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(FONT_ASSEMBLER_BUTTON);
+            FONT_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(FONT_HEXDUMP_BUTTON);
+            FONT_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(FONT_BASIC_BUTTON);
+            FONT_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(FONT_UPDATE_BUTTON);
+            FONT_EXPORT_DOCUMENT_GROUPBOX.Location = new Point(665, 408);
+            FONT_EXPORT_DOCUMENT_GROUPBOX.MinimumSize = new Size(201, 163);
+            FONT_EXPORT_DOCUMENT_GROUPBOX.Name = "FONT_EXPORT_DOCUMENT_GROUPBOX";
+            FONT_EXPORT_DOCUMENT_GROUPBOX.Size = new Size(335, 163);
+            FONT_EXPORT_DOCUMENT_GROUPBOX.TabIndex = 14;
+            FONT_EXPORT_DOCUMENT_GROUPBOX.TabStop = false;
+            FONT_EXPORT_DOCUMENT_GROUPBOX.Text = "EXPORT DOCUMENT";
             // 
             // groupBox8
             // 
-            this.groupBox8.Controls.Add(this.Font_Button);
-            this.groupBox8.Controls.Add(this.Letter_Button);
-            this.groupBox8.Location = new System.Drawing.Point(198, 13);
-            this.groupBox8.Name = "groupBox8";
-            this.groupBox8.Size = new System.Drawing.Size(130, 142);
-            this.groupBox8.TabIndex = 2;
-            this.groupBox8.TabStop = false;
+            groupBox8.Controls.Add(Font_Button);
+            groupBox8.Controls.Add(Letter_Button);
+            groupBox8.Location = new Point(198, 13);
+            groupBox8.Name = "groupBox8";
+            groupBox8.Size = new Size(130, 142);
+            groupBox8.TabIndex = 2;
+            groupBox8.TabStop = false;
             // 
             // Font_Button
             // 
-            this.Font_Button.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.Font_Button.Location = new System.Drawing.Point(13, 83);
-            this.Font_Button.Name = "Font_Button";
-            this.Font_Button.Size = new System.Drawing.Size(104, 51);
-            this.Font_Button.TabIndex = 19;
-            this.Font_Button.Text = "Export Font";
-            this.Font_Button.UseVisualStyleBackColor = true;
+            Font_Button.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Font_Button.Location = new Point(13, 83);
+            Font_Button.Name = "Font_Button";
+            Font_Button.Size = new Size(104, 51);
+            Font_Button.TabIndex = 19;
+            Font_Button.Text = "Export Font";
+            Font_Button.UseVisualStyleBackColor = true;
             // 
             // Letter_Button
             // 
-            this.Letter_Button.Checked = true;
-            this.Letter_Button.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.Letter_Button.Location = new System.Drawing.Point(13, 22);
-            this.Letter_Button.Name = "Letter_Button";
-            this.Letter_Button.Size = new System.Drawing.Size(104, 55);
-            this.Letter_Button.TabIndex = 18;
-            this.Letter_Button.TabStop = true;
-            this.Letter_Button.Text = "Export Letter";
-            this.Letter_Button.UseVisualStyleBackColor = true;
-            this.Letter_Button.CheckedChanged += new System.EventHandler(this.Letter_ButtonCheckedChanged);
+            Letter_Button.Checked = true;
+            Letter_Button.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Letter_Button.Location = new Point(13, 22);
+            Letter_Button.Name = "Letter_Button";
+            Letter_Button.Size = new Size(104, 55);
+            Letter_Button.TabIndex = 18;
+            Letter_Button.TabStop = true;
+            Letter_Button.Text = "Export Letter";
+            Letter_Button.UseVisualStyleBackColor = true;
+            Letter_Button.CheckedChanged += Letter_ButtonCheckedChanged;
             // 
             // FONT_ASSEMBLER_BUTTON
             // 
-            this.FONT_ASSEMBLER_BUTTON.Location = new System.Drawing.Point(16, 47);
-            this.FONT_ASSEMBLER_BUTTON.Name = "FONT_ASSEMBLER_BUTTON";
-            this.FONT_ASSEMBLER_BUTTON.Size = new System.Drawing.Size(167, 22);
-            this.FONT_ASSEMBLER_BUTTON.TabIndex = 1;
-            this.FONT_ASSEMBLER_BUTTON.Text = "ASSEMBLER";
-            this.FONT_ASSEMBLER_BUTTON.UseVisualStyleBackColor = true;
-            this.FONT_ASSEMBLER_BUTTON.CheckedChanged += new System.EventHandler(this.FONT_ASSEMBLER_BUTTONCheckedChanged);
+            FONT_ASSEMBLER_BUTTON.Location = new Point(16, 47);
+            FONT_ASSEMBLER_BUTTON.Name = "FONT_ASSEMBLER_BUTTON";
+            FONT_ASSEMBLER_BUTTON.Size = new Size(167, 22);
+            FONT_ASSEMBLER_BUTTON.TabIndex = 1;
+            FONT_ASSEMBLER_BUTTON.Text = "ASSEMBLER";
+            FONT_ASSEMBLER_BUTTON.UseVisualStyleBackColor = true;
+            FONT_ASSEMBLER_BUTTON.CheckedChanged += FONT_ASSEMBLER_BUTTONCheckedChanged;
             // 
             // FONT_HEXDUMP_BUTTON
             // 
-            this.FONT_HEXDUMP_BUTTON.Location = new System.Drawing.Point(16, 73);
-            this.FONT_HEXDUMP_BUTTON.Name = "FONT_HEXDUMP_BUTTON";
-            this.FONT_HEXDUMP_BUTTON.Size = new System.Drawing.Size(167, 22);
-            this.FONT_HEXDUMP_BUTTON.TabIndex = 0;
-            this.FONT_HEXDUMP_BUTTON.Text = "HEX DUMP";
-            this.FONT_HEXDUMP_BUTTON.UseVisualStyleBackColor = true;
-            this.FONT_HEXDUMP_BUTTON.CheckedChanged += new System.EventHandler(this.FONT_HEXDUMP_BUTTONCheckedChanged);
+            FONT_HEXDUMP_BUTTON.Location = new Point(16, 73);
+            FONT_HEXDUMP_BUTTON.Name = "FONT_HEXDUMP_BUTTON";
+            FONT_HEXDUMP_BUTTON.Size = new Size(167, 22);
+            FONT_HEXDUMP_BUTTON.TabIndex = 0;
+            FONT_HEXDUMP_BUTTON.Text = "HEX DUMP";
+            FONT_HEXDUMP_BUTTON.UseVisualStyleBackColor = true;
+            FONT_HEXDUMP_BUTTON.CheckedChanged += FONT_HEXDUMP_BUTTONCheckedChanged;
             // 
             // FONT_BASIC_BUTTON
             // 
-            this.FONT_BASIC_BUTTON.Checked = true;
-            this.FONT_BASIC_BUTTON.Location = new System.Drawing.Point(16, 21);
-            this.FONT_BASIC_BUTTON.Name = "FONT_BASIC_BUTTON";
-            this.FONT_BASIC_BUTTON.Size = new System.Drawing.Size(167, 22);
-            this.FONT_BASIC_BUTTON.TabIndex = 0;
-            this.FONT_BASIC_BUTTON.TabStop = true;
-            this.FONT_BASIC_BUTTON.Text = "BASIC";
-            this.FONT_BASIC_BUTTON.UseVisualStyleBackColor = true;
-            this.FONT_BASIC_BUTTON.CheckedChanged += new System.EventHandler(this.FONT_BASIC_BUTTONCheckedChanged);
+            FONT_BASIC_BUTTON.Checked = true;
+            FONT_BASIC_BUTTON.Location = new Point(16, 21);
+            FONT_BASIC_BUTTON.Name = "FONT_BASIC_BUTTON";
+            FONT_BASIC_BUTTON.Size = new Size(167, 22);
+            FONT_BASIC_BUTTON.TabIndex = 0;
+            FONT_BASIC_BUTTON.TabStop = true;
+            FONT_BASIC_BUTTON.Text = "BASIC";
+            FONT_BASIC_BUTTON.UseVisualStyleBackColor = true;
+            FONT_BASIC_BUTTON.CheckedChanged += FONT_BASIC_BUTTONCheckedChanged;
             // 
             // FONT_UPDATE_BUTTON
             // 
-            this.FONT_UPDATE_BUTTON.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.FONT_UPDATE_BUTTON.Location = new System.Drawing.Point(12, 104);
-            this.FONT_UPDATE_BUTTON.Name = "FONT_UPDATE_BUTTON";
-            this.FONT_UPDATE_BUTTON.Size = new System.Drawing.Size(177, 50);
-            this.FONT_UPDATE_BUTTON.TabIndex = 0;
-            this.FONT_UPDATE_BUTTON.TabStop = false;
-            this.FONT_UPDATE_BUTTON.Text = "UPDATE EXPORT DOCUMENT";
-            this.FONT_UPDATE_BUTTON.UseVisualStyleBackColor = true;
-            this.FONT_UPDATE_BUTTON.Click += new System.EventHandler(this.FONT_UPDATE_BUTTONClick);
+            FONT_UPDATE_BUTTON.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FONT_UPDATE_BUTTON.Location = new Point(12, 104);
+            FONT_UPDATE_BUTTON.Name = "FONT_UPDATE_BUTTON";
+            FONT_UPDATE_BUTTON.Size = new Size(177, 50);
+            FONT_UPDATE_BUTTON.TabIndex = 0;
+            FONT_UPDATE_BUTTON.TabStop = false;
+            FONT_UPDATE_BUTTON.Text = "UPDATE EXPORT DOCUMENT";
+            FONT_UPDATE_BUTTON.UseVisualStyleBackColor = true;
+            FONT_UPDATE_BUTTON.Click += FONT_UPDATE_BUTTONClick;
             // 
             // LETTER_GROUP_BOX
             // 
-            this.LETTER_GROUP_BOX.Controls.Add(this.panel1);
-            this.LETTER_GROUP_BOX.Controls.Add(this.LETTER);
-            this.LETTER_GROUP_BOX.Location = new System.Drawing.Point(8, 3);
-            this.LETTER_GROUP_BOX.Name = "LETTER_GROUP_BOX";
-            this.LETTER_GROUP_BOX.Size = new System.Drawing.Size(335, 399);
-            this.LETTER_GROUP_BOX.TabIndex = 13;
-            this.LETTER_GROUP_BOX.TabStop = false;
-            this.LETTER_GROUP_BOX.Text = "LETTER DESIGNER";
+            LETTER_GROUP_BOX.Controls.Add(panel1);
+            LETTER_GROUP_BOX.Controls.Add(LETTER);
+            LETTER_GROUP_BOX.Location = new Point(8, 3);
+            LETTER_GROUP_BOX.Name = "LETTER_GROUP_BOX";
+            LETTER_GROUP_BOX.Size = new Size(335, 399);
+            LETTER_GROUP_BOX.TabIndex = 13;
+            LETTER_GROUP_BOX.TabStop = false;
+            LETTER_GROUP_BOX.Text = "LETTER DESIGNER";
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.Black;
-            this.panel1.Controls.Add(this.LETTER_PREVIEW_IMAGE);
-            this.panel1.Location = new System.Drawing.Point(284, 28);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(20, 20);
-            this.panel1.TabIndex = 4;
+            panel1.BackColor = Color.Black;
+            panel1.Controls.Add(LETTER_PREVIEW_IMAGE);
+            panel1.Location = new Point(284, 28);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(20, 20);
+            panel1.TabIndex = 4;
             // 
             // LETTER_PREVIEW_IMAGE
             // 
-            this.LETTER_PREVIEW_IMAGE.BackColor = System.Drawing.Color.Black;
-            this.LETTER_PREVIEW_IMAGE.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.LETTER_PREVIEW_IMAGE.Location = new System.Drawing.Point(2, 2);
-            this.LETTER_PREVIEW_IMAGE.Name = "LETTER_PREVIEW_IMAGE";
-            this.LETTER_PREVIEW_IMAGE.Size = new System.Drawing.Size(16, 16);
-            this.LETTER_PREVIEW_IMAGE.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.LETTER_PREVIEW_IMAGE.TabIndex = 3;
-            this.LETTER_PREVIEW_IMAGE.TabStop = false;
+            LETTER_PREVIEW_IMAGE.BackColor = Color.Black;
+            LETTER_PREVIEW_IMAGE.BackgroundImageLayout = ImageLayout.Stretch;
+            LETTER_PREVIEW_IMAGE.Location = new Point(2, 2);
+            LETTER_PREVIEW_IMAGE.Name = "LETTER_PREVIEW_IMAGE";
+            LETTER_PREVIEW_IMAGE.Size = new Size(16, 16);
+            LETTER_PREVIEW_IMAGE.SizeMode = PictureBoxSizeMode.StretchImage;
+            LETTER_PREVIEW_IMAGE.TabIndex = 3;
+            LETTER_PREVIEW_IMAGE.TabStop = false;
             // 
             // LETTER
             // 
-            this.LETTER.BackColor = System.Drawing.Color.White;
-            this.LETTER.ContextMenuStrip = this.LETTER_DRAWING_OPTIONS;
-            this.LETTER.Location = new System.Drawing.Point(20, 28);
-            this.LETTER.Name = "LETTER";
-            this.LETTER.Size = new System.Drawing.Size(241, 241);
-            this.LETTER.TabIndex = 0;
-            this.LETTER.Paint += new System.Windows.Forms.PaintEventHandler(this.LETTERPaint);
-            this.LETTER.MouseDown += new System.Windows.Forms.MouseEventHandler(this.LETTERMouseDown);
-            this.LETTER.MouseMove += new System.Windows.Forms.MouseEventHandler(this.LETTERMouseMove);
-            this.LETTER.MouseUp += new System.Windows.Forms.MouseEventHandler(this.LETTERMouseUp);
+            LETTER.BackColor = Color.White;
+            LETTER.ContextMenuStrip = LETTER_DRAWING_OPTIONS;
+            LETTER.Location = new Point(20, 28);
+            LETTER.Name = "LETTER";
+            LETTER.Size = new Size(241, 241);
+            LETTER.TabIndex = 0;
+            LETTER.Paint += LETTERPaint;
+            LETTER.MouseDown += LETTERMouseDown;
+            LETTER.MouseMove += LETTERMouseMove;
+            LETTER.MouseUp += LETTERMouseUp;
             // 
             // LETTER_DRAWING_OPTIONS
             // 
-            this.LETTER_DRAWING_OPTIONS.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.LETTER_DRAWING_OPTIONS.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.LETTER_Point,
-            this.LETTER_Line,
-            this.LETTER_Rectangle,
-            this.LETTER_Filled_Rectangle,
-            this.LETTER_Fill_Area,
-            this.LETTER_Ruber,
-            this.toolStripSeparator2,
-            this.LETTER_Inverse,
-            this.toolStripSeparator6,
-            this.LETTER_Save,
-            this.LETTER_Load,
-            this.toolStripSeparator7,
-            this.LETTER_SAVE_IMAGE,
-            this.LETTER_LOAD_IMAGE});
-            this.LETTER_DRAWING_OPTIONS.Name = "EXPORT_MENI";
-            this.LETTER_DRAWING_OPTIONS.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.LETTER_DRAWING_OPTIONS.ShowCheckMargin = true;
-            this.LETTER_DRAWING_OPTIONS.ShowImageMargin = false;
-            this.LETTER_DRAWING_OPTIONS.Size = new System.Drawing.Size(268, 308);
-            this.LETTER_DRAWING_OPTIONS.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.LETTER_DRAWING_OPTIONSItemClicked);
+            LETTER_DRAWING_OPTIONS.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            LETTER_DRAWING_OPTIONS.Items.AddRange(new ToolStripItem[] { LETTER_Point, LETTER_Line, LETTER_Rectangle, LETTER_Filled_Rectangle, LETTER_Fill_Area, LETTER_Ruber, toolStripSeparator2, LETTER_Inverse, toolStripSeparator6, LETTER_Save, LETTER_Load, toolStripSeparator7, LETTER_SAVE_IMAGE, LETTER_LOAD_IMAGE });
+            LETTER_DRAWING_OPTIONS.Name = "EXPORT_MENI";
+            LETTER_DRAWING_OPTIONS.RenderMode = ToolStripRenderMode.System;
+            LETTER_DRAWING_OPTIONS.ShowCheckMargin = true;
+            LETTER_DRAWING_OPTIONS.ShowImageMargin = false;
+            LETTER_DRAWING_OPTIONS.Size = new Size(268, 308);
+            LETTER_DRAWING_OPTIONS.ItemClicked += LETTER_DRAWING_OPTIONSItemClicked;
             // 
             // LETTER_Point
             // 
-            this.LETTER_Point.Checked = true;
-            this.LETTER_Point.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.LETTER_Point.Name = "LETTER_Point";
-            this.LETTER_Point.Size = new System.Drawing.Size(267, 26);
-            this.LETTER_Point.Text = "Point";
+            LETTER_Point.Checked = true;
+            LETTER_Point.CheckState = CheckState.Checked;
+            LETTER_Point.Name = "LETTER_Point";
+            LETTER_Point.Size = new Size(267, 26);
+            LETTER_Point.Text = "Point";
             // 
             // LETTER_Line
             // 
-            this.LETTER_Line.Name = "LETTER_Line";
-            this.LETTER_Line.Size = new System.Drawing.Size(267, 26);
-            this.LETTER_Line.Text = "Line";
+            LETTER_Line.Name = "LETTER_Line";
+            LETTER_Line.Size = new Size(267, 26);
+            LETTER_Line.Text = "Line";
             // 
             // LETTER_Rectangle
             // 
-            this.LETTER_Rectangle.Name = "LETTER_Rectangle";
-            this.LETTER_Rectangle.Size = new System.Drawing.Size(267, 26);
-            this.LETTER_Rectangle.Text = "Rectangle";
+            LETTER_Rectangle.Name = "LETTER_Rectangle";
+            LETTER_Rectangle.Size = new Size(267, 26);
+            LETTER_Rectangle.Text = "Rectangle";
             // 
             // LETTER_Filled_Rectangle
             // 
-            this.LETTER_Filled_Rectangle.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
-            this.LETTER_Filled_Rectangle.Name = "LETTER_Filled_Rectangle";
-            this.LETTER_Filled_Rectangle.Size = new System.Drawing.Size(267, 26);
-            this.LETTER_Filled_Rectangle.Text = "Filled Rectangle";
-            this.LETTER_Filled_Rectangle.TextImageRelation = System.Windows.Forms.TextImageRelation.TextBeforeImage;
+            LETTER_Filled_Rectangle.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            LETTER_Filled_Rectangle.Name = "LETTER_Filled_Rectangle";
+            LETTER_Filled_Rectangle.Size = new Size(267, 26);
+            LETTER_Filled_Rectangle.Text = "Filled Rectangle";
+            LETTER_Filled_Rectangle.TextImageRelation = TextImageRelation.TextBeforeImage;
             // 
             // LETTER_Fill_Area
             // 
-            this.LETTER_Fill_Area.Name = "LETTER_Fill_Area";
-            this.LETTER_Fill_Area.Size = new System.Drawing.Size(267, 26);
-            this.LETTER_Fill_Area.Text = "Fill Area";
+            LETTER_Fill_Area.Name = "LETTER_Fill_Area";
+            LETTER_Fill_Area.Size = new Size(267, 26);
+            LETTER_Fill_Area.Text = "Fill Area";
             // 
             // LETTER_Ruber
             // 
-            this.LETTER_Ruber.Name = "LETTER_Ruber";
-            this.LETTER_Ruber.Size = new System.Drawing.Size(267, 26);
-            this.LETTER_Ruber.Text = "Rubber";
+            LETTER_Ruber.Name = "LETTER_Ruber";
+            LETTER_Ruber.Size = new Size(267, 26);
+            LETTER_Ruber.Text = "Rubber";
             // 
             // toolStripSeparator2
             // 
-            this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(264, 6);
+            toolStripSeparator2.Name = "toolStripSeparator2";
+            toolStripSeparator2.Size = new Size(264, 6);
             // 
             // LETTER_Inverse
             // 
-            this.LETTER_Inverse.CheckOnClick = true;
-            this.LETTER_Inverse.Name = "LETTER_Inverse";
-            this.LETTER_Inverse.Size = new System.Drawing.Size(267, 26);
-            this.LETTER_Inverse.Text = "Inverse";
+            LETTER_Inverse.CheckOnClick = true;
+            LETTER_Inverse.Name = "LETTER_Inverse";
+            LETTER_Inverse.Size = new Size(267, 26);
+            LETTER_Inverse.Text = "Inverse";
             // 
             // toolStripSeparator6
             // 
-            this.toolStripSeparator6.Name = "toolStripSeparator6";
-            this.toolStripSeparator6.Size = new System.Drawing.Size(264, 6);
+            toolStripSeparator6.Name = "toolStripSeparator6";
+            toolStripSeparator6.Size = new Size(264, 6);
             // 
             // LETTER_Save
             // 
-            this.LETTER_Save.Name = "LETTER_Save";
-            this.LETTER_Save.Size = new System.Drawing.Size(267, 26);
-            this.LETTER_Save.Text = "Save letter";
-            this.LETTER_Save.Click += new System.EventHandler(this.LETTER_SAVEClick);
+            LETTER_Save.Name = "LETTER_Save";
+            LETTER_Save.Size = new Size(267, 26);
+            LETTER_Save.Text = "Save letter";
+            LETTER_Save.Click += LETTER_SAVEClick;
             // 
             // LETTER_Load
             // 
-            this.LETTER_Load.Name = "LETTER_Load";
-            this.LETTER_Load.Size = new System.Drawing.Size(267, 26);
-            this.LETTER_Load.Text = "Load letter";
-            this.LETTER_Load.Click += new System.EventHandler(this.LETTER_LOADClick);
+            LETTER_Load.Name = "LETTER_Load";
+            LETTER_Load.Size = new Size(267, 26);
+            LETTER_Load.Text = "Load letter";
+            LETTER_Load.Click += LETTER_LOADClick;
             // 
             // toolStripSeparator7
             // 
-            this.toolStripSeparator7.Name = "toolStripSeparator7";
-            this.toolStripSeparator7.Size = new System.Drawing.Size(264, 6);
+            toolStripSeparator7.Name = "toolStripSeparator7";
+            toolStripSeparator7.Size = new Size(264, 6);
             // 
             // LETTER_SAVE_IMAGE
             // 
-            this.LETTER_SAVE_IMAGE.Name = "LETTER_SAVE_IMAGE";
-            this.LETTER_SAVE_IMAGE.Size = new System.Drawing.Size(267, 26);
-            this.LETTER_SAVE_IMAGE.Text = "Save letter image";
-            this.LETTER_SAVE_IMAGE.Click += new System.EventHandler(this.LETTER_SAVE_IMAGEClick);
+            LETTER_SAVE_IMAGE.Name = "LETTER_SAVE_IMAGE";
+            LETTER_SAVE_IMAGE.Size = new Size(267, 26);
+            LETTER_SAVE_IMAGE.Text = "Save letter image";
+            LETTER_SAVE_IMAGE.Click += LETTER_SAVE_IMAGEClick;
             // 
             // LETTER_LOAD_IMAGE
             // 
-            this.LETTER_LOAD_IMAGE.Name = "LETTER_LOAD_IMAGE";
-            this.LETTER_LOAD_IMAGE.Size = new System.Drawing.Size(267, 26);
-            this.LETTER_LOAD_IMAGE.Text = "Load letter image";
-            this.LETTER_LOAD_IMAGE.Click += new System.EventHandler(this.LETTER_LOAD_IMAGEClick);
+            LETTER_LOAD_IMAGE.Name = "LETTER_LOAD_IMAGE";
+            LETTER_LOAD_IMAGE.Size = new Size(267, 26);
+            LETTER_LOAD_IMAGE.Text = "Load letter image";
+            LETTER_LOAD_IMAGE.Click += LETTER_LOAD_IMAGEClick;
             // 
             // FONT_EXPORT_GROUP_BOX
             // 
-            this.FONT_EXPORT_GROUP_BOX.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.FONT_EXPORT_GROUP_BOX.Controls.Add(this.FONT_EXPORT_DOCUMENT);
-            this.FONT_EXPORT_GROUP_BOX.Location = new System.Drawing.Point(349, 3);
-            this.FONT_EXPORT_GROUP_BOX.Name = "FONT_EXPORT_GROUP_BOX";
-            this.FONT_EXPORT_GROUP_BOX.Size = new System.Drawing.Size(651, 399);
-            this.FONT_EXPORT_GROUP_BOX.TabIndex = 12;
-            this.FONT_EXPORT_GROUP_BOX.TabStop = false;
-            this.FONT_EXPORT_GROUP_BOX.Text = "BASIC";
+            FONT_EXPORT_GROUP_BOX.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            FONT_EXPORT_GROUP_BOX.Controls.Add(FONT_EXPORT_DOCUMENT);
+            FONT_EXPORT_GROUP_BOX.Location = new Point(349, 3);
+            FONT_EXPORT_GROUP_BOX.Name = "FONT_EXPORT_GROUP_BOX";
+            FONT_EXPORT_GROUP_BOX.Size = new Size(651, 399);
+            FONT_EXPORT_GROUP_BOX.TabIndex = 12;
+            FONT_EXPORT_GROUP_BOX.TabStop = false;
+            FONT_EXPORT_GROUP_BOX.Text = "BASIC";
             // 
             // FONT_EXPORT_DOCUMENT
             // 
-            this.FONT_EXPORT_DOCUMENT.AcceptsReturn = true;
-            this.FONT_EXPORT_DOCUMENT.AcceptsTab = true;
-            this.FONT_EXPORT_DOCUMENT.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.FONT_EXPORT_DOCUMENT.BackColor = System.Drawing.Color.White;
-            this.FONT_EXPORT_DOCUMENT.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.FONT_EXPORT_DOCUMENT.ContextMenuStrip = this.FONT_EXPORT_MENU;
-            this.FONT_EXPORT_DOCUMENT.Location = new System.Drawing.Point(3, 26);
-            this.FONT_EXPORT_DOCUMENT.MaxLength = 65536;
-            this.FONT_EXPORT_DOCUMENT.Multiline = true;
-            this.FONT_EXPORT_DOCUMENT.Name = "FONT_EXPORT_DOCUMENT";
-            this.FONT_EXPORT_DOCUMENT.ReadOnly = true;
-            this.FONT_EXPORT_DOCUMENT.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-            this.FONT_EXPORT_DOCUMENT.Size = new System.Drawing.Size(645, 367);
-            this.FONT_EXPORT_DOCUMENT.TabIndex = 0;
-            this.FONT_EXPORT_DOCUMENT.TabStop = false;
-            this.FONT_EXPORT_DOCUMENT.Text = resources.GetString("FONT_EXPORT_DOCUMENT.Text");
-            this.FONT_EXPORT_DOCUMENT.WordWrap = false;
-            this.FONT_EXPORT_DOCUMENT.KeyDown += new System.Windows.Forms.KeyEventHandler(this.FONT_EXPORT_DOCUMENTKeyDown);
+            FONT_EXPORT_DOCUMENT.AcceptsReturn = true;
+            FONT_EXPORT_DOCUMENT.AcceptsTab = true;
+            FONT_EXPORT_DOCUMENT.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            FONT_EXPORT_DOCUMENT.BackColor = Color.White;
+            FONT_EXPORT_DOCUMENT.BorderStyle = BorderStyle.None;
+            FONT_EXPORT_DOCUMENT.ContextMenuStrip = FONT_EXPORT_MENU;
+            FONT_EXPORT_DOCUMENT.Location = new Point(3, 26);
+            FONT_EXPORT_DOCUMENT.MaxLength = 65536;
+            FONT_EXPORT_DOCUMENT.Multiline = true;
+            FONT_EXPORT_DOCUMENT.Name = "FONT_EXPORT_DOCUMENT";
+            FONT_EXPORT_DOCUMENT.ReadOnly = true;
+            FONT_EXPORT_DOCUMENT.ScrollBars = ScrollBars.Both;
+            FONT_EXPORT_DOCUMENT.Size = new Size(645, 367);
+            FONT_EXPORT_DOCUMENT.TabIndex = 0;
+            FONT_EXPORT_DOCUMENT.TabStop = false;
+            FONT_EXPORT_DOCUMENT.Text = resources.GetString("FONT_EXPORT_DOCUMENT.Text");
+            FONT_EXPORT_DOCUMENT.WordWrap = false;
+            FONT_EXPORT_DOCUMENT.KeyDown += FONT_EXPORT_DOCUMENTKeyDown;
             // 
             // FONT_EXPORT_MENU
             // 
-            this.FONT_EXPORT_MENU.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.FONT_EXPORT_MENU.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.FONT_SAVE_EXPORT_DOCUMENT,
-            this.FONT_SAVE_TAP_DOCUMENT,
-            this.toolStripSeparator19,
-            this.toolStripMenuItem4});
-            this.FONT_EXPORT_MENU.Name = "EXPORT_MENI";
-            this.FONT_EXPORT_MENU.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.FONT_EXPORT_MENU.Size = new System.Drawing.Size(389, 88);
+            FONT_EXPORT_MENU.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FONT_EXPORT_MENU.Items.AddRange(new ToolStripItem[] { FONT_SAVE_EXPORT_DOCUMENT, FONT_SAVE_TAP_DOCUMENT, toolStripSeparator19, toolStripMenuItem4 });
+            FONT_EXPORT_MENU.Name = "EXPORT_MENI";
+            FONT_EXPORT_MENU.RenderMode = ToolStripRenderMode.System;
+            FONT_EXPORT_MENU.Size = new Size(389, 88);
             // 
             // FONT_SAVE_EXPORT_DOCUMENT
             // 
-            this.FONT_SAVE_EXPORT_DOCUMENT.Name = "FONT_SAVE_EXPORT_DOCUMENT";
-            this.FONT_SAVE_EXPORT_DOCUMENT.Size = new System.Drawing.Size(388, 26);
-            this.FONT_SAVE_EXPORT_DOCUMENT.Text = "Export to text document";
-            this.FONT_SAVE_EXPORT_DOCUMENT.Click += new System.EventHandler(this.FONT_SAVE_EXPORT_DOCUMENTClick);
+            FONT_SAVE_EXPORT_DOCUMENT.Name = "FONT_SAVE_EXPORT_DOCUMENT";
+            FONT_SAVE_EXPORT_DOCUMENT.Size = new Size(388, 26);
+            FONT_SAVE_EXPORT_DOCUMENT.Text = "Export to text document";
+            FONT_SAVE_EXPORT_DOCUMENT.Click += FONT_SAVE_EXPORT_DOCUMENTClick;
             // 
             // FONT_SAVE_TAP_DOCUMENT
             // 
-            this.FONT_SAVE_TAP_DOCUMENT.Name = "FONT_SAVE_TAP_DOCUMENT";
-            this.FONT_SAVE_TAP_DOCUMENT.Size = new System.Drawing.Size(388, 26);
-            this.FONT_SAVE_TAP_DOCUMENT.Text = "Export to basic TAP document";
-            this.FONT_SAVE_TAP_DOCUMENT.Click += new System.EventHandler(this.FONT_SAVE_TAP_DOCUMENTClick);
+            FONT_SAVE_TAP_DOCUMENT.Name = "FONT_SAVE_TAP_DOCUMENT";
+            FONT_SAVE_TAP_DOCUMENT.Size = new Size(388, 26);
+            FONT_SAVE_TAP_DOCUMENT.Text = "Export to basic TAP document";
+            FONT_SAVE_TAP_DOCUMENT.Click += FONT_SAVE_TAP_DOCUMENTClick;
             // 
             // toolStripSeparator19
             // 
-            this.toolStripSeparator19.Name = "toolStripSeparator19";
-            this.toolStripSeparator19.Size = new System.Drawing.Size(385, 6);
+            toolStripSeparator19.Name = "toolStripSeparator19";
+            toolStripSeparator19.Size = new Size(385, 6);
             // 
             // toolStripMenuItem4
             // 
-            this.toolStripMenuItem4.Name = "toolStripMenuItem4";
-            this.toolStripMenuItem4.Size = new System.Drawing.Size(388, 26);
-            this.toolStripMenuItem4.Text = "Create WAV";
-            this.toolStripMenuItem4.Click += new System.EventHandler(this.CREATE_WAV_ARCHIVE_Click);
+            toolStripMenuItem4.Name = "toolStripMenuItem4";
+            toolStripMenuItem4.Size = new Size(388, 26);
+            toolStripMenuItem4.Text = "Create WAV";
+            toolStripMenuItem4.Click += CREATE_WAV_ARCHIVE_Click;
             // 
             // tabPage9
             // 
-            this.tabPage9.Location = new System.Drawing.Point(4, 4);
-            this.tabPage9.Name = "tabPage9";
-            this.tabPage9.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage9.Size = new System.Drawing.Size(1006, 711);
-            this.tabPage9.TabIndex = 5;
-            this.tabPage9.Text = " ORAO EMULATOR ";
-            this.tabPage9.UseVisualStyleBackColor = true;
+            tabPage9.Location = new Point(4, 4);
+            tabPage9.Name = "tabPage9";
+            tabPage9.Padding = new Padding(3);
+            tabPage9.Size = new Size(1006, 709);
+            tabPage9.TabIndex = 5;
+            tabPage9.Text = " ORAO EMULATOR ";
+            tabPage9.UseVisualStyleBackColor = true;
             // 
             // MainForm
             // 
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1014, 737);
-            this.Controls.Add(this.GLAVNI_TAB);
-            this.DoubleBuffered = true;
-            this.Font = new System.Drawing.Font("Courier New", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D;
-            this.Name = "MainForm";
-            this.Text = " ORAO  MOS 6502  ASSEMBLER";
-            this.ASSEMBLER_MENI.ResumeLayout(false);
-            this.EXPORT_MENI.ResumeLayout(false);
-            this.BASIC_MENI.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown3)).EndInit();
-            this.IMAGE_EXPORT_MENU.ResumeLayout(false);
-            this.tabPage6.ResumeLayout(false);
-            this.IMAGE_GROUPBOX.ResumeLayout(false);
-            this.IMAGE_BIT_NUMBERING_GROUPBOX.ResumeLayout(false);
-            this.IMAGE_BACKGROUND_GROUPBOX.ResumeLayout(false);
-            this.COMPRESSION_METHOD_GROUPBOX.ResumeLayout(false);
-            this.CONVERSION_METHOD_GROUPBOX.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.IMAGE_PICTUREBOX)).EndInit();
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.ResumeLayout(false);
-            this.IMAGE_DOCUMENT_OPTIONS_GROUPBOX.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.IMAGE_ASSEMBLER_DECIMAL_ADDRESS)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.IMAGE_STEP)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.IMAGE_FIRST_LINE_NUMBER)).EndInit();
-            this.IMAGE_EXPORT_DOCUMENT_GROUPBOX.ResumeLayout(false);
-            this.IMAGE_EXPORT_GROUP_BOX.ResumeLayout(false);
-            this.IMAGE_EXPORT_GROUP_BOX.PerformLayout();
-            this.tabPage2.ResumeLayout(false);
-            this.BASIC_TAB.ResumeLayout(false);
-            this.tabPage3.ResumeLayout(false);
-            this.tabPage3.PerformLayout();
-            this.tabPage4.ResumeLayout(false);
-            this.tabPage4.PerformLayout();
-            this.tabPage5.ResumeLayout(false);
-            this.groupBox6.ResumeLayout(false);
-            this.groupBox4.ResumeLayout(false);
-            this.groupBox3.ResumeLayout(false);
-            this.groupBox2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.Maksimalno_Karaktera)).EndInit();
-            this.groupBox1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.Korak)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Broj_Prve_Linije)).EndInit();
-            this.tabPage1.ResumeLayout(false);
-            this.ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.ASSEMBLER_STEP)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ASSEMBLER_FIRST_LINE_NUMBER)).EndInit();
-            this.ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.ResumeLayout(false);
-            this.ASSEMBLER_GROUPBOX.ResumeLayout(false);
-            this.ASSEMBLER_GROUPBOX.PerformLayout();
-            this.ASSEMBLER_EXPORT_GROUP_BOX.ResumeLayout(false);
-            this.ASSEMBLER_EXPORT_GROUP_BOX.PerformLayout();
-            this.GLAVNI_TAB.ResumeLayout(false);
-            this.tabPage7.ResumeLayout(false);
-            this.SPRITE_PREVIEW_GROUP_BOX.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.SPRITE_PREVIEW_IMAGE)).EndInit();
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.ResumeLayout(false);
-            this.SPRITE_DOCUMENT_OPTIONS_GROUPBOX.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.SPRITE_ASSEMBLER_DECIMAL_ADDRESS)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.SPRITE_STEP)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.SPRITE_FIRST_LINE_NUMBER)).EndInit();
-            this.SPRITE_EXPORT_DOCUMENT_GROUPBOX.ResumeLayout(false);
-            this.SPRITE_GROUP_BOX.ResumeLayout(false);
-            this.SPRITE_DRAWING_OPTIONS.ResumeLayout(false);
-            this.SPRITE_EXPORT_GROUP_BOX.ResumeLayout(false);
-            this.SPRITE_EXPORT_GROUP_BOX.PerformLayout();
-            this.SPRITE_EXPORT_MENU.ResumeLayout(false);
-            this.tabPage8.ResumeLayout(false);
-            this.FONT_GROUP_BOX.ResumeLayout(false);
-            this.FONT_I_O.ResumeLayout(false);
-            this.groupBox7.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.FONT_LETTERS)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.groupBox5.ResumeLayout(false);
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.ResumeLayout(false);
-            this.FONT_DOCUMENT_OPTIONS_GROUPBOX.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.FONT_ASSEMBLER_DECIMAL_ADDRESS)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.FONT_STEP)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.FONT_FIRST_LINE_NUMBER)).EndInit();
-            this.FONT_EXPORT_DOCUMENT_GROUPBOX.ResumeLayout(false);
-            this.groupBox8.ResumeLayout(false);
-            this.LETTER_GROUP_BOX.ResumeLayout(false);
-            this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.LETTER_PREVIEW_IMAGE)).EndInit();
-            this.LETTER_DRAWING_OPTIONS.ResumeLayout(false);
-            this.FONT_EXPORT_GROUP_BOX.ResumeLayout(false);
-            this.FONT_EXPORT_GROUP_BOX.PerformLayout();
-            this.FONT_EXPORT_MENU.ResumeLayout(false);
-            this.ResumeLayout(false);
+            AutoScaleMode = AutoScaleMode.None;
+            BackColor = Color.White;
+            ClientSize = new Size(1014, 737);
+            Controls.Add(GLAVNI_TAB);
+            DoubleBuffered = true;
+            Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            FormBorderStyle = FormBorderStyle.Fixed3D;
+            Name = "MainForm";
+            Text = " ORAO  MOS 6502  ASSEMBLER";
+            ASSEMBLER_MENI.ResumeLayout(false);
+            EXPORT_MENI.ResumeLayout(false);
+            BASIC_MENI.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numericUpDown2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numericUpDown3).EndInit();
+            IMAGE_EXPORT_MENU.ResumeLayout(false);
+            tabPage6.ResumeLayout(false);
+            IMAGE_GROUPBOX.ResumeLayout(false);
+            IMAGE_BIT_NUMBERING_GROUPBOX.ResumeLayout(false);
+            IMAGE_BACKGROUND_GROUPBOX.ResumeLayout(false);
+            COMPRESSION_METHOD_GROUPBOX.ResumeLayout(false);
+            CONVERSION_METHOD_GROUPBOX.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)IMAGE_PICTUREBOX).EndInit();
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.ResumeLayout(false);
+            IMAGE_DOCUMENT_OPTIONS_GROUPBOX.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)IMAGE_ASSEMBLER_DECIMAL_ADDRESS).EndInit();
+            ((System.ComponentModel.ISupportInitialize)IMAGE_STEP).EndInit();
+            ((System.ComponentModel.ISupportInitialize)IMAGE_FIRST_LINE_NUMBER).EndInit();
+            IMAGE_EXPORT_DOCUMENT_GROUPBOX.ResumeLayout(false);
+            IMAGE_EXPORT_GROUP_BOX.ResumeLayout(false);
+            IMAGE_EXPORT_GROUP_BOX.PerformLayout();
+            tabPage2.ResumeLayout(false);
+            BASIC_TAB.ResumeLayout(false);
+            tabPage3.ResumeLayout(false);
+            tabPage3.PerformLayout();
+            tabPage4.ResumeLayout(false);
+            tabPage4.PerformLayout();
+            tabPage5.ResumeLayout(false);
+            groupBox6.ResumeLayout(false);
+            groupBox4.ResumeLayout(false);
+            groupBox3.ResumeLayout(false);
+            groupBox2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)Maksimalno_Karaktera).EndInit();
+            groupBox1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)Korak).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Broj_Prve_Linije).EndInit();
+            tabPage1.ResumeLayout(false);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)ASSEMBLER_STEP).EndInit();
+            ((System.ComponentModel.ISupportInitialize)ASSEMBLER_FIRST_LINE_NUMBER).EndInit();
+            ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.ResumeLayout(false);
+            ASSEMBLER_GROUPBOX.ResumeLayout(false);
+            ASSEMBLER_GROUPBOX.PerformLayout();
+            ASSEMBLER_EXPORT_GROUP_BOX.ResumeLayout(false);
+            ASSEMBLER_EXPORT_GROUP_BOX.PerformLayout();
+            GLAVNI_TAB.ResumeLayout(false);
+            tabPage7.ResumeLayout(false);
+            SPRITE_PREVIEW_GROUP_BOX.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)SPRITE_PREVIEW_IMAGE).EndInit();
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.ResumeLayout(false);
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)SPRITE_ASSEMBLER_DECIMAL_ADDRESS).EndInit();
+            ((System.ComponentModel.ISupportInitialize)SPRITE_STEP).EndInit();
+            ((System.ComponentModel.ISupportInitialize)SPRITE_FIRST_LINE_NUMBER).EndInit();
+            SPRITE_EXPORT_DOCUMENT_GROUPBOX.ResumeLayout(false);
+            SPRITE_GROUP_BOX.ResumeLayout(false);
+            SPRITE_DRAWING_OPTIONS.ResumeLayout(false);
+            SPRITE_EXPORT_GROUP_BOX.ResumeLayout(false);
+            SPRITE_EXPORT_GROUP_BOX.PerformLayout();
+            SPRITE_EXPORT_MENU.ResumeLayout(false);
+            tabPage8.ResumeLayout(false);
+            FONT_GROUP_BOX.ResumeLayout(false);
+            FONT_I_O.ResumeLayout(false);
+            groupBox7.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)FONT_LETTERS).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            groupBox5.ResumeLayout(false);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.ResumeLayout(false);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)FONT_ASSEMBLER_DECIMAL_ADDRESS).EndInit();
+            ((System.ComponentModel.ISupportInitialize)FONT_STEP).EndInit();
+            ((System.ComponentModel.ISupportInitialize)FONT_FIRST_LINE_NUMBER).EndInit();
+            FONT_EXPORT_DOCUMENT_GROUPBOX.ResumeLayout(false);
+            groupBox8.ResumeLayout(false);
+            LETTER_GROUP_BOX.ResumeLayout(false);
+            panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)LETTER_PREVIEW_IMAGE).EndInit();
+            LETTER_DRAWING_OPTIONS.ResumeLayout(false);
+            FONT_EXPORT_GROUP_BOX.ResumeLayout(false);
+            FONT_EXPORT_GROUP_BOX.PerformLayout();
+            FONT_EXPORT_MENU.ResumeLayout(false);
+            ResumeLayout(false);
 
-		}
-		private System.Windows.Forms.PictureBox pictureBox1;
+        }
+        private System.Windows.Forms.PictureBox pictureBox1;
 		private System.Windows.Forms.Panel panel1;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator10;
 		private System.Windows.Forms.ToolStripMenuItem FONT_I_O_LOAD_IMAGE;

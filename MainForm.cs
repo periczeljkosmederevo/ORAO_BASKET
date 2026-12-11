@@ -62,6 +62,7 @@ using GOLD;
 using System.Diagnostics;
 using System.Drawing.Imaging;
 using System.Text;
+using OraoEmulator.WinForms;
 
 namespace ORAO_BASKET
 {
@@ -71,6 +72,8 @@ namespace ORAO_BASKET
     /// </summary>
     public partial class MainForm : Form
     {
+        private readonly OraoEmulatorControl _emulatorControl;
+
         //
         //
         //
@@ -404,6 +407,14 @@ namespace ORAO_BASKET
             InitializeComponent();
 
             Program_Initialization();
+
+            _emulatorControl = new OraoEmulatorControl
+            {
+                Dock = DockStyle.Fill
+            };
+            _emulatorControl.SetPaused(true);
+            tabPage9.Controls.Add(_emulatorControl);
+            this.Deactivate += (s, e) => _emulatorControl.ClearPressedKeys();
         }
 
         //
@@ -9063,6 +9074,108 @@ namespace ORAO_BASKET
         //
         //
         //
+        #region-   EMULATOR   -
+        private void RunAssemblerInEmulator()
+        {
+            bool ok;
+            if (ASSEMBLER_BASIC_BUTTON.Checked)
+            {
+                ok = BASIC_UPDATE();
+                if (!ok || string.IsNullOrWhiteSpace(BASIC.Text))
+                    return;
+
+                GLAVNI_TAB.SelectedIndex = 5;
+                _emulatorControl.RunBasicCode(BASIC.Text, coldReset: true);
+                return;
+            }
+
+            ok = DISASSEMBLER_UPDATE();
+            if (!ok)
+                return;
+            CREATE_HEXDUMP_DOCUMENT();
+            if (HEXDUMP.Lines.Length == 0)
+                return;
+
+            // Parsiraj HEXDUMP.Lines ("AAAA BB") u segmente za LoadCodeToMemory
+            var segments = new List<(ushort Address, byte[] Bytes)>();
+            ushort segStart = 0;
+            ushort prevAddr = 0;
+            var segBytes = new List<byte>();
+
+            foreach (string rawLine in HEXDUMP.Lines)
+            {
+                string line = rawLine.Trim();
+                if (line.Length < 7)
+                    continue;
+
+                ushort addr = Convert.ToUInt16(line.Substring(0, 4), 16);
+                byte val = Convert.ToByte(line.Substring(5, 2), 16);
+
+                if (segBytes.Count == 0)
+                {
+                    segStart = addr;
+                    segBytes.Add(val);
+                }
+                else if (addr == prevAddr + 1)
+                {
+                    segBytes.Add(val);
+                }
+                else
+                {
+                    segments.Add((segStart, segBytes.ToArray()));
+                    segStart = addr;
+                    segBytes.Clear();
+                    segBytes.Add(val);
+                }
+                prevAddr = addr;
+            }
+            if (segBytes.Count > 0)
+                segments.Add((segStart, segBytes.ToArray()));
+
+            if (segments.Count == 0)
+                return;
+
+            ushort execAddr = !string.IsNullOrEmpty(Start) && Start != "0"
+        ? Convert.ToUInt16(Start, 16)
+        : segments[0].Address;
+
+            GLAVNI_TAB.SelectedIndex = 5;
+            _emulatorControl.RunMachineCode(segments, execAddr, coldReset: true);
+        }
+
+        private void RunBasicInEmulator()
+        {
+            if (BASIC_TAB.SelectedIndex == 0)
+            {
+                BASIC_TAB.SelectedIndex = 1; // automatski numeriše i proverava sintaksu
+                if (BASIC_TAB.SelectedIndex != 1)
+                    return;
+            }
+
+            if (string.IsNullOrWhiteSpace(Numerisani_Program.Text))
+                return;
+
+            string yusciiText = Numerisani_Program.Text
+                .Replace("^", "`")
+                .Replace("Ć", "\\")
+                .Replace("ć", "|")
+                .Replace("Č", "[")
+                .Replace("č", "{")
+                .Replace("Đ", "]")
+                .Replace("đ", "}")
+                .Replace("Š", "^")
+                .Replace("š", "~")
+                .Replace("Ž", "_")
+                .Replace("ž", "");
+
+            GLAVNI_TAB.SelectedIndex = 5;
+            _emulatorControl.RunBasicCode(yusciiText, coldReset: true);
+        }
+        #endregion
+        //
+        //
+        //
+
         #region-    GLAVNI TAB events   -
         void GLAVNI_TABSelecting(object sender, TabControlCancelEventArgs e)
         {
@@ -9088,12 +9201,7 @@ namespace ORAO_BASKET
             }
             else if (GLAVNI_TAB.SelectedIndex == 5)
             {
-                e.Cancel = true;
-                Process Emulator = new Process();
-                Emulator.StartInfo.UseShellExecute = true;
-                Emulator.StartInfo.FileName = "OraoEmulator.exe";
-                Emulator.StartInfo.WorkingDirectory = Directory.GetCurrentDirectory() + "\\ORAO EMULATOR";
-                Emulator.Start();
+                this.Text = " ORAO   EMULATOR";
             }
         }
 
@@ -9116,6 +9224,15 @@ namespace ORAO_BASKET
                     Numerisani_Program.SelectionStart = 0;
                     Numerisani_Program.Select();
                 }
+            }
+            if (GLAVNI_TAB.SelectedIndex == 5)
+            {
+                _emulatorControl.SetPaused(false);
+                _emulatorControl.FocusScreen();
+            }
+            else
+            {
+                _emulatorControl.SetPaused(true);
             }
         }
         #endregion
