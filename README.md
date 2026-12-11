@@ -1,6 +1,6 @@
 # ORAO BASKET
 
-**ORAO BASKET** is an open-source, all-in-one Windows desktop IDE and programming toolkit for the **PEL Varaždin ORAO** 8-bit home computer, built in **C# WinForms (.NET 10)**. It brings together a 6502 assembler, BASIC line numerator and syntax checker, TAP cassette exporter, visual sprite, font, and image tools, and an embedded **OraoEmulatorControl** in a single tabbed workspace.
+**ORAO BASKET** is an open-source, all-in-one Windows desktop IDE and programming toolkit for the **PEL Varaždin ORAO** 8-bit home computer, built in **C# WinForms (.NET 10)**. It brings together a 6502 assembler, BASIC line numerator and syntax checker, TAP cassette exporter, visual sprite, font, and image tools, and an embedded **OraoEmulatorControl** in a single self-contained workspace.
 
 ### 🚀 Key Features
 
@@ -8,11 +8,11 @@
 
 * **ORAO BASIC Line Numerator & Text Processor:** Author readable, unnumbered BASIC source code using `:LABEL:` jump targets and automatically convert it into numbered ORAO BASIC (`BASIC_LINE_NUMERATOR.cs`).
 
-* **ORAO BASIC v.103 Syntax Check:** Built-in grammar-based syntax verification powered by `GOLD Engine.dll`.
+* **ORAO BASIC v.103 Syntax Check:** Built-in grammar-based syntax verification powered by `GOLD Engine.dll` and `ORAO BASIC.egt`.
 
 * **BASIC & Assembler TAP Exporter & WAV Launcher:** Export BASIC (`BASIC_TAP.cs`) and multi-segment machine-code (`ASSEMBLER_TAP.cs`) programs to `.tap` files ready for real hardware or emulators, plus quick launching of `OraoWavCreator.exe` for `.wav` cassette archives.
 
-* **Embedded ORAO Emulator (`OraoEmulator.WinForms`):** Hosts `OraoEmulatorControl` directly inside the **ORAO EMULATOR** tab with automatic pause/resume on tab switching and one-click upload/execution of BASIC (with automatic YUSCII character conversion) and 6502 machine-code segments.
+* **Integrated ORAO Emulator (`EMULATOR/`):** Hosts `OraoEmulatorControl` directly inside the **ORAO EMULATOR** tab with automatic pause/resume on tab switching and one-click upload/execution of BASIC (with automatic YUSCII character conversion) and 6502 machine-code segments.
 
 * **Image Importer:** Convert monochrome images into ORAO BASIC, 6502 Assembler, or Hexdump data (`IMAGE_TO_OBJECT_CODE.CS`, `IMAGE_TO_BASIC.cs`, `IMAGE_TO_ASSEMBLER.cs`, `IMAGE_TO_HEXDUMP.cs`) with optional line-array/byte-array encoding and compression, and send results straight to the emulator.
 
@@ -22,7 +22,11 @@
 
 ### 🗂 Project Structure
 
-* **`ORAO BASKET.slnx` / `ORAO BASKET.csproj`**: Visual Studio XML solution and `.NET 10` (`net10.0-windows`) WinForms project referencing `OraoEmulator.WinForms` and `GOLD Engine.dll`.
+* **`ORAO BASKET.slnx` / `ORAO BASKET.csproj`**: Single-project Visual Studio XML solution and `.NET 10` (`net10.0-windows`) WinForms project referencing `GOLD Engine.dll` with `AllowUnsafeBlocks` enabled for the integrated emulator.
+
+* **`EMULATOR/`**: Integrated ORAO emulator components (`Controls/`, `Emulation/`, `IO/`) providing `OraoEmulatorControl`, 6502 CPU emulation, video rendering, audio, and tape loading directly inside **ORAO BASKET**.
+
+* **`EPROM/`**: ORAO ROM images (`BAS12.ROM`, `BAS13.ROM`, `CRT12.ROM`, `CRT13.ROM`, `ORAO13.ROM`) required by the integrated emulator.
 
 * **`Program.cs` & `MainForm.cs` / `MainForm.Designer.cs`**: Application entry point (registering `CodePagesEncodingProvider` for Windows-1250 support) and main tabbed workspace UI with embedded `OraoEmulatorControl`.
 
@@ -34,7 +38,9 @@
 
 * **`IMAGE_TO_*` / `SPRITE_TO_*` / `FONT_TO_*`**: Converters from visual assets to BASIC, 6502 Assembler, and Hexdump formats.
 
-* **`GOLD Engine.dll`**: GOLD Parser Engine runtime referenced at the project root for ORAO BASIC v.103 syntax checking.
+* **`GOLD Engine.dll` & `ORAO BASIC.egt`**: GOLD Parser Engine runtime and compiled grammar tables for ORAO BASIC v.103 syntax checking.
+
+* **`EXTERNAL TOOLS/` / `ORAO BASIC GRAMMAR/` / `UPUTSTVO/` / `ORAO */`**: Bundled external WAV tool (`OraoWavCreator.exe`), grammar sources, documentation, and default workspace directories.
 
 * **`LICENSE.txt`**: CC0 1.0 Universal Public Domain dedication.
 
@@ -44,24 +50,17 @@
 
 * **.NET 10 SDK** (Windows Desktop / `net10.0-windows`) or Visual Studio 2022/2026 with `.NET 10` support.
 
-* **Sibling `OraoEmulator.WinForms` repository:** `ORAO BASKET.slnx` and `ORAO BASKET.csproj` reference `../../OraoEmulator.WinForms/OraoEmulator.WinForms.csproj`, so place the `OraoEmulator.WinForms` repository at that relative path.
-
-* Runtime assets in the output directory: ORAO BASIC grammar files (`ORAO BASIC GRAMMAR\`), `EPROM\` ROM images (for `OraoEmulator.WinForms`), and `EXTERNAL TOOLS\OraoWavCreator.exe` (for WAV archive creation).
-
 #### Installation
 
-1. Clone **ORAO BASKET** and its companion **OraoEmulator.WinForms** repository so the relative path `../../OraoEmulator.WinForms/OraoEmulator.WinForms.csproj` resolves:
+1. Clone the repository:
 
    ```bash
    git clone https://github.com/periczeljkosmederevo/ORAO_BASKET.git
-   git clone https://github.com/periczeljkosmederevo/OraoEmulator.WinForms.git
    ```
 
 2. Open `ORAO BASKET.slnx` in Visual Studio (or build from the CLI with `dotnet build`).
 
-3. Verify that `GOLD Engine.dll` and the `OraoEmulator.WinForms` project reference resolve cleanly.
-
-4. Build and run the project (`F5`).
+3. Build and run the project (`F5`).
 
 ### Usage
 
