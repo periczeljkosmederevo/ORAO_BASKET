@@ -102,7 +102,9 @@ namespace ORAO_BASKET
             LOAD_DIALOG = new OpenFileDialog();
             SAVE_DIALOG = new SaveFileDialog();
             BASIC_MENI = new ContextMenuStrip(components);
-            Prebaci_U_Emulator_Opcija = new ToolStripMenuItem();
+            Učitaj_i_Pokreni_u_Emulatoru_Opcija = new ToolStripMenuItem();
+            toolStripSeparator15 = new ToolStripSeparator();
+            Učitaj_U_Emulator_Opcija = new ToolStripMenuItem();
             toolStripSeparator12 = new ToolStripSeparator();
             Izvezi_U_TAP_Dokument_Opcija = new ToolStripMenuItem();
             toolStripSeparator4 = new ToolStripSeparator();
@@ -472,30 +474,44 @@ namespace ORAO_BASKET
             // BASIC_MENI
             // 
             BASIC_MENI.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            BASIC_MENI.Items.AddRange(new ToolStripItem[] { Prebaci_U_Emulator_Opcija, toolStripSeparator12, Izvezi_U_TAP_Dokument_Opcija, toolStripSeparator4, Kreiraj_WAV_Opcija, toolStripSeparator13, Učitaj_Osnovni_Dokument_Opcija, Snimi_Osnovni_Dokument_Opcija, Snimi_Finalni_Dokument_Opcija });
+            BASIC_MENI.Items.AddRange(new ToolStripItem[] { Učitaj_i_Pokreni_u_Emulatoru_Opcija, toolStripSeparator15, Učitaj_U_Emulator_Opcija, toolStripSeparator12, Izvezi_U_TAP_Dokument_Opcija, toolStripSeparator4, Kreiraj_WAV_Opcija, toolStripSeparator13, Učitaj_Osnovni_Dokument_Opcija, Snimi_Osnovni_Dokument_Opcija, Snimi_Finalni_Dokument_Opcija });
             BASIC_MENI.Name = "Osnovni_Dokument_Meni";
             BASIC_MENI.RenderMode = ToolStripRenderMode.System;
             BASIC_MENI.ShowImageMargin = false;
-            BASIC_MENI.Size = new Size(309, 200);
+            BASIC_MENI.Size = new Size(364, 210);
             // 
-            // Prebaci_U_Emulator_Opcija
+            // Učitaj_i_Pokreni_u_Emulatoru_Opcija
             // 
-            Prebaci_U_Emulator_Opcija.Name = "Prebaci_U_Emulator_Opcija";
-            Prebaci_U_Emulator_Opcija.Size = new Size(308, 26);
-            Prebaci_U_Emulator_Opcija.Text = "Prebaci u Emulator";
-            Prebaci_U_Emulator_Opcija.Visible = false;
-            Prebaci_U_Emulator_Opcija.Click += Prebaci_U_Emulator_Opcija_Click;
+            Učitaj_i_Pokreni_u_Emulatoru_Opcija.Name = "Učitaj_i_Pokreni_u_Emulatoru_Opcija";
+            Učitaj_i_Pokreni_u_Emulatoru_Opcija.Size = new Size(363, 26);
+            Učitaj_i_Pokreni_u_Emulatoru_Opcija.Text = "Učitaj i Pokreni u Emulatoru";
+            Učitaj_i_Pokreni_u_Emulatoru_Opcija.Visible = false;
+            Učitaj_i_Pokreni_u_Emulatoru_Opcija.Click += Učitaj_i_Pokreni_u_Emulatoru_Opcija_Click;
+            // 
+            // toolStripSeparator15
+            // 
+            toolStripSeparator15.Name = "toolStripSeparator15";
+            toolStripSeparator15.Size = new Size(360, 6);
+            toolStripSeparator15.Visible = false;
+            // 
+            // Učitaj_U_Emulator_Opcija
+            // 
+            Učitaj_U_Emulator_Opcija.Name = "Učitaj_U_Emulator_Opcija";
+            Učitaj_U_Emulator_Opcija.Size = new Size(363, 26);
+            Učitaj_U_Emulator_Opcija.Text = "Učitaj u Emulator";
+            Učitaj_U_Emulator_Opcija.Visible = false;
+            Učitaj_U_Emulator_Opcija.Click += Učitaj_U_Emulator_Opcija_Click;
             // 
             // toolStripSeparator12
             // 
             toolStripSeparator12.Name = "toolStripSeparator12";
-            toolStripSeparator12.Size = new Size(305, 6);
+            toolStripSeparator12.Size = new Size(360, 6);
             toolStripSeparator12.Visible = false;
             // 
             // Izvezi_U_TAP_Dokument_Opcija
             // 
             Izvezi_U_TAP_Dokument_Opcija.Name = "Izvezi_U_TAP_Dokument_Opcija";
-            Izvezi_U_TAP_Dokument_Opcija.Size = new Size(308, 26);
+            Izvezi_U_TAP_Dokument_Opcija.Size = new Size(363, 26);
             Izvezi_U_TAP_Dokument_Opcija.Text = "Izvezi u TAP dokument";
             Izvezi_U_TAP_Dokument_Opcija.ToolTipText = " \r\n   PRVO POKREĆE OPCIJU ZA SNIMANJE OBA DOKUMENTA,   \r\n   A ZATIM I KONVERZIJU FINALNOG BASIC PROGRAMA         \r\n   U  TAP DOKUMENT.\r\n\r\n";
             Izvezi_U_TAP_Dokument_Opcija.Visible = false;
@@ -504,13 +520,13 @@ namespace ORAO_BASKET
             // toolStripSeparator4
             // 
             toolStripSeparator4.Name = "toolStripSeparator4";
-            toolStripSeparator4.Size = new Size(305, 6);
+            toolStripSeparator4.Size = new Size(360, 6);
             toolStripSeparator4.Visible = false;
             // 
             // Kreiraj_WAV_Opcija
             // 
             Kreiraj_WAV_Opcija.Name = "Kreiraj_WAV_Opcija";
-            Kreiraj_WAV_Opcija.Size = new Size(308, 26);
+            Kreiraj_WAV_Opcija.Size = new Size(363, 26);
             Kreiraj_WAV_Opcija.Text = "Kreiraj WAV";
             Kreiraj_WAV_Opcija.Visible = false;
             Kreiraj_WAV_Opcija.Click += CREATE_WAV_ARCHIVE_Click;
@@ -518,27 +534,27 @@ namespace ORAO_BASKET
             // toolStripSeparator13
             // 
             toolStripSeparator13.Name = "toolStripSeparator13";
-            toolStripSeparator13.Size = new Size(305, 6);
+            toolStripSeparator13.Size = new Size(360, 6);
             toolStripSeparator13.Visible = false;
             // 
             // Učitaj_Osnovni_Dokument_Opcija
             // 
             Učitaj_Osnovni_Dokument_Opcija.Name = "Učitaj_Osnovni_Dokument_Opcija";
-            Učitaj_Osnovni_Dokument_Opcija.Size = new Size(308, 26);
+            Učitaj_Osnovni_Dokument_Opcija.Size = new Size(363, 26);
             Učitaj_Osnovni_Dokument_Opcija.Text = "Učitaj osnovni dokument";
             Učitaj_Osnovni_Dokument_Opcija.Click += Učitaj_Osnovni_Dokument_OpcijaClick;
             // 
             // Snimi_Osnovni_Dokument_Opcija
             // 
             Snimi_Osnovni_Dokument_Opcija.Name = "Snimi_Osnovni_Dokument_Opcija";
-            Snimi_Osnovni_Dokument_Opcija.Size = new Size(308, 26);
+            Snimi_Osnovni_Dokument_Opcija.Size = new Size(363, 26);
             Snimi_Osnovni_Dokument_Opcija.Text = "Snimi osnovni dokument";
             Snimi_Osnovni_Dokument_Opcija.Click += Snimi_Osnovni_Dokument_OpcijaClick;
             // 
             // Snimi_Finalni_Dokument_Opcija
             // 
             Snimi_Finalni_Dokument_Opcija.Name = "Snimi_Finalni_Dokument_Opcija";
-            Snimi_Finalni_Dokument_Opcija.Size = new Size(308, 26);
+            Snimi_Finalni_Dokument_Opcija.Size = new Size(363, 26);
             Snimi_Finalni_Dokument_Opcija.Text = "Snimi finalni dokument";
             Snimi_Finalni_Dokument_Opcija.Visible = false;
             Snimi_Finalni_Dokument_Opcija.Click += Snimi_Numerisani_Dokument_OpcijaClick;
@@ -1468,7 +1484,7 @@ namespace ORAO_BASKET
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label1);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Location = new Point(797, 192);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Name = "ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX";
-            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(203, 487);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(203, 469);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 8;
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
@@ -1625,7 +1641,7 @@ namespace ORAO_BASKET
             ASSEMBLER_GROUPBOX.Controls.Add(ASSEMBLER_IMPORT_DOCUMENT);
             ASSEMBLER_GROUPBOX.Location = new Point(387, 6);
             ASSEMBLER_GROUPBOX.Name = "ASSEMBLER_GROUPBOX";
-            ASSEMBLER_GROUPBOX.Size = new Size(404, 673);
+            ASSEMBLER_GROUPBOX.Size = new Size(404, 655);
             ASSEMBLER_GROUPBOX.TabIndex = 3;
             ASSEMBLER_GROUPBOX.TabStop = false;
             ASSEMBLER_GROUPBOX.Text = "ASSEMBLER";
@@ -1643,7 +1659,7 @@ namespace ORAO_BASKET
             ASSEMBLER_IMPORT_DOCUMENT.Multiline = true;
             ASSEMBLER_IMPORT_DOCUMENT.Name = "ASSEMBLER_IMPORT_DOCUMENT";
             ASSEMBLER_IMPORT_DOCUMENT.ScrollBars = ScrollBars.Both;
-            ASSEMBLER_IMPORT_DOCUMENT.Size = new Size(398, 645);
+            ASSEMBLER_IMPORT_DOCUMENT.Size = new Size(398, 627);
             ASSEMBLER_IMPORT_DOCUMENT.TabIndex = 3;
             ASSEMBLER_IMPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_IMPORT_DOCUMENT.Text");
             ASSEMBLER_IMPORT_DOCUMENT.WordWrap = false;
@@ -1656,7 +1672,7 @@ namespace ORAO_BASKET
             ASSEMBLER_EXPORT_GROUP_BOX.Controls.Add(ASSEMBLER_EXPORT_DOCUMENT);
             ASSEMBLER_EXPORT_GROUP_BOX.Location = new Point(6, 6);
             ASSEMBLER_EXPORT_GROUP_BOX.Name = "ASSEMBLER_EXPORT_GROUP_BOX";
-            ASSEMBLER_EXPORT_GROUP_BOX.Size = new Size(375, 673);
+            ASSEMBLER_EXPORT_GROUP_BOX.Size = new Size(375, 655);
             ASSEMBLER_EXPORT_GROUP_BOX.TabIndex = 4;
             ASSEMBLER_EXPORT_GROUP_BOX.TabStop = false;
             ASSEMBLER_EXPORT_GROUP_BOX.Text = "DISASSEMBLER";
@@ -1675,7 +1691,7 @@ namespace ORAO_BASKET
             ASSEMBLER_EXPORT_DOCUMENT.Name = "ASSEMBLER_EXPORT_DOCUMENT";
             ASSEMBLER_EXPORT_DOCUMENT.ReadOnly = true;
             ASSEMBLER_EXPORT_DOCUMENT.ScrollBars = ScrollBars.Vertical;
-            ASSEMBLER_EXPORT_DOCUMENT.Size = new Size(369, 645);
+            ASSEMBLER_EXPORT_DOCUMENT.Size = new Size(369, 627);
             ASSEMBLER_EXPORT_DOCUMENT.TabIndex = 0;
             ASSEMBLER_EXPORT_DOCUMENT.TabStop = false;
             ASSEMBLER_EXPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_EXPORT_DOCUMENT.Text");
@@ -3051,7 +3067,9 @@ namespace ORAO_BASKET
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem3;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator19;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem4;
-        private ToolStripMenuItem Prebaci_U_Emulator_Opcija;
+        private ToolStripMenuItem Učitaj_U_Emulator_Opcija;
         private ToolStripSeparator toolStripSeparator12;
+        private ToolStripMenuItem Učitaj_i_Pokreni_u_Emulatoru_Opcija;
+        private ToolStripSeparator toolStripSeparator15;
     }
 }
