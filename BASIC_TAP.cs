@@ -155,10 +155,10 @@ namespace ORAO_BASKET
             //
             // Završni red
             //
-            BASIC_BLOKOVI += page_1251[13];     // carriage return
-            BASIC_BLOKOVI += page_1251[10];     // line feed
-            BASIC_BLOKOVI += page_1251[26];     // 'SUB'
-            BASIC_BLOKOVI += page_1251[32];     // ' ', razmaknica
+            BASIC_BLOKOVI += page_1251[32]; // ' ', razmaknica
+            BASIC_BLOKOVI += page_1251[32];
+            BASIC_BLOKOVI += page_1251[32];
+            BASIC_BLOKOVI += page_1251[32];     
             BASIC_BLOKOVI += page_1251[32];
             BASIC_BLOKOVI += page_1251[32];
             BASIC_BLOKOVI += page_1251[32];
