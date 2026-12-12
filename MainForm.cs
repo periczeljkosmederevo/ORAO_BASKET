@@ -412,6 +412,9 @@ namespace ORAO_BASKET
             //
             InitializeComponent();
 
+            Izvorni_Program.EnableLiveSyntaxCheck = Proveri_Sintaksu_Osnovnog_Dokumenta.Checked;
+            Numerisani_Program.EnableLiveSyntaxCheck = Proveri_Sintaksu_Finalnog_Dokumenta.Checked;
+
             Program_Initialization();
 
             _emulatorControl = new OraoEmulatorControl
@@ -9317,5 +9320,15 @@ namespace ORAO_BASKET
             Emulator.Start();
         }
         #endregion
+
+        private void Proveri_Sintaksu_Osnovnog_Dokumenta_CheckedChanged(object sender, EventArgs e)
+        {
+            Izvorni_Program.EnableLiveSyntaxCheck = Proveri_Sintaksu_Osnovnog_Dokumenta.Checked;
+        }
+
+        private void Proveri_Sintaksu_Finalnog_Dokumenta_CheckedChanged(object sender, EventArgs e)
+        {
+            Numerisani_Program.EnableLiveSyntaxCheck = Proveri_Sintaksu_Finalnog_Dokumenta.Checked;
+        }
     }
 }

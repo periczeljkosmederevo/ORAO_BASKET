@@ -180,7 +180,7 @@ namespace ORAO_BASKET
             Labela_Provera_Sintakse_1 = new Label();
             Izvorni_Program = new OraoCodeEditor();
             tabPage4 = new TabPage();
-            Numerisani_Program = new TextBox();
+            Numerisani_Program = new OraoCodeEditor();
             tabPage5 = new TabPage();
             Provera_Sintakse_Brojač = new ProgressBar();
             Labela_Provera_Sintakse = new Label();
@@ -1160,7 +1160,7 @@ namespace ORAO_BASKET
             tabPage2.Location = new Point(4, 4);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1006, 709);
+            tabPage2.Size = new Size(1006, 703);
             tabPage2.TabIndex = 1;
             tabPage2.Text = " BASIC ";
             // 
@@ -1174,7 +1174,7 @@ namespace ORAO_BASKET
             BASIC_TAB.Location = new Point(3, 3);
             BASIC_TAB.Name = "BASIC_TAB";
             BASIC_TAB.SelectedIndex = 0;
-            BASIC_TAB.Size = new Size(1000, 703);
+            BASIC_TAB.Size = new Size(1000, 697);
             BASIC_TAB.TabIndex = 1;
             BASIC_TAB.SelectedIndexChanged += BASIC_TABSelectedIndexChanged;
             BASIC_TAB.Selecting += BASIC_TABSelecting;
@@ -1219,13 +1219,14 @@ namespace ORAO_BASKET
             // 
             // Izvorni_Program
             // 
-            Izvorni_Program.AcceptsTab = true;
             Izvorni_Program.AllowDrop = true;
+            Izvorni_Program.BorderStyle = BorderStyle.FixedSingle;
             Izvorni_Program.ContextMenuStrip = BASIC_MENI;
             Izvorni_Program.Dock = DockStyle.Fill;
             Izvorni_Program.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Izvorni_Program.GutterBackColor = Color.FromArgb(20, 56, 128);
+            Izvorni_Program.GutterForeColor = Color.White;
             Izvorni_Program.Location = new Point(3, 3);
-            Izvorni_Program.Multiline = true;
             Izvorni_Program.Name = "Izvorni_Program";
             Izvorni_Program.ScrollBars = ScrollBars.Vertical;
             Izvorni_Program.Size = new Size(986, 663);
@@ -1240,23 +1241,25 @@ namespace ORAO_BASKET
             tabPage4.Location = new Point(4, 24);
             tabPage4.Name = "tabPage4";
             tabPage4.Padding = new Padding(3);
-            tabPage4.Size = new Size(992, 675);
+            tabPage4.Size = new Size(992, 669);
             tabPage4.TabIndex = 2;
             tabPage4.Text = " Pregled finalnog dokumenta ";
             tabPage4.UseVisualStyleBackColor = true;
             // 
             // Numerisani_Program
             // 
-            Numerisani_Program.AcceptsTab = true;
             Numerisani_Program.BackColor = Color.White;
+            Numerisani_Program.BorderStyle = BorderStyle.FixedSingle;
             Numerisani_Program.ContextMenuStrip = BASIC_MENI;
             Numerisani_Program.Dock = DockStyle.Fill;
             Numerisani_Program.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Numerisani_Program.GutterBackColor = Color.FromArgb(20, 56, 128);
+            Numerisani_Program.GutterForeColor = Color.White;
             Numerisani_Program.Location = new Point(3, 3);
-            Numerisani_Program.Multiline = true;
             Numerisani_Program.Name = "Numerisani_Program";
+            Numerisani_Program.ParseMode = BasicParseMode.FinalniDokument;
             Numerisani_Program.ScrollBars = ScrollBars.Vertical;
-            Numerisani_Program.Size = new Size(986, 669);
+            Numerisani_Program.Size = new Size(986, 663);
             Numerisani_Program.TabIndex = 1;
             Numerisani_Program.Text = "10 REM  Obrađeni dokument\r\n20 CLS\r\n30 I=0\r\n40 PRINT I;\".\"\r\n50 I=I+1\r\n60 IF I=10 THEN 40\r\n70 END";
             Numerisani_Program.KeyDown += Numerisani_ProgramKeyDown;
@@ -1271,10 +1274,10 @@ namespace ORAO_BASKET
             tabPage5.Controls.Add(groupBox3);
             tabPage5.Controls.Add(groupBox2);
             tabPage5.Controls.Add(groupBox1);
-            tabPage5.Location = new Point(4, 24);
+            tabPage5.Location = new Point(4, 30);
             tabPage5.Name = "tabPage5";
             tabPage5.Padding = new Padding(3);
-            tabPage5.Size = new Size(992, 675);
+            tabPage5.Size = new Size(992, 663);
             tabPage5.TabIndex = 3;
             tabPage5.Text = " Opcije ";
             tabPage5.UseVisualStyleBackColor = true;
@@ -1282,7 +1285,7 @@ namespace ORAO_BASKET
             // Provera_Sintakse_Brojač
             // 
             Provera_Sintakse_Brojač.Anchor = AnchorStyles.None;
-            Provera_Sintakse_Brojač.Location = new Point(326, 331);
+            Provera_Sintakse_Brojač.Location = new Point(326, 325);
             Provera_Sintakse_Brojač.Name = "Provera_Sintakse_Brojač";
             Provera_Sintakse_Brojač.Size = new Size(339, 23);
             Provera_Sintakse_Brojač.Step = 1;
@@ -1296,7 +1299,7 @@ namespace ORAO_BASKET
             Labela_Provera_Sintakse.BackColor = Color.White;
             Labela_Provera_Sintakse.BorderStyle = BorderStyle.FixedSingle;
             Labela_Provera_Sintakse.Cursor = Cursors.WaitCursor;
-            Labela_Provera_Sintakse.Location = new Point(312, 306);
+            Labela_Provera_Sintakse.Location = new Point(312, 300);
             Labela_Provera_Sintakse.Name = "Labela_Provera_Sintakse";
             Labela_Provera_Sintakse.Size = new Size(368, 62);
             Labela_Provera_Sintakse.TabIndex = 10;
@@ -1357,9 +1360,12 @@ namespace ORAO_BASKET
             Proveri_Sintaksu_Finalnog_Dokumenta.Text = "Finalni dokument";
             Proveri_Sintaksu_Finalnog_Dokumenta.TextAlign = ContentAlignment.MiddleCenter;
             Proveri_Sintaksu_Finalnog_Dokumenta.UseVisualStyleBackColor = true;
+            Proveri_Sintaksu_Finalnog_Dokumenta.CheckedChanged += Proveri_Sintaksu_Finalnog_Dokumenta_CheckedChanged;
             // 
             // Proveri_Sintaksu_Osnovnog_Dokumenta
             // 
+            Proveri_Sintaksu_Osnovnog_Dokumenta.Checked = true;
+            Proveri_Sintaksu_Osnovnog_Dokumenta.CheckState = CheckState.Checked;
             Proveri_Sintaksu_Osnovnog_Dokumenta.Location = new Point(38, 28);
             Proveri_Sintaksu_Osnovnog_Dokumenta.Name = "Proveri_Sintaksu_Osnovnog_Dokumenta";
             Proveri_Sintaksu_Osnovnog_Dokumenta.Size = new Size(237, 30);
@@ -1367,6 +1373,7 @@ namespace ORAO_BASKET
             Proveri_Sintaksu_Osnovnog_Dokumenta.Text = "Osnovni dokument";
             Proveri_Sintaksu_Osnovnog_Dokumenta.TextAlign = ContentAlignment.MiddleCenter;
             Proveri_Sintaksu_Osnovnog_Dokumenta.UseVisualStyleBackColor = true;
+            Proveri_Sintaksu_Osnovnog_Dokumenta.CheckedChanged += Proveri_Sintaksu_Osnovnog_Dokumenta_CheckedChanged;
             // 
             // groupBox3
             // 
@@ -1523,7 +1530,7 @@ namespace ORAO_BASKET
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label1);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Location = new Point(797, 192);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Name = "ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX";
-            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(203, 505);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(203, 475);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 8;
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
@@ -1680,7 +1687,7 @@ namespace ORAO_BASKET
             ASSEMBLER_GROUPBOX.Controls.Add(ASSEMBLER_IMPORT_DOCUMENT);
             ASSEMBLER_GROUPBOX.Location = new Point(387, 6);
             ASSEMBLER_GROUPBOX.Name = "ASSEMBLER_GROUPBOX";
-            ASSEMBLER_GROUPBOX.Size = new Size(404, 691);
+            ASSEMBLER_GROUPBOX.Size = new Size(404, 661);
             ASSEMBLER_GROUPBOX.TabIndex = 3;
             ASSEMBLER_GROUPBOX.TabStop = false;
             ASSEMBLER_GROUPBOX.Text = "ASSEMBLER";
@@ -1698,7 +1705,7 @@ namespace ORAO_BASKET
             ASSEMBLER_IMPORT_DOCUMENT.Multiline = true;
             ASSEMBLER_IMPORT_DOCUMENT.Name = "ASSEMBLER_IMPORT_DOCUMENT";
             ASSEMBLER_IMPORT_DOCUMENT.ScrollBars = ScrollBars.Both;
-            ASSEMBLER_IMPORT_DOCUMENT.Size = new Size(398, 663);
+            ASSEMBLER_IMPORT_DOCUMENT.Size = new Size(398, 633);
             ASSEMBLER_IMPORT_DOCUMENT.TabIndex = 3;
             ASSEMBLER_IMPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_IMPORT_DOCUMENT.Text");
             ASSEMBLER_IMPORT_DOCUMENT.WordWrap = false;
@@ -1711,7 +1718,7 @@ namespace ORAO_BASKET
             ASSEMBLER_EXPORT_GROUP_BOX.Controls.Add(ASSEMBLER_EXPORT_DOCUMENT);
             ASSEMBLER_EXPORT_GROUP_BOX.Location = new Point(6, 6);
             ASSEMBLER_EXPORT_GROUP_BOX.Name = "ASSEMBLER_EXPORT_GROUP_BOX";
-            ASSEMBLER_EXPORT_GROUP_BOX.Size = new Size(375, 691);
+            ASSEMBLER_EXPORT_GROUP_BOX.Size = new Size(375, 661);
             ASSEMBLER_EXPORT_GROUP_BOX.TabIndex = 4;
             ASSEMBLER_EXPORT_GROUP_BOX.TabStop = false;
             ASSEMBLER_EXPORT_GROUP_BOX.Text = "DISASSEMBLER";
@@ -1730,7 +1737,7 @@ namespace ORAO_BASKET
             ASSEMBLER_EXPORT_DOCUMENT.Name = "ASSEMBLER_EXPORT_DOCUMENT";
             ASSEMBLER_EXPORT_DOCUMENT.ReadOnly = true;
             ASSEMBLER_EXPORT_DOCUMENT.ScrollBars = ScrollBars.Vertical;
-            ASSEMBLER_EXPORT_DOCUMENT.Size = new Size(369, 663);
+            ASSEMBLER_EXPORT_DOCUMENT.Size = new Size(369, 633);
             ASSEMBLER_EXPORT_DOCUMENT.TabIndex = 0;
             ASSEMBLER_EXPORT_DOCUMENT.TabStop = false;
             ASSEMBLER_EXPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_EXPORT_DOCUMENT.Text");
@@ -2195,7 +2202,7 @@ namespace ORAO_BASKET
             tabPage8.Location = new Point(4, 4);
             tabPage8.Name = "tabPage8";
             tabPage8.Padding = new Padding(3);
-            tabPage8.Size = new Size(1006, 703);
+            tabPage8.Size = new Size(1006, 709);
             tabPage8.TabIndex = 4;
             tabPage8.Text = "FONT DESIGNER";
             // 
@@ -2850,9 +2857,7 @@ namespace ORAO_BASKET
             tabPage2.ResumeLayout(false);
             BASIC_TAB.ResumeLayout(false);
             tabPage3.ResumeLayout(false);
-            tabPage3.PerformLayout();
             tabPage4.ResumeLayout(false);
-            tabPage4.PerformLayout();
             tabPage5.ResumeLayout(false);
             groupBox6.ResumeLayout(false);
             groupBox4.ResumeLayout(false);
@@ -3089,8 +3094,8 @@ namespace ORAO_BASKET
 		private System.Windows.Forms.Label label3;
 		private System.Windows.Forms.GroupBox groupBox1;
 		private System.Windows.Forms.TabPage tabPage5;
-		private System.Windows.Forms.TextBox Numerisani_Program;
-		private System.Windows.Forms.TabPage tabPage4;
+        private OraoCodeEditor Numerisani_Program; 
+        private System.Windows.Forms.TabPage tabPage4;
         private OraoCodeEditor Izvorni_Program; 
         private System.Windows.Forms.TabPage tabPage3;
 		private System.Windows.Forms.TabControl BASIC_TAB;
