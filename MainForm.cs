@@ -3555,53 +3555,9 @@ namespace ORAO_BASKET
         #region-   Osnovni dokument events   -
         void Osnovni_DokumentKeyDown(object sender, KeyEventArgs e)
         {
-            if (Izvorni_Program.Text != "")
+            if (e.Control && e.KeyCode == Keys.A)
             {
-                int First_Char_Index = Izvorni_Program.GetFirstCharIndexOfCurrentLine();
-                int Current_Line_Index = Izvorni_Program.GetLineFromCharIndex( First_Char_Index );
-
-                int End_Of_Current_Line = First_Char_Index + Izvorni_Program.Lines[Current_Line_Index].Length;
-                if (Proveri_Sintaksu_Osnovnog_Dokumenta.Checked)
-                {
-                    if ((e.KeyCode == Keys.Up || e.KeyCode == Keys.Down) ||
-                       (e.KeyCode == Keys.Left && Izvorni_Program.SelectionStart == First_Char_Index) ||
-                       (e.KeyCode == Keys.Right && Izvorni_Program.SelectionStart == End_Of_Current_Line)
-                      )
-                    {
-                        if (Izvorni_Program.Lines[Current_Line_Index].Trim() != string.Empty)
-                        {
-                            //
-                            // Check syntax
-                            //
-                            string Line = Izvorni_Program.Lines[Current_Line_Index];
-                            BasicParseResult result = Basic_Parser.ParseSingleLine(Line, BasicParseMode.OsnovniDokument);
-
-                            if (!result.IsValid)
-                            {
-                                int l = Current_Line_Index;
-                                int f = Izvorni_Program.GetFirstCharIndexFromLine(l);
-
-                                Izvorni_Program.Select(f + result.ErrorColumn, 1);
-
-                                MessageBox.Show(
-                                    $"Sintaksna greška u programskoj liniji {l + 1}.\n\n{result.ErrorMessage}",
-                                    " Sintaksna greška !",
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Error);
-
-                                e.Handled = true;
-                            }
-                            //
-                            //
-                            //
-                        }
-                    }
-                }
-                else if (e.Control && e.KeyCode == Keys.A)
-                {
-                    Izvorni_Program.SelectAll();
-                }
-
+                Izvorni_Program.SelectAll();
             }
         }
 
@@ -3610,13 +3566,10 @@ namespace ORAO_BASKET
             if (Izvorni_Program.Text != "")
             {
                 int First_Char_Index = Izvorni_Program.GetFirstCharIndexOfCurrentLine();
-                int Current_Line_Index = Izvorni_Program.GetLineFromCharIndex( First_Char_Index );
-
-                int End_Of_Current_Line =
-                    First_Char_Index + Izvorni_Program.Lines[Current_Line_Index].Length;
+                int Current_Line_Index = Izvorni_Program.GetLineFromCharIndex(First_Char_Index);
 
                 int Current_Line_Length =
-                    (Izvorni_Program.Lines[Current_Line_Index].Replace( "\t", "        " )).Length;
+                    (Izvorni_Program.Lines[Current_Line_Index].Replace("\t", "        ")).Length;
 
                 if (e.KeyChar == (char)Keys.Tab)
                 {
@@ -3633,42 +3586,6 @@ namespace ORAO_BASKET
                 )
                 {
                     e.Handled = true;
-                }
-                if (Proveri_Sintaksu_Osnovnog_Dokumenta.Checked)
-                {
-                    if (Izvorni_Program.SelectionStart == End_Of_Current_Line &&
-                       (e.KeyChar == (char)Keys.Return ||
-                        e.KeyChar == (char)Keys.Enter)
-                      )
-                    {
-                        if (Izvorni_Program.Lines[Current_Line_Index].Trim() != string.Empty)
-                        {
-                            //
-                            // Check syntax
-                            //
-                            string Line = Izvorni_Program.Lines[Current_Line_Index];
-                            BasicParseResult result = Basic_Parser.ParseSingleLine(Line, BasicParseMode.OsnovniDokument);
-
-                            if (!result.IsValid)
-                            {
-                                int l = Current_Line_Index;
-                                int f = Izvorni_Program.GetFirstCharIndexFromLine(l);
-
-                                Izvorni_Program.Select(f + result.ErrorColumn, 1);
-
-                                MessageBox.Show(
-                                    $"Sintaksna greška u programskoj liniji {l + 1}.\n\n{result.ErrorMessage}",
-                                    " Sintaksna greška !",
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Error);
-
-                                e.Handled = true;
-                            }
-                            //
-                            //
-                            //
-                        }
-                    }
                 }
             }
         }
@@ -3677,55 +3594,10 @@ namespace ORAO_BASKET
         #region-   Finalni dokument events   -
         void Numerisani_ProgramKeyDown(object sender, KeyEventArgs e)
         {
-            if (Numerisani_Program.Text != "")
+            if (e.Control && e.KeyCode == Keys.A)
             {
-                int First_Char_Index = Numerisani_Program.GetFirstCharIndexOfCurrentLine();
-                int Current_Line_Index = Numerisani_Program.GetLineFromCharIndex( First_Char_Index );
-
-                int End_Of_Current_Line = First_Char_Index + Numerisani_Program.Lines[Current_Line_Index].Length;
-
-                if (Proveri_Sintaksu_Finalnog_Dokumenta.Checked &&
-                   (e.KeyCode == Keys.Up || e.KeyCode == Keys.Down) ||
-                   (e.KeyCode == Keys.Left && Numerisani_Program.SelectionStart == First_Char_Index) ||
-                   (e.KeyCode == Keys.Right && Numerisani_Program.SelectionStart == End_Of_Current_Line)
-                  )
-                {
-                    if (Numerisani_Program.Lines[Current_Line_Index].Trim() != string.Empty)
-                    {
-                        //
-                        // Check syntax
-                        //
-                        string Line = Numerisani_Program.Lines[Current_Line_Index];
-                        BasicParseResult result = Basic_Parser.ParseSingleLine(Line, BasicParseMode.FinalniDokument);
-
-                        if (!result.IsValid)
-                        {
-                            int l = Current_Line_Index;
-                            int f = Numerisani_Program.GetFirstCharIndexFromLine(l);
-                            int j = (int)Broj_Prve_Linije.Value;
-                            int k = (int)Korak.Value;
-
-                            Numerisani_Program.Select(f + result.ErrorColumn, 1);
-
-                            MessageBox.Show(
-                                $"Sintaksna greška u programskoj liniji {j + l * k}.\n\n{result.ErrorMessage}",
-                                " Sintaksna greška !",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Error);
-
-                            e.Handled = true;
-                        }
-                        //
-                        //
-                        //
-                    }
-                }
+                Numerisani_Program.SelectAll();
             }
-            else if (e.Control && e.KeyCode == Keys.A)
-            {
-                Izvorni_Program.SelectAll();
-            }
-
         }
 
         void Numerisani_ProgramKeyPress(object sender, KeyPressEventArgs e)
@@ -3733,13 +3605,10 @@ namespace ORAO_BASKET
             if (Numerisani_Program.Text != "")
             {
                 int First_Char_Index = Numerisani_Program.GetFirstCharIndexOfCurrentLine();
-                int Current_Line_Index = Numerisani_Program.GetLineFromCharIndex( First_Char_Index );
-
-                int End_Of_Current_Line =
-                    First_Char_Index + Numerisani_Program.Lines[Current_Line_Index].Length;
+                int Current_Line_Index = Numerisani_Program.GetLineFromCharIndex(First_Char_Index);
 
                 int Current_Line_Length =
-                    (Numerisani_Program.Lines[Current_Line_Index].Replace( "\t", "        " )).Length;
+                    (Numerisani_Program.Lines[Current_Line_Index].Replace("\t", "        ")).Length;
 
                 if (e.KeyChar == (char)Keys.Tab)
                 {
@@ -3756,42 +3625,6 @@ namespace ORAO_BASKET
                 )
                 {
                     e.Handled = true;
-                }
-                else if (Proveri_Sintaksu_Finalnog_Dokumenta.Checked &&
-                        Numerisani_Program.SelectionStart == End_Of_Current_Line &&
-                        (e.KeyChar == (char)Keys.Return ||
-                         e.KeyChar == (char)Keys.Enter)
-                       )
-                {
-                    if (Numerisani_Program.Lines[Current_Line_Index].Trim() != string.Empty)
-                    {
-                        //
-                        // Check syntax
-                        //
-                        string Line = Numerisani_Program.Lines[Current_Line_Index];
-                        BasicParseResult result = Basic_Parser.ParseSingleLine(Line, BasicParseMode.FinalniDokument);
-
-                        if (!result.IsValid)
-                        {
-                            int l = Current_Line_Index;
-                            int f = Numerisani_Program.GetFirstCharIndexFromLine(l);
-                            int j = (int)Broj_Prve_Linije.Value;
-                            int k = (int)Korak.Value;
-
-                            Numerisani_Program.Select(f + result.ErrorColumn, 1);
-
-                            MessageBox.Show(
-                                $"Sintaksna greška u programskoj liniji {j + l * k}.\n\n{result.ErrorMessage}",
-                                " Sintaksna greška !",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Error);
-
-                            e.Handled = true;
-                        }
-                        //
-                        //
-                        //
-                    }
                 }
             }
         }
