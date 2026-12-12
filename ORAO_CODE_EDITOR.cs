@@ -6,14 +6,14 @@
  * Code language : C#                                                         *
  * Date created  : 12.12.2026                                                 *
  *                                                                            *
- * Class Description : Modern WinForms code editor control for ORAO BASIC     *
- *                     (ROM 13) with:                                         *
+ * Class Description : Universal WinForms code editor control with:           *
  *                     - Automatic line-number gutter & active-line highlight *
  *                     - Multi-level Undo/Redo history (Ctrl+Z / Ctrl+Y)      *
- *                     - ORAO BASIC ROM 13 syntax highlighting (keywords,     *
- *                       :LABEL: tags, REM comments, strings, numbers)        *
- *                     - Live syntax checking via ORAO_BASIC_PARSER with      *
- *                       red error-line highlighting and status bar messages  *
+ *                     - Configurable syntax highlighting (ORAO BASIC ROM 13  *
+ *                       preset via ParseMode, or custom keywords/comments)   *
+ *                     - Optional live syntax checking via ParseMode or       *
+ *                       custom SyntaxValidator delegate with red error-line  *
+ *                       highlighting, gutter tooltips and status bar         *
  *                     - Plain-text paste enforcement                         *
  ******************************************************************************/
 /************************************************************************
@@ -37,7 +37,9 @@
  ************************************/
 
 using System.ComponentModel;
+using System.Drawing;
 using System.Runtime.InteropServices;
+using System.Windows.Forms;
 
 namespace ORAO_BASKET
 {
@@ -103,7 +105,7 @@ namespace ORAO_BASKET
             }
         }
 
-        private static readonly HashSet<string> OraoBasicKeywords = new(StringComparer.OrdinalIgnoreCase)
+        private static readonly string[] OraoBasicKeywords =
         {
             // Standard BAS13.ROM keywords & functions
             "END", "FOR", "NEXT", "DATA", "INPUT", "DIM", "READ", "DDT", "LET",
@@ -140,6 +142,7 @@ namespace ORAO_BASKET
         private readonly System.Windows.Forms.Timer _syntaxTimer;
         private readonly ORAO_BASIC_PARSER _syntaxParser = new();
 
+        private readonly HashSet<string> _keywords = new(StringComparer.OrdinalIgnoreCase);
         private readonly List<EditorSnapshot> _undoStack = new();
         private readonly List<EditorSnapshot> _redoStack = new();
         private readonly Dictionary<int, string> _lineErrors = new();
@@ -151,7 +154,12 @@ namespace ORAO_BASKET
         private bool _showStatusBar = true;
         private bool _enableSyntaxHighlighting = true;
         private bool _enableLiveSyntaxCheck = true;
-        private BasicParseMode _parseMode = BasicParseMode.OsnovniDokument;
+        private bool _hasCustomKeywords;
+        private bool _highlightLabels;
+        private string _commentPrefix = string.Empty;
+        private string _lineCommentKeyword = string.Empty;
+        private BasicParseMode? _parseMode;
+        private Func<string, Dictionary<int, string>>? _syntaxValidator;
         private ScrollBars _scrollBars = ScrollBars.Both;
         private int _lastHoverLine = -1;
 
@@ -241,6 +249,23 @@ namespace ORAO_BASKET
             UpdateStatusBar();
         }
 
+        public OraoCodeEditor(BasicParseMode parseMode) : this()
+        {
+            ParseMode = parseMode;
+        }
+
+        public OraoCodeEditor(
+            IEnumerable<string> keywords,
+            Func<string, Dictionary<int, string>>? syntaxValidator = null,
+            string commentPrefix = "") : this()
+        {
+            SetKeywords(keywords);
+            _commentPrefix = commentPrefix ?? string.Empty;
+            _syntaxValidator = syntaxValidator;
+            ApplyFullDocumentFormattingAndValidation();
+            UpdateStatusBar();
+        }
+
         protected override void Dispose(bool disposing)
         {
             if (disposing)
@@ -251,7 +276,7 @@ namespace ORAO_BASKET
             base.Dispose(disposing);
         }
 
-        #region Designer-compatible properties
+        #region Designer-compatible & universal configuration properties
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public override string Text
@@ -418,15 +443,92 @@ namespace ORAO_BASKET
         }
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        [DefaultValue(BasicParseMode.OsnovniDokument)]
-        public BasicParseMode ParseMode
+        [DefaultValue(null)]
+        public BasicParseMode? ParseMode
         {
             get => _parseMode;
             set
             {
                 _parseMode = value;
-                if (_enableLiveSyntaxCheck)
-                    RunLiveSyntaxCheck();
+
+                if (value.HasValue)
+                {
+                    if (!_hasCustomKeywords)
+                    {
+                        LoadKeywordsInternal(OraoBasicKeywords);
+                    }
+                    if (string.IsNullOrEmpty(_lineCommentKeyword))
+                    {
+                        _lineCommentKeyword = "REM";
+                    }
+                    _highlightLabels = true;
+                }
+                else
+                {
+                    if (!_hasCustomKeywords)
+                    {
+                        _keywords.Clear();
+                    }
+                    if (_lineCommentKeyword == "REM")
+                    {
+                        _lineCommentKeyword = string.Empty;
+                    }
+                    _highlightLabels = false;
+                }
+
+                ApplyFullDocumentFormattingAndValidation();
+                _gutter.Invalidate();
+                UpdateStatusBar();
+            }
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [DefaultValue("")]
+        public string CommentPrefix
+        {
+            get => _commentPrefix;
+            set
+            {
+                _commentPrefix = value ?? string.Empty;
+                ApplyFullDocumentFormattingAndValidation();
+            }
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [DefaultValue("")]
+        public string LineCommentKeyword
+        {
+            get => _lineCommentKeyword;
+            set
+            {
+                _lineCommentKeyword = value ?? string.Empty;
+                ApplyFullDocumentFormattingAndValidation();
+            }
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [DefaultValue(false)]
+        public bool HighlightLabels
+        {
+            get => _highlightLabels;
+            set
+            {
+                _highlightLabels = value;
+                ApplyFullDocumentFormattingAndValidation();
+            }
+        }
+
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public Func<string, Dictionary<int, string>>? SyntaxValidator
+        {
+            get => _syntaxValidator;
+            set
+            {
+                _syntaxValidator = value;
+                ApplyFullDocumentFormattingAndValidation();
+                _gutter.Invalidate();
+                UpdateStatusBar();
             }
         }
 
@@ -457,6 +559,33 @@ namespace ORAO_BASKET
 
         [Browsable(false)]
         public bool CanRedo => _redoStack.Count > 0;
+
+        public void SetKeywords(IEnumerable<string>? keywords)
+        {
+            _hasCustomKeywords = keywords != null;
+            LoadKeywordsInternal(keywords);
+            ApplyFullDocumentFormattingAndValidation();
+        }
+
+        public void ClearKeywords()
+        {
+            _hasCustomKeywords = true;
+            _keywords.Clear();
+            ApplyFullDocumentFormattingAndValidation();
+        }
+
+        private void LoadKeywordsInternal(IEnumerable<string>? keywords)
+        {
+            _keywords.Clear();
+            if (keywords == null)
+                return;
+
+            foreach (string kw in keywords)
+            {
+                if (!string.IsNullOrWhiteSpace(kw))
+                    _keywords.Add(kw.Trim());
+            }
+        }
 
         #endregion
 
@@ -691,7 +820,7 @@ namespace ORAO_BASKET
                 HighlightLineRange(currentLine, currentLine);
             }
 
-            if (_enableLiveSyntaxCheck)
+            if (IsValidationActive)
             {
                 _syntaxTimer.Stop();
                 _syntaxTimer.Start();
@@ -756,7 +885,7 @@ namespace ORAO_BASKET
         private void SyntaxTimer_Tick(object? sender, EventArgs e)
         {
             _syntaxTimer.Stop();
-            if (_enableLiveSyntaxCheck)
+            if (IsValidationActive)
                 RunLiveSyntaxCheck();
         }
 
@@ -764,9 +893,11 @@ namespace ORAO_BASKET
 
         #region Syntax Highlighting & Live Error Marking
 
+        private bool IsValidationActive => _enableLiveSyntaxCheck && (_syntaxValidator != null || _parseMode.HasValue);
+
         private void ApplyFullDocumentFormattingAndValidation()
         {
-            if (_enableLiveSyntaxCheck)
+            if (IsValidationActive)
             {
                 CollectSyntaxErrors();
             }
@@ -782,7 +913,15 @@ namespace ORAO_BASKET
         private void RunLiveSyntaxCheck()
         {
             var previousErrors = new Dictionary<int, string>(_lineErrors);
-            CollectSyntaxErrors();
+
+            if (IsValidationActive)
+            {
+                CollectSyntaxErrors();
+            }
+            else
+            {
+                _lineErrors.Clear();
+            }
 
             if (DictionariesEqual(previousErrors, _lineErrors))
             {
@@ -809,6 +948,24 @@ namespace ORAO_BASKET
         {
             _lineErrors.Clear();
 
+            if (_syntaxValidator != null)
+            {
+                Dictionary<int, string>? customErrors = _syntaxValidator(_editor.Text);
+                if (customErrors != null)
+                {
+                    foreach (var kv in customErrors)
+                    {
+                        if (kv.Key >= 0 && !string.IsNullOrWhiteSpace(kv.Value))
+                            _lineErrors[kv.Key] = kv.Value;
+                    }
+                }
+                return;
+            }
+
+            if (!_parseMode.HasValue)
+                return;
+
+            BasicParseMode mode = _parseMode.Value;
             string[] lines = _editor.Lines;
             if (lines.Length == 0)
                 return;
@@ -818,14 +975,14 @@ namespace ORAO_BASKET
                 if (string.IsNullOrWhiteSpace(lines[i]))
                     continue;
 
-                BasicParseResult lineResult = _syntaxParser.ParseSingleLine(lines[i], _parseMode);
+                BasicParseResult lineResult = _syntaxParser.ParseSingleLine(lines[i], mode);
                 if (!lineResult.IsValid)
                 {
                     _lineErrors[i] = lineResult.ErrorMessage;
                 }
             }
 
-            BasicParseResult programResult = _syntaxParser.ParseProgram(_editor.Text, _parseMode);
+            BasicParseResult programResult = _syntaxParser.ParseProgram(_editor.Text, mode);
             if (!programResult.IsValid && !_lineErrors.ContainsKey(programResult.ErrorLine))
             {
                 _lineErrors[programResult.ErrorLine] = programResult.ErrorMessage;
@@ -921,6 +1078,14 @@ namespace ORAO_BASKET
 
             while (i < len)
             {
+                if (!string.IsNullOrEmpty(_commentPrefix) &&
+                    string.Compare(line, i, _commentPrefix, 0, _commentPrefix.Length, StringComparison.Ordinal) == 0)
+                {
+                    _editor.Select(lineStart + i, len - i);
+                    _editor.SelectionColor = ColorComment;
+                    break;
+                }
+
                 char c = line[i];
 
                 if (char.IsWhiteSpace(c))
@@ -943,7 +1108,7 @@ namespace ORAO_BASKET
                     continue;
                 }
 
-                if (c == ':')
+                if (_highlightLabels && c == ':')
                 {
                     int closeIdx = line.IndexOf(':', i + 1);
                     if (closeIdx > i + 1)
@@ -990,14 +1155,15 @@ namespace ORAO_BASKET
                         i++;
 
                     string word = line.Substring(start, i - start);
-                    if (string.Equals(word, "REM", StringComparison.OrdinalIgnoreCase))
+                    if (!string.IsNullOrEmpty(_lineCommentKeyword) &&
+                        string.Equals(word, _lineCommentKeyword, StringComparison.OrdinalIgnoreCase))
                     {
                         _editor.Select(lineStart + start, len - start);
                         _editor.SelectionColor = ColorComment;
                         break;
                     }
 
-                    if (OraoBasicKeywords.Contains(word))
+                    if (_keywords.Contains(word))
                     {
                         _editor.Select(lineStart + start, i - start);
                         _editor.SelectionColor = ColorKeyword;
@@ -1142,11 +1308,17 @@ namespace ORAO_BASKET
                 _statusLabel.Text =
                     $"Linija: {currentLine + 1} / {lineCount}  |  Kolona: {column}  |  Greške: {_lineErrors.Count} (prva u liniji {firstErrLine + 1})";
             }
-            else
+            else if (IsValidationActive)
             {
                 _statusLabel.ForeColor = Color.FromArgb(55, 65, 81);
                 _statusLabel.Text =
                     $"Linija: {currentLine + 1} / {lineCount}  |  Kolona: {column}  |  Undo: {_undoStack.Count}  Redo: {_redoStack.Count}  |  Sintaksa OK";
+            }
+            else
+            {
+                _statusLabel.ForeColor = Color.FromArgb(55, 65, 81);
+                _statusLabel.Text =
+                    $"Linija: {currentLine + 1} / {lineCount}  |  Kolona: {column}  |  Undo: {_undoStack.Count}  Redo: {_redoStack.Count}";
             }
         }
 
