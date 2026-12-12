@@ -415,6 +415,9 @@ namespace ORAO_BASKET
             Izvorni_Program.EnableLiveSyntaxCheck = Proveri_Sintaksu_Osnovnog_Dokumenta.Checked;
             Numerisani_Program.EnableLiveSyntaxCheck = Proveri_Sintaksu_Finalnog_Dokumenta.Checked;
 
+            Izvorni_Program.ParseMode = BasicParseMode.OsnovniDokument;
+            Numerisani_Program.ParseMode = BasicParseMode.FinalniDokument;
+
             Program_Initialization();
 
             _emulatorControl = new OraoEmulatorControl
