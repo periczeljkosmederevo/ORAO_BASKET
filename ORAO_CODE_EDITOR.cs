@@ -9,8 +9,11 @@
  * Class Description : Universal WinForms code editor control with:           *
  *                     - Automatic line-number gutter & active-line highlight *
  *                     - Multi-level Undo/Redo history (Ctrl+Z / Ctrl+Y)      *
- *                     - Configurable syntax highlighting (ORAO BASIC ROM 13  *
- *                       preset via ParseMode, or custom keywords/comments)   *
+ *                     - Configurable syntax highlighting:                    *
+ *                       * ORAO BASIC ROM 13 preset via ParseMode             *
+ *                       * ORAO MOS 6502 Assembler preset via                 *
+ *                         ConfigureOraoAssembler(...)                        *
+ *                       * Custom keywords, comments & validator delegate     *
  *                     - Optional live syntax checking via ParseMode or       *
  *                       custom SyntaxValidator delegate with red error-line  *
  *                       highlighting, gutter tooltips and status bar         *
@@ -123,6 +126,17 @@ namespace ORAO_BASKET
             "DISK", "CHAR"
         };
 
+        public static readonly string[] Orao6502Mnemonics =
+        {
+            "ADC", "AND", "ASL", "BCC", "BCS", "BEQ", "BIT", "BMI",
+            "BNE", "BPL", "BRK", "BVC", "BVS", "CLC", "CLD", "CLI",
+            "CLV", "CMP", "CPX", "CPY", "DEC", "DEX", "DEY", "EOR",
+            "INC", "INX", "INY", "JMP", "JSR", "LDA", "LDX", "LDY",
+            "LSR", "NOP", "ORA", "PHA", "PHP", "PLA", "PLP", "ROL",
+            "ROR", "RTI", "RTS", "SBC", "SEC", "SED", "SEI", "STA",
+            "STX", "STY", "TAX", "TAY", "TSX", "TXA", "TXS", "TYA"
+        };
+
         private static readonly Color ColorDefault = Color.Black;
         private static readonly Color ColorKeyword = Color.FromArgb(0, 70, 185);
         private static readonly Color ColorComment = Color.FromArgb(0, 128, 0);
@@ -156,6 +170,7 @@ namespace ORAO_BASKET
         private bool _enableLiveSyntaxCheck = true;
         private bool _hasCustomKeywords;
         private bool _highlightLabels;
+        private bool _highlightPrefixedNumbers;
         private string _commentPrefix = string.Empty;
         private string _lineCommentKeyword = string.Empty;
         private BasicParseMode? _parseMode;
@@ -350,7 +365,39 @@ namespace ORAO_BASKET
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         [DefaultValue(true)]
+        public bool AcceptsReturn { get; set; } = true;
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [DefaultValue(true)]
         public bool Multiline { get; set; } = true;
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [DefaultValue(false)]
+        public bool WordWrap
+        {
+            get => _editor.WordWrap;
+            set => _editor.WordWrap = value;
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [DefaultValue(int.MaxValue)]
+        public int MaxLength
+        {
+            get => _editor.MaxLength;
+            set => _editor.MaxLength = value;
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [DefaultValue(false)]
+        public override bool AllowDrop
+        {
+            get => _editor.AllowDrop;
+            set
+            {
+                base.AllowDrop = value;
+                _editor.AllowDrop = value;
+            }
+        }
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         [DefaultValue(ScrollBars.Both)]
@@ -462,6 +509,7 @@ namespace ORAO_BASKET
                         _lineCommentKeyword = "REM";
                     }
                     _highlightLabels = true;
+                    _highlightPrefixedNumbers = false;
                 }
                 else
                 {
@@ -518,6 +566,18 @@ namespace ORAO_BASKET
             }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [DefaultValue(false)]
+        public bool HighlightPrefixedNumbers
+        {
+            get => _highlightPrefixedNumbers;
+            set
+            {
+                _highlightPrefixedNumbers = value;
+                ApplyFullDocumentFormattingAndValidation();
+            }
+        }
+
         [Browsable(false)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Func<string, Dictionary<int, string>>? SyntaxValidator
@@ -559,6 +619,22 @@ namespace ORAO_BASKET
 
         [Browsable(false)]
         public bool CanRedo => _redoStack.Count > 0;
+
+        public void ConfigureOraoAssembler(Func<string, Dictionary<int, string>>? syntaxValidator = null)
+        {
+            _parseMode = null;
+            _hasCustomKeywords = true;
+            LoadKeywordsInternal(Orao6502Mnemonics);
+            _commentPrefix = ";";
+            _lineCommentKeyword = string.Empty;
+            _highlightLabels = true;
+            _highlightPrefixedNumbers = true;
+            _syntaxValidator = syntaxValidator;
+
+            ApplyFullDocumentFormattingAndValidation();
+            _gutter.Invalidate();
+            UpdateStatusBar();
+        }
 
         public void SetKeywords(IEnumerable<string>? keywords)
         {
@@ -659,6 +735,11 @@ namespace ORAO_BASKET
         public void RefreshSyntaxHighlight()
         {
             ApplyFullDocumentFormattingAndValidation();
+        }
+
+        public void RefreshLiveSyntaxCheck()
+        {
+            RunLiveSyntaxCheck();
         }
 
         #endregion
@@ -1113,13 +1194,19 @@ namespace ORAO_BASKET
                     int closeIdx = line.IndexOf(':', i + 1);
                     if (closeIdx > i + 1)
                     {
-                        bool validLabel = true;
-                        for (int k = i + 1; k < closeIdx; k++)
+                        string inside = line.Substring(i + 1, closeIdx - i - 1);
+                        bool validLabel = string.Equals(inside, "START ADDRESS", StringComparison.OrdinalIgnoreCase);
+
+                        if (!validLabel)
                         {
-                            if (char.IsWhiteSpace(line[k]))
+                            validLabel = true;
+                            for (int k = 0; k < inside.Length; k++)
                             {
-                                validLabel = false;
-                                break;
+                                if (char.IsWhiteSpace(inside[k]))
+                                {
+                                    validLabel = false;
+                                    break;
+                                }
                             }
                         }
 
@@ -1135,6 +1222,53 @@ namespace ORAO_BASKET
 
                     i++;
                     continue;
+                }
+
+                if (_highlightPrefixedNumbers && (c == '#' || c == '$' || c == '%'))
+                {
+                    int start = i;
+                    int scan = c == '#' ? i + 1 : i;
+
+                    if (scan < len && line[scan] == '$')
+                    {
+                        scan++;
+                        int hexStart = scan;
+                        while (scan < len && Uri.IsHexDigit(line[scan]))
+                            scan++;
+
+                        if (scan > hexStart)
+                        {
+                            _editor.Select(lineStart + start, scan - start);
+                            _editor.SelectionColor = ColorNumber;
+                            i = scan;
+                            continue;
+                        }
+                    }
+                    else if (scan < len && line[scan] == '%')
+                    {
+                        scan++;
+                        int binStart = scan;
+                        while (scan < len && (line[scan] == '0' || line[scan] == '1'))
+                            scan++;
+
+                        if (scan > binStart)
+                        {
+                            _editor.Select(lineStart + start, scan - start);
+                            _editor.SelectionColor = ColorNumber;
+                            i = scan;
+                            continue;
+                        }
+                    }
+                    else if (c == '#' && scan < len && char.IsDigit(line[scan]))
+                    {
+                        while (scan < len && char.IsDigit(line[scan]))
+                            scan++;
+
+                        _editor.Select(lineStart + start, scan - start);
+                        _editor.SelectionColor = ColorNumber;
+                        i = scan;
+                        continue;
+                    }
                 }
 
                 if (char.IsDigit(c))

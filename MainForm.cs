@@ -418,6 +418,8 @@ namespace ORAO_BASKET
             Izvorni_Program.ParseMode = BasicParseMode.OsnovniDokument;
             Numerisani_Program.ParseMode = BasicParseMode.FinalniDokument;
 
+            ASSEMBLER_IMPORT_DOCUMENT.ConfigureOraoAssembler(ValidateOraoAssemblerSyntax);
+
             Program_Initialization();
 
             _emulatorControl = new OraoEmulatorControl
@@ -2107,28 +2109,16 @@ namespace ORAO_BASKET
         #region-   TEXT BOX KEY PRESS EVENTS   -
         void ASSEMBLERKeyPress(object sender, KeyPressEventArgs e)
         {
-            // Implement TextBoxKeyDown
-
-            //
-            // this event occurs when control has focus and
-            // the user presses and releases a key
-            //
-
             if (ASSEMBLER_IMPORT_DOCUMENT.Text != "")
             {
                 int First_Char_Index = ASSEMBLER_IMPORT_DOCUMENT.GetFirstCharIndexOfCurrentLine();
-                int Current_Line_Index = ASSEMBLER_IMPORT_DOCUMENT.GetLineFromCharIndex( First_Char_Index );
-
-                int End_Of_Current_Line =
-                    First_Char_Index + ASSEMBLER_IMPORT_DOCUMENT.Lines[Current_Line_Index].Length;
-
+                int Current_Line_Index = ASSEMBLER_IMPORT_DOCUMENT.GetLineFromCharIndex(First_Char_Index);
                 int Current_Line_Length =
-                    (ASSEMBLER_IMPORT_DOCUMENT.Lines[Current_Line_Index].Replace( "\t", "        " )).Length;
+            (ASSEMBLER_IMPORT_DOCUMENT.Lines[Current_Line_Index].Replace("\t", "        ")).Length;
 
                 if (e.KeyChar == (char)Keys.Tab)
                 {
                     Current_Line_Length += 8;
-
                     if (Current_Line_Length > 251)
                         e.Handled = true;
                 }
@@ -2141,135 +2131,14 @@ namespace ORAO_BASKET
                 {
                     e.Handled = true;
                 }
-                else if (
-                    ASSEMBLER_IMPORT_DOCUMENT.SelectionStart == End_Of_Current_Line &&
-                    (e.KeyChar == (char)Keys.Return ||
-                     e.KeyChar == (char)Keys.Enter)
-                )
-                {
-                    if (ASSEMBLER_IMPORT_DOCUMENT.Lines[Current_Line_Index].Trim() != string.Empty)
-                    {
-                        // Check sintax
-                        DISASSEMBLER Check = new DISASSEMBLER();
-
-                        string Line = ASSEMBLER_IMPORT_DOCUMENT.Lines[Current_Line_Index];
-
-                        //
-                        // Set ORAO YUSCII code page
-                        // characters replacement
-                        //
-                        if (ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
-                        {
-                            Line = Line.
-                                Replace("^", "`").
-                                Replace("Ć", "\\").
-                                Replace("ć", "|").
-                                Replace("Č", "[").
-                                Replace("č", "{").
-                                Replace("Đ", "]").
-                                Replace("đ", "}").
-                                Replace("Š", "^").
-                                Replace("š", "~").
-                                Replace("Ž", "_").
-                                Replace("ž", "");
-                        }
-
-                        string Syntax_Ok = Check.Code_Syntax( Line ).Syntax_Ok;
-
-                        if (Syntax_Ok != " Syntax OK")
-                        {
-                            MessageBox.Show(Syntax_Ok, " Syntax Error !",
-                                            MessageBoxButtons.OK,
-                                            MessageBoxIcon.Error);
-
-                            ASSEMBLER_IMPORT_DOCUMENT.SelectionStart = End_Of_Current_Line;
-
-                            e.Handled = true;
-                        }
-                    }
-                }
-                else if (
-                    ASSEMBLER_IMPORT_DOCUMENT.SelectionStart != End_Of_Current_Line &&
-                    (e.KeyChar == (char)Keys.Return ||
-                     e.KeyChar == (char)Keys.Enter)
-                )
-                {
-
-                    e.Handled = true;
-
-                }
             }
         }
 
         void ASSEMBLERKeyDown(object sender, KeyEventArgs e)
         {
-            // Implement TextBoxKeyDown
-
-            //
-            // this event occurs when control has focus and
-            // the user presses a key
-            //
-            if (ASSEMBLER_IMPORT_DOCUMENT.Text != "")
+            if (e.Control && e.KeyCode == Keys.A)
             {
-                int First_Char_Index = ASSEMBLER_IMPORT_DOCUMENT.GetFirstCharIndexOfCurrentLine();
-                int Current_Line_Index = ASSEMBLER_IMPORT_DOCUMENT.GetLineFromCharIndex( First_Char_Index );
-
-                int End_Of_Current_Line = First_Char_Index + ASSEMBLER_IMPORT_DOCUMENT.Lines[Current_Line_Index].Length;
-
-
-                if (
-                    (e.KeyCode == Keys.Up || e.KeyCode == Keys.Down) ||
-                    (e.KeyCode == Keys.Left && ASSEMBLER_IMPORT_DOCUMENT.SelectionStart == First_Char_Index) ||
-                    (e.KeyCode == Keys.Right && ASSEMBLER_IMPORT_DOCUMENT.SelectionStart == End_Of_Current_Line)
-                )
-                {
-                    if (ASSEMBLER_IMPORT_DOCUMENT.Lines[Current_Line_Index].Trim() != string.Empty)
-                    {
-                        // Check sintax
-                        DISASSEMBLER Check = new DISASSEMBLER();
-
-                        string Line = ASSEMBLER_IMPORT_DOCUMENT.Lines[Current_Line_Index];
-
-                        //
-                        // Set ORAO YUSCII code page
-                        // characters replacement
-                        //
-                        if (ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
-                        {
-                            Line = Line.
-                                Replace("^", "`").
-                                Replace("Ć", "\\").
-                                Replace("ć", "|").
-                                Replace("Č", "[").
-                                Replace("č", "{").
-                                Replace("Đ", "]").
-                                Replace("đ", "}").
-                                Replace("Š", "^").
-                                Replace("š", "~").
-                                Replace("Ž", "_").
-                                Replace("ž", "");
-                        }
-
-                        string Syntax_Ok = Check.Code_Syntax( Line ).Syntax_Ok;
-
-                        if (Syntax_Ok != " Syntax OK")
-                        {
-                            MessageBox.Show(Syntax_Ok, " Syntax Error !",
-                                            MessageBoxButtons.OK,
-                                            MessageBoxIcon.Error);
-
-                            ASSEMBLER_IMPORT_DOCUMENT.SelectionStart = End_Of_Current_Line;
-
-                            e.Handled = true;
-                        }
-                    }
-                }
-                else if (e.Control && e.KeyCode == Keys.A)
-                {
-                    ASSEMBLER_IMPORT_DOCUMENT.SelectAll();
-                }
-
-
+                ASSEMBLER_IMPORT_DOCUMENT.SelectAll();
             }
         }
 
@@ -2405,6 +2274,8 @@ namespace ORAO_BASKET
         #region-   DOCUMENT OPTIONS GROUP BOX EVENTS   -
         void YUSCII_CODE_TABLE_CHECKBOXCheckedChanged(object sender, EventArgs e)
         {
+            ASSEMBLER_IMPORT_DOCUMENT.RefreshLiveSyntaxCheck();
+
             if (ASSEMBLER_IMPORT_DOCUMENT.Text != string.Empty)
             {
                 if (ASSEMBLER_DISASSEMBLER_BUTTON.Checked)
@@ -9165,6 +9036,47 @@ namespace ORAO_BASKET
         private void Proveri_Sintaksu_Finalnog_Dokumenta_CheckedChanged(object sender, EventArgs e)
         {
             Numerisani_Program.EnableLiveSyntaxCheck = Proveri_Sintaksu_Finalnog_Dokumenta.Checked;
+        }
+
+        private Dictionary<int, string> ValidateOraoAssemblerSyntax(string sourceText)
+        {
+            var errors = new Dictionary<int, string>();
+            if (string.IsNullOrEmpty(sourceText))
+                return errors;
+
+            DISASSEMBLER check = new DISASSEMBLER();
+            string[] lines = sourceText.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string line = lines[i];
+                if (string.IsNullOrWhiteSpace(line))
+                    continue;
+
+                if (ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
+                {
+                    line = line
+                        .Replace("^", "`")
+                        .Replace("Ć", "\\")
+                        .Replace("ć", "|")
+                        .Replace("Č", "[")
+                        .Replace("č", "{")
+                        .Replace("Đ", "]")
+                        .Replace("đ", "}")
+                        .Replace("Š", "^")
+                        .Replace("š", "~")
+                        .Replace("Ž", "_")
+                        .Replace("ž", "\u007f");
+                }
+
+                string syntaxOk = check.Code_Syntax(line).Syntax_Ok;
+                if (syntaxOk != " Syntax OK")
+                {
+                    errors[i] = syntaxOk.Trim();
+                }
+            }
+
+            return errors;
         }
     }
 }

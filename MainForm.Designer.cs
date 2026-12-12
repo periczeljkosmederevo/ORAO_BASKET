@@ -216,7 +216,7 @@ namespace ORAO_BASKET
             ASSEMBLER_DISASSEMBLER_BUTTON = new RadioButton();
             ASSEMBLER_UPDATE_BUTTON = new Button();
             ASSEMBLER_GROUPBOX = new GroupBox();
-            ASSEMBLER_IMPORT_DOCUMENT = new TextBox();
+            ASSEMBLER_IMPORT_DOCUMENT = new OraoCodeEditor();
             ASSEMBLER_EXPORT_GROUP_BOX = new GroupBox();
             ASSEMBLER_EXPORT_DOCUMENT = new TextBox();
             GLAVNI_TAB = new TabControl();
@@ -3125,8 +3125,8 @@ namespace ORAO_BASKET
 		private System.Windows.Forms.RadioButton ASSEMBLER_BASIC_BUTTON;
 		private System.Windows.Forms.RadioButton ASSEMBLER_HEXDUMP_BUTTON;
 		private System.Windows.Forms.GroupBox ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX;
-		public System.Windows.Forms.TextBox ASSEMBLER_IMPORT_DOCUMENT;
-		public System.Windows.Forms.TextBox ASSEMBLER_EXPORT_DOCUMENT;
+        public OraoCodeEditor ASSEMBLER_IMPORT_DOCUMENT; 
+        public System.Windows.Forms.TextBox ASSEMBLER_EXPORT_DOCUMENT;
 		private System.Windows.Forms.GroupBox ASSEMBLER_EXPORT_GROUP_BOX;
 		private System.Windows.Forms.GroupBox ASSEMBLER_GROUPBOX;
         private System.Windows.Forms.TabPage tabPage9;
