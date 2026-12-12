@@ -170,6 +170,7 @@ namespace ORAO_BASKET
         private bool _enableLiveSyntaxCheck = true;
         private bool _hasCustomKeywords;
         private bool _highlightLabels;
+        private bool _allowSpacesInLabels;
         private bool _highlightPrefixedNumbers;
         private string _commentPrefix = string.Empty;
         private string _lineCommentKeyword = string.Empty;
@@ -509,6 +510,7 @@ namespace ORAO_BASKET
                         _lineCommentKeyword = "REM";
                     }
                     _highlightLabels = true;
+                    _allowSpacesInLabels = false;
                     _highlightPrefixedNumbers = false;
                 }
                 else
@@ -628,6 +630,7 @@ namespace ORAO_BASKET
             _commentPrefix = ";";
             _lineCommentKeyword = string.Empty;
             _highlightLabels = true;
+            _allowSpacesInLabels = true;
             _highlightPrefixedNumbers = true;
             _syntaxValidator = syntaxValidator;
 
@@ -1195,20 +1198,9 @@ namespace ORAO_BASKET
                     if (closeIdx > i + 1)
                     {
                         string inside = line.Substring(i + 1, closeIdx - i - 1);
-                        bool validLabel = string.Equals(inside, "START ADDRESS", StringComparison.OrdinalIgnoreCase);
-
-                        if (!validLabel)
-                        {
-                            validLabel = true;
-                            for (int k = 0; k < inside.Length; k++)
-                            {
-                                if (char.IsWhiteSpace(inside[k]))
-                                {
-                                    validLabel = false;
-                                    break;
-                                }
-                            }
-                        }
+                        bool validLabel = _allowSpacesInLabels
+                            ? !string.IsNullOrWhiteSpace(inside)
+                            : !string.IsNullOrWhiteSpace(inside) && !inside.Any(char.IsWhiteSpace);
 
                         if (validLabel)
                         {
@@ -1247,11 +1239,11 @@ namespace ORAO_BASKET
                     else if (scan < len && line[scan] == '%')
                     {
                         scan++;
-                        int binStart = scan;
-                        while (scan < len && (line[scan] == '0' || line[scan] == '1'))
+                        int decStart = scan;
+                        while (scan < len && char.IsDigit(line[scan]))
                             scan++;
 
-                        if (scan > binStart)
+                        if (scan > decStart)
                         {
                             _editor.Select(lineStart + start, scan - start);
                             _editor.SelectionColor = ColorNumber;
