@@ -8,7 +8,7 @@
 
 * **ORAO BASIC Line Numerator & Text Processor:** Author readable, unnumbered BASIC source code using `:LABEL:` jump targets and automatically convert it into numbered ORAO BASIC (`BASIC_LINE_NUMERATOR.cs`).
 
-* **ORAO BASIC v.103 Syntax Check:** Built-in grammar-based syntax verification powered by `GOLD Engine.dll` and `ORAO BASIC.egt`.
+* **ORAO BASIC v.103 (ROM 13) Syntax Check:** Built-in standalone C# lexical and syntax analyzer (`ORAO_BASIC_PARSER.cs`) tailored to ORAO ROM 13 (`BAS13.ROM` + `CRT13.ROM`), supporting both unnumbered `:LABEL:` source documents (`OsnovniDokument`) and strict numbered BASIC (`FinalniDokument`).
 
 * **BASIC & Assembler TAP Exporter & WAV Launcher:** Export BASIC (`BASIC_TAP.cs`) and multi-segment machine-code (`ASSEMBLER_TAP.cs`) programs to `.tap` files ready for real hardware or emulators, plus quick launching of `OraoWavCreator.exe` for `.wav` cassette archives.
 
@@ -22,7 +22,7 @@
 
 ### 🗂 Project Structure
 
-* **`ORAO BASKET.slnx` / `ORAO BASKET.csproj`**: Single-project Visual Studio XML solution and `.NET 10` (`net10.0-windows`) WinForms project referencing `GOLD Engine.dll` with `AllowUnsafeBlocks` enabled for the integrated emulator.
+* **`ORAO BASKET.slnx` / `ORAO BASKET.csproj`**: Single-project Visual Studio XML solution and `.NET 10` (`net10.0-windows`) WinForms project with zero external parser dependencies and `AllowUnsafeBlocks` enabled for the integrated emulator.
 
 * **`EMULATOR/`**: Integrated ORAO emulator components (`Controls/`, `Emulation/`, `IO/`) providing `OraoEmulatorControl`, 6502 CPU emulation, video rendering, audio, and tape loading directly inside **ORAO BASKET**.
 
@@ -34,13 +34,13 @@
 
 * **`BASIC_LINE_NUMERATOR.cs`**: Label-to-line-number processor for unnumbered BASIC programs.
 
+* **`ORAO_BASIC_PARSER.cs`**: Standalone C# lexical and syntax analyzer for ORAO BASIC v.103 (ROM 13), providing dual-mode validation (`OsnovniDokument` and `FinalniDokument`).
+
 * **`BASIC_TAP.cs` & `ASSEMBLER_TAP.cs`**: `.tap` binary format generators for BASIC (`'B'`) and Object Code (`'O'`) programs.
 
 * **`IMAGE_TO_*` / `SPRITE_TO_*` / `FONT_TO_*`**: Converters from visual assets to BASIC, 6502 Assembler, and Hexdump formats.
 
-* **`GOLD Engine.dll` & `ORAO BASIC.egt`**: GOLD Parser Engine runtime and compiled grammar tables for ORAO BASIC v.103 syntax checking.
-
-* **`EXTERNAL TOOLS/` / `ORAO BASIC GRAMMAR/` / `UPUTSTVO/` / `ORAO */`**: Bundled external WAV tool (`OraoWavCreator.exe`), grammar sources, documentation, and default workspace directories.
+* **`EXTERNAL TOOLS/` / `UPUTSTVO/` / `ORAO */`**: Bundled external WAV tool (`OraoWavCreator.exe`), documentation, and default workspace directories.
 
 * **`LICENSE.txt`**: CC0 1.0 Universal Public Domain dedication.
 
@@ -55,7 +55,7 @@
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/periczeljkosmederevo/ORAO_BASKET.git
+   git clone https://github.com/periczeljkosmederevo/ORAO-BASKET.git
    ```
 
 2. Open `ORAO BASKET.slnx` in Visual Studio (or build from the CLI with `dotnet build`).
@@ -68,7 +68,7 @@
 
    * **Assembler:** Write 6502 assembly with `:START ADDRESS:` / `:DATA:` / `:END DATA:` blocks and labels, validate syntax, generate a hexdump, export to `.assembler.tap`, or send directly to the embedded emulator.
 
-   * **BASIC:** Write unnumbered BASIC with `:LABEL:` targets, auto-number lines, run **ORAO BASIC v.103** syntax check, export to `.basic.tap`, or use **Učitaj u Emulator** / **Učitaj i Pokreni u Emulatoru** to load or run directly in the emulator tab.
+   * **BASIC:** Write unnumbered BASIC with `:LABEL:` targets, auto-number lines, run **ORAO BASIC v.103 (ROM 13)** syntax check, export to `.basic.tap`, or use **Učitaj u Emulator** / **Učitaj i Pokreni u Emulatoru** to load or run directly in the emulator tab.
 
    * **Image Importer / Sprite Designer / Font Designer:** Import or draw graphics, generate BASIC, Assembler, or Hexdump code, and test directly in the emulator.
 
@@ -80,11 +80,11 @@
 
 * Integrate direct in-IDE `.wav` cassette audio generation alongside `.tap` export
 
-* Publish self-contained Windows release builds with bundled grammar and EPROM assets
+* Publish self-contained Windows release builds with bundled EPROM assets
 
 ### License
 
-* This project is licensed under the [CC0-1.0 license (Public Domain)](https://creativecommons.org/publicdomain/zero/1.0/) (see `LICENSE.txt` for details).
+* This project is licensed under the [CC0-1.0 license (Public Domain)](https://www.google.com/search?q=https%3A%2F%2Fcreativecommons.org%2Fpublicdomain%2Fzero%2F1.0%2F) (see `LICENSE.txt` for details).
 
 * Feel free to use, modify, and distribute the code without any restrictions.
 
