@@ -483,6 +483,18 @@ namespace ORAO_BASKET
             UpdateStatusBar();
         }
 
+        public new void Select()
+        {
+            _editor.Focus();
+            _editor.Select();
+        }
+
+        public void ScrollToCaret()
+        {
+            _editor.ScrollToCaret();
+            _gutter.Invalidate();
+        }
+
         public void Select(int start, int length)
         {
             int safeStart = Math.Clamp(start, 0, _editor.TextLength);

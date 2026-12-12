@@ -178,7 +178,7 @@ namespace ORAO_BASKET
             tabPage3 = new TabPage();
             Provera_Sintakse_Brojač_1 = new ProgressBar();
             Labela_Provera_Sintakse_1 = new Label();
-            Izvorni_Program = new TextBox();
+            Izvorni_Program = new OraoCodeEditor();
             tabPage4 = new TabPage();
             Numerisani_Program = new TextBox();
             tabPage5 = new TabPage();
@@ -3091,8 +3091,8 @@ namespace ORAO_BASKET
 		private System.Windows.Forms.TabPage tabPage5;
 		private System.Windows.Forms.TextBox Numerisani_Program;
 		private System.Windows.Forms.TabPage tabPage4;
-		private System.Windows.Forms.TextBox Izvorni_Program;
-		private System.Windows.Forms.TabPage tabPage3;
+        private OraoCodeEditor Izvorni_Program; 
+        private System.Windows.Forms.TabPage tabPage3;
 		private System.Windows.Forms.TabControl BASIC_TAB;
 		private System.Windows.Forms.TabPage tabPage2;
 		private System.Windows.Forms.TabPage tabPage1;
