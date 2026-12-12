@@ -65,7 +65,6 @@
  * New version 2.0                  *
  ************************************/
 
-using GOLD;
 using ORAO_BASKET.EMULATOR.Controls;
 using System.Diagnostics;
 using System.Drawing.Imaging;
@@ -195,7 +194,7 @@ namespace ORAO_BASKET
         //
         // BASIC Syntax check
         //
-        GOLD.Parser Basic_Parser = new Parser();
+        readonly ORAO_BASIC_PARSER Basic_Parser = new();
         #endregion
 
         //
@@ -499,11 +498,6 @@ namespace ORAO_BASKET
             //
             UPDATE_IMAGE_EXPORT_DOCUMENT();
             #endregion
-
-            //
-            // Load ORAO BASIC grammar file
-            //
-            Basic_Parser.LoadTables("ORAO BASIC.egt");
 
             //
             // Sprite
@@ -3117,58 +3111,37 @@ namespace ORAO_BASKET
         #region-   Syntax check   -
         //
         // Sintaksna provera se zasniva na gramatičkim pravilima za
-        // ORAO BASIC verzija 103, definisanim pomoću programskog paketa
-        // GOLD Parser Builder 5.2 koji je napisao Devin Cook
-        // ( http://www.goldparser.org/ ) i .Net Gold Engine.dll istog autora
-        // za potrebe analize programskog koda na osnovu definisanih gramatičkih
-        // pravila.
+        // ORAO BASIC verzija 103 (ROM 13: BAS13.ROM + CRT13.ROM),
+        // implementiranim u samostalnom C# parseru ORAO_BASIC_PARSER.
         //
-        // Gramatička pravila su proširena u onom delu koji se odnosi na
-        // pravila ORAO BASIC tekst procesora, koji se koristi za unos
-        // ORAO BASIC programskog koda.
+        // Podržana su dva režima provere:
+        // 1. OsnovniDokument – nenumerisani kod sa :LABEL: oznakama
+        //    za potrebe ORAO BASIC tekst procesora.
+        // 2. FinalniDokument – strogo numerisani ORAO BASIC ROM 13 kod.
         //
         bool Proveri_Sintaksu_Izvornog_Dokumenta()
         {
-            bool OK = true;
+            BasicParseResult result = Basic_Parser.ParseProgram(
+        Izvorni_Program.Text,
+        BasicParseMode.OsnovniDokument);
 
-            //
-            //
-            //
-            string Program_Code = Izvorni_Program.Text + "\r\n";
-
-            Basic_Parser.Open(ref Program_Code);
-
-            ParseMessage Syntax_Ok = ParseMessage.TokenRead;
-
-            while (Syntax_Ok != ParseMessage.Accept &&
-                  !(Syntax_Ok.ToString().Contains("Error")))
+            if (!result.IsValid)
             {
-                Syntax_Ok = Basic_Parser.Parse();
+                int line = Math.Min(result.ErrorLine, Math.Max(0, Izvorni_Program.Lines.Length - 1));
+                int f = Izvorni_Program.GetFirstCharIndexFromLine(line);
+                Izvorni_Program.Select(f + result.ErrorColumn, 1);
+
+                MessageBox.Show(
+                    $"Sintaksna greška u programskoj liniji {result.ErrorLine + 1}.\n\n{result.ErrorMessage}",
+                    " Sintaksna greška !",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                return false;
             }
 
-            if (Syntax_Ok != ParseMessage.Accept)
-            {
-                int s = Basic_Parser.CurrentPosition().Line;
-                int e = Basic_Parser.CurrentPosition().Column;
-                int f = Izvorni_Program.GetFirstCharIndexFromLine( s );
-                int k = (int)Korak.Value;
-
-                Izvorni_Program.Select(f + e, 1);
-
-                MessageBox.Show(" Sintaksna greška u programskoj liniji " + (s + 1).ToString() + ". ",
-                                " Sintaksna greška !",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Error);
-
-                OK = false;
-            }
-            //
-            //
-            //
-
-            return OK;
+            return true;
         }
-
         bool Proveri_Sintaksu_Numerisanog_Dokumenta()
         {
             //
@@ -3205,36 +3178,26 @@ namespace ORAO_BASKET
             //
             //
             //
-            string Program_Code = Numerisani_Program.Text + "\r\n";
+            BasicParseResult result = Basic_Parser.ParseProgram(Numerisani_Program.Text,
+                                                                BasicParseMode.FinalniDokument);
 
-            Basic_Parser.Open(ref Program_Code);
+            Provera_Sintakse_Brojač.Value = Provera_Sintakse_Brojač.Maximum;
+            Provera_Sintakse_Brojač_1.Value = Provera_Sintakse_Brojač_1.Maximum;
 
-            ParseMessage Syntax_Ok = ParseMessage.TokenRead;
-
-            while (Syntax_Ok != ParseMessage.Accept &&
-                  !(Syntax_Ok.ToString().Contains("Error")))
+            if (!result.IsValid)
             {
-                Syntax_Ok = Basic_Parser.Parse();
-
-                Provera_Sintakse_Brojač.Value = Basic_Parser.CurrentPosition().Line;
-
-                Provera_Sintakse_Brojač_1.Value = Basic_Parser.CurrentPosition().Line;
-            }
-
-            if (Syntax_Ok != ParseMessage.Accept)
-            {
-                int s = Basic_Parser.CurrentPosition().Line;
-                int e = Basic_Parser.CurrentPosition().Column;
-                int f = Numerisani_Program.GetFirstCharIndexFromLine( s );
+                int line = Math.Min(result.ErrorLine, Math.Max(0, Numerisani_Program.Lines.Length - 1));
+                int f = Numerisani_Program.GetFirstCharIndexFromLine(line);
                 int j = (int)Broj_Prve_Linije.Value;
                 int k = (int)Korak.Value;
 
-                Numerisani_Program.Select(f + e, 1);
+                Numerisani_Program.Select(f + result.ErrorColumn, 1);
 
-                MessageBox.Show(" Sintaksna greška u programskoj liniji " + (j + s * k).ToString() + ". ",
-                                " Sintaksna greška !",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Error);
+                MessageBox.Show(
+                    $"Sintaksna greška u programskoj liniji {j + result.ErrorLine * k}.\n\n{result.ErrorMessage}",
+                    " Sintaksna greška !",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
 
                 OK = false;
             }
@@ -3607,29 +3570,21 @@ namespace ORAO_BASKET
                             //
                             // Check syntax
                             //
-                            string Line = Izvorni_Program.Lines[Current_Line_Index] + "\r\n";
+                            string Line = Izvorni_Program.Lines[Current_Line_Index];
+                            BasicParseResult result = Basic_Parser.ParseSingleLine(Line, BasicParseMode.OsnovniDokument);
 
-                            Basic_Parser.Open(ref Line);
-
-                            ParseMessage Syntax_Ok = ParseMessage.TokenRead;
-
-                            while (Syntax_Ok != ParseMessage.Accept && !(Syntax_Ok.ToString().Contains("Error")))
-                            {
-                                Syntax_Ok = Basic_Parser.Parse();
-                            }
-
-                            if (Syntax_Ok != ParseMessage.Accept)
+                            if (!result.IsValid)
                             {
                                 int l = Current_Line_Index;
-                                int c = Basic_Parser.CurrentPosition().Column;
-                                int f = Izvorni_Program.GetFirstCharIndexFromLine( l );
+                                int f = Izvorni_Program.GetFirstCharIndexFromLine(l);
 
-                                Izvorni_Program.Select(f + c, 1);
+                                Izvorni_Program.Select(f + result.ErrorColumn, 1);
 
-                                MessageBox.Show(" Sintaksna greška u programskoj liniji " + (l + 1).ToString() + ". ",
-                                                " Sintaksna greška !",
-                                                MessageBoxButtons.OK,
-                                                MessageBoxIcon.Error);
+                                MessageBox.Show(
+                                    $"Sintaksna greška u programskoj liniji {l + 1}.\n\n{result.ErrorMessage}",
+                                    " Sintaksna greška !",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Error);
 
                                 e.Handled = true;
                             }
@@ -3688,29 +3643,21 @@ namespace ORAO_BASKET
                             //
                             // Check syntax
                             //
-                            string Line = Izvorni_Program.Lines[Current_Line_Index] + "\r\n";
+                            string Line = Izvorni_Program.Lines[Current_Line_Index];
+                            BasicParseResult result = Basic_Parser.ParseSingleLine(Line, BasicParseMode.OsnovniDokument);
 
-                            Basic_Parser.Open(ref Line);
-
-                            ParseMessage Syntax_Ok = ParseMessage.TokenRead;
-
-                            while (Syntax_Ok != ParseMessage.Accept && !(Syntax_Ok.ToString().Contains("Error")))
-                            {
-                                Syntax_Ok = Basic_Parser.Parse();
-                            }
-
-                            if (Syntax_Ok != ParseMessage.Accept)
+                            if (!result.IsValid)
                             {
                                 int l = Current_Line_Index;
-                                int c = Basic_Parser.CurrentPosition().Column;
-                                int f = Izvorni_Program.GetFirstCharIndexFromLine( l );
+                                int f = Izvorni_Program.GetFirstCharIndexFromLine(l);
 
-                                Izvorni_Program.Select(f + c, 1);
+                                Izvorni_Program.Select(f + result.ErrorColumn, 1);
 
-                                MessageBox.Show(" Sintaksna greška u programskoj liniji " + (l + 1).ToString() + ". ",
-                                                " Sintaksna greška !",
-                                                MessageBoxButtons.OK,
-                                                MessageBoxIcon.Error);
+                                MessageBox.Show(
+                                    $"Sintaksna greška u programskoj liniji {l + 1}.\n\n{result.ErrorMessage}",
+                                    " Sintaksna greška !",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Error);
 
                                 e.Handled = true;
                             }
@@ -3745,32 +3692,23 @@ namespace ORAO_BASKET
                         //
                         // Check syntax
                         //
-                        string Line = Numerisani_Program.Lines[Current_Line_Index] + "\r\n";
+                        string Line = Numerisani_Program.Lines[Current_Line_Index];
+                        BasicParseResult result = Basic_Parser.ParseSingleLine(Line, BasicParseMode.FinalniDokument);
 
-                        Basic_Parser.Open(ref Line);
-
-                        ParseMessage Syntax_Ok = ParseMessage.TokenRead;
-
-                        while (Syntax_Ok != ParseMessage.Accept && !(Syntax_Ok.ToString().Contains("Error")))
-                        {
-                            Syntax_Ok = Basic_Parser.Parse();
-                        }
-
-                        if (Syntax_Ok != ParseMessage.Accept)
+                        if (!result.IsValid)
                         {
                             int l = Current_Line_Index;
-                            int c = Basic_Parser.CurrentPosition().Column;
-                            int f = Numerisani_Program.GetFirstCharIndexFromLine( l );
+                            int f = Numerisani_Program.GetFirstCharIndexFromLine(l);
                             int j = (int)Broj_Prve_Linije.Value;
                             int k = (int)Korak.Value;
 
+                            Numerisani_Program.Select(f + result.ErrorColumn, 1);
 
-                            Numerisani_Program.Select(f + c, 1);
-
-                            MessageBox.Show(" Sintaksna greška u programskoj liniji " + (j + l * k).ToString() + ". ",
-                                            " Sintaksna greška !",
-                                            MessageBoxButtons.OK,
-                                            MessageBoxIcon.Error);
+                            MessageBox.Show(
+                                $"Sintaksna greška u programskoj liniji {j + l * k}.\n\n{result.ErrorMessage}",
+                                " Sintaksna greška !",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
 
                             e.Handled = true;
                         }
@@ -3827,32 +3765,23 @@ namespace ORAO_BASKET
                         //
                         // Check syntax
                         //
-                        string Line = Numerisani_Program.Lines[Current_Line_Index] + "\r\n";
+                        string Line = Numerisani_Program.Lines[Current_Line_Index];
+                        BasicParseResult result = Basic_Parser.ParseSingleLine(Line, BasicParseMode.FinalniDokument);
 
-                        Basic_Parser.Open(ref Line);
-
-                        ParseMessage Syntax_Ok = ParseMessage.TokenRead;
-
-                        while (Syntax_Ok != ParseMessage.Accept && !(Syntax_Ok.ToString().Contains("Error")))
-                        {
-                            Syntax_Ok = Basic_Parser.Parse();
-                        }
-
-                        if (Syntax_Ok != ParseMessage.Accept)
+                        if (!result.IsValid)
                         {
                             int l = Current_Line_Index;
-                            int c = Basic_Parser.CurrentPosition().Column;
-                            int f = Numerisani_Program.GetFirstCharIndexFromLine( l );
+                            int f = Numerisani_Program.GetFirstCharIndexFromLine(l);
                             int j = (int)Broj_Prve_Linije.Value;
                             int k = (int)Korak.Value;
 
+                            Numerisani_Program.Select(f + result.ErrorColumn, 1);
 
-                            Numerisani_Program.Select(f + c, 1);
-
-                            MessageBox.Show(" Sintaksna greška u programskoj liniji " + (j + l * k).ToString() + ". ",
-                                            " Sintaksna greška !",
-                                            MessageBoxButtons.OK,
-                                            MessageBoxIcon.Error);
+                            MessageBox.Show(
+                                $"Sintaksna greška u programskoj liniji {j + l * k}.\n\n{result.ErrorMessage}",
+                                " Sintaksna greška !",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
 
                             e.Handled = true;
                         }
