@@ -100,9 +100,6 @@
     <None Update="ORAO ASSEMBLER\Unos teksta.assembler.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="ORAO BASIC.egt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Update="ORAO BASIC\Char 4096.basic.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
