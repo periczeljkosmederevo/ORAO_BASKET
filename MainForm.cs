@@ -419,6 +419,9 @@ namespace ORAO_BASKET
             Numerisani_Program.ParseMode = BasicParseMode.FinalniDokument;
 
             ASSEMBLER_IMPORT_DOCUMENT.ConfigureOraoAssembler(ValidateOraoAssemblerSyntax);
+            ConfigureExportCodeEditor(IMAGE_EXPORT_DOCUMENT, IMAGE_ASSEMBLER_BUTTON.Checked, IMAGE_BASIC_BUTTON.Checked);
+            ConfigureExportCodeEditor(SPRITE_EXPORT_DOCUMENT, SPRITE_ASSEMBLER_BUTTON.Checked, SPRITE_BASIC_BUTTON.Checked);
+            ConfigureExportCodeEditor(FONT_EXPORT_DOCUMENT, FONT_ASSEMBLER_BUTTON.Checked, FONT_BASIC_BUTTON.Checked);
 
             Program_Initialization();
 
@@ -4215,8 +4218,27 @@ namespace ORAO_BASKET
             UPDATE_IMAGE_EXPORT_DOCUMENT();
         }
 
+        private static void ConfigureExportCodeEditor(OraoCodeEditor editor, bool isAssembler, bool isBasic)
+        {
+            editor.EnableLiveSyntaxCheck = false;
+
+            if (isAssembler)
+            {
+                editor.ConfigureOraoAssembler();
+            }
+            else if (isBasic)
+            {
+                editor.ConfigureOraoBasic(BasicParseMode.FinalniDokument);
+            }
+            else
+            {
+                editor.ConfigurePlainText();
+            }
+        }
+
         void UPDATE_IMAGE_EXPORT_DOCUMENT()
         {
+            ConfigureExportCodeEditor(IMAGE_EXPORT_DOCUMENT, IMAGE_ASSEMBLER_BUTTON.Checked, IMAGE_BASIC_BUTTON.Checked);
             //
             // Convert image to object code
             //
@@ -5635,6 +5657,7 @@ namespace ORAO_BASKET
 
         void UPDATE_SPRITE_EXPORT_DOCUMENT()
         {
+            ConfigureExportCodeEditor(SPRITE_EXPORT_DOCUMENT, SPRITE_ASSEMBLER_BUTTON.Checked, SPRITE_BASIC_BUTTON.Checked);
             //
             // Copy SPRITE bits to Sprite Byte Array,
             //
@@ -7624,6 +7647,7 @@ namespace ORAO_BASKET
 
         void UPDATE_FONT_EXPORT_DOCUMENT()
         {
+            ConfigureExportCodeEditor(FONT_EXPORT_DOCUMENT, FONT_ASSEMBLER_BUTTON.Checked, FONT_BASIC_BUTTON.Checked);
             //
             // Copy FONT bits to Font Byte Array,
             //

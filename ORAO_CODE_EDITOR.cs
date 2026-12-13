@@ -373,6 +373,14 @@ namespace ORAO_BASKET
         }
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [DefaultValue(false)]
+        public bool ReadOnly
+        {
+            get => _editor.ReadOnly;
+            set => _editor.ReadOnly = value;
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         [DefaultValue(true)]
         public bool AcceptsTab
         {
@@ -653,6 +661,23 @@ namespace ORAO_BASKET
         [Browsable(false)]
         public bool CanRedo => _redoStack.Count > 0;
 
+        public void ConfigureOraoBasic(BasicParseMode mode, Func<string, Dictionary<int, string>>? syntaxValidator = null)
+        {
+            _hasCustomKeywords = false;
+            _commentPrefix = string.Empty;
+            _lineCommentKeyword = "REM";
+            _highlightLabels = true;
+            _allowSpacesInLabels = false;
+            _highlightPrefixedNumbers = false;
+            _syntaxValidator = syntaxValidator;
+            LoadKeywordsInternal(OraoBasicKeywords);
+            _parseMode = mode;
+
+            ApplyFullDocumentFormattingAndValidation();
+            _gutter.Invalidate();
+            UpdateStatusBar();
+        }
+
         public void ConfigureOraoAssembler(Func<string, Dictionary<int, string>>? syntaxValidator = null)
         {
             _parseMode = null;
@@ -665,6 +690,23 @@ namespace ORAO_BASKET
             _highlightPrefixedNumbers = true;
             _syntaxValidator = syntaxValidator;
 
+            ApplyFullDocumentFormattingAndValidation();
+            _gutter.Invalidate();
+            UpdateStatusBar();
+        }
+
+        public void ConfigurePlainText()
+        {
+            _syntaxValidator = null;
+            _parseMode = null;
+            _keywords.Clear();
+            _hasCustomKeywords = false;
+            _commentPrefix = string.Empty;
+            _lineCommentKeyword = string.Empty;
+            _highlightLabels = false;
+            _allowSpacesInLabels = false;
+            _highlightPrefixedNumbers = false;
+            _lineErrors.Clear();
             ApplyFullDocumentFormattingAndValidation();
             _gutter.Invalidate();
             UpdateStatusBar();
@@ -791,7 +833,7 @@ namespace ORAO_BASKET
 
         public void Undo()
         {
-            if (_undoStack.Count == 0)
+            if (_editor.ReadOnly || _undoStack.Count == 0)
                 return;
 
             EditorSnapshot current = CaptureSnapshot();
@@ -807,7 +849,7 @@ namespace ORAO_BASKET
 
         public void Redo()
         {
-            if (_redoStack.Count == 0)
+            if (_editor.ReadOnly || _redoStack.Count == 0)
                 return;
 
             EditorSnapshot current = CaptureSnapshot();
@@ -843,6 +885,9 @@ namespace ORAO_BASKET
 
         private bool PastePlainText()
         {
+            if (_editor.ReadOnly)
+                return true;
+
             if (!Clipboard.ContainsText())
                 return true;
 
@@ -1350,8 +1395,22 @@ namespace ORAO_BASKET
                     if (!string.IsNullOrEmpty(_lineCommentKeyword) &&
                         string.Equals(word, _lineCommentKeyword, StringComparison.OrdinalIgnoreCase))
                     {
-                        _editor.Select(lineStart + start, len - start);
-                        _editor.SelectionColor = ColorComment;
+                        if (_keywords.Contains(word))
+                        {
+                            _editor.Select(lineStart + start, i - start);
+                            _editor.SelectionColor = ColorKeyword;
+                            _editor.SelectionFont = boldFont;
+                            if (i < len)
+                            {
+                                _editor.Select(lineStart + i, len - i);
+                                _editor.SelectionColor = ColorComment;
+                            }
+                        }
+                        else
+                        {
+                            _editor.Select(lineStart + start, len - start);
+                            _editor.SelectionColor = ColorComment;
+                        }
                         break;
                     }
 

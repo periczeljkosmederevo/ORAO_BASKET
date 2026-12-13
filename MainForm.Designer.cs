@@ -67,26 +67,28 @@
 
 namespace ORAO_BASKET
 {
-	partial class MainForm
-	{
-		/// <summary>
-		/// Designer variable used to keep track of non-visual components.
-		/// </summary>
-		private System.ComponentModel.IContainer components = null;
-		
-		/// <summary>
-		/// Disposes resources used by the form.
-		/// </summary>
-		/// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-		protected override void Dispose(bool disposing)
-		{
-			if (disposing) {
-				if (components != null) {
-					components.Dispose();
-				}
-			}
-			base.Dispose(disposing);
-		}
+    partial class MainForm
+    {
+        /// <summary>
+        /// Designer variable used to keep track of non-visual components.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Disposes resources used by the form.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                if (components != null)
+                {
+                    components.Dispose();
+                }
+            }
+            base.Dispose(disposing);
+        }
 
         /// <summary>
         /// This method is required for Windows Forms designer support.
@@ -172,7 +174,7 @@ namespace ORAO_BASKET
             IMAGE_BASIC_BUTTON = new RadioButton();
             IMAGE_UPDATE_BUTTON = new Button();
             IMAGE_EXPORT_GROUP_BOX = new GroupBox();
-            IMAGE_EXPORT_DOCUMENT = new TextBox();
+            IMAGE_EXPORT_DOCUMENT = new OraoCodeEditor();
             tabPage2 = new TabPage();
             BASIC_TAB = new TabControl();
             tabPage3 = new TabPage();
@@ -256,7 +258,7 @@ namespace ORAO_BASKET
             SPRITE_SAVE_IMAGE = new ToolStripMenuItem();
             SPRITE_LOAD_IMAGE = new ToolStripMenuItem();
             SPRITE_EXPORT_GROUP_BOX = new GroupBox();
-            SPRITE_EXPORT_DOCUMENT = new TextBox();
+            SPRITE_EXPORT_DOCUMENT = new OraoCodeEditor();
             SPRITE_EXPORT_MENU = new ContextMenuStrip(components);
             UPLOAD_SPRITE_TO_EMULATOR = new ToolStripMenuItem();
             toolStripSeparator20 = new ToolStripSeparator();
@@ -321,7 +323,7 @@ namespace ORAO_BASKET
             LETTER_SAVE_IMAGE = new ToolStripMenuItem();
             LETTER_LOAD_IMAGE = new ToolStripMenuItem();
             FONT_EXPORT_GROUP_BOX = new GroupBox();
-            FONT_EXPORT_DOCUMENT = new TextBox();
+            FONT_EXPORT_DOCUMENT = new OraoCodeEditor();
             FONT_EXPORT_MENU = new ContextMenuStrip(components);
             UPLOAD_FONT_TO_EMULATOR = new ToolStripMenuItem();
             toolStripSeparator21 = new ToolStripSeparator();
@@ -1140,6 +1142,8 @@ namespace ORAO_BASKET
             IMAGE_EXPORT_DOCUMENT.BorderStyle = BorderStyle.None;
             IMAGE_EXPORT_DOCUMENT.ContextMenuStrip = IMAGE_EXPORT_MENU;
             IMAGE_EXPORT_DOCUMENT.Dock = DockStyle.Fill;
+            IMAGE_EXPORT_DOCUMENT.GutterBackColor = Color.FromArgb(20, 56, 128);
+            IMAGE_EXPORT_DOCUMENT.GutterForeColor = Color.White;
             IMAGE_EXPORT_DOCUMENT.Location = new Point(3, 25);
             IMAGE_EXPORT_DOCUMENT.MaxLength = 65536;
             IMAGE_EXPORT_DOCUMENT.Multiline = true;
@@ -2133,6 +2137,8 @@ namespace ORAO_BASKET
             SPRITE_EXPORT_DOCUMENT.BackColor = Color.White;
             SPRITE_EXPORT_DOCUMENT.BorderStyle = BorderStyle.None;
             SPRITE_EXPORT_DOCUMENT.ContextMenuStrip = SPRITE_EXPORT_MENU;
+            SPRITE_EXPORT_DOCUMENT.GutterBackColor = Color.FromArgb(20, 56, 128);
+            SPRITE_EXPORT_DOCUMENT.GutterForeColor = Color.White;
             SPRITE_EXPORT_DOCUMENT.Location = new Point(3, 26);
             SPRITE_EXPORT_DOCUMENT.MaxLength = 65536;
             SPRITE_EXPORT_DOCUMENT.Multiline = true;
@@ -2753,6 +2759,8 @@ namespace ORAO_BASKET
             FONT_EXPORT_DOCUMENT.BackColor = Color.White;
             FONT_EXPORT_DOCUMENT.BorderStyle = BorderStyle.None;
             FONT_EXPORT_DOCUMENT.ContextMenuStrip = FONT_EXPORT_MENU;
+            FONT_EXPORT_DOCUMENT.GutterBackColor = Color.FromArgb(20, 56, 128);
+            FONT_EXPORT_DOCUMENT.GutterForeColor = Color.White;
             FONT_EXPORT_DOCUMENT.Location = new Point(3, 26);
             FONT_EXPORT_DOCUMENT.MaxLength = 65536;
             FONT_EXPORT_DOCUMENT.Multiline = true;
@@ -2915,214 +2923,214 @@ namespace ORAO_BASKET
 
         }
         private System.Windows.Forms.PictureBox pictureBox1;
-		private System.Windows.Forms.Panel panel1;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator10;
-		private System.Windows.Forms.ToolStripMenuItem FONT_I_O_LOAD_IMAGE;
-		private System.Windows.Forms.ToolStripMenuItem FONT_I_O_SAVE_IMAGE;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator9;
-		private System.Windows.Forms.GroupBox groupBox8;
-		private System.Windows.Forms.GroupBox groupBox7;
-		private System.Windows.Forms.RadioButton FONT_LOWER_CASE;
-		private System.Windows.Forms.RadioButton FONT_SPECIAL_CHAR;
-		private System.Windows.Forms.RadioButton FONT_UPPER_CASE;
-		private System.Windows.Forms.GroupBox groupBox5;
-		private System.Windows.Forms.ToolStripMenuItem FONT_I_O_ERASE_LETTER;
-		private System.Windows.Forms.ToolStripMenuItem FONT_I_O_LOAD_LETTER;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator8;
-		private System.Windows.Forms.RadioButton Letter_Button;
-		private System.Windows.Forms.RadioButton Font_Button;
-		private System.Windows.Forms.PictureBox FONT_LETTERS;
-		private System.Windows.Forms.ToolStripMenuItem FONT_I_O_SAVE;
-		private System.Windows.Forms.ToolStripMenuItem FONT_I_O_LOAD;
-		private System.Windows.Forms.ContextMenuStrip FONT_I_O;
-		private System.Windows.Forms.GroupBox FONT_GROUP_BOX;
-		private System.Windows.Forms.PictureBox LETTER_PREVIEW_IMAGE;
-		private System.Windows.Forms.ToolStripMenuItem LETTER_LOAD_IMAGE;
-		private System.Windows.Forms.ToolStripMenuItem LETTER_SAVE_IMAGE;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator7;
-		private System.Windows.Forms.ToolStripMenuItem LETTER_Load;
-		private System.Windows.Forms.ToolStripMenuItem LETTER_Save;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator6;
-		private System.Windows.Forms.ToolStripMenuItem LETTER_Inverse;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
-		private System.Windows.Forms.ToolStripMenuItem LETTER_Ruber;
-		private System.Windows.Forms.ToolStripMenuItem LETTER_Fill_Area;
-		private System.Windows.Forms.ToolStripMenuItem LETTER_Filled_Rectangle;
-		private System.Windows.Forms.ToolStripMenuItem LETTER_Rectangle;
-		private System.Windows.Forms.ToolStripMenuItem LETTER_Line;
-		private System.Windows.Forms.ToolStripMenuItem LETTER_Point;
-		private System.Windows.Forms.ContextMenuStrip LETTER_DRAWING_OPTIONS;
-		private System.Windows.Forms.ToolStripMenuItem SPRITE_Line;
-		private System.Windows.Forms.ToolStripMenuItem SPRITE_Point;
-		private System.Windows.Forms.ContextMenuStrip EXPORT_MENI;
-		private System.Windows.Forms.ToolStripMenuItem SPRITE_LOAD_IMAGE;
-		private System.Windows.Forms.ToolStripMenuItem SPRITE_SAVE_IMAGE;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
-		private System.Windows.Forms.PictureBox SPRITE_PREVIEW_IMAGE;
-		private System.Windows.Forms.GroupBox SPRITE_PREVIEW_GROUP_BOX;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
-		private System.Windows.Forms.ToolStripMenuItem SPRITE_Inverse;
-		private System.Windows.Forms.ToolStripMenuItem FONT_SAVE_TAP_DOCUMENT;
-		private System.Windows.Forms.ToolStripMenuItem FONT_SAVE_EXPORT_DOCUMENT;
-		private System.Windows.Forms.ContextMenuStrip FONT_EXPORT_MENU;
-		public System.Windows.Forms.TextBox FONT_EXPORT_DOCUMENT;
-		private System.Windows.Forms.GroupBox FONT_EXPORT_GROUP_BOX;
-		private System.Windows.Forms.Panel LETTER;
-		private System.Windows.Forms.GroupBox LETTER_GROUP_BOX;
-		private System.Windows.Forms.Button FONT_UPDATE_BUTTON;
-		private System.Windows.Forms.RadioButton FONT_BASIC_BUTTON;
-		private System.Windows.Forms.RadioButton FONT_HEXDUMP_BUTTON;
-		private System.Windows.Forms.RadioButton FONT_ASSEMBLER_BUTTON;
-		private System.Windows.Forms.GroupBox FONT_EXPORT_DOCUMENT_GROUPBOX;
-		private System.Windows.Forms.Label label20;
-		private System.Windows.Forms.NumericUpDown FONT_FIRST_LINE_NUMBER;
-		private System.Windows.Forms.NumericUpDown FONT_STEP;
-		private System.Windows.Forms.Label label19;
-		private System.Windows.Forms.CheckBox FONT_SET_LINE_NUMBERS;
-		private System.Windows.Forms.Label label18;
-		private System.Windows.Forms.NumericUpDown FONT_ASSEMBLER_DECIMAL_ADDRESS;
-		private System.Windows.Forms.TextBox FONT_ASSEMBLER_HEXADECIMAL_ADDRESS;
-		private System.Windows.Forms.Label label17;
-		private System.Windows.Forms.GroupBox FONT_DOCUMENT_OPTIONS_GROUPBOX;
-		private System.Windows.Forms.ToolStripMenuItem SPRITE_LOAD;
-		private System.Windows.Forms.ToolStripMenuItem SPRITE_SAVE;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
-		private System.Windows.Forms.ToolStripMenuItem SPRITE_Rubber;
-		private System.Windows.Forms.ToolStripMenuItem SPRITE_Filled_Rectangle;
-		private System.Windows.Forms.ToolStripMenuItem SPRITE_Rectangle;
-		private System.Windows.Forms.ToolStripMenuItem SPRITE_Fill_Area;
-		private System.Windows.Forms.ContextMenuStrip SPRITE_DRAWING_OPTIONS;
-		private System.Windows.Forms.ToolStripMenuItem SPRITE_SAVE_TAP_DOCUMENT;
-		private System.Windows.Forms.ToolStripMenuItem SPRITE_SAVE_EXPORT_DOCUMENT;
-		private System.Windows.Forms.ContextMenuStrip SPRITE_EXPORT_MENU;
-		private System.Windows.Forms.RadioButton SPRITE_ASSEMBLER_BUTTON;
-		private System.Windows.Forms.RadioButton IMAGE_MSB_0;
-		private System.Windows.Forms.RadioButton IMAGE_LSB_0;
-		private System.Windows.Forms.GroupBox IMAGE_BIT_NUMBERING_GROUPBOX;
-		private System.Windows.Forms.RadioButton IMAGE_ASSEMBLER_BUTTON;
-		private System.Windows.Forms.Label label16;
-		private System.Windows.Forms.NumericUpDown SPRITE_FIRST_LINE_NUMBER;
-		private System.Windows.Forms.NumericUpDown SPRITE_STEP;
-		private System.Windows.Forms.Label label15;
-		private System.Windows.Forms.CheckBox SPRITE_SET_LINE_NUMBERS;
-		private System.Windows.Forms.Label label14;
-		private System.Windows.Forms.NumericUpDown SPRITE_ASSEMBLER_DECIMAL_ADDRESS;
-		private System.Windows.Forms.TextBox SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS;
-		private System.Windows.Forms.Label label13;
-		private System.Windows.Forms.GroupBox SPRITE_DOCUMENT_OPTIONS_GROUPBOX;
-		private System.Windows.Forms.Button SPRITE_UPDATE_BUTTON;
-		private System.Windows.Forms.RadioButton SPRITE_BASIC_BUTTON;
-		private System.Windows.Forms.RadioButton SPRITE_HEXDUMP_BUTTON;
-		private System.Windows.Forms.GroupBox SPRITE_EXPORT_DOCUMENT_GROUPBOX;
-		private System.Windows.Forms.Panel SPRITE;
-		public System.Windows.Forms.TextBox SPRITE_EXPORT_DOCUMENT;
-		private System.Windows.Forms.GroupBox SPRITE_EXPORT_GROUP_BOX;
-		private System.Windows.Forms.GroupBox SPRITE_GROUP_BOX;
-		private System.Windows.Forms.TabPage tabPage8;
-		private System.Windows.Forms.TabPage tabPage7;
-		private System.Windows.Forms.Label Labela_Provera_Sintakse_1;
-		private System.Windows.Forms.ProgressBar Provera_Sintakse_Brojač_1;
-		private System.Windows.Forms.CheckBox Numeriši_Linije;
-		private System.Windows.Forms.Label Labela_Provera_Sintakse;
-		private System.Windows.Forms.ProgressBar Provera_Sintakse_Brojač;
-		private System.Windows.Forms.CheckBox Proveri_Sintaksu_Osnovnog_Dokumenta;
-		private System.Windows.Forms.CheckBox Proveri_Sintaksu_Finalnog_Dokumenta;
-		private System.Windows.Forms.GroupBox groupBox4;
-		private System.Windows.Forms.CheckBox Ukloni_Space_Karaktere;
-		private System.Windows.Forms.CheckBox Ukloni_REM_Komentare;
-		private System.Windows.Forms.GroupBox groupBox6;
-		private System.Windows.Forms.RadioButton BASIC_COMPRESSION_METHOD;
-		private System.Windows.Forms.RadioButton ASSEMBLER_COMPRESION_METHOD;
-		private System.Windows.Forms.GroupBox COMPRESSION_METHOD_GROUPBOX;
-		private System.Windows.Forms.CheckBox IMAGE_COMPRESSION;
-		private System.Windows.Forms.RadioButton IMAGE_CONVERSION_METHOD_BYTE_ARRAY;
-		private System.Windows.Forms.RadioButton IMAGE_CONVERSION_METHOD_LINE_ARRAY;
-		private System.Windows.Forms.GroupBox CONVERSION_METHOD_GROUPBOX;
-		private System.Windows.Forms.RadioButton IMAGE_BACKGROUND_BLACK_BUTTON;
-		private System.Windows.Forms.RadioButton IMAGE_BACKGORUND_WHITE_BUTTON;
-		private System.Windows.Forms.GroupBox IMAGE_BACKGROUND_GROUPBOX;
-		private System.Windows.Forms.Label label11;
-		private System.Windows.Forms.NumericUpDown IMAGE_ASSEMBLER_DECIMAL_ADDRESS;
-		private System.Windows.Forms.TextBox IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS;
-		private System.Windows.Forms.Label label12;
-		private System.Windows.Forms.ToolStripMenuItem IMAGE_SAVE_TAP_DOCUMENT;
-		private System.Windows.Forms.ToolStripMenuItem IMAGE_SAVE_EXPORT_DOCUMENT;
-		private System.Windows.Forms.ContextMenuStrip IMAGE_EXPORT_MENU;
-		private System.Windows.Forms.OpenFileDialog IMAGE_LOAD_DIALOG;
-		private System.Windows.Forms.Button LOAD_IMAGE_BUTTON;
-		private System.Windows.Forms.PictureBox IMAGE_PICTUREBOX;
-		private System.Windows.Forms.GroupBox IMAGE_GROUPBOX;
-		private System.Windows.Forms.Button IMAGE_UPDATE_BUTTON;
-		private System.Windows.Forms.RadioButton IMAGE_BASIC_BUTTON;
-		private System.Windows.Forms.RadioButton IMAGE_HEXDUMP_BUTTON;
-		private System.Windows.Forms.GroupBox IMAGE_EXPORT_DOCUMENT_GROUPBOX;
-		private System.Windows.Forms.Label label10;
-		private System.Windows.Forms.NumericUpDown IMAGE_FIRST_LINE_NUMBER;
-		private System.Windows.Forms.NumericUpDown IMAGE_STEP;
-		private System.Windows.Forms.Label label9;
-		private System.Windows.Forms.CheckBox IMAGE_SET_LINE_NUMBERS;
-		private System.Windows.Forms.GroupBox IMAGE_DOCUMENT_OPTIONS_GROUPBOX;
-		public System.Windows.Forms.TextBox IMAGE_EXPORT_DOCUMENT;
-		private System.Windows.Forms.GroupBox IMAGE_EXPORT_GROUP_BOX;
-		private System.Windows.Forms.TabPage tabPage6;
-		private System.Windows.Forms.CheckBox BASIC_YUSCII_CODE_TABLE_CHECKBOX;
-		private System.Windows.Forms.GroupBox groupBox3;
-		private System.Windows.Forms.NumericUpDown numericUpDown3;
-		private System.Windows.Forms.Label label8;
-		private System.Windows.Forms.NumericUpDown numericUpDown2;
-		private System.Windows.Forms.NumericUpDown numericUpDown1;
-		private System.Windows.Forms.Label label7;
-		private System.Windows.Forms.Label label6;
-		private System.Windows.Forms.SaveFileDialog SAVE_TAP_DIALOG;
-		private System.Windows.Forms.CheckBox ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX;
-		private System.Windows.Forms.GroupBox ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX;
-		private System.Windows.Forms.SaveFileDialog SNIMI_DOKUMENT_DIJALOG;
-		private System.Windows.Forms.ToolStripMenuItem Snimi_Finalni_Dokument_Opcija;
-		private System.Windows.Forms.ToolStripMenuItem Snimi_Osnovni_Dokument_Opcija;
-		private System.Windows.Forms.ToolStripMenuItem Učitaj_Osnovni_Dokument_Opcija;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
-		private System.Windows.Forms.ToolStripMenuItem Izvezi_U_TAP_Dokument_Opcija;
-		private System.Windows.Forms.ContextMenuStrip BASIC_MENI;
-		private System.Windows.Forms.OpenFileDialog Učitaj_Dokument_Dijalog;
-		private System.Windows.Forms.NumericUpDown Maksimalno_Karaktera;
-		private System.Windows.Forms.Label label5;
-		private System.Windows.Forms.GroupBox groupBox2;
-		private System.Windows.Forms.NumericUpDown Korak;
-		private System.Windows.Forms.NumericUpDown Broj_Prve_Linije;
-		private System.Windows.Forms.Label label4;
-		private System.Windows.Forms.Label label3;
-		private System.Windows.Forms.GroupBox groupBox1;
-		private System.Windows.Forms.TabPage tabPage5;
-        private OraoCodeEditor Numerisani_Program; 
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator10;
+        private System.Windows.Forms.ToolStripMenuItem FONT_I_O_LOAD_IMAGE;
+        private System.Windows.Forms.ToolStripMenuItem FONT_I_O_SAVE_IMAGE;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator9;
+        private System.Windows.Forms.GroupBox groupBox8;
+        private System.Windows.Forms.GroupBox groupBox7;
+        private System.Windows.Forms.RadioButton FONT_LOWER_CASE;
+        private System.Windows.Forms.RadioButton FONT_SPECIAL_CHAR;
+        private System.Windows.Forms.RadioButton FONT_UPPER_CASE;
+        private System.Windows.Forms.GroupBox groupBox5;
+        private System.Windows.Forms.ToolStripMenuItem FONT_I_O_ERASE_LETTER;
+        private System.Windows.Forms.ToolStripMenuItem FONT_I_O_LOAD_LETTER;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator8;
+        private System.Windows.Forms.RadioButton Letter_Button;
+        private System.Windows.Forms.RadioButton Font_Button;
+        private System.Windows.Forms.PictureBox FONT_LETTERS;
+        private System.Windows.Forms.ToolStripMenuItem FONT_I_O_SAVE;
+        private System.Windows.Forms.ToolStripMenuItem FONT_I_O_LOAD;
+        private System.Windows.Forms.ContextMenuStrip FONT_I_O;
+        private System.Windows.Forms.GroupBox FONT_GROUP_BOX;
+        private System.Windows.Forms.PictureBox LETTER_PREVIEW_IMAGE;
+        private System.Windows.Forms.ToolStripMenuItem LETTER_LOAD_IMAGE;
+        private System.Windows.Forms.ToolStripMenuItem LETTER_SAVE_IMAGE;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator7;
+        private System.Windows.Forms.ToolStripMenuItem LETTER_Load;
+        private System.Windows.Forms.ToolStripMenuItem LETTER_Save;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator6;
+        private System.Windows.Forms.ToolStripMenuItem LETTER_Inverse;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
+        private System.Windows.Forms.ToolStripMenuItem LETTER_Ruber;
+        private System.Windows.Forms.ToolStripMenuItem LETTER_Fill_Area;
+        private System.Windows.Forms.ToolStripMenuItem LETTER_Filled_Rectangle;
+        private System.Windows.Forms.ToolStripMenuItem LETTER_Rectangle;
+        private System.Windows.Forms.ToolStripMenuItem LETTER_Line;
+        private System.Windows.Forms.ToolStripMenuItem LETTER_Point;
+        private System.Windows.Forms.ContextMenuStrip LETTER_DRAWING_OPTIONS;
+        private System.Windows.Forms.ToolStripMenuItem SPRITE_Line;
+        private System.Windows.Forms.ToolStripMenuItem SPRITE_Point;
+        private System.Windows.Forms.ContextMenuStrip EXPORT_MENI;
+        private System.Windows.Forms.ToolStripMenuItem SPRITE_LOAD_IMAGE;
+        private System.Windows.Forms.ToolStripMenuItem SPRITE_SAVE_IMAGE;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
+        private System.Windows.Forms.PictureBox SPRITE_PREVIEW_IMAGE;
+        private System.Windows.Forms.GroupBox SPRITE_PREVIEW_GROUP_BOX;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
+        private System.Windows.Forms.ToolStripMenuItem SPRITE_Inverse;
+        private System.Windows.Forms.ToolStripMenuItem FONT_SAVE_TAP_DOCUMENT;
+        private System.Windows.Forms.ToolStripMenuItem FONT_SAVE_EXPORT_DOCUMENT;
+        private System.Windows.Forms.ContextMenuStrip FONT_EXPORT_MENU;
+        public OraoCodeEditor FONT_EXPORT_DOCUMENT;
+        private System.Windows.Forms.GroupBox FONT_EXPORT_GROUP_BOX;
+        private System.Windows.Forms.Panel LETTER;
+        private System.Windows.Forms.GroupBox LETTER_GROUP_BOX;
+        private System.Windows.Forms.Button FONT_UPDATE_BUTTON;
+        private System.Windows.Forms.RadioButton FONT_BASIC_BUTTON;
+        private System.Windows.Forms.RadioButton FONT_HEXDUMP_BUTTON;
+        private System.Windows.Forms.RadioButton FONT_ASSEMBLER_BUTTON;
+        private System.Windows.Forms.GroupBox FONT_EXPORT_DOCUMENT_GROUPBOX;
+        private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.NumericUpDown FONT_FIRST_LINE_NUMBER;
+        private System.Windows.Forms.NumericUpDown FONT_STEP;
+        private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.CheckBox FONT_SET_LINE_NUMBERS;
+        private System.Windows.Forms.Label label18;
+        private System.Windows.Forms.NumericUpDown FONT_ASSEMBLER_DECIMAL_ADDRESS;
+        private System.Windows.Forms.TextBox FONT_ASSEMBLER_HEXADECIMAL_ADDRESS;
+        private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.GroupBox FONT_DOCUMENT_OPTIONS_GROUPBOX;
+        private System.Windows.Forms.ToolStripMenuItem SPRITE_LOAD;
+        private System.Windows.Forms.ToolStripMenuItem SPRITE_SAVE;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.ToolStripMenuItem SPRITE_Rubber;
+        private System.Windows.Forms.ToolStripMenuItem SPRITE_Filled_Rectangle;
+        private System.Windows.Forms.ToolStripMenuItem SPRITE_Rectangle;
+        private System.Windows.Forms.ToolStripMenuItem SPRITE_Fill_Area;
+        private System.Windows.Forms.ContextMenuStrip SPRITE_DRAWING_OPTIONS;
+        private System.Windows.Forms.ToolStripMenuItem SPRITE_SAVE_TAP_DOCUMENT;
+        private System.Windows.Forms.ToolStripMenuItem SPRITE_SAVE_EXPORT_DOCUMENT;
+        private System.Windows.Forms.ContextMenuStrip SPRITE_EXPORT_MENU;
+        private System.Windows.Forms.RadioButton SPRITE_ASSEMBLER_BUTTON;
+        private System.Windows.Forms.RadioButton IMAGE_MSB_0;
+        private System.Windows.Forms.RadioButton IMAGE_LSB_0;
+        private System.Windows.Forms.GroupBox IMAGE_BIT_NUMBERING_GROUPBOX;
+        private System.Windows.Forms.RadioButton IMAGE_ASSEMBLER_BUTTON;
+        private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.NumericUpDown SPRITE_FIRST_LINE_NUMBER;
+        private System.Windows.Forms.NumericUpDown SPRITE_STEP;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.CheckBox SPRITE_SET_LINE_NUMBERS;
+        private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.NumericUpDown SPRITE_ASSEMBLER_DECIMAL_ADDRESS;
+        private System.Windows.Forms.TextBox SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS;
+        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.GroupBox SPRITE_DOCUMENT_OPTIONS_GROUPBOX;
+        private System.Windows.Forms.Button SPRITE_UPDATE_BUTTON;
+        private System.Windows.Forms.RadioButton SPRITE_BASIC_BUTTON;
+        private System.Windows.Forms.RadioButton SPRITE_HEXDUMP_BUTTON;
+        private System.Windows.Forms.GroupBox SPRITE_EXPORT_DOCUMENT_GROUPBOX;
+        private System.Windows.Forms.Panel SPRITE;
+        public OraoCodeEditor SPRITE_EXPORT_DOCUMENT;
+        private System.Windows.Forms.GroupBox SPRITE_EXPORT_GROUP_BOX;
+        private System.Windows.Forms.GroupBox SPRITE_GROUP_BOX;
+        private System.Windows.Forms.TabPage tabPage8;
+        private System.Windows.Forms.TabPage tabPage7;
+        private System.Windows.Forms.Label Labela_Provera_Sintakse_1;
+        private System.Windows.Forms.ProgressBar Provera_Sintakse_Brojač_1;
+        private System.Windows.Forms.CheckBox Numeriši_Linije;
+        private System.Windows.Forms.Label Labela_Provera_Sintakse;
+        private System.Windows.Forms.ProgressBar Provera_Sintakse_Brojač;
+        private System.Windows.Forms.CheckBox Proveri_Sintaksu_Osnovnog_Dokumenta;
+        private System.Windows.Forms.CheckBox Proveri_Sintaksu_Finalnog_Dokumenta;
+        private System.Windows.Forms.GroupBox groupBox4;
+        private System.Windows.Forms.CheckBox Ukloni_Space_Karaktere;
+        private System.Windows.Forms.CheckBox Ukloni_REM_Komentare;
+        private System.Windows.Forms.GroupBox groupBox6;
+        private System.Windows.Forms.RadioButton BASIC_COMPRESSION_METHOD;
+        private System.Windows.Forms.RadioButton ASSEMBLER_COMPRESION_METHOD;
+        private System.Windows.Forms.GroupBox COMPRESSION_METHOD_GROUPBOX;
+        private System.Windows.Forms.CheckBox IMAGE_COMPRESSION;
+        private System.Windows.Forms.RadioButton IMAGE_CONVERSION_METHOD_BYTE_ARRAY;
+        private System.Windows.Forms.RadioButton IMAGE_CONVERSION_METHOD_LINE_ARRAY;
+        private System.Windows.Forms.GroupBox CONVERSION_METHOD_GROUPBOX;
+        private System.Windows.Forms.RadioButton IMAGE_BACKGROUND_BLACK_BUTTON;
+        private System.Windows.Forms.RadioButton IMAGE_BACKGORUND_WHITE_BUTTON;
+        private System.Windows.Forms.GroupBox IMAGE_BACKGROUND_GROUPBOX;
+        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.NumericUpDown IMAGE_ASSEMBLER_DECIMAL_ADDRESS;
+        private System.Windows.Forms.TextBox IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.ToolStripMenuItem IMAGE_SAVE_TAP_DOCUMENT;
+        private System.Windows.Forms.ToolStripMenuItem IMAGE_SAVE_EXPORT_DOCUMENT;
+        private System.Windows.Forms.ContextMenuStrip IMAGE_EXPORT_MENU;
+        private System.Windows.Forms.OpenFileDialog IMAGE_LOAD_DIALOG;
+        private System.Windows.Forms.Button LOAD_IMAGE_BUTTON;
+        private System.Windows.Forms.PictureBox IMAGE_PICTUREBOX;
+        private System.Windows.Forms.GroupBox IMAGE_GROUPBOX;
+        private System.Windows.Forms.Button IMAGE_UPDATE_BUTTON;
+        private System.Windows.Forms.RadioButton IMAGE_BASIC_BUTTON;
+        private System.Windows.Forms.RadioButton IMAGE_HEXDUMP_BUTTON;
+        private System.Windows.Forms.GroupBox IMAGE_EXPORT_DOCUMENT_GROUPBOX;
+        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.NumericUpDown IMAGE_FIRST_LINE_NUMBER;
+        private System.Windows.Forms.NumericUpDown IMAGE_STEP;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.CheckBox IMAGE_SET_LINE_NUMBERS;
+        private System.Windows.Forms.GroupBox IMAGE_DOCUMENT_OPTIONS_GROUPBOX;
+        public OraoCodeEditor IMAGE_EXPORT_DOCUMENT;
+        private System.Windows.Forms.GroupBox IMAGE_EXPORT_GROUP_BOX;
+        private System.Windows.Forms.TabPage tabPage6;
+        private System.Windows.Forms.CheckBox BASIC_YUSCII_CODE_TABLE_CHECKBOX;
+        private System.Windows.Forms.GroupBox groupBox3;
+        private System.Windows.Forms.NumericUpDown numericUpDown3;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.NumericUpDown numericUpDown2;
+        private System.Windows.Forms.NumericUpDown numericUpDown1;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.SaveFileDialog SAVE_TAP_DIALOG;
+        private System.Windows.Forms.CheckBox ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX;
+        private System.Windows.Forms.GroupBox ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX;
+        private System.Windows.Forms.SaveFileDialog SNIMI_DOKUMENT_DIJALOG;
+        private System.Windows.Forms.ToolStripMenuItem Snimi_Finalni_Dokument_Opcija;
+        private System.Windows.Forms.ToolStripMenuItem Snimi_Osnovni_Dokument_Opcija;
+        private System.Windows.Forms.ToolStripMenuItem Učitaj_Osnovni_Dokument_Opcija;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
+        private System.Windows.Forms.ToolStripMenuItem Izvezi_U_TAP_Dokument_Opcija;
+        private System.Windows.Forms.ContextMenuStrip BASIC_MENI;
+        private System.Windows.Forms.OpenFileDialog Učitaj_Dokument_Dijalog;
+        private System.Windows.Forms.NumericUpDown Maksimalno_Karaktera;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.NumericUpDown Korak;
+        private System.Windows.Forms.NumericUpDown Broj_Prve_Linije;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.TabPage tabPage5;
+        private OraoCodeEditor Numerisani_Program;
         private System.Windows.Forms.TabPage tabPage4;
-        private OraoCodeEditor Izvorni_Program; 
+        private OraoCodeEditor Izvorni_Program;
         private System.Windows.Forms.TabPage tabPage3;
-		private System.Windows.Forms.TabControl BASIC_TAB;
-		private System.Windows.Forms.TabPage tabPage2;
-		private System.Windows.Forms.TabPage tabPage1;
-		private System.Windows.Forms.TabControl GLAVNI_TAB;
-		private System.Windows.Forms.CheckBox ASSEMBLER_SET_LINE_NUMBERS;
-		private System.Windows.Forms.NumericUpDown ASSEMBLER_STEP;
-		private System.Windows.Forms.NumericUpDown ASSEMBLER_FIRST_LINE_NUMBER;
-		private System.Windows.Forms.Label label1;
-		private System.Windows.Forms.Label label2;
-		private System.Windows.Forms.ToolStripMenuItem SAVE_TAP_DOCUMENT;
-		private System.Windows.Forms.CheckBox IGNORE_WARNINGS;
-		private System.Windows.Forms.SaveFileDialog SAVE_DIALOG;
-		private System.Windows.Forms.OpenFileDialog LOAD_DIALOG;
-		private System.Windows.Forms.ToolStripMenuItem LOAD_ASSEMBLER_DOCUMENT;
-		private System.Windows.Forms.ContextMenuStrip ASSEMBLER_MENI;
-		private System.Windows.Forms.ToolStripMenuItem SAVE_ASSEMBLER_DOCUMENT;
-		private System.Windows.Forms.Button ASSEMBLER_UPDATE_BUTTON;
-		private System.Windows.Forms.ToolStripMenuItem SAVE_EXPORT_DOCUMENT;
-		private System.Windows.Forms.RadioButton ASSEMBLER_DISASSEMBLER_BUTTON;
-		private System.Windows.Forms.RadioButton ASSEMBLER_BASIC_BUTTON;
-		private System.Windows.Forms.RadioButton ASSEMBLER_HEXDUMP_BUTTON;
-		private System.Windows.Forms.GroupBox ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX;
-        public OraoCodeEditor ASSEMBLER_IMPORT_DOCUMENT; 
+        private System.Windows.Forms.TabControl BASIC_TAB;
+        private System.Windows.Forms.TabPage tabPage2;
+        private System.Windows.Forms.TabPage tabPage1;
+        private System.Windows.Forms.TabControl GLAVNI_TAB;
+        private System.Windows.Forms.CheckBox ASSEMBLER_SET_LINE_NUMBERS;
+        private System.Windows.Forms.NumericUpDown ASSEMBLER_STEP;
+        private System.Windows.Forms.NumericUpDown ASSEMBLER_FIRST_LINE_NUMBER;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.ToolStripMenuItem SAVE_TAP_DOCUMENT;
+        private System.Windows.Forms.CheckBox IGNORE_WARNINGS;
+        private System.Windows.Forms.SaveFileDialog SAVE_DIALOG;
+        private System.Windows.Forms.OpenFileDialog LOAD_DIALOG;
+        private System.Windows.Forms.ToolStripMenuItem LOAD_ASSEMBLER_DOCUMENT;
+        private System.Windows.Forms.ContextMenuStrip ASSEMBLER_MENI;
+        private System.Windows.Forms.ToolStripMenuItem SAVE_ASSEMBLER_DOCUMENT;
+        private System.Windows.Forms.Button ASSEMBLER_UPDATE_BUTTON;
+        private System.Windows.Forms.ToolStripMenuItem SAVE_EXPORT_DOCUMENT;
+        private System.Windows.Forms.RadioButton ASSEMBLER_DISASSEMBLER_BUTTON;
+        private System.Windows.Forms.RadioButton ASSEMBLER_BASIC_BUTTON;
+        private System.Windows.Forms.RadioButton ASSEMBLER_HEXDUMP_BUTTON;
+        private System.Windows.Forms.GroupBox ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX;
+        public OraoCodeEditor ASSEMBLER_IMPORT_DOCUMENT;
         public System.Windows.Forms.TextBox ASSEMBLER_EXPORT_DOCUMENT;
-		private System.Windows.Forms.GroupBox ASSEMBLER_EXPORT_GROUP_BOX;
-		private System.Windows.Forms.GroupBox ASSEMBLER_GROUPBOX;
+        private System.Windows.Forms.GroupBox ASSEMBLER_EXPORT_GROUP_BOX;
+        private System.Windows.Forms.GroupBox ASSEMBLER_GROUPBOX;
         private System.Windows.Forms.TabPage tabPage9;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator11;
         private System.Windows.Forms.ToolStripMenuItem CREATE_WAV;
