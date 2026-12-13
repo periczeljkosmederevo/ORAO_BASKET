@@ -1559,9 +1559,7 @@ namespace ORAO_BASKET
 
                 _lastHelpLine = lineIndex;
                 _lastHelpToken = errKey;
-                _codeToolTip.Show($"GREŠKA (linija {lineIndex + 1}):
-{ lineError}
-                ", _editor, e.X + 14, e.Y + 20, 12000);
+                _codeToolTip.Show($"GREŠKA (linija {lineIndex + 1}):\n{lineError}", _editor, e.X + 14, e.Y + 20, 12000);
                 return;
             }
 
@@ -1599,9 +1597,7 @@ namespace ORAO_BASKET
             if (_lineErrors.TryGetValue(lineIndex, out string? lineError))
             {
                 tokenKey = "__LINE_ERROR__";
-                helpText = $"GREŠKA (linija {lineIndex + 1}):
-{ lineError}
-                ";
+                helpText = $"GREŠKA (linija {lineIndex + 1}):\n{lineError}";
             }
             else if (!TryGetHelpForPosition(charIndex, out tokenKey, out helpText) && charIndex > 0)
             {
