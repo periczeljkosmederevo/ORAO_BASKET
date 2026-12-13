@@ -143,6 +143,8 @@ namespace ORAO_BASKET
         private static readonly Color ColorLabel = Color.FromArgb(148, 40, 168);
         private static readonly Color ColorString = Color.FromArgb(163, 21, 21);
         private static readonly Color ColorNumber = Color.FromArgb(9, 134, 88);
+        private static readonly Color ColorHexValue = Color.FromArgb(0, 128, 160);
+        private static readonly Color ColorAddressing = Color.FromArgb(184, 92, 0);
         private static readonly Color ColorErrorLineBg = Color.FromArgb(255, 224, 224);
 
         private const int MaxUndoSteps = 250;
@@ -153,6 +155,7 @@ namespace ORAO_BASKET
         private readonly Panel _statusPanel;
         private readonly Label _statusLabel;
         private readonly ToolTip _gutterToolTip;
+        private readonly ToolTip _codeToolTip;
         private readonly System.Windows.Forms.Timer _syntaxTimer;
         private readonly ORAO_BASIC_PARSER _syntaxParser = new();
 
@@ -168,6 +171,7 @@ namespace ORAO_BASKET
         private bool _showStatusBar = true;
         private bool _enableSyntaxHighlighting = true;
         private bool _enableLiveSyntaxCheck = true;
+        private bool _showHelpTooltips = true;
         private bool _hasCustomKeywords;
         private bool _highlightLabels;
         private bool _allowSpacesInLabels;
@@ -178,6 +182,8 @@ namespace ORAO_BASKET
         private Func<string, Dictionary<int, string>>? _syntaxValidator;
         private ScrollBars _scrollBars = ScrollBars.Both;
         private int _lastHoverLine = -1;
+        private int _lastHelpLine = -1;
+        private string _lastHelpToken = string.Empty;
 
         public new event KeyEventHandler? KeyDown;
         public new event KeyPressEventHandler? KeyPress;
@@ -187,6 +193,13 @@ namespace ORAO_BASKET
             SuspendLayout();
 
             _gutterToolTip = new ToolTip();
+            _codeToolTip = new ToolTip
+            {
+                InitialDelay = 450,
+                ReshowDelay = 200,
+                AutoPopDelay = 12000,
+                ShowAlways = true
+            };
 
             _syntaxTimer = new System.Windows.Forms.Timer
             {
@@ -233,6 +246,8 @@ namespace ORAO_BASKET
             _editor.ScrolledOrChanged += (_, _) => _gutter.Invalidate();
             _editor.KeyDown += Editor_KeyDown;
             _editor.KeyPress += Editor_KeyPress;
+            _editor.MouseMove += Editor_MouseMove;
+            _editor.MouseLeave += (_, _) => HideCodeToolTip();
 
             _statusPanel = new Panel
             {
@@ -288,6 +303,7 @@ namespace ORAO_BASKET
             {
                 _syntaxTimer.Dispose();
                 _gutterToolTip.Dispose();
+                _codeToolTip.Dispose();
             }
             base.Dispose(disposing);
         }
@@ -486,6 +502,21 @@ namespace ORAO_BASKET
                 else
                 {
                     RunLiveSyntaxCheck();
+                }
+            }
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [DefaultValue(true)]
+        public bool ShowHelpTooltips
+        {
+            get => _showHelpTooltips;
+            set
+            {
+                _showHelpTooltips = value;
+                if (!value)
+                {
+                    HideCodeToolTip();
                 }
             }
         }
@@ -896,6 +927,8 @@ namespace ORAO_BASKET
                 _lastEditTimestamp = now;
             }
 
+            HideCodeToolTip();
+
             int currentLine = _editor.GetLineFromCharIndex(
                 Math.Clamp(_editor.SelectionStart, 0, _editor.TextLength));
 
@@ -926,6 +959,20 @@ namespace ORAO_BASKET
 
         private void Editor_KeyDown(object? sender, KeyEventArgs e)
         {
+            if (e.KeyCode == Keys.F1 && !e.Control && !e.Alt && !e.Shift)
+            {
+                if (_showHelpTooltips && ShowQuickHelpAtCaret())
+                {
+                    e.Handled = true;
+                    e.SuppressKeyPress = true;
+                    return;
+                }
+            }
+            else
+            {
+                HideCodeToolTip();
+            }
+
             if (e.Control && !e.Alt)
             {
                 if (e.KeyCode == Keys.Z && !e.Shift)
@@ -1216,14 +1263,41 @@ namespace ORAO_BASKET
                     continue;
                 }
 
-                if (_highlightPrefixedNumbers && (c == '#' || c == '$' || c == '%'))
+                if (_highlightPrefixedNumbers)
                 {
-                    int start = i;
-                    int scan = c == '#' ? i + 1 : i;
-
-                    if (scan < len && line[scan] == '$')
+                    if (c == '#')
                     {
-                        scan++;
+                        _editor.Select(lineStart + i, 1);
+                        _editor.SelectionColor = ColorAddressing;
+                        _editor.SelectionFont = boldFont;
+                        i++;
+                        continue;
+                    }
+
+                    if (c == '(' || c == ')')
+                    {
+                        _editor.Select(lineStart + i, 1);
+                        _editor.SelectionColor = ColorAddressing;
+                        _editor.SelectionFont = boldFont;
+                        i++;
+                        continue;
+                    }
+
+                    if (c == ',' && i + 1 < len &&
+                        (line[i + 1] == 'X' || line[i + 1] == 'x' || line[i + 1] == 'Y' || line[i + 1] == 'y') &&
+                        (i + 2 >= len || !char.IsLetterOrDigit(line[i + 2])))
+                    {
+                        _editor.Select(lineStart + i, 2);
+                        _editor.SelectionColor = ColorAddressing;
+                        _editor.SelectionFont = boldFont;
+                        i += 2;
+                        continue;
+                    }
+
+                    if (c == '$')
+                    {
+                        int start = i;
+                        int scan = i + 1;
                         int hexStart = scan;
                         while (scan < len && Uri.IsHexDigit(line[scan]))
                             scan++;
@@ -1231,14 +1305,16 @@ namespace ORAO_BASKET
                         if (scan > hexStart)
                         {
                             _editor.Select(lineStart + start, scan - start);
-                            _editor.SelectionColor = ColorNumber;
+                            _editor.SelectionColor = ColorHexValue;
                             i = scan;
                             continue;
                         }
                     }
-                    else if (scan < len && line[scan] == '%')
+
+                    if (c == '%')
                     {
-                        scan++;
+                        int start = i;
+                        int scan = i + 1;
                         int decStart = scan;
                         while (scan < len && char.IsDigit(line[scan]))
                             scan++;
@@ -1250,16 +1326,6 @@ namespace ORAO_BASKET
                             i = scan;
                             continue;
                         }
-                    }
-                    else if (c == '#' && scan < len && char.IsDigit(line[scan]))
-                    {
-                        while (scan < len && char.IsDigit(line[scan]))
-                            scan++;
-
-                        _editor.Select(lineStart + start, scan - start);
-                        _editor.SelectionColor = ColorNumber;
-                        i = scan;
-                        continue;
                     }
                 }
 
@@ -1293,6 +1359,13 @@ namespace ORAO_BASKET
                     {
                         _editor.Select(lineStart + start, i - start);
                         _editor.SelectionColor = ColorKeyword;
+                        _editor.SelectionFont = boldFont;
+                    }
+                    else if (_highlightPrefixedNumbers &&
+                             string.Equals(word, "A", StringComparison.OrdinalIgnoreCase))
+                    {
+                        _editor.Select(lineStart + start, i - start);
+                        _editor.SelectionColor = ColorAddressing;
                         _editor.SelectionFont = boldFont;
                     }
 
@@ -1424,29 +1497,472 @@ namespace ORAO_BASKET
             if (_lineErrors.TryGetValue(currentLine, out string? currentError))
             {
                 _statusLabel.ForeColor = Color.FromArgb(185, 28, 28);
-                _statusLabel.Text =
-                    $"Linija: {currentLine + 1} / {lineCount}  |  Kolona: {column}  |  GREŠKA: {currentError}";
+                _statusLabel.Text = _lineErrors.Count > 1
+                    ? $"Linija: {currentLine + 1} / {lineCount}  |  Kolona: {column}  |  GREŠKA! ({_lineErrors.Count} ukupno)"
+                    : $"Linija: {currentLine + 1} / {lineCount}  |  Kolona: {column}  |  GREŠKA!";
+                _gutterToolTip.SetToolTip(_statusLabel, $"Linija {currentLine + 1}: {currentError}");
             }
             else if (_lineErrors.Count > 0)
             {
                 int firstErrLine = _lineErrors.Keys.Min();
                 _statusLabel.ForeColor = Color.FromArgb(185, 28, 28);
                 _statusLabel.Text =
-                    $"Linija: {currentLine + 1} / {lineCount}  |  Kolona: {column}  |  Greške: {_lineErrors.Count} (prva u liniji {firstErrLine + 1})";
+                    $"Linija: {currentLine + 1} / {lineCount}  |  Kolona: {column}  |  GREŠKA! ({_lineErrors.Count}, prva u liniji {firstErrLine + 1})";
+                _gutterToolTip.SetToolTip(_statusLabel, $"Linija {firstErrLine + 1}: {_lineErrors[firstErrLine]}");
             }
             else if (IsValidationActive)
             {
                 _statusLabel.ForeColor = Color.FromArgb(55, 65, 81);
                 _statusLabel.Text =
                     $"Linija: {currentLine + 1} / {lineCount}  |  Kolona: {column}  |  Undo: {_undoStack.Count}  Redo: {_redoStack.Count}  |  Sintaksa OK";
+                _gutterToolTip.SetToolTip(_statusLabel, string.Empty);
             }
             else
             {
                 _statusLabel.ForeColor = Color.FromArgb(55, 65, 81);
                 _statusLabel.Text =
                     $"Linija: {currentLine + 1} / {lineCount}  |  Kolona: {column}  |  Undo: {_undoStack.Count}  Redo: {_redoStack.Count}";
+                _gutterToolTip.SetToolTip(_statusLabel, string.Empty);
             }
         }
+
+        #endregion
+
+        #region Quick Reference & Help Tooltips
+
+        private void HideCodeToolTip()
+        {
+            _lastHelpLine = -1;
+            _lastHelpToken = string.Empty;
+            if (_editor.IsHandleCreated)
+            {
+                _codeToolTip.Hide(_editor);
+            }
+        }
+
+        private void Editor_MouseMove(object? sender, MouseEventArgs e)
+        {
+            if (_editor.TextLength == 0)
+            {
+                HideCodeToolTip();
+                return;
+            }
+
+            int charIndex = _editor.GetCharIndexFromPosition(e.Location);
+            int lineIndex = _editor.GetLineFromCharIndex(charIndex);
+
+            if (_lineErrors.TryGetValue(lineIndex, out string? lineError))
+            {
+                const string errKey = "__LINE_ERROR__";
+                if (lineIndex == _lastHelpLine && _lastHelpToken == errKey)
+                    return;
+
+                _lastHelpLine = lineIndex;
+                _lastHelpToken = errKey;
+                _codeToolTip.Show($"GREŠKA (linija {lineIndex + 1}):
+{ lineError}
+                ", _editor, e.X + 14, e.Y + 20, 12000);
+                return;
+            }
+
+            if (!_showHelpTooltips)
+            {
+                HideCodeToolTip();
+                return;
+            }
+
+            if (TryGetHelpForPosition(charIndex, out string tokenKey, out string helpText))
+            {
+                if (lineIndex == _lastHelpLine && string.Equals(tokenKey, _lastHelpToken, StringComparison.OrdinalIgnoreCase))
+                    return;
+
+                _lastHelpLine = lineIndex;
+                _lastHelpToken = tokenKey;
+                _codeToolTip.Show(helpText, _editor, e.X + 14, e.Y + 20, 12000);
+            }
+            else
+            {
+                HideCodeToolTip();
+            }
+        }
+
+        private bool ShowQuickHelpAtCaret()
+        {
+            if (_editor.TextLength == 0)
+                return false;
+
+            int charIndex = Math.Clamp(_editor.SelectionStart, 0, Math.Max(0, _editor.TextLength - 1));
+            int lineIndex = _editor.GetLineFromCharIndex(charIndex);
+            string tokenKey = string.Empty;
+            string helpText = string.Empty;
+
+            if (_lineErrors.TryGetValue(lineIndex, out string? lineError))
+            {
+                tokenKey = "__LINE_ERROR__";
+                helpText = $"GREŠKA (linija {lineIndex + 1}):
+{ lineError}
+                ";
+            }
+            else if (!TryGetHelpForPosition(charIndex, out tokenKey, out helpText) && charIndex > 0)
+            {
+                TryGetHelpForPosition(charIndex - 1, out tokenKey, out helpText);
+            }
+
+            if (string.IsNullOrEmpty(helpText))
+                return false;
+
+            Point pt = _editor.GetPositionFromCharIndex(_editor.SelectionStart);
+            int lineHeight = Math.Max(16, (int)Math.Ceiling(_editor.Font.GetHeight()));
+            _lastHelpLine = _editor.GetLineFromCharIndex(charIndex);
+            _lastHelpToken = tokenKey;
+            _codeToolTip.Show(helpText, _editor, Math.Max(0, pt.X), Math.Max(0, pt.Y + lineHeight + 4), 12000);
+            return true;
+        }
+
+        private bool TryGetHelpForPosition(int charIndex, out string tokenKey, out string helpText)
+        {
+            tokenKey = string.Empty;
+            helpText = string.Empty;
+
+            if (charIndex < 0 || charIndex >= _editor.TextLength)
+                return false;
+
+            int lineIndex = _editor.GetLineFromCharIndex(charIndex);
+            string[] lines = _editor.Lines;
+            if (lineIndex < 0 || lineIndex >= lines.Length)
+                return false;
+
+            string line = lines[lineIndex];
+            int lineStart = _editor.GetFirstCharIndexFromLine(lineIndex);
+            int col = charIndex - lineStart;
+            if (col < 0 || col >= line.Length)
+                return false;
+
+            if (IsInsideCommentOrString(line, col))
+                return false;
+
+            // 1. Assembler-specific help (when _highlightPrefixedNumbers is enabled)
+            if (_highlightPrefixedNumbers)
+            {
+                // Directives / labels :...:
+                int leftColon = line.LastIndexOf(':', col);
+                if (leftColon >= 0)
+                {
+                    int rightColon = line.IndexOf(':', leftColon + 1);
+                    if (rightColon > leftColon && col <= rightColon)
+                    {
+                        string directive = line.Substring(leftColon, rightColon - leftColon + 1).Trim().ToUpperInvariant();
+                        tokenKey = directive;
+                        if (AssemblerDirectiveReference.TryGetValue(directive, out string? dirHelp))
+                        {
+                            helpText = dirHelp;
+                            return true;
+                        }
+                        helpText = $"{directive} — Korisnička labela za skokove ili podatke.";
+                        return true;
+                    }
+                }
+
+                // Addressing mode punctuation: #, (, ), ,X, ,Y
+                char ch = line[col];
+                if (ch == '#')
+                {
+                    tokenKey = "#";
+                    helpText = "# — Neposredno (Immediate) adresiranje: vrednost operanda se zadaje direktno (npr. #$00, #%12, #\"!\").";
+                    return true;
+                }
+                if (ch == '(' || ch == ')')
+                {
+                    tokenKey = "()";
+                    helpText = "( ) — Indirektno / indeksirano indirektno adresiranje: npr. ($00,X), ($00),Y ili JMP ($FFFC).";
+                    return true;
+                }
+                if ((ch == ',' && col + 1 < line.Length && (line[col + 1] == 'X' || line[col + 1] == 'x' || line[col + 1] == 'Y' || line[col + 1] == 'y')) ||
+                    ((ch == 'X' || ch == 'x' || ch == 'Y' || ch == 'y') && col > 0 && line[col - 1] == ','))
+                {
+                    char reg = ch == ',' ? char.ToUpperInvariant(line[col + 1]) : char.ToUpperInvariant(ch);
+                    tokenKey = "," + reg;
+                    helpText = $",{reg} — Indeksirano adresiranje registrom {reg}: efektivna adresa je baza + {reg}.";
+                    return true;
+                }
+
+                // Hex address/value $...
+                int hexStart = col;
+                while (hexStart > 0 && (Uri.IsHexDigit(line[hexStart]) || line[hexStart] == '$'))
+                {
+                    if (line[hexStart] == '$')
+                        break;
+                    hexStart--;
+                }
+                if (hexStart >= 0 && line[hexStart] == '$')
+                {
+                    int hexEnd = hexStart + 1;
+                    while (hexEnd < line.Length && Uri.IsHexDigit(line[hexEnd]))
+                        hexEnd++;
+
+                    if (col >= hexStart && col < hexEnd && hexEnd > hexStart + 1)
+                    {
+                        string hexToken = "$" + line.Substring(hexStart + 1, hexEnd - hexStart - 1).ToUpperInvariant();
+                        tokenKey = hexToken;
+
+                        if (OraoRomReference.TryGetValue(hexToken, out string? romHelp))
+                        {
+                            helpText = romHelp;
+                            return true;
+                        }
+
+                        if (hexToken.Length == 5 && int.TryParse(hexToken[1..], System.Globalization.NumberStyles.HexNumber, null, out int addr))
+                        {
+                            if (addr >= 0x0400 && addr <= 0x5FFF)
+                            {
+                                helpText = $"{hexToken} — Korisnički RAM ($0400–$5FFF, 23 KB).";
+                                return true;
+                            }
+                            if (addr >= 0x6000 && addr <= 0x7FFF)
+                            {
+                                helpText = $"{hexToken} — Video RAM ($6000–$7FFF, 256×256 px / 32×32 znaka).";
+                                return true;
+                            }
+                            if (addr >= 0x8800 && addr <= 0x8FFF)
+                            {
+                                helpText = $"{hexToken} — Zvučnik I/O ($8800–$8FFF).";
+                                return true;
+                            }
+                        }
+                        return false;
+                    }
+                }
+            }
+
+            // 2. Word token (6502 mnemonic, Accumulator 'A', or ORAO BASIC keyword/function)
+            if (char.IsLetter(line[col]) || (line[col] == '$' && col > 0 && char.IsLetter(line[col - 1])))
+            {
+                int start = col;
+                while (start > 0 && (char.IsLetterOrDigit(line[start - 1]) || line[start - 1] == '$'))
+                    start--;
+                int end = col + 1;
+                while (end < line.Length && (char.IsLetterOrDigit(line[end]) || line[end] == '$'))
+                    end++;
+
+                string word = line.Substring(start, end - start).ToUpperInvariant();
+                tokenKey = word;
+
+                if (_highlightPrefixedNumbers)
+                {
+                    if (word == "A")
+                    {
+                        helpText = "A — Akumulatorsko adresiranje: instrukcija deluje direktno nad registrom A (npr. ASL A, LSR A, ROL A, ROR A).";
+                        return true;
+                    }
+                    if (Mos6502Reference.TryGetValue(word, out string? mnemHelp))
+                    {
+                        helpText = mnemHelp;
+                        return true;
+                    }
+                }
+                else if (_parseMode.HasValue)
+                {
+                    if (OraoBasicReference.TryGetValue(word, out string? basicHelp))
+                    {
+                        helpText = basicHelp;
+                        return true;
+                    }
+                }
+            }
+            else if (_parseMode.HasValue && line[col] == '?')
+            {
+                tokenKey = "?";
+                helpText = "? — Skraćeni oblik naredbe PRINT u ORAO BASIC-u.";
+                return true;
+            }
+
+            return false;
+        }
+
+        private bool IsInsideCommentOrString(string line, int col)
+        {
+            bool inQuotes = false;
+            for (int i = 0; i < line.Length && i <= col; i++)
+            {
+                if (!inQuotes && !string.IsNullOrEmpty(_commentPrefix) &&
+                    string.Compare(line, i, _commentPrefix, 0, _commentPrefix.Length, StringComparison.Ordinal) == 0)
+                {
+                    return true;
+                }
+
+                if (!inQuotes && !string.IsNullOrEmpty(_lineCommentKeyword) &&
+                    char.IsLetter(line[i]) &&
+                    (i == 0 || !char.IsLetterOrDigit(line[i - 1])))
+                {
+                    int end = i;
+                    while (end < line.Length && char.IsLetterOrDigit(line[end]))
+                        end++;
+                    if (string.Equals(line.Substring(i, end - i), _lineCommentKeyword, StringComparison.OrdinalIgnoreCase))
+                        return true;
+                }
+
+                if (line[i] == '"')
+                {
+                    if (i == col)
+                        return true;
+                    inQuotes = !inQuotes;
+                }
+            }
+            return inQuotes;
+        }
+
+        private static readonly Dictionary<string, string> AssemblerDirectiveReference = new(StringComparer.OrdinalIgnoreCase)
+        {
+            [":START ADDRESS:"] = ":START ADDRESS: $HHLL — Početna memorijska adresa na koju se smešta naredni blok koda ili podataka.",
+            [":START:"] = ":START: — Početna labela glavnog asemblerskog potprograma.",
+            [":END:"] = ":END: — Završna labela asemblerskog potprograma (obično prati RTS).",
+            [":DATA:"] = ":DATA: — Početak bloka sirovih podataka (bajtova/stringova).",
+            [":END DATA:"] = ":END DATA: — Kraj bloka sirovih podataka."
+        };
+
+        private static readonly Dictionary<string, string> OraoRomReference = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["$0218"] = "$0218–$0219 — Vektor za OUTCH rutinu (koristi ga skok preko $FFF1).",
+            ["$0219"] = "$0218–$0219 — Viši bajt vektora za OUTCH rutinu.",
+            ["$0280"] = "$0280–$037F — Bafer zaglavlja (header) za rad sa kasetom.",
+            ["$0400"] = "$0400 — Početak korisničkog RAM-a ($0400–$5FFF, 23 KB).",
+            ["$5FFF"] = "$5FFF — Kraj korisničkog RAM-a ($0400–$5FFF).",
+            ["$6000"] = "$6000 — Početak Video RAM-a ($6000–$7FFF, 256×256 px / 32×32 znaka).",
+            ["$7FFF"] = "$7FFF — Kraj Video RAM-a ($6000–$7FFF).",
+            ["$8800"] = "$8800 — Zvučnik (Speaker I/O, opseg $8800–$8FFF).",
+            ["$E000"] = "$E000 — Početak sistemskog ROM-a (CRT13.ROM) i generatora znakova.",
+            ["$E39D"] = "$E39D — Pozicioniranje kursora na ekranu ($EB = red, $E9 = kolona).",
+            ["$E4F4"] = "$E4F4 — BEEP: kratak zvučni signal.",
+            ["$E500"] = "$E500 — INCH: čekanje i čitanje tastera bez prikaza na ekranu (rezultat u A).",
+            ["$E5B0"] = "$E5B0 — Provera tastature bez čekanja (Carry = 1 ako je taster pritisnut).",
+            ["$E63B"] = "$E63B — STROUT: ispis stringa na adresi A/Y završenog bajtom $04.",
+            ["$E71C"] = "$E71C — INCHE: čitanje tastera sa tastature uz ispis (echo) na ekranu.",
+            ["$E762"] = "$E762 — OUTCH: ispis jednog znaka iz registra A na ekran.",
+            ["$E79F"] = "$E79F — PADDLE: očitavanje analognog ulaza / palice.",
+            ["$E803"] = "$E803 — Ispis bajta iz registra A u heksadecimalnom obliku.",
+            ["$ED80"] = "$ED80 — Snimanje bloka podataka na kasetu.",
+            ["$EE65"] = "$EE65 — Učitavanje bloka podataka sa kasete.",
+            ["$F3E4"] = "$F3E4 — Snimanje zaglavlja (header) na kasetu ($0280–$037F).",
+            ["$F5F4"] = "$F5F4 — Učitavanje zaglavlja (header) sa kasete.",
+            ["$FE69"] = "$FE69 — PLOT: crtanje tačke na ekranu (koordinate u $E2, $E3).",
+            ["$FEBB"] = "$FEBB — DRAW: crtanje linije na ekranu (koordinate u $E2–$E5).",
+            ["$FF06"] = "$FF06 — CIR: crtanje kružnice (centar $E2, $E3; poluprečnik $F8).",
+            ["$FF89"] = "$FF89 — RESET: hladan start / reset sistema.",
+            ["$FFA7"] = "$FFA7 — MONITOR: povratak u sistemski monitor.",
+            ["$FFF1"] = "$FFF1 — OUTCH skok preko vektora ($0218–$0219)."
+        };
+
+        private static readonly Dictionary<string, string> Mos6502Reference = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["ADC"] = "ADC — Add with Carry: A + M + C -> A (zastavice: N, Z, C, V).",
+            ["AND"] = "AND — Logical AND: A & M -> A (zastavice: N, Z).",
+            ["ASL"] = "ASL — Arithmetic Shift Left: pomera bitove ulevo za 1 (zastavice: N, Z, C).",
+            ["BCC"] = "BCC — Branch if Carry Clear: skok ako je C = 0.",
+            ["BCS"] = "BCS — Branch if Carry Set: skok ako je C = 1.",
+            ["BEQ"] = "BEQ — Branch if Equal: skok ako je Z = 1 (rezultat nula).",
+            ["BIT"] = "BIT — Bit Test: testira bitove A & M bez promene A (zastavice: N, V, Z).",
+            ["BMI"] = "BMI — Branch if Minus: skok ako je N = 1 (negativno).",
+            ["BNE"] = "BNE — Branch if Not Equal: skok ako je Z = 0 (različito od nule).",
+            ["BPL"] = "BPL — Branch if Plus: skok ako je N = 0 (pozitivno / nula).",
+            ["BRK"] = "BRK — Force Interrupt: softverski prekid (IRQ), čuva PC i P na steku.",
+            ["BVC"] = "BVC — Branch if Overflow Clear: skok ako je V = 0.",
+            ["BVS"] = "BVS — Branch if Overflow Set: skok ako je V = 1.",
+            ["CLC"] = "CLC — Clear Carry Flag: postavlja C = 0.",
+            ["CLD"] = "CLD — Clear Decimal Mode: postavlja D = 0 (binarna aritmetika).",
+            ["CLI"] = "CLI — Clear Interrupt Disable: postavlja I = 0 (dozvoljava IRQ).",
+            ["CLV"] = "CLV — Clear Overflow Flag: postavlja V = 0.",
+            ["CMP"] = "CMP — Compare Accumulator: poredi A - M (zastavice: N, Z, C).",
+            ["CPX"] = "CPX — Compare X Register: poredi X - M (zastavice: N, Z, C).",
+            ["CPY"] = "CPY — Compare Y Register: poredi Y - M (zastavice: N, Z, C).",
+            ["DEC"] = "DEC — Decrement Memory: M - 1 -> M (zastavice: N, Z).",
+            ["DEX"] = "DEX — Decrement X Register: X - 1 -> X (zastavice: N, Z).",
+            ["DEY"] = "DEY — Decrement Y Register: Y - 1 -> Y (zastavice: N, Z).",
+            ["EOR"] = "EOR — Exclusive OR: A ^ M -> A (zastavice: N, Z).",
+            ["INC"] = "INC — Increment Memory: M + 1 -> M (zastavice: N, Z).",
+            ["INX"] = "INX — Increment X Register: X + 1 -> X (zastavice: N, Z).",
+            ["INY"] = "INY — Increment Y Register: Y + 1 -> Y (zastavice: N, Z).",
+            ["JMP"] = "JMP — Jump: bezuslovni skok na zadatu adresu.",
+            ["JSR"] = "JSR — Jump to Subroutine: poziv potprograma (čuva povratnu adresu na steku).",
+            ["LDA"] = "LDA — Load Accumulator: učitava vrednost u registar A (zastavice: N, Z).",
+            ["LDX"] = "LDX — Load X Register: učitava vrednost u registar X (zastavice: N, Z).",
+            ["LDY"] = "LDY — Load Y Register: učitava vrednost u registar Y (zastavice: N, Z).",
+            ["LSR"] = "LSR — Logical Shift Right: pomera bitove udesno za 1 (zastavice: N=0, Z, C).",
+            ["NOP"] = "NOP — No Operation: prazna operacija (2 ciklusa).",
+            ["ORA"] = "ORA — Logical Inclusive OR: A | M -> A (zastavice: N, Z).",
+            ["PHA"] = "PHA — Push Accumulator: stavlja A na stek.",
+            ["PHP"] = "PHP — Push Processor Status: stavlja status registar P na stek.",
+            ["PLA"] = "PLA — Pull Accumulator: skida vrednost sa steka u A (zastavice: N, Z).",
+            ["PLP"] = "PLP — Pull Processor Status: skida status registar P sa steka.",
+            ["ROL"] = "ROL — Rotate Left: rotira bitove ulevo kroz Carry (zastavice: N, Z, C).",
+            ["ROR"] = "ROR — Rotate Right: rotira bitove udesno kroz Carry (zastavice: N, Z, C).",
+            ["RTI"] = "RTI — Return from Interrupt: povratak iz prekidne rutine.",
+            ["RTS"] = "RTS — Return from Subroutine: povratak iz potprograma pozvanog sa JSR.",
+            ["SBC"] = "SBC — Subtract with Carry: A - M - (1 - C) -> A (zastavice: N, Z, C, V).",
+            ["SEC"] = "SEC — Set Carry Flag: postavlja C = 1.",
+            ["SED"] = "SED — Set Decimal Flag: postavlja D = 1 (BCD režim).",
+            ["SEI"] = "SEI — Set Interrupt Disable: postavlja I = 1 (zabranjuje IRQ).",
+            ["STA"] = "STA — Store Accumulator: upisuje A u memoriju.",
+            ["STX"] = "STX — Store X Register: upisuje X u memoriju.",
+            ["STY"] = "STY — Store Y Register: upisuje Y u memoriju.",
+            ["TAX"] = "TAX — Transfer A to X: kopira A u X (zastavice: N, Z).",
+            ["TAY"] = "TAY — Transfer A to Y: kopira A u Y (zastavice: N, Z).",
+            ["TSX"] = "TSX — Transfer Stack Pointer to X: kopira SP u X (zastavice: N, Z).",
+            ["TXA"] = "TXA — Transfer X to A: kopira X u A (zastavice: N, Z).",
+            ["TXS"] = "TXS — Transfer X to Stack Pointer: kopira X u SP.",
+            ["TYA"] = "TYA — Transfer Y to A: kopira Y u A (zastavice: N, Z)."
+        };
+
+        private static readonly Dictionary<string, string> OraoBasicReference = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["PRINT"] = "PRINT (ili ?) — Ispisuje tekst, brojeve ili izraze na ekran.",
+            ["INPUT"] = "INPUT [\"prompt\";] var — Učitava unos sa tastature u promenljivu.",
+            ["LET"] = "LET var = izraz — Dodeljuje vrednost promenljivoj (LET je opciono).",
+            ["IF"] = "IF uslov THEN naredba/linija — Uslovno izvršavanje.",
+            ["FOR"] = "FOR var = početak TO kraj [STEP korak] — Početak petlje.",
+            ["NEXT"] = "NEXT [var] — Kraj FOR petlje.",
+            ["GOTO"] = "GOTO linija — Bezuslovni skok na broj linije.",
+            ["GOSUB"] = "GOSUB linija — Poziv potprograma (povratak sa RETURN).",
+            ["RETURN"] = "RETURN — Povratak iz potprograma pozvanog sa GOSUB.",
+            ["REM"] = "REM komentar — Komentar do kraja linije.",
+            ["DATA"] = "DATA v1, v2, ... — Podaci za čitanje naredbom READ.",
+            ["READ"] = "READ var1, var2, ... — Čita naredne vrednosti iz DATA blokova.",
+            ["RESTORE"] = "RESTORE [linija] — Vraća pokazivač za READ na početak DATA.",
+            ["DIM"] = "DIM niz(dim1[, dim2]) — Deklariše dimenzije niza.",
+            ["POKE"] = "POKE adresa, bajt — Upisuje bajt (0–255) na memorijsku adresu.",
+            ["PEEK"] = "PEEK(adresa) — Čita bajt (0–255) sa memorijske adrese.",
+            ["USR"] = "USR(x) — Poziva mašinski potprogram preko USR vektora.",
+            ["PLOT"] = "PLOT x, y — Crta tačku na koordinatama (x, y).",
+            ["DRAW"] = "DRAW x, y — Crta liniju od tekuće pozicije do (x, y).",
+            ["MOVE"] = "MOVE x, y — Pomera grafički kursor na (x, y) bez crtanja.",
+            ["SMOVE"] = "SMOVE x, y — Postavlja tekstualni/ekranski kursor na (x, y).",
+            ["CIR"] = "CIR r — Crta kružnicu poluprečnika r oko tekuće pozicije.",
+            ["CLS"] = "CLS — Briše ekran.",
+            ["CHAR"] = "CHAR kod — Ispisuje znak zadat kodom.",
+            ["LETTER"] = "LETTER znak/kod — Grafički ispis znaka u većoj razmeri.",
+            ["SOUND"] = "SOUND frekv, trajanje — Reprodukuje ton preko zvučnika.",
+            ["VDU"] = "VDU [x1, y1, x2, y2] — Postavlja ili resetuje tekstualni prozor.",
+            ["CRT"] = "CRT mode — Podešava režim prikaza ekrana.",
+            ["MODE"] = "MODE m — Bira režim rada ekrana.",
+            ["INV"] = "INV — Uključuje/isključuje inverzni prikaz teksta.",
+            ["CUR"] = "CUR — Upravlja prikazom kursora.",
+            ["INKEY"] = "INKEY — Vraća kod trenutno pritisnutog tastera bez čekanja.",
+            ["GET"] = "GET var — Čita jedan znak sa tastature bez čekanja.",
+            ["DMEM"] = "DMEM adr1, adr2, opseg — Dump memorije na ekran/uređaj.",
+            ["LMEM"] = "LMEM adr [, bajt] — Prikaz/izmena memorije.",
+            ["RATE"] = "RATE r — Podešava brzinu prenosa / tastature.",
+            ["TGAP"] = "TGAP t — Podešava pauzu za kasetu.",
+            ["SCREEN$"] = "SCREEN$(x, y) — Vraća znak na poziciji (x, y) ekrana.",
+            ["CHR$"] = "CHR$(n) — Pretvara ASCII/YUSCII kod n u jednoslovni string.",
+            ["ASC"] = "ASC(s$) — Vraća kod prvog znaka stringa s$.",
+            ["LEN"] = "LEN(s$) — Vraća dužinu stringa s$.",
+            ["LEFT$"] = "LEFT$(s$, n) — Vraća prvih n znakova stringa s$.",
+            ["RIGHT$"] = "RIGHT$(s$, n) — Vraća poslednjih n znakova stringa s$.",
+            ["MID$"] = "MID$(s$, p[, n]) — Vraća podstring od pozicije p.",
+            ["STR$"] = "STR$(x) — Pretvara broj x u string.",
+            ["VAL"] = "VAL(s$) — Pretvara string s$ u broj.",
+            ["END"] = "END — Završava izvršavanje BASIC programa.",
+            ["STOP"] = "STOP — Zaustavlja program uz mogućnost nastavka sa CONT."
+        };
 
         #endregion
     }
