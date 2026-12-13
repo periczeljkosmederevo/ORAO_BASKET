@@ -57,18 +57,6 @@
  ************************************
  ************************************/
 
-
-/******************************************************************************
- * Program name  : ORAO BASKET                                                *
- * File name     : ORAO_BASIC_PARSER.cs                                       *
- * Code author   : Perić Željko                                               *
- * Description   : Standalone C# (.NET 10) lexical and syntax analyzer for    *
- *                 ORAO BASIC v.103 (ROM 13: BAS13.ROM + CRT13.ROM).          *
- *                 Supports two validation modes:                             *
- *                 1. OsnovniDokument (unnumbered source with :LABEL: tags)   *
- *                 2. FinalniDokument (strict numbered ORAO BASIC ROM 13)     *
- ******************************************************************************/
-
 namespace ORAO_BASKET
 {
     public enum BasicParseMode
