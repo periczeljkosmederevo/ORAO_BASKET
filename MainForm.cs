@@ -4290,8 +4290,6 @@ namespace ORAO_BASKET
                                                  Image_Conversion_Method,
                                                  Image_Back_Color).Split('\n');
 
-                IMAGE_EXPORT_DOCUMENT.Lines = BASIC.Lines;
-
                 if (IMAGE_SET_LINE_NUMBERS.Checked)
                     SET_BASIC_PROGRAM_LINE_NUMBERS();
 

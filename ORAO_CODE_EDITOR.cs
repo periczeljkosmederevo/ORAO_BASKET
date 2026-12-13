@@ -42,6 +42,7 @@
 using System.ComponentModel;
 using System.Drawing;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Windows.Forms;
 
 namespace ORAO_BASKET
@@ -1082,8 +1083,335 @@ namespace ORAO_BASKET
                 _lineErrors.Clear();
             }
 
-            int lineCount = Math.Max(1, _editor.Lines.Length);
-            HighlightLineRange(0, lineCount - 1);
+            HighlightFullDocumentViaRtf();
+        }
+
+        private void HighlightFullDocumentViaRtf()
+        {
+            if (!_editor.IsHandleCreated && !_enableSyntaxHighlighting && _lineErrors.Count == 0)
+                return;
+
+            string[] lines = _editor.Lines;
+            if (lines.Length == 0)
+                return;
+
+            _isApplyingFormatting = true;
+            int savedSelStart = _editor.SelectionStart;
+            int savedSelLength = _editor.SelectionLength;
+            POINT scrollPos = new();
+
+            bool hasHandle = _editor.IsHandleCreated;
+            if (hasHandle)
+            {
+                SendMessage(_editor.Handle, EM_GETSCROLLPOS, IntPtr.Zero, ref scrollPos);
+                SendMessage(_editor.Handle, WM_SETREDRAW, IntPtr.Zero, IntPtr.Zero);
+            }
+
+            try
+            {
+                int halfPoints = Math.Max(12, (int)Math.Round(_editor.Font.SizeInPoints * 2.0));
+                string fontName = _editor.Font.Name.Replace(@"\", @"\\").Replace("{", @"\{").Replace("}", @"\}");
+
+                var sb = new StringBuilder(Math.Max(512, _editor.TextLength * 3));
+                sb.Append(@"{\rtf1\ansi\deff0{\fonttbl{\f0\fnil\fcharset204 ");
+                sb.Append(fontName);
+                sb.Append(@";}}{\colortbl ;");
+                AppendRtfColor(sb, ColorDefault);      // \cf1
+                AppendRtfColor(sb, ColorKeyword);      // \cf2
+                AppendRtfColor(sb, ColorComment);      // \cf3
+                AppendRtfColor(sb, ColorLabel);        // \cf4
+                AppendRtfColor(sb, ColorString);       // \cf5
+                AppendRtfColor(sb, ColorNumber);       // \cf6
+                AppendRtfColor(sb, ColorHexValue);     // \cf7
+                AppendRtfColor(sb, ColorAddressing);   // \cf8
+                AppendRtfColor(sb, ColorErrorLineBg);  // \cf9 / \highlight9
+                sb.Append(@"}\viewkind4\uc1\pard\plain\f0\fs");
+                sb.Append(halfPoints);
+                sb.Append(' ');
+
+                for (int lineIdx = 0; lineIdx < lines.Length; lineIdx++)
+                {
+                    if (lineIdx > 0)
+                    {
+                        sb.Append(@"\par ");
+                    }
+
+                    bool hasError = _lineErrors.ContainsKey(lineIdx);
+                    if (hasError)
+                    {
+                        sb.Append(@"\highlight9 ");
+                    }
+
+                    string lineText = lines[lineIdx];
+                    if (lineText.Length > 0)
+                    {
+                        if (_enableSyntaxHighlighting)
+                        {
+                            AppendHighlightedLineRtf(sb, lineText);
+                        }
+                        else
+                        {
+                            AppendRtfRun(sb, lineText, 1, false);
+                        }
+                    }
+
+                    if (hasError)
+                    {
+                        sb.Append(@"\highlight0 ");
+                    }
+                }
+
+                sb.Append('}');
+                _editor.Rtf = sb.ToString();
+            }
+            finally
+            {
+                int clampedStart = Math.Clamp(savedSelStart, 0, _editor.TextLength);
+                int clampedLen = Math.Clamp(savedSelLength, 0, Math.Max(0, _editor.TextLength - clampedStart));
+                _editor.Select(clampedStart, clampedLen);
+
+                if (hasHandle)
+                {
+                    SendMessage(_editor.Handle, EM_SETSCROLLPOS, IntPtr.Zero, ref scrollPos);
+                    SendMessage(_editor.Handle, WM_SETREDRAW, new IntPtr(1), IntPtr.Zero);
+                    _editor.Invalidate();
+                }
+
+                _isApplyingFormatting = false;
+            }
+        }
+
+        private static void AppendRtfColor(StringBuilder sb, Color c)
+        {
+            sb.Append(@"\red").Append(c.R)
+              .Append(@"\green").Append(c.G)
+              .Append(@"\blue").Append(c.B)
+              .Append(';');
+        }
+
+        private static void AppendRtfEscapedText(StringBuilder sb, string text, int start, int length)
+        {
+            int end = start + length;
+            for (int i = start; i < end; i++)
+            {
+                char ch = text[i];
+                switch (ch)
+                {
+                    case '\\':
+                        sb.Append(@"\\");
+                        break;
+                    case '{':
+                        sb.Append(@"\{");
+                        break;
+                    case '}':
+                        sb.Append(@"\}");
+                        break;
+                    case '\t':
+                        sb.Append(@"\tab ");
+                        break;
+                    default:
+                        if (ch < 128)
+                        {
+                            sb.Append(ch);
+                        }
+                        else
+                        {
+                            sb.Append(@"\u").Append((short)ch).Append('?');
+                        }
+                        break;
+                }
+            }
+        }
+
+        private static void AppendRtfRun(StringBuilder sb, string line, int start, int length, int colorIndex, bool bold)
+        {
+            if (length <= 0)
+                return;
+
+            sb.Append(@"\cf").Append(colorIndex);
+            if (bold)
+                sb.Append(@"\b ");
+            else
+                sb.Append(' ');
+
+            AppendRtfEscapedText(sb, line, start, length);
+
+            if (bold)
+                sb.Append(@"\b0 ");
+        }
+
+        private static void AppendRtfRun(StringBuilder sb, string text, int colorIndex, bool bold)
+        {
+            AppendRtfRun(sb, text, 0, text.Length, colorIndex, bold);
+        }
+
+        private void AppendHighlightedLineRtf(StringBuilder sb, string line)
+        {
+            int len = line.Length;
+            int i = 0;
+
+            while (i < len)
+            {
+                if (!string.IsNullOrEmpty(_commentPrefix) &&
+                    string.Compare(line, i, _commentPrefix, 0, _commentPrefix.Length, StringComparison.Ordinal) == 0)
+                {
+                    AppendRtfRun(sb, line, i, len - i, 3, false);
+                    break;
+                }
+
+                char c = line[i];
+
+                if (char.IsWhiteSpace(c))
+                {
+                    int wsStart = i;
+                    while (i < len && char.IsWhiteSpace(line[i]))
+                        i++;
+                    AppendRtfRun(sb, line, wsStart, i - wsStart, 1, false);
+                    continue;
+                }
+
+                if (c == '"')
+                {
+                    int start = i;
+                    i++;
+                    while (i < len && line[i] != '"')
+                        i++;
+                    if (i < len && line[i] == '"')
+                        i++;
+
+                    AppendRtfRun(sb, line, start, i - start, 5, false);
+                    continue;
+                }
+
+                if (_highlightLabels && c == ':')
+                {
+                    int closeIdx = line.IndexOf(':', i + 1);
+                    if (closeIdx > i + 1)
+                    {
+                        string inside = line.Substring(i + 1, closeIdx - i - 1);
+                        bool validLabel = _allowSpacesInLabels
+                            ? !string.IsNullOrWhiteSpace(inside)
+                            : !string.IsNullOrWhiteSpace(inside) && !inside.Any(char.IsWhiteSpace);
+
+                        if (validLabel)
+                        {
+                            AppendRtfRun(sb, line, i, closeIdx - i + 1, 4, true);
+                            i = closeIdx + 1;
+                            continue;
+                        }
+                    }
+
+                    AppendRtfRun(sb, line, i, 1, 1, false);
+                    i++;
+                    continue;
+                }
+
+                if (_highlightPrefixedNumbers)
+                {
+                    if (c == '#' || c == '(' || c == ')')
+                    {
+                        AppendRtfRun(sb, line, i, 1, 8, true);
+                        i++;
+                        continue;
+                    }
+
+                    if (c == ',' && i + 1 < len &&
+                        (line[i + 1] == 'X' || line[i + 1] == 'x' || line[i + 1] == 'Y' || line[i + 1] == 'y') &&
+                        (i + 2 >= len || !char.IsLetterOrDigit(line[i + 2])))
+                    {
+                        AppendRtfRun(sb, line, i, 2, 8, true);
+                        i += 2;
+                        continue;
+                    }
+
+                    if (c == '$')
+                    {
+                        int start = i;
+                        int scan = i + 1;
+                        int hexStart = scan;
+                        while (scan < len && Uri.IsHexDigit(line[scan]))
+                            scan++;
+
+                        if (scan > hexStart)
+                        {
+                            AppendRtfRun(sb, line, start, scan - start, 7, false);
+                            i = scan;
+                            continue;
+                        }
+                    }
+
+                    if (c == '%')
+                    {
+                        int start = i;
+                        int scan = i + 1;
+                        int decStart = scan;
+                        while (scan < len && char.IsDigit(line[scan]))
+                            scan++;
+
+                        if (scan > decStart)
+                        {
+                            AppendRtfRun(sb, line, start, scan - start, 6, false);
+                            i = scan;
+                            continue;
+                        }
+                    }
+                }
+
+                if (char.IsDigit(c))
+                {
+                    int start = i;
+                    while (i < len && (char.IsDigit(line[i]) || line[i] == '.'))
+                        i++;
+
+                    AppendRtfRun(sb, line, start, i - start, 6, false);
+                    continue;
+                }
+
+                if (char.IsLetter(c))
+                {
+                    int start = i;
+                    while (i < len && (char.IsLetterOrDigit(line[i]) || line[i] == '$'))
+                        i++;
+
+                    string word = line.Substring(start, i - start);
+                    if (!string.IsNullOrEmpty(_lineCommentKeyword) &&
+                        string.Equals(word, _lineCommentKeyword, StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (_keywords.Contains(word))
+                        {
+                            AppendRtfRun(sb, line, start, i - start, 2, true);
+                            if (i < len)
+                            {
+                                AppendRtfRun(sb, line, i, len - i, 3, false);
+                            }
+                        }
+                        else
+                        {
+                            AppendRtfRun(sb, line, start, len - start, 3, false);
+                        }
+                        break;
+                    }
+
+                    if (_keywords.Contains(word))
+                    {
+                        AppendRtfRun(sb, line, start, i - start, 2, true);
+                    }
+                    else if (_highlightPrefixedNumbers &&
+                             string.Equals(word, "A", StringComparison.OrdinalIgnoreCase))
+                    {
+                        AppendRtfRun(sb, line, start, i - start, 8, true);
+                    }
+                    else
+                    {
+                        AppendRtfRun(sb, line, start, i - start, 1, false);
+                    }
+
+                    continue;
+                }
+
+                AppendRtfRun(sb, line, i, 1, 1, false);
+                i++;
+            }
         }
 
         private void RunLiveSyntaxCheck()
