@@ -2446,7 +2446,6 @@ namespace ORAO_BASKET
 
                 // Replace YUSCII characters
                 Text = Text.
-                    Replace("`", "^").
                     Replace("\\", "Ć").
                     Replace("|", "ć").
                     Replace("[", "Č").
@@ -2454,9 +2453,10 @@ namespace ORAO_BASKET
                     Replace("]", "Đ").
                     Replace("}", "đ").
                     Replace("^", "Š").
+                    Replace("`", "^").
                     Replace("~", "š").
                     Replace("_", "Ž").
-                    Replace("", "ž");
+                    Replace("\u007f", "ž");
 
 
                 ASSEMBLER_IMPORT_DOCUMENT.Text = Text;
@@ -8941,7 +8941,7 @@ namespace ORAO_BASKET
                 .Replace("Š", "^")
                 .Replace("š", "~")
                 .Replace("Ž", "_")
-                .Replace("ž", "");
+                .Replace("ž", "\u007f");
         }
         #endregion
 
