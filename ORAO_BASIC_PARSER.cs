@@ -524,12 +524,8 @@ namespace ORAO_BASKET
                 case "TGAP":
                 case "INV":
                 case "PTR":
-                    ParseExpression();
-                    break;
-
                 case "CRT":
-                    if (!IsStatementEnd)
-                        ParseExpression();
+                    ParseExpression();
                     break;
 
                 // Naredbe sa 1 stringom (opciono u LOAD/SAVE)
@@ -595,30 +591,28 @@ namespace ORAO_BASKET
                     if (!IsStatementEnd)
                     {
                         ParseExpression();
-                        Expect(TokenType.Comma, "Naredba 'VDU' zahteva 2 ili 4 argumenta.");
+                        Expect(TokenType.Comma, "Naredba 'VDU' zahteva 4 argumenta (VDU x1, x2, y1, y2) ili nijedan.");
                         ParseExpression();
-                        if (Match(TokenType.Comma))
-                        {
-                            ParseExpression();
-                            Expect(TokenType.Comma, "Naredba 'VDU' sa 4 argumenta zahteva četvrti parametar.");
-                            ParseExpression();
-                        }
+                        Expect(TokenType.Comma, "Naredba 'VDU' zahteva 4 argumenta (VDU x1, x2, y1, y2).");
+                        ParseExpression();
+                        Expect(TokenType.Comma, "Naredba 'VDU' zahteva 4 argumenta (VDU x1, x2, y1, y2).");
+                        ParseExpression();
                     }
                     break;
 
-                // LMEM "ime", adresa  |  DMEM "ime", lista...
+                // LMEM "ime" [, adresa]  |  DMEM "ime", od, do
                 case "LMEM":
                     ParseExpression();
-                    Expect(TokenType.Comma, "Naredba 'LMEM' zahteva zarez i drugi argument.");
-                    ParseExpression();
+                    if (Match(TokenType.Comma))
+                        ParseExpression();
                     break;
 
                 case "DMEM":
                     ParseExpression();
-                    Expect(TokenType.Comma, "Naredba 'DMEM' zahteva zarez i parametre.");
+                    Expect(TokenType.Comma, "Naredba 'DMEM' zahteva 3 argumenta: DMEM \"ime\", od, do.");
                     ParseExpression();
-                    while (Match(TokenType.Comma))
-                        ParseExpression();
+                    Expect(TokenType.Comma, "Naredba 'DMEM' zahteva 3 argumenta: DMEM \"ime\", od, do.");
+                    ParseExpression();
                     break;
 
                 default:
@@ -1032,6 +1026,11 @@ namespace ORAO_BASKET
                     if (i >= text.Length || text[i] != '"')
                     {
                         throw new ParseException(line, startCol, "Nezatvoren string (nedostaje završni znak '\"').");
+                    }
+                    int stringContentLength = i - start - 1;
+                    if (stringContentLength > 255)
+                    {
+                        throw new ParseException(line, startCol, "String je duži od maksimalnih 255 znakova (?LS ERROR).");
                     }
                     i++;
                     col++;
