@@ -91,7 +91,8 @@ namespace ORAO_BASKET
                 throw new ArgumentException("BASIC program je prazan.", nameof(basicText));
 
             string yusciiName = NormalizeTapeProgramName(programName);
-            string yusciiText = ConvertToYuscii(basicText);
+            string normalizedBasic = basicText.Replace("\r\n", "\r").Replace("\n", "\r");
+            string yusciiText = ConvertToYuscii(normalizedBasic);
 
             var tapBuilder = new BASIC_TAP();
             string tapContent = tapBuilder.TAP(yusciiText, yusciiName);

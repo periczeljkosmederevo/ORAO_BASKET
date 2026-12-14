@@ -131,8 +131,8 @@ public sealed class OraoEmulatorControl : UserControl
 
         // Sekcija 4: Programi (TAP) i Kasetofon
         var miLoadTap = new ToolStripMenuItem("Brzo učitaj TAP u RAM...", null, (_, _) => LoadTapDialog());
-        var miTapeRoot = new ToolStripMenuItem("Kasetofon (TAP)");
-        var miTapeInsert = new ToolStripMenuItem("Ubaci TAP u kasetofon...", null, (_, _) => InsertTapeDialog());
+        var miTapeRoot = new ToolStripMenuItem("Kasetofon (TAP / WAV)");
+        var miTapeInsert = new ToolStripMenuItem("Ubaci kasetu (TAP / WAV)...", null, (_, _) => InsertTapeDialog());
         _miTapePlay = new ToolStripMenuItem("Play (Pokreni kasetu)", null, (_, _) => { _machine.Tape.Play(); UpdateTapeMenuState(); FocusScreen(); });
         _miTapeStop = new ToolStripMenuItem("Stop (Zaustavi kasetu)", null, (_, _) => { _machine.Tape.Stop(); UpdateTapeMenuState(); FocusScreen(); });
         _miTapeRewind = new ToolStripMenuItem("Premotaj na početak (Rewind)", null, (_, _) => { _machine.Tape.Rewind(); UpdateTapeMenuState(); FocusScreen(); });
@@ -547,9 +547,9 @@ public sealed class OraoEmulatorControl : UserControl
     {
         using var dialog = new OpenFileDialog
         {
-            Title = "Izaberi ORAO TAP kasetu",
+            Title = "Izaberi ORAO kasetu (TAP ili WAV)",
             InitialDirectory = AppContext.BaseDirectory,
-            Filter = "ORAO TAP fajlovi (*.tap)|*.tap|Svi fajlovi (*.*)|*.*"
+            Filter = "ORAO kasete (*.tap;*.wav)|*.tap;*.wav|ORAO TAP fajlovi (*.tap)|*.tap|ORAO WAV fajlovi (*.wav)|*.wav|Svi fajlovi (*.*)|*.*"
         };
 
         if (dialog.ShowDialog(this) != DialogResult.OK)
