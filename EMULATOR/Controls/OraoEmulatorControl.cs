@@ -44,6 +44,9 @@ public sealed class OraoEmulatorControl : UserControl
     private readonly ToolStripMenuItem _miTapeRecord;
     private readonly ToolStripMenuItem _miTapeStop;
     private readonly ToolStripMenuItem _miTapeRewind;
+    private readonly ToolStripMenuItem _miTapeStepBack;
+    private readonly ToolStripMenuItem _miTapeStepFwd;
+    private readonly ToolStripMenuItem _miTapeResetCounter;
     private readonly ToolStripMenuItem _miTapeSaveWav;
     private readonly ToolStripMenuItem _miTapeTurbo;
 
@@ -53,6 +56,7 @@ public sealed class OraoEmulatorControl : UserControl
     private bool _tapeTurbo = true;
     private bool _paused;
 
+    private readonly Label _lblTapeCounter;
     private readonly Panel _tapeProgressBar;
     private readonly Label _lblTapeStatus;
 
@@ -137,9 +141,12 @@ public sealed class OraoEmulatorControl : UserControl
         var miTapeInsert = new ToolStripMenuItem("Ubaci kasetu (TAP / WAV)...", null, (_, _) => InsertTapeDialog());
         var miTapeBlank = new ToolStripMenuItem("Ubaci praznu traku i snimaj (REC)", null, (_, _) => { _machine.Tape.InsertBlankTapeAndRecord(); UpdateTapeMenuState(); FocusScreen(); });
         _miTapePlay = new ToolStripMenuItem("Play (Pokreni kasetu)", null, (_, _) => { _machine.Tape.Play(); UpdateTapeMenuState(); FocusScreen(); });
-        _miTapeRecord = new ToolStripMenuItem("Record (Snimaj na kasetu)", null, (_, _) => { _machine.Tape.StartRecording(); UpdateTapeMenuState(); FocusScreen(); });
+        _miTapeRecord = new ToolStripMenuItem("Record (Dodaj / Snimaj od pozicije)", null, (_, _) => { _machine.Tape.StartRecording(); UpdateTapeMenuState(); FocusScreen(); });
         _miTapeStop = new ToolStripMenuItem("Stop (Zaustavi kasetu)", null, (_, _) => { _machine.Tape.Stop(); UpdateTapeMenuState(); FocusScreen(); });
         _miTapeRewind = new ToolStripMenuItem("Premotaj na početak (Rewind)", null, (_, _) => { _machine.Tape.Rewind(); UpdateTapeMenuState(); FocusScreen(); });
+        _miTapeStepBack = new ToolStripMenuItem("Premotaj unazad (-10s)", null, (_, _) => { _machine.Tape.StepTape(-10.0); UpdateTapeMenuState(); FocusScreen(); });
+        _miTapeStepFwd = new ToolStripMenuItem("Premotaj unapred (+10s)", null, (_, _) => { _machine.Tape.StepTape(10.0); UpdateTapeMenuState(); FocusScreen(); });
+        _miTapeResetCounter = new ToolStripMenuItem("Resetuj brojač (000)", null, (_, _) => { _machine.Tape.ResetCounter(); UpdateTapeMenuState(); FocusScreen(); });
         _miTapeSaveWav = new ToolStripMenuItem("Sačuvaj snimljenu kasetu (WAV)...", null, (_, _) => SaveRecordedTapeDialog());
         _miTapeTurbo = new ToolStripMenuItem("Turbo učitavanje / snimanje (brzo)", null, (_, _) =>
         {
@@ -151,7 +158,9 @@ public sealed class OraoEmulatorControl : UserControl
 
         miTapeRoot.DropDownItems.AddRange([
             miTapeInsert, miTapeBlank, new ToolStripSeparator(),
-            _miTapePlay, _miTapeRecord, _miTapeStop, _miTapeRewind,
+            _miTapePlay, _miTapeRecord, _miTapeStop,
+            new ToolStripSeparator(),
+            _miTapeRewind, _miTapeStepBack, _miTapeStepFwd, _miTapeResetCounter,
             new ToolStripSeparator(), _miTapeSaveWav,
             new ToolStripSeparator(), _miTapeTurbo
         ]);
@@ -190,10 +199,25 @@ public sealed class OraoEmulatorControl : UserControl
         _btnSettings.Click += (_, _) => _settingsMenu.Show(_btnSettings, new Point(0, _btnSettings.Height));
         _topPanel.Controls.Add(_btnSettings);
 
+        _lblTapeCounter = new Label
+        {
+            Location = new Point(144, 10),
+            Size = new Size(46, 20),
+            BackColor = Color.FromArgb(18, 22, 18),
+            ForeColor = Color.FromArgb(110, 240, 120),
+            BorderStyle = BorderStyle.FixedSingle,
+            Font = new Font("Consolas", 10f, FontStyle.Bold),
+            TextAlign = ContentAlignment.MiddleCenter,
+            Text = "000",
+            Visible = false,
+            Cursor = Cursors.Hand
+        };
+        _lblTapeCounter.Click += (_, _) => { _machine.Tape.ResetCounter(); UpdateTapeMenuState(); FocusScreen(); };
+
         _tapeProgressBar = new Panel
         {
-            Location = new Point(144, 12),
-            Size = new Size(160, 16),
+            Location = new Point(196, 12),
+            Size = new Size(150, 16),
             BackColor = Color.FromArgb(28, 28, 28),
             BorderStyle = BorderStyle.FixedSingle,
             Visible = false
@@ -219,13 +243,14 @@ public sealed class OraoEmulatorControl : UserControl
 
         _lblTapeStatus = new Label
         {
-            Location = new Point(312, 11),
+            Location = new Point(354, 11),
             AutoSize = true,
             ForeColor = Color.FromArgb(200, 200, 200),
             BackColor = Color.Black,
             Text = string.Empty
         };
 
+        _topPanel.Controls.Add(_lblTapeCounter);
         _topPanel.Controls.Add(_tapeProgressBar);
         _topPanel.Controls.Add(_lblTapeStatus);
 
@@ -781,11 +806,16 @@ public sealed class OraoEmulatorControl : UserControl
         bool recording = _machine.Tape.IsRecording;
         int pct = _machine.Tape.ProgressPercent;
 
-        _miTapePlay.Enabled = loaded && !playing && !recording;
-        _miTapeRecord.Enabled = !recording;
+        _miTapePlay.Enabled = loaded && !playing && !recording && _machine.Tape.HasRecordedData || (!_machine.Tape.IsWavTape && loaded && !playing);
+        _miTapeRecord.Enabled = !recording && (!loaded || _machine.Tape.IsWavTape);
         _miTapeStop.Enabled = (loaded && playing) || recording;
         _miTapeRewind.Enabled = loaded && !recording;
+        _miTapeStepBack.Enabled = loaded && _machine.Tape.IsWavTape && !recording;
+        _miTapeStepFwd.Enabled = loaded && _machine.Tape.IsWavTape && !recording;
+        _miTapeResetCounter.Enabled = loaded || recording;
         _miTapeSaveWav.Enabled = _machine.Tape.HasRecordedData;
+        _lblTapeCounter.Visible = loaded || recording;
+        _lblTapeCounter.Text = $"{_machine.Tape.Counter:000}";
         _tapeProgressBar.Visible = loaded || recording;
 
         if (recording)

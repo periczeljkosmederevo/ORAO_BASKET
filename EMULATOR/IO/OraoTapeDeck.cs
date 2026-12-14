@@ -26,18 +26,33 @@ public sealed class OraoTapeDeck
     private long _wavElapsedCycles;
     private bool _wavLevelHigh;
 
-    // Snimanje sa $8800 (SAVE / DMEM)
+    // Snimanje sa $8800 (SAVE / DMEM) i trocifreni brojač trake (000-999)
     private readonly List<long> _recordToggleCycles = [];
     private long _lastWriteCycle = -1;
+    private int _recordStartSampleIndex;
+    private int _counterZeroOffset;
     private const long MaxRecordSilenceCycles = 2_000_000; // 2 sekunde tišine -> automatski kraj snimanja
 
-    public bool IsLoaded => _isWav ? _wavSamples.Length > 0 : _tapeBytes.Length > 0;
+    public bool IsLoaded => _isWav ? (_wavSamples.Length > 0 || IsRecording || !string.IsNullOrEmpty(TapeName)) : _tapeBytes.Length > 0;
+    public bool IsWavTape => _isWav;
     public bool IsPlaying { get; private set; }
     public bool IsRecording { get; private set; }
-    public bool HasRecordedData => _recordToggleCycles.Count > 0 || (_isWav && _wavSamples.Length > 0 && TapeName.EndsWith(".wav", StringComparison.OrdinalIgnoreCase));
+    public bool HasRecordedData => _recordToggleCycles.Count >= 2 || (_isWav && _wavSamples.Length > 0);
     public double RecordedSeconds => _recordToggleCycles.Count >= 2
         ? (_recordToggleCycles[^1] - _recordToggleCycles[0]) / 1_000_000.0
-        : (_isWav && _wavSampleRate > 0 ? _wavSamples.Length / (double)_wavSampleRate : 0.0);
+        : 0.0;
+    public double TotalSeconds => _isWav && _wavSampleRate > 0 ? _wavSamples.Length / (double)_wavSampleRate : 0.0;
+    public double PositionSeconds => _isWav && _wavSampleRate > 0
+        ? (_wavSampleIndex / (double)_wavSampleRate) + (IsRecording ? RecordedSeconds : 0.0)
+        : Math.Max(0, _byteIndex - _startOffset) * 0.0054;
+    public int Counter
+    {
+        get
+        {
+            int raw = (int)Math.Floor(PositionSeconds * 2.0);
+            return ((raw - _counterZeroOffset) % 1000 + 1000) % 1000;
+        }
+    }
     public string TapeName { get; private set; } = string.Empty;
 
     public int ProgressPercent
@@ -198,6 +213,8 @@ public sealed class OraoTapeDeck
         _wavElapsedCycles = 0;
         _wavLevelHigh = false;
         _lastReadCycle = -1;
+        _recordStartSampleIndex = 0;
+        _counterZeroOffset = 0;
         _recordToggleCycles.Clear();
         _lastWriteCycle = -1;
         TapeName = tapeName;
@@ -211,14 +228,36 @@ public sealed class OraoTapeDeck
             return;
         }
 
+        if (!_isWav)
+        {
+            throw new InvalidOperationException("Sekvencijalno snimanje je podržano na praznoj ili WAV kaseti.");
+        }
+
         IsPlaying = false;
         IsRecording = true;
-        _isWav = true;
-        _tapeBytes = [];
-        _wavSamples = [];
-        _wavSampleRate = 44100;
+        _recordStartSampleIndex = Math.Clamp(_wavSampleIndex, 0, _wavSamples.Length);
         _recordToggleCycles.Clear();
         _lastWriteCycle = -1;
+    }
+
+    public void ResetCounter()
+    {
+        _counterZeroOffset = (int)Math.Floor(PositionSeconds * 2.0);
+    }
+
+    public void StepTape(double deltaSeconds)
+    {
+        if (IsRecording)
+            FinalizeRecording();
+
+        if (!_isWav || _wavSamples.Length == 0)
+            return;
+
+        IsPlaying = false;
+        _lastReadCycle = -1;
+        int deltaSamples = (int)Math.Round(deltaSeconds * _wavSampleRate);
+        _wavSampleIndex = Math.Clamp(_wavSampleIndex + deltaSamples, 0, _wavSamples.Length);
+        _wavElapsedCycles = (long)(_wavSampleIndex * 1_000_000.0 / _wavSampleRate);
     }
 
     public void RecordPortToggle(long cpuCycles)
@@ -271,42 +310,58 @@ public sealed class OraoTapeDeck
 
         if (_recordToggleCycles.Count < 2)
         {
-            _wavSamples = [];
             return;
         }
 
         const int sampleRate = 44100;
-        const int leadSamples = sampleRate / 10; // 100 ms tišine na početku
-        const int tailSamples = sampleRate / 5;  // 200 ms tišine na kraju
+        const long maxIdleGapCycles = 500_000; // 0.5s maks. pauza između OPENW/WRITE/CLOSEW blokova
+        int prefixLen = Math.Clamp(_recordStartSampleIndex, 0, _wavSamples.Length);
+        int leadSamples = prefixLen > 0 ? sampleRate / 2 : sampleRate / 10; // 0.5s razmak između programa
+        const int tailSamples = sampleRate / 5; // 200 ms tišine na kraju
 
-        long startCycle = _recordToggleCycles[0];
-        long endCycle = _recordToggleCycles[^1];
-        long totalCycles = Math.Max(1, endCycle - startCycle);
+        long[] adjustedCycles = new long[_recordToggleCycles.Count];
+        adjustedCycles[0] = 0;
+        for (int k = 1; k < _recordToggleCycles.Count; k++)
+        {
+            long dt = _recordToggleCycles[k] - _recordToggleCycles[k - 1];
+            if (dt > maxIdleGapCycles)
+                dt = maxIdleGapCycles;
+            else if (dt < 0)
+                dt = 0;
+            adjustedCycles[k] = adjustedCycles[k - 1] + dt;
+        }
+
+        long totalCycles = Math.Max(1, adjustedCycles[^1]);
         int activeSamples = (int)Math.Ceiling(totalCycles * (sampleRate / 1_000_000.0)) + 1;
 
-        float[] samples = new float[leadSamples + activeSamples + tailSamples];
+        int segmentLen = leadSamples + activeSamples + tailSamples;
+        float[] combined = new float[prefixLen + segmentLen];
+        if (prefixLen > 0)
+            Array.Copy(_wavSamples, 0, combined, 0, prefixLen);
+
         int toggleIdx = 0;
         bool levelHigh = false;
         double cyclesPerSample = 1_000_000.0 / sampleRate;
 
         for (int i = 0; i < activeSamples; i++)
         {
-            long cycle = startCycle + (long)(i * cyclesPerSample);
-            while (toggleIdx < _recordToggleCycles.Count && _recordToggleCycles[toggleIdx] <= cycle)
+            long cycle = (long)(i * cyclesPerSample);
+            while (toggleIdx < adjustedCycles.Length && adjustedCycles[toggleIdx] <= cycle)
             {
                 levelHigh = !levelHigh;
                 toggleIdx++;
             }
 
-            samples[leadSamples + i] = levelHigh ? 0.6f : -0.6f;
+            combined[prefixLen + leadSamples + i] = levelHigh ? 0.6f : -0.6f;
         }
 
         _isWav = true;
         _wavSampleRate = sampleRate;
-        _wavSamples = samples;
-        _wavSampleIndex = 0;
-        _wavElapsedCycles = 0;
+        _wavSamples = combined;
+        _wavSampleIndex = combined.Length; // Ostaje na kraju snimka radi sledećeg sekvencijalnog snimanja
+        _wavElapsedCycles = (long)(_wavSampleIndex * 1_000_000.0 / _wavSampleRate);
         _wavLevelHigh = false;
+        _recordToggleCycles.Clear();
     }
 
     public void SaveRecordedWav(string filePath)
@@ -470,10 +525,7 @@ public sealed class OraoTapeDeck
         {
             Stop();
         }
-        else if (IsRecording && _recordToggleCycles.Count >= 100 && _lastWriteCycle >= 0 && (cpuCycles - _lastWriteCycle) > MaxRecordSilenceCycles)
-        {
-            FinalizeRecording();
-        }
+
     }
 
     private static bool IsV154TapeFormat(byte[] data)
