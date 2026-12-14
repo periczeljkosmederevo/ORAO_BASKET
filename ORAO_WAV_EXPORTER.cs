@@ -176,6 +176,8 @@ namespace ORAO_BASKET
                 }
             }
 
+            // Kratki završni rep (0xFF) da bi i poslednji bajt koda imao čiste ivice za dekodere
+            WriteRepeatedByte(pcmStream, 0xFF, 4);
             WriteSilence(pcmStream, TrailingSilenceSamples);
 
             byte[] pcmData = pcmStream.ToArray();
