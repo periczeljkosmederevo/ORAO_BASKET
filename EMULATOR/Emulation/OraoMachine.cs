@@ -254,7 +254,7 @@ public sealed class OraoMachine : IDisposable
 
         Tape.CheckAutoStop(Cpu.Cycles);
 
-        if (!IsAutoTyping && !Tape.IsActivelyReading(Cpu.Cycles))
+        if (!IsAutoTyping && !Tape.IsActivelyReading(Cpu.Cycles) && !Tape.IsActivelyWriting(Cpu.Cycles))
         {
             Audio.RenderFrame(startCycles, Cpu.Cycles, audioSpeedScale);
         }
@@ -271,6 +271,7 @@ public sealed class OraoMachine : IDisposable
         if (addr >= 0x8800 && addr <= 0x8FFF)
         {
             Audio.ToggleSpeaker(Cpu.Cycles);
+            Tape.RecordPortToggle(Cpu.Cycles);
         }
 
         return MemoryMap.Read(addr);
@@ -282,6 +283,7 @@ public sealed class OraoMachine : IDisposable
         if (addr >= 0x8800 && addr <= 0x8FFF)
         {
             Audio.ToggleSpeaker(Cpu.Cycles);
+            Tape.RecordPortToggle(Cpu.Cycles);
         }
 
         MemoryMap.Write(addr, value);

@@ -26,8 +26,18 @@ public sealed class OraoTapeDeck
     private long _wavElapsedCycles;
     private bool _wavLevelHigh;
 
+    // Snimanje sa $8800 (SAVE / DMEM)
+    private readonly List<long> _recordToggleCycles = [];
+    private long _lastWriteCycle = -1;
+    private const long MaxRecordSilenceCycles = 2_000_000; // 2 sekunde tišine -> automatski kraj snimanja
+
     public bool IsLoaded => _isWav ? _wavSamples.Length > 0 : _tapeBytes.Length > 0;
     public bool IsPlaying { get; private set; }
+    public bool IsRecording { get; private set; }
+    public bool HasRecordedData => _recordToggleCycles.Count > 0 || (_isWav && _wavSamples.Length > 0 && TapeName.EndsWith(".wav", StringComparison.OrdinalIgnoreCase));
+    public double RecordedSeconds => _recordToggleCycles.Count >= 2
+        ? (_recordToggleCycles[^1] - _recordToggleCycles[0]) / 1_000_000.0
+        : (_isWav && _wavSampleRate > 0 ? _wavSamples.Length / (double)_wavSampleRate : 0.0);
     public string TapeName { get; private set; } = string.Empty;
 
     public int ProgressPercent
@@ -69,6 +79,9 @@ public sealed class OraoTapeDeck
             return;
         }
 
+        IsRecording = false;
+        _recordToggleCycles.Clear();
+        _lastWriteCycle = -1;
         _isWav = false;
         _wavSamples = [];
         _tapeBytes = data;
@@ -162,6 +175,9 @@ public sealed class OraoTapeDeck
             }
         }
 
+        IsRecording = false;
+        _recordToggleCycles.Clear();
+        _lastWriteCycle = -1;
         _isWav = true;
         _tapeBytes = [];
         _wavSamples = samples;
@@ -170,8 +186,55 @@ public sealed class OraoTapeDeck
         Rewind();
     }
 
+    public void InsertBlankTapeAndRecord(string tapeName = "Nova kaseta.wav")
+    {
+        IsPlaying = false;
+        IsRecording = true;
+        _isWav = true;
+        _tapeBytes = [];
+        _wavSamples = [];
+        _wavSampleRate = 44100;
+        _wavSampleIndex = 0;
+        _wavElapsedCycles = 0;
+        _wavLevelHigh = false;
+        _lastReadCycle = -1;
+        _recordToggleCycles.Clear();
+        _lastWriteCycle = -1;
+        TapeName = tapeName;
+    }
+
+    public void StartRecording()
+    {
+        if (!IsLoaded && string.IsNullOrEmpty(TapeName))
+        {
+            InsertBlankTapeAndRecord();
+            return;
+        }
+
+        IsPlaying = false;
+        IsRecording = true;
+        _isWav = true;
+        _tapeBytes = [];
+        _wavSamples = [];
+        _wavSampleRate = 44100;
+        _recordToggleCycles.Clear();
+        _lastWriteCycle = -1;
+    }
+
+    public void RecordPortToggle(long cpuCycles)
+    {
+        if (!IsRecording)
+            return;
+
+        _recordToggleCycles.Add(cpuCycles);
+        _lastWriteCycle = cpuCycles;
+    }
+
     public void Play()
     {
+        if (IsRecording)
+            FinalizeRecording();
+
         if (!IsLoaded)
             return;
 
@@ -191,8 +254,100 @@ public sealed class OraoTapeDeck
 
     public void Stop()
     {
+        if (IsRecording)
+            FinalizeRecording();
+
         IsPlaying = false;
         _lastReadCycle = -1;
+    }
+
+    public void FinalizeRecording()
+    {
+        if (!IsRecording)
+            return;
+
+        IsRecording = false;
+        _lastWriteCycle = -1;
+
+        if (_recordToggleCycles.Count < 2)
+        {
+            _wavSamples = [];
+            return;
+        }
+
+        const int sampleRate = 44100;
+        const int leadSamples = sampleRate / 10; // 100 ms tišine na početku
+        const int tailSamples = sampleRate / 5;  // 200 ms tišine na kraju
+
+        long startCycle = _recordToggleCycles[0];
+        long endCycle = _recordToggleCycles[^1];
+        long totalCycles = Math.Max(1, endCycle - startCycle);
+        int activeSamples = (int)Math.Ceiling(totalCycles * (sampleRate / 1_000_000.0)) + 1;
+
+        float[] samples = new float[leadSamples + activeSamples + tailSamples];
+        int toggleIdx = 0;
+        bool levelHigh = false;
+        double cyclesPerSample = 1_000_000.0 / sampleRate;
+
+        for (int i = 0; i < activeSamples; i++)
+        {
+            long cycle = startCycle + (long)(i * cyclesPerSample);
+            while (toggleIdx < _recordToggleCycles.Count && _recordToggleCycles[toggleIdx] <= cycle)
+            {
+                levelHigh = !levelHigh;
+                toggleIdx++;
+            }
+
+            samples[leadSamples + i] = levelHigh ? 0.6f : -0.6f;
+        }
+
+        _isWav = true;
+        _wavSampleRate = sampleRate;
+        _wavSamples = samples;
+        _wavSampleIndex = 0;
+        _wavElapsedCycles = 0;
+        _wavLevelHigh = false;
+    }
+
+    public void SaveRecordedWav(string filePath)
+    {
+        if (IsRecording)
+            FinalizeRecording();
+
+        if (!_isWav || _wavSamples.Length == 0)
+            throw new InvalidOperationException("Nema snimljenog sadržaja na kaseti.");
+
+        byte[] wavBytes = BuildPcm8Wav(_wavSamples, _wavSampleRate);
+        File.WriteAllBytes(filePath, wavBytes);
+        TapeName = Path.GetFileName(filePath);
+    }
+
+    private static byte[] BuildPcm8Wav(float[] samples, int sampleRate)
+    {
+        int dataSize = samples.Length;
+        byte[] wav = new byte[44 + dataSize];
+
+        Encoding.ASCII.GetBytes("RIFF", wav.AsSpan(0, 4));
+        BitConverter.TryWriteBytes(wav.AsSpan(4, 4), 36 + dataSize);
+        Encoding.ASCII.GetBytes("WAVE", wav.AsSpan(8, 4));
+        Encoding.ASCII.GetBytes("fmt ", wav.AsSpan(12, 4));
+        BitConverter.TryWriteBytes(wav.AsSpan(16, 4), 16); // PCM fmt chunk size
+        BitConverter.TryWriteBytes(wav.AsSpan(20, 2), (ushort)1); // PCM
+        BitConverter.TryWriteBytes(wav.AsSpan(22, 2), (ushort)1); // Mono
+        BitConverter.TryWriteBytes(wav.AsSpan(24, 4), sampleRate);
+        BitConverter.TryWriteBytes(wav.AsSpan(28, 4), sampleRate); // ByteRate = SampleRate * 1 * 1
+        BitConverter.TryWriteBytes(wav.AsSpan(32, 2), (ushort)1); // BlockAlign
+        BitConverter.TryWriteBytes(wav.AsSpan(34, 2), (ushort)8); // BitsPerSample
+        Encoding.ASCII.GetBytes("data", wav.AsSpan(36, 4));
+        BitConverter.TryWriteBytes(wav.AsSpan(40, 4), dataSize);
+
+        for (int i = 0; i < samples.Length; i++)
+        {
+            int pcm = (int)Math.Round(samples[i] * 127f + 128f);
+            wav[44 + i] = (byte)Math.Clamp(pcm, 0, 255);
+        }
+
+        return wav;
     }
 
     public void Rewind()
@@ -304,11 +459,20 @@ public sealed class OraoTapeDeck
         return IsPlaying && _lastReadCycle >= 0 && (cpuCycles - _lastReadCycle) < 20_000;
     }
 
+    public bool IsActivelyWriting(long cpuCycles)
+    {
+        return IsRecording && _lastWriteCycle >= 0 && (cpuCycles - _lastWriteCycle) < 100_000;
+    }
+
     public void CheckAutoStop(long cpuCycles)
     {
         if (IsPlaying && _lastReadCycle >= 0 && ProgressPercent >= 100 && (cpuCycles - _lastReadCycle) > 250_000)
         {
             Stop();
+        }
+        else if (IsRecording && _recordToggleCycles.Count >= 100 && _lastWriteCycle >= 0 && (cpuCycles - _lastWriteCycle) > MaxRecordSilenceCycles)
+        {
+            FinalizeRecording();
         }
     }
 

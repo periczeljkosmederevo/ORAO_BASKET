@@ -41,8 +41,10 @@ public sealed class OraoEmulatorControl : UserControl
     private readonly ToolStripMenuItem _miSoundEnabled;
 
     private readonly ToolStripMenuItem _miTapePlay;
+    private readonly ToolStripMenuItem _miTapeRecord;
     private readonly ToolStripMenuItem _miTapeStop;
     private readonly ToolStripMenuItem _miTapeRewind;
+    private readonly ToolStripMenuItem _miTapeSaveWav;
     private readonly ToolStripMenuItem _miTapeTurbo;
 
     private int _screenScale = 0; // 0 = Auto-fit (popuni dostupan prostor)
@@ -133,10 +135,13 @@ public sealed class OraoEmulatorControl : UserControl
         var miLoadTap = new ToolStripMenuItem("Brzo učitaj TAP u RAM...", null, (_, _) => LoadTapDialog());
         var miTapeRoot = new ToolStripMenuItem("Kasetofon (TAP / WAV)");
         var miTapeInsert = new ToolStripMenuItem("Ubaci kasetu (TAP / WAV)...", null, (_, _) => InsertTapeDialog());
+        var miTapeBlank = new ToolStripMenuItem("Ubaci praznu traku i snimaj (REC)", null, (_, _) => { _machine.Tape.InsertBlankTapeAndRecord(); UpdateTapeMenuState(); FocusScreen(); });
         _miTapePlay = new ToolStripMenuItem("Play (Pokreni kasetu)", null, (_, _) => { _machine.Tape.Play(); UpdateTapeMenuState(); FocusScreen(); });
+        _miTapeRecord = new ToolStripMenuItem("Record (Snimaj na kasetu)", null, (_, _) => { _machine.Tape.StartRecording(); UpdateTapeMenuState(); FocusScreen(); });
         _miTapeStop = new ToolStripMenuItem("Stop (Zaustavi kasetu)", null, (_, _) => { _machine.Tape.Stop(); UpdateTapeMenuState(); FocusScreen(); });
         _miTapeRewind = new ToolStripMenuItem("Premotaj na početak (Rewind)", null, (_, _) => { _machine.Tape.Rewind(); UpdateTapeMenuState(); FocusScreen(); });
-        _miTapeTurbo = new ToolStripMenuItem("Turbo učitavanje (brzo)", null, (_, _) =>
+        _miTapeSaveWav = new ToolStripMenuItem("Sačuvaj snimljenu kasetu (WAV)...", null, (_, _) => SaveRecordedTapeDialog());
+        _miTapeTurbo = new ToolStripMenuItem("Turbo učitavanje / snimanje (brzo)", null, (_, _) =>
         {
             _tapeTurbo = !_tapeTurbo;
             _miTapeTurbo.Checked = _tapeTurbo;
@@ -145,9 +150,21 @@ public sealed class OraoEmulatorControl : UserControl
         { Checked = true };
 
         miTapeRoot.DropDownItems.AddRange([
-            miTapeInsert, new ToolStripSeparator(),
-            _miTapePlay, _miTapeStop, _miTapeRewind,
+            miTapeInsert, miTapeBlank, new ToolStripSeparator(),
+            _miTapePlay, _miTapeRecord, _miTapeStop, _miTapeRewind,
+            new ToolStripSeparator(), _miTapeSaveWav,
             new ToolStripSeparator(), _miTapeTurbo
+        ]);
+
+        // Sekcija 4b: Memorija (DMP)
+        var miMemoryRoot = new ToolStripMenuItem("Memorija (DMP)");
+        var miDumpLoad = new ToolStripMenuItem("Učitaj dump memorije (DMP / BIN / TXT)...", null, (_, _) => LoadMemoryDumpDialog());
+        var miDumpSaveSnapshot = new ToolStripMenuItem("Sačuvaj stanje emulatora (.dmp — 32 KB + CPU)...", null, (_, _) => SaveMemorySnapshot32KDialog());
+        var miDumpSaveRaw64K = new ToolStripMenuItem("Sačuvaj pun dump memorije (.dmp / .bin — 64 KB)...", null, (_, _) => SaveMemoryRaw64KDialog());
+        var miDumpSaveText64K = new ToolStripMenuItem("Sačuvaj tekstualni dump memorije (.txt — 64 KB)...", null, (_, _) => SaveMemoryText64KDialog());
+        miMemoryRoot.DropDownItems.AddRange([
+            miDumpLoad, new ToolStripSeparator(),
+            miDumpSaveSnapshot, miDumpSaveRaw64K, miDumpSaveText64K
         ]);
 
         // Sekcija 5: Zvuk
@@ -165,7 +182,7 @@ public sealed class OraoEmulatorControl : UserControl
 
         _settingsMenu.Items.AddRange([
             miZoomRoot, miColorRoot, miSpeedRoot, miRomRoot,
-            miLoadTap, miTapeRoot, _miSoundEnabled,
+            miLoadTap, miTapeRoot, miMemoryRoot, _miSoundEnabled,
             new ToolStripSeparator(), miWarmReset, miColdReset
         ]);
 
@@ -183,6 +200,15 @@ public sealed class OraoEmulatorControl : UserControl
         };
         _tapeProgressBar.Paint += (_, e) =>
         {
+            if (_machine.Tape.IsRecording)
+            {
+                bool active = _machine.Tape.RecordedSeconds > 0;
+                using var recBrush = new SolidBrush(active ? Color.FromArgb(215, 45, 45) : Color.FromArgb(140, 60, 60));
+                int w = active ? _tapeProgressBar.ClientSize.Width : _tapeProgressBar.ClientSize.Width / 4;
+                e.Graphics.FillRectangle(recBrush, 0, 0, w, _tapeProgressBar.ClientSize.Height);
+                return;
+            }
+
             int pct = _machine.Tape.ProgressPercent;
             if (pct <= 0)
                 return;
@@ -569,18 +595,209 @@ public sealed class OraoEmulatorControl : UserControl
         FocusScreen();
     }
 
+    private void LoadMemoryDumpDialog()
+    {
+        using var dialog = new OpenFileDialog
+        {
+            Title = "Učitaj dump memorije (DMP / BIN / TXT)",
+            InitialDirectory = AppContext.BaseDirectory,
+            Filter = "ORAO dump memorije (*.dmp;*.bin;*.txt)|*.dmp;*.bin;*.txt|ORAO DMP fajlovi (*.dmp)|*.dmp|Binarni fajlovi (*.bin)|*.bin|Tekstualni dump (*.txt)|*.txt|Svi fajlovi (*.*)|*.*"
+        };
+
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            _pressedKeys.Clear();
+            FocusScreen();
+            return;
+        }
+
+        try
+        {
+            OraoMemoryDumpLoadResult result = OraoMemoryDump.LoadFromFile(dialog.FileName, _machine);
+            OraoVideoRenderer.Render(
+                _machine.Memory.AsSpan(OraoMachine.VideoRamStart, OraoMachine.VideoRamLength),
+                _screenBitmap,
+                _screenColor,
+                Color.Black);
+            _screenControl.Invalidate();
+            UpdateTapeMenuState();
+
+            if (!result.CpuRestored)
+            {
+                MessageBox.Show(
+                    this,
+                    $"Učitano je {result.BytesLoaded} bajtova u memoriju ($0000–$7FFF). Stanje CPU registara nije bilo u fajlu.",
+                    "Dump memorije učitan",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message, "Greška pri učitavanju DMP fajla", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        _pressedKeys.Clear();
+        _frameClock.Restart();
+        FocusScreen();
+    }
+
+    private void SaveMemorySnapshot32KDialog()
+    {
+        using var dialog = new SaveFileDialog
+        {
+            Title = "Sačuvaj stanje emulatora (32 KB RAM + CPU)",
+            InitialDirectory = AppContext.BaseDirectory,
+            DefaultExt = "dmp",
+            FileName = "orao_stanje.dmp",
+            Filter = "ORAO DMP fajlovi (*.dmp)|*.dmp|Svi fajlovi (*.*)|*.*"
+        };
+
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            _pressedKeys.Clear();
+            FocusScreen();
+            return;
+        }
+
+        try
+        {
+            byte[] data = OraoMemoryDump.CreateSnapshot32KBytes(_machine);
+            File.WriteAllBytes(dialog.FileName, data);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message, "Greška pri čuvanju DMP fajla", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        _pressedKeys.Clear();
+        _frameClock.Restart();
+        FocusScreen();
+    }
+
+    private void SaveMemoryRaw64KDialog()
+    {
+        using var dialog = new SaveFileDialog
+        {
+            Title = "Sačuvaj pun dump memorije (64 KB)",
+            InitialDirectory = AppContext.BaseDirectory,
+            DefaultExt = "dmp",
+            FileName = "orao_64k.dmp",
+            Filter = "ORAO DMP / BIN fajlovi (*.dmp;*.bin)|*.dmp;*.bin|Svi fajlovi (*.*)|*.*"
+        };
+
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            _pressedKeys.Clear();
+            FocusScreen();
+            return;
+        }
+
+        try
+        {
+            byte[] data = OraoMemoryDump.CreateRaw64KBytes(_machine);
+            File.WriteAllBytes(dialog.FileName, data);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message, "Greška pri čuvanju 64 KB dumpa", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        _pressedKeys.Clear();
+        _frameClock.Restart();
+        FocusScreen();
+    }
+
+    private void SaveMemoryText64KDialog()
+    {
+        using var dialog = new SaveFileDialog
+        {
+            Title = "Sačuvaj tekstualni dump memorije (64 KB)",
+            InitialDirectory = AppContext.BaseDirectory,
+            DefaultExt = "txt",
+            FileName = "orao_memorija.txt",
+            Filter = "Tekstualni dump (*.txt)|*.txt|Svi fajlovi (*.*)|*.*"
+        };
+
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            _pressedKeys.Clear();
+            FocusScreen();
+            return;
+        }
+
+        try
+        {
+            string text = OraoMemoryDump.CreateHexText64K(_machine);
+            File.WriteAllText(dialog.FileName, text);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message, "Greška pri čuvanju TXT dumpa", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        _pressedKeys.Clear();
+        _frameClock.Restart();
+        FocusScreen();
+    }
+
+    private void SaveRecordedTapeDialog()
+    {
+        using var dialog = new SaveFileDialog
+        {
+            Title = "Sačuvaj snimljenu kasetu (WAV)",
+            InitialDirectory = AppContext.BaseDirectory,
+            DefaultExt = "wav",
+            FileName = string.IsNullOrWhiteSpace(_machine.Tape.TapeName) ? "snimljena_kaseta.wav" : _machine.Tape.TapeName,
+            Filter = "ORAO WAV fajlovi (*.wav)|*.wav|Svi fajlovi (*.*)|*.*"
+        };
+
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            _pressedKeys.Clear();
+            FocusScreen();
+            return;
+        }
+
+        try
+        {
+            _machine.Tape.SaveRecordedWav(dialog.FileName);
+            UpdateTapeMenuState();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message, "Greška pri čuvanju WAV kasete", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        _pressedKeys.Clear();
+        _frameClock.Restart();
+        FocusScreen();
+    }
+
     private void UpdateTapeMenuState()
     {
         bool loaded = _machine.Tape.IsLoaded;
         bool playing = _machine.Tape.IsPlaying;
+        bool recording = _machine.Tape.IsRecording;
         int pct = _machine.Tape.ProgressPercent;
 
-        _miTapePlay.Enabled = loaded && !playing;
-        _miTapeStop.Enabled = loaded && playing;
-        _miTapeRewind.Enabled = loaded;
-        _tapeProgressBar.Visible = loaded;
+        _miTapePlay.Enabled = loaded && !playing && !recording;
+        _miTapeRecord.Enabled = !recording;
+        _miTapeStop.Enabled = (loaded && playing) || recording;
+        _miTapeRewind.Enabled = loaded && !recording;
+        _miTapeSaveWav.Enabled = _machine.Tape.HasRecordedData;
+        _tapeProgressBar.Visible = loaded || recording;
 
-        if (!loaded)
+        if (recording)
+        {
+            string state = _machine.Tape.RecordedSeconds > 0
+                ? $"REC {_machine.Tape.RecordedSeconds:F1}s"
+                : "REC (čeka SAVE/DMEM...)";
+            _lblTapeStatus.Text = $"{_machine.Tape.TapeName} — {state}";
+            _tapeProgressBar.Invalidate();
+            StatusTitleChanged?.Invoke($"ORAO Emulator — Kasetofon: {_machine.Tape.TapeName} [{state}]");
+        }
+        else if (!loaded)
         {
             _lblTapeStatus.Text = string.Empty;
             StatusTitleChanged?.Invoke("ORAO Emulator — C# WinForms (.NET 10)");
@@ -612,7 +829,7 @@ public sealed class OraoEmulatorControl : UserControl
 
         _machine.UpdateKeyboardState(_pressedKeys.Contains);
 
-        bool turboTape = _tapeTurbo && _machine.Tape.IsActivelyReading(_machine.Cpu.Cycles);
+        bool turboTape = _tapeTurbo && (_machine.Tape.IsActivelyReading(_machine.Cpu.Cycles) || _machine.Tape.IsActivelyWriting(_machine.Cpu.Cycles));
         bool maxSpeed = _cpuSpeedFactor <= 0.0;
         int cycles = (_machine.IsAutoTyping || turboTape || maxSpeed)
             ? 500_000
@@ -624,7 +841,7 @@ public sealed class OraoEmulatorControl : UserControl
 
         _machine.StepCycles(cycles, audioScale);
 
-        if (_machine.Tape.IsLoaded)
+        if (_machine.Tape.IsLoaded || _machine.Tape.IsRecording)
             UpdateTapeMenuState();
 
         OraoVideoRenderer.Render(
