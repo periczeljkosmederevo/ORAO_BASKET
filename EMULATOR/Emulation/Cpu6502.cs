@@ -314,6 +314,25 @@ public sealed class Cpu6502
         table[0x68] = new(_ => A = SetNz(PopByte()), AddrMode.Implied, 4);                                 // PLA
         table[0xEA] = nop;                                                                                 // NOP
 
+        // Nezvanični (undocumented) 6502 NOP opkodovi (zaštita / anti-disassembly u igrama poput West Bank)
+        var nopZp = new OpcodeEntry(_ => { }, AddrMode.ZeroPage, 3);
+        var nopZpX = new OpcodeEntry(_ => { }, AddrMode.ZeroPageX, 4);
+        var nopImm = new OpcodeEntry(_ => { }, AddrMode.Immediate, 2);
+        var nopAbs = new OpcodeEntry(_ => { }, AddrMode.Absolute, 4);
+        var nopAbsX = new OpcodeEntry(_ => { }, AddrMode.AbsoluteX, 4);
+
+        foreach (byte op in new byte[] { 0x1A, 0x3A, 0x5A, 0x7A, 0xDA, 0xFA })
+            table[op] = nop;
+        foreach (byte op in new byte[] { 0x80, 0x82, 0x89, 0xC2, 0xE2 })
+            table[op] = nopImm;
+        foreach (byte op in new byte[] { 0x04, 0x44, 0x64 })
+            table[op] = nopZp;
+        foreach (byte op in new byte[] { 0x14, 0x34, 0x54, 0x74, 0xD4, 0xF4 })
+            table[op] = nopZpX;
+        table[0x0C] = nopAbs;
+        foreach (byte op in new byte[] { 0x1C, 0x3C, 0x5C, 0x7C, 0xDC, 0xFC })
+            table[op] = nopAbsX;
+
         // Load / Store
         table[0xA9] = new(a => A = SetNz(ReadOperand(a)), AddrMode.Immediate, 2);
         table[0xA5] = new(a => A = SetNz(ReadOperand(a)), AddrMode.ZeroPage, 3);
