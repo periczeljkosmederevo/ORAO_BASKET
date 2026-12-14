@@ -158,7 +158,7 @@ namespace ORAO_BASKET
                 if (blockBytesRemaining == 0 &&
                     (StartsWithAt(stream, i, BasicBlockMarker) || StartsWithAt(stream, i, ObjectBlockMarker)))
                 {
-                    blockBytesRemaining = 256;
+                    blockBytesRemaining = 258;
                 }
 
                 WriteEncodedByte(pcmStream, stream[i]);
