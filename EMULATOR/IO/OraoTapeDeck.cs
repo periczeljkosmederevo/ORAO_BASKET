@@ -13,6 +13,7 @@ public sealed class OraoTapeDeck
     private long _phaseCycles;
     private long _lastReadCycle = -1;
     private bool _phaseHigh;
+    private bool _isMsbBitstream;
 
     public bool IsLoaded => _tapeBytes.Length > 0;
     public bool IsPlaying { get; private set; }
@@ -39,7 +40,11 @@ public sealed class OraoTapeDeck
 
         _tapeBytes = data;
         TapeName = Path.GetFileName(filePath);
-        _startOffset = DetectTapeStreamStart(data);
+        bool isV134 = data.Length > 360 && data[0] == (byte)'h' && data[1] == 0x01 && data[2] == 0x00;
+        _isMsbBitstream = !isV134 && IsV154TapeFormat(data);
+        _startOffset = isV134
+            ? DetectTapeStreamStart(data)
+            : (_isMsbBitstream && (data[0] == (byte)'O' || data[0] == (byte)'B') ? 1 : 0);
         Rewind();
     }
 
@@ -92,7 +97,8 @@ public sealed class OraoTapeDeck
 
             while (IsPlaying && _byteIndex < _tapeBytes.Length)
             {
-                bool bitIsOne = ((_tapeBytes[_byteIndex] >> _bitIndex) & 1) != 0;
+                int bitShift = _isMsbBitstream ? (7 - _bitIndex) : _bitIndex;
+                bool bitIsOne = ((_tapeBytes[_byteIndex] >> bitShift) & 1) != 0;
                 int halfPeriod = bitIsOne ? Bit1HalfPeriodCycles : Bit0HalfPeriodCycles;
 
                 if (_phaseCycles < halfPeriod)
@@ -134,6 +140,21 @@ public sealed class OraoTapeDeck
         }
     }
 
+
+    private static bool IsV154TapeFormat(byte[] data)
+    {
+        if (data.Length < 16)
+            return false;
+
+        int checkStart = (data[0] == (byte)'O' || data[0] == (byte)'B') ? 1 : 0;
+        int ones = 0;
+        for (int i = checkStart; i < Math.Min(data.Length, checkStart + 16); i++)
+        {
+            if (data[i] == 0xFF)
+                ones++;
+        }
+        return ones >= 4;
+    }
 
     private static int DetectTapeStreamStart(byte[] data)
     {

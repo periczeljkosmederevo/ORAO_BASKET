@@ -37,10 +37,21 @@ public static class OraoTapLoader
 
     public static OraoTapProgram Parse(ReadOnlySpan<byte> data, string fallbackName = "PROGRAM")
     {
-        if (data.Length < 18 || data[0] != (byte)'h' || data[1] != 0x01 || data[2] != 0x00)
+        if (data.Length >= 18 && data[0] == (byte)'h' && data[1] == 0x01 && data[2] == 0x00)
         {
-            throw new InvalidDataException("Fajl nema validno ORAO TAP zaglavlje ('h' 01 00).");
+            return ParseV134(data, fallbackName);
         }
+
+        if (IsV154Format(data))
+        {
+            return ParseV154(data, fallbackName);
+        }
+
+        throw new InvalidDataException("Fajl nema validno ORAO TAP zaglavlje ('h' 01 00 ili v1.54 bit-tok).");
+    }
+
+    private static OraoTapProgram ParseV134(ReadOnlySpan<byte> data, string fallbackName)
+    {
 
         string name = Encoding.ASCII.GetString(data.Slice(3, 10)).Trim();
         if (string.IsNullOrEmpty(name))
@@ -251,5 +262,162 @@ public static class OraoTapLoader
         }
 
         throw new InvalidDataException("TAP fajl je skraćen i ne sadrži kompletan objektni kod.");
+    }
+
+    private static bool IsV154Format(ReadOnlySpan<byte> data)
+    {
+        if (data.Length < 32)
+            return false;
+
+        int start = (data[0] == (byte)'O' || data[0] == (byte)'B') ? 1 : 0;
+        int ffCount = 0;
+        for (int i = start; i < Math.Min(data.Length, start + 16); i++)
+        {
+            if (data[i] == 0xFF)
+                ffCount++;
+        }
+        return ffCount >= 4;
+    }
+
+    private static OraoTapProgram ParseV154(ReadOnlySpan<byte> data, string fallbackName)
+    {
+        int startByte = (data[0] == (byte)'O' || data[0] == (byte)'B') ? 1 : 0;
+        int totalBits = (data.Length - startByte) * 8;
+        byte[] bits = new byte[totalBits];
+        int bi = 0;
+        for (int i = startByte; i < data.Length; i++)
+        {
+            byte b = data[i];
+            for (int k = 7; k >= 0; k--)
+                bits[bi++] = (byte)((b >> k) & 1);
+        }
+
+        var segments = new List<OraoTapSegment>();
+        var basicSb = new StringBuilder();
+        byte detectedType = 0;
+        string primaryName = fallbackName;
+
+        int pos = 0;
+        while (pos + 21 * 8 <= bits.Length)
+        {
+            if (ReadLsbByte(bits, pos) == 0x7F &&
+                ReadLsbByte(bits, pos + 8) == 0x1B &&
+                ReadLsbByte(bits, pos + 16) == 0x1B &&
+                ReadLsbByte(bits, pos + 24) == 0x1B &&
+                ReadLsbByte(bits, pos + 32) == 0x1B)
+            {
+                byte blockType = ReadLsbByte(bits, pos + 40);
+                if (blockType == (byte)'B')
+                {
+                    detectedType = blockType;
+                    if (primaryName == fallbackName)
+                        primaryName = ReadAsciiName(bits, pos + 48, fallbackName);
+
+                    int payloadBit = pos + 17 * 8;
+                    int maxEndBit = Math.Min(bits.Length, pos + 256 * 8);
+                    bool ended = false;
+                    while (payloadBit + 8 <= maxEndBit)
+                    {
+                        byte ch = ReadLsbByte(bits, payloadBit);
+                        if (ch == 0x1A || ch == 0x00)
+                        {
+                            ended = true;
+                            break;
+                        }
+                        if (ch == 0xFF && payloadBit + 32 <= bits.Length &&
+                            ReadLsbByte(bits, payloadBit + 8) == 0xFF &&
+                            ReadLsbByte(bits, payloadBit + 16) == 0xFF &&
+                            ReadLsbByte(bits, payloadBit + 24) == 0xFF)
+                        {
+                            break;
+                        }
+                        basicSb.Append((char)ch);
+                        payloadBit += 8;
+                    }
+
+                    if (ended)
+                        break;
+
+                    pos = payloadBit;
+                    continue;
+                }
+                else if (blockType == (byte)'O')
+                {
+                    detectedType = blockType;
+                    string segName = ReadAsciiName(bits, pos + 48, fallbackName);
+                    if (primaryName == fallbackName)
+                        primaryName = segName;
+
+                    ushort startAddr = (ushort)(ReadLsbByte(bits, pos + 17 * 8) | (ReadLsbByte(bits, pos + 18 * 8) << 8));
+                    ushort byteCount = (ushort)(ReadLsbByte(bits, pos + 19 * 8) | (ReadLsbByte(bits, pos + 20 * 8) << 8));
+
+                    // Posle 256-bajtnog zaglavlja preskačemo 0xFF lider i tražimo sledeći 0x7F početak koda
+                    int searchBit = pos + 256 * 8;
+                    while (searchBit < bits.Length && bits[searchBit] == 0)
+                        searchBit++;
+                    while (searchBit < bits.Length && bits[searchBit] == 1)
+                        searchBit++;
+
+                    int dataMarkerBit = searchBit - 7;
+                    if (dataMarkerBit >= 0 && dataMarkerBit + (3 + byteCount) * 8 <= bits.Length &&
+                        ReadLsbByte(bits, dataMarkerBit) == 0x7F)
+                    {
+                        int payloadBit = dataMarkerBit + 3 * 8;
+                        byte[] objBytes = new byte[byteCount];
+                        for (int k = 0; k < byteCount; k++)
+                            objBytes[k] = ReadLsbByte(bits, payloadBit + k * 8);
+
+                        segments.Add(new OraoTapSegment(segName, startAddr, objBytes));
+                        pos = payloadBit + byteCount * 8;
+                        continue;
+                    }
+                }
+            }
+            pos++;
+        }
+
+        if (detectedType == (byte)'B')
+        {
+            return new OraoTapProgram(
+                OraoTapType.Basic,
+                primaryName,
+                NormalizeBasicNewLines(basicSb.ToString()),
+                0,
+                Array.Empty<byte>(),
+                Array.Empty<OraoTapSegment>(),
+                null);
+        }
+
+        if (detectedType == (byte)'O' && segments.Count > 0)
+        {
+            OraoTapSegment primary = segments[^1];
+            return new OraoTapProgram(
+                OraoTapType.ObjectCode,
+                primaryName,
+                string.Empty,
+                primary.StartAddress,
+                primary.Bytes,
+                segments,
+                TryDetectAutoStartAddress(segments));
+        }
+
+        throw new InvalidDataException("v1.54 TAP fajl ne sadrži prepoznatljive ORAO blokove.");
+    }
+
+    private static byte ReadLsbByte(byte[] bits, int bitPos)
+    {
+        int v = 0;
+        for (int k = 0; k < 8; k++)
+            v |= (bits[bitPos + k] << k);
+        return (byte)v;
+    }
+
+    private static string ReadAsciiName(byte[] bits, int bitPos, string fallbackName)
+    {
+        byte[] buf = new byte[10];
+        for (int k = 0; k < 10; k++)
+            buf[k] = ReadLsbByte(bits, bitPos + k * 8);
+        string s = Encoding.ASCII.GetString(buf).Trim();
+        return string.IsNullOrEmpty(s) ? fallbackName : s;
     }
 }
