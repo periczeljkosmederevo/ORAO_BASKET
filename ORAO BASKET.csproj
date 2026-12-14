@@ -1342,6 +1342,15 @@
     <None Update="ORAO TEMP\Empty file.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="ORAO WAV\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO WAV\ORAO ASSEMBLER WAV\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO WAV\ORAO BASIC WAV\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="UPUTSTVO\orao_manual.pdf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

@@ -9037,16 +9037,234 @@ namespace ORAO_BASKET
         #region-   CREATE WAV ARCHIVE   -
         private void CREATE_WAV_ARCHIVE_Click(object sender, EventArgs e)
         {
-            Start_Orao_Wav_Creator();
+            try
+            {
+                if (sender == CREATE_WAV)
+                {
+                    ExportAssemblerTabToWav();
+                }
+                else if (sender == Kreiraj_WAV_Opcija)
+                {
+                    ExportBasicTabToWav();
+                }
+                else if (sender == toolStripMenuItem2)
+                {
+                    ExportImageTabToWav();
+                }
+                else if (sender == toolStripMenuItem3)
+                {
+                    ExportSpriteTabToWav();
+                }
+                else if (sender == toolStripMenuItem4)
+                {
+                    ExportFontTabToWav();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Greška prilikom kreiranja WAV fajla:\n" + ex.Message,
+                    "Greška !",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
-        void Start_Orao_Wav_Creator()
+        private void ExportAssemblerTabToWav()
         {
-            Process Emulator = new Process();
-            Emulator.StartInfo.UseShellExecute = true;
-            Emulator.StartInfo.FileName = "OraoWavCreator.exe";
-            Emulator.StartInfo.WorkingDirectory = Directory.GetCurrentDirectory() + "\\EXTERNAL TOOLS";
-            Emulator.Start();
+            if (!ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
+            {
+                MessageBox.Show(
+                    " YUSCII code table must be applied   \n before exporting to WAV document.   ",
+                    " Error !",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+
+            if (ASSEMBLER_BASIC_BUTTON.Checked)
+            {
+                if (!ASSEMBLER_SET_LINE_NUMBERS.Checked)
+                {
+                    MessageBox.Show(
+                        " Basic line numbers must be set   \n before exporting to WAV document.   ",
+                        " Error !",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return;
+                }
+
+                if (!BASIC_UPDATE() || string.IsNullOrWhiteSpace(BASIC.Text))
+                    return;
+
+                SaveBasicTextAsWav(BASIC.Text, "Select BASIC WAV document", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
+            }
+            else
+            {
+                if (!HEXDUMP_UPDATE() || HEXDUMP.Lines.Length == 0)
+                    return;
+
+                SaveHexdumpAsWav(HEXDUMP.Lines, "Select ASSEMBLER WAV document", "assembler.wav", "ORAO ASSEMBLER WAV|*.assembler.wav|WAV audio|*.wav|All files|*.*");
+            }
+        }
+
+        private void ExportBasicTabToWav()
+        {
+            if (!BASIC_YUSCII_CODE_TABLE_CHECKBOX.Checked)
+            {
+                MessageBox.Show(
+                    " YUSCII kodna strana mora biti selektovana   \n pre izvoza u WAV dokument.   ",
+                    " Greška !",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+
+            Numeriši_Osnovni_Dokument();
+            if (string.IsNullOrWhiteSpace(Numerisani_Program.Text))
+                return;
+
+            SaveBasicTextAsWav(Numerisani_Program.Text, "Izaberi BASIC WAV dokument", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
+        }
+
+        private void ExportImageTabToWav()
+        {
+            UPDATE_IMAGE_EXPORT_DOCUMENT();
+
+            if (IMAGE_BASIC_BUTTON.Checked)
+            {
+                if (!IMAGE_SET_LINE_NUMBERS.Checked)
+                {
+                    MessageBox.Show(
+                        " Basic line numbers must be set   \n before exporting to WAV document.   ",
+                        " Error !",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return;
+                }
+
+                SaveBasicTextAsWav(BASIC.Text, "Select IMAGE BASIC WAV document", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
+            }
+            else
+            {
+                SaveHexdumpAsWav(HEXDUMP.Lines, "Select IMAGE ASSEMBLER WAV document", "assembler.wav", "ORAO ASSEMBLER WAV|*.assembler.wav|WAV audio|*.wav|All files|*.*");
+            }
+        }
+
+        private void ExportSpriteTabToWav()
+        {
+            UPDATE_SPRITE_EXPORT_DOCUMENT();
+
+            if (SPRITE_BASIC_BUTTON.Checked)
+            {
+                if (!SPRITE_SET_LINE_NUMBERS.Checked)
+                {
+                    MessageBox.Show(
+                        " Basic line numbers must be set   \n before exporting to WAV document.   ",
+                        " Error !",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return;
+                }
+
+                SaveBasicTextAsWav(BASIC.Text, "Select SPRITE BASIC WAV document", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
+            }
+            else
+            {
+                SaveHexdumpAsWav(HEXDUMP.Lines, "Select SPRITE ASSEMBLER WAV document", "assembler.wav", "ORAO ASSEMBLER WAV|*.assembler.wav|WAV audio|*.wav|All files|*.*");
+            }
+        }
+
+        private void ExportFontTabToWav()
+        {
+            UPDATE_FONT_EXPORT_DOCUMENT();
+
+            if (FONT_BASIC_BUTTON.Checked)
+            {
+                if (!FONT_SET_LINE_NUMBERS.Checked)
+                {
+                    MessageBox.Show(
+                        " Basic line numbers must be set   \n before exporting to WAV document.   ",
+                        " Error !",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return;
+                }
+
+                SaveBasicTextAsWav(BASIC.Text, "Select FONT BASIC WAV document", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
+            }
+            else
+            {
+                SaveHexdumpAsWav(HEXDUMP.Lines, "Select FONT ASSEMBLER WAV document", "assembler.wav", "ORAO ASSEMBLER WAV|*.assembler.wav|WAV audio|*.wav|All files|*.*");
+            }
+        }
+
+        private void SaveBasicTextAsWav(string basicText, string title, string defaultExt, string filter)
+        {
+            if (string.IsNullOrWhiteSpace(basicText))
+                return;
+
+            using var dlg = new SaveFileDialog
+            {
+                InitialDirectory = Directory.Exists(Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV"))
+                    ? Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV")
+                    : Directory.GetCurrentDirectory(),
+                FileName = "PROGRAM",
+                DefaultExt = defaultExt,
+                Filter = filter,
+                Title = title,
+                SupportMultiDottedExtensions = true,
+                RestoreDirectory = true
+            };
+
+            if (dlg.ShowDialog() != DialogResult.OK)
+                return;
+
+            string rawName = Path.GetFileName(dlg.FileName);
+            int dotIdx = rawName.IndexOf('.');
+            string progName = dotIdx > 0 ? rawName.Substring(0, dotIdx) : Path.GetFileNameWithoutExtension(dlg.FileName);
+
+            ORAO_WAV_EXPORTER.ExportBasicToWav(basicText, progName, dlg.FileName);
+
+            MessageBox.Show(
+                "WAV fajl je uspešno kreiran:\n" + dlg.FileName,
+                "ORAO WAV Exporter",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
+
+        private void SaveHexdumpAsWav(string[] hexdumpLines, string title, string defaultExt, string filter)
+        {
+            if (hexdumpLines == null || hexdumpLines.Length == 0)
+                return;
+
+            using var dlg = new SaveFileDialog
+            {
+                InitialDirectory = Directory.Exists(Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV"))
+                    ? Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV")
+                    : Directory.GetCurrentDirectory(),
+                FileName = "PROGRAM",
+                DefaultExt = defaultExt,
+                Filter = filter,
+                Title = title,
+                SupportMultiDottedExtensions = true,
+                RestoreDirectory = true
+            };
+
+            if (dlg.ShowDialog() != DialogResult.OK)
+                return;
+
+            string rawName = Path.GetFileName(dlg.FileName);
+            int dotIdx = rawName.IndexOf('.');
+            string progName = dotIdx > 0 ? rawName.Substring(0, dotIdx) : Path.GetFileNameWithoutExtension(dlg.FileName);
+
+            ORAO_WAV_EXPORTER.ExportAssemblerToWav(hexdumpLines, progName, dlg.FileName);
+
+            MessageBox.Show(
+                "WAV fajl je uspešno kreiran:\n" + dlg.FileName,
+                "ORAO WAV Exporter",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
         }
         #endregion
 
