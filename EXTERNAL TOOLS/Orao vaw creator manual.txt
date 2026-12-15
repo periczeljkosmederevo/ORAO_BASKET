@@ -141,4 +141,10 @@ ASSEMBLER / Binary programs:
   Verify that the decimal Address field matches your program's .ORG address
   (for example: $1000 = 4096, $2000 = 8192, $6000 = 24576).
 
+9. CREDITS & REFERENCES
+--------------------------------------------------------------------------------
+WAV encoding is powered by the external command-line tool makewav.exe
+(Orao Tools by DeltaSoft):
+  https://www.deltasoft.com.hr/projects/oraotools.php?title=Orao%20tools
+
 ================================================================================

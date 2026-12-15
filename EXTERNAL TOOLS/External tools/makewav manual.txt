@@ -28,3 +28,5 @@ Notes:
   - makewav.exe writes the first 10 characters of the passed filename argument
     into the ORAO tape header. Run it from the file's directory with a short
     filename (e.g., "slika.bin") to avoid folder paths in the tape name.
+  - Source / Orao Tools:
+  https://www.deltasoft.com.hr/projects/oraotools.php?title=Orao%20tools
