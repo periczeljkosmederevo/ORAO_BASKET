@@ -12,7 +12,7 @@ public sealed class OraoEmulatorControl : UserControl
     private readonly System.Windows.Forms.Timer _tickTimer;
     private readonly Stopwatch _frameClock = Stopwatch.StartNew();
 
-    private readonly Panel _topPanel;
+    private readonly FlowLayoutPanel _topPanel;
     private readonly Panel _screenHost;
     private readonly NonSelectableButton _btnSettings;
     private readonly ContextMenuStrip _settingsMenu;
@@ -49,6 +49,10 @@ public sealed class OraoEmulatorControl : UserControl
     private readonly ToolStripMenuItem _miTapeStepFwd;
     private readonly ToolStripMenuItem _miTapeResetCounter;
     private readonly ToolStripMenuItem _miTapeTurbo;
+    private readonly ToolStripMenuItem _miShowTapeDeck;
+    private readonly ToolStripMenuItem _miShowDiskDeck;
+    private readonly ToolStripMenuItem _miShowPrinterDeck;
+    private bool _allowCloseSettingsMenu;
 
     private int _screenScale = 0; // 0 = Auto-fit (popuni dostupan prostor)
     private Color _screenColor = Color.White;
@@ -58,6 +62,8 @@ public sealed class OraoEmulatorControl : UserControl
 
     private readonly ToolTip _tapeToolTip;
     private readonly FlowLayoutPanel _tapeDeckPanel;
+    private readonly FlowLayoutPanel _diskDeckPanel;
+    private readonly FlowLayoutPanel _printerDeckPanel;
     private readonly Panel _cassetteVisual;
     private readonly NonSelectableButton _btnTapeEject;
     private readonly NonSelectableButton _btnTapeRewind;
@@ -85,10 +91,13 @@ public sealed class OraoEmulatorControl : UserControl
         DoubleBuffered = true;
         Font = new Font("Segoe UI", 9.5f, FontStyle.Regular);
 
-        _topPanel = new Panel
+        _topPanel = new FlowLayoutPanel
         {
             Dock = DockStyle.Top,
-            Height = 40,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = true,
+            FlowDirection = FlowDirection.LeftToRight,
             Padding = new Padding(10, 6, 10, 4),
             BackColor = Color.Black
         };
@@ -99,7 +108,7 @@ public sealed class OraoEmulatorControl : UserControl
             AutoSize = true,
             MinimumSize = new Size(124, 28),
             Padding = new Padding(8, 0, 8, 0),
-            Location = new Point(10, 6)
+            Margin = new Padding(0, 0, 10, 2)
         };
 
         _settingsMenu = new ContextMenuStrip
@@ -111,15 +120,22 @@ public sealed class OraoEmulatorControl : UserControl
             ForeColor = Color.FromArgb(230, 230, 230)
         };
 
-        // Sekcija 1: Ekran (Zoom)
-        var miZoomRoot = new ToolStripMenuItem("Ekran (Zoom)");
+        // Sekcija 1: Aktivne komponente (prikaz UI kontrola na traci)
+        var miComponentsRoot = new ToolStripMenuItem("Komponente (UI kontrole)");
+        _miShowTapeDeck = new ToolStripMenuItem("Kasetofon (TAP / WAV)", null, (_, _) => ToggleComponentPanel(_miShowTapeDeck, _tapeDeckPanel)) { Checked = true };
+        _miShowDiskDeck = new ToolStripMenuItem("Disketna jedinica (Flopi)", null, (_, _) => ToggleComponentPanel(_miShowDiskDeck, _diskDeckPanel)) { Checked = false };
+        _miShowPrinterDeck = new ToolStripMenuItem("Štampač", null, (_, _) => ToggleComponentPanel(_miShowPrinterDeck, _printerDeckPanel)) { Checked = false };
+        miComponentsRoot.DropDownItems.AddRange([_miShowTapeDeck, _miShowDiskDeck, _miShowPrinterDeck]);
+
+        // Sekcija 2: Monitor (Ekran i boja)
+        var miMonitorRoot = new ToolStripMenuItem("Monitor (Ekran)");
+        var miZoomRoot = new ToolStripMenuItem("Veličina (Zoom)");
         _miZoomFit = new ToolStripMenuItem("Auto (Prilagodi tabu)", null, (_, _) => SetScreenScale(0));
         _miZoom1x = new ToolStripMenuItem("1x (256×256)", null, (_, _) => SetScreenScale(1));
         _miZoom2x = new ToolStripMenuItem("2x (512×512)", null, (_, _) => SetScreenScale(2));
         _miZoom3x = new ToolStripMenuItem("3x (768×768)", null, (_, _) => SetScreenScale(3));
         miZoomRoot.DropDownItems.AddRange([_miZoomFit, _miZoom1x, _miZoom2x, _miZoom3x]);
 
-        // Sekcija 1b: Boja ekrana
         var miColorRoot = new ToolStripMenuItem("Boja ekrana");
         _miColorWhite = new ToolStripMenuItem("Bela (klasična)", null, (_, _) => SetScreenColor(Color.White));
         _miColorGreen = new ToolStripMenuItem("Zelena (fosfor)", null, (_, _) => SetScreenColor(Color.FromArgb(51, 255, 51)));
@@ -130,8 +146,17 @@ public sealed class OraoEmulatorControl : UserControl
             _miColorWhite, _miColorGreen, _miColorAmber, _miColorCyan,
             new ToolStripSeparator(), _miColorCustom
         ]);
+        miMonitorRoot.DropDownItems.AddRange([miZoomRoot, miColorRoot]);
 
-        // Sekcija 2: Brzina CPU
+        // Sekcija 3: Računar ORAO (CPU, ROM, Zvuk, Reset)
+        var miComputerRoot = new ToolStripMenuItem("Računar (ORAO)");
+        var miRomRoot = new ToolStripMenuItem("Vrsta ROM-a");
+        _miRom13 = new ToolStripMenuItem("ORAO 13 (16 KB — ORAO13.ROM)", null, (_, _) => LoadPresetRom16K("ORAO13.ROM"));
+        _miRom103 = new ToolStripMenuItem("ORAO 103 (BAS13 + CRT13)", null, (_, _) => LoadPresetRomPair("BAS13.ROM", "CRT13.ROM"));
+        _miRom102 = new ToolStripMenuItem("ORAO 102 (BAS12 + CRT12)", null, (_, _) => LoadPresetRomPair("BAS12.ROM", "CRT12.ROM"));
+        var miRomCustom = new ToolStripMenuItem("Učitaj ROM/CRT iz fajla...", null, (_, _) => LoadRomOrCrtDialog());
+        miRomRoot.DropDownItems.AddRange([_miRom13, _miRom103, _miRom102, new ToolStripSeparator(), miRomCustom]);
+
         var miSpeedRoot = new ToolStripMenuItem("Brzina CPU");
         _miSpeed100 = new ToolStripMenuItem("100% (1 MHz — normalno)", null, (_, _) => SetCpuSpeed(1.0));
         _miSpeed200 = new ToolStripMenuItem("200% (2 MHz)", null, (_, _) => SetCpuSpeed(2.0));
@@ -140,43 +165,48 @@ public sealed class OraoEmulatorControl : UserControl
         _miSpeedMax = new ToolStripMenuItem("Maksimalno (bez ograničenja)", null, (_, _) => SetCpuSpeed(0.0));
         miSpeedRoot.DropDownItems.AddRange([_miSpeed100, _miSpeed200, _miSpeed500, _miSpeed1000, _miSpeedMax]);
 
-        // Sekcija 3: Vrsta ROM-a
-        var miRomRoot = new ToolStripMenuItem("Vrsta ROM-a");
-        _miRom13 = new ToolStripMenuItem("ORAO 13 (16 KB — ORAO13.ROM)", null, (_, _) => LoadPresetRom16K("ORAO13.ROM"));
-        _miRom103 = new ToolStripMenuItem("ORAO 103 (BAS13 + CRT13)", null, (_, _) => LoadPresetRomPair("BAS13.ROM", "CRT13.ROM"));
-        _miRom102 = new ToolStripMenuItem("ORAO 102 (BAS12 + CRT12)", null, (_, _) => LoadPresetRomPair("BAS12.ROM", "CRT12.ROM"));
-        var miRomCustom = new ToolStripMenuItem("Učitaj ROM/CRT iz fajla...", null, (_, _) => LoadRomOrCrtDialog());
-        miRomRoot.DropDownItems.AddRange([_miRom13, _miRom103, _miRom102, new ToolStripSeparator(), miRomCustom]);
+        _miSoundEnabled = new ToolStripMenuItem("Zvuk (Beeper)", null, (_, _) =>
+        {
+            _machine.Audio.Enabled = !_machine.Audio.Enabled;
+            _miSoundEnabled.Checked = _machine.Audio.Enabled;
+        })
+        { Checked = true };
 
-        // Sekcija 4: Programi (TAP) i Kasetofon
-        var miLoadTap = new ToolStripMenuItem("Brzo učitaj TAP u RAM...", null, (_, _) => LoadTapDialog());
+        var miWarmReset = new ToolStripMenuItem("Warm Reset", null, (_, _) => { _machine.WarmReset(); UpdateTapeMenuState(); });
+        var miColdReset = new ToolStripMenuItem("Cold Reset", null, (_, _) => { _machine.ColdReset(); UpdateTapeMenuState(); });
+        miComputerRoot.DropDownItems.AddRange([
+            miRomRoot, miSpeedRoot, _miSoundEnabled,
+            new ToolStripSeparator(), miWarmReset, miColdReset
+        ]);
+
+        // Sekcija 4: Kasetofon (TAP / WAV)
         var miTapeRoot = new ToolStripMenuItem("Kasetofon (TAP / WAV)");
         var miTapeInsert = new ToolStripMenuItem("Ubaci kasetu (TAP / WAV)...", null, (_, _) => InsertTapeDialog());
-        _miTapeEject = new ToolStripMenuItem("Izbaci kasetu", null, (_, _) => { _machine.Tape.Eject(); UpdateTapeMenuState(); FocusScreen(); });
-        _miTapePlay = new ToolStripMenuItem("Play (Pokreni kasetu)", null, (_, _) => { _machine.Tape.Play(); UpdateTapeMenuState(); FocusScreen(); });
-        _miTapeRecord = new ToolStripMenuItem("Record (Dodaj / Snimaj od pozicije)", null, (_, _) => { _machine.Tape.StartRecording(); UpdateTapeMenuState(); FocusScreen(); });
-        _miTapeStop = new ToolStripMenuItem("Stop (Zaustavi kasetu)", null, (_, _) => { _machine.Tape.Stop(); UpdateTapeMenuState(); FocusScreen(); });
-        _miTapeRewind = new ToolStripMenuItem("Premotaj na početak (Rewind)", null, (_, _) => { _machine.Tape.Rewind(); UpdateTapeMenuState(); FocusScreen(); });
-        _miTapeStepBack = new ToolStripMenuItem("Premotaj unazad (-10s)", null, (_, _) => { _machine.Tape.StepTape(-10.0); UpdateTapeMenuState(); FocusScreen(); });
-        _miTapeStepFwd = new ToolStripMenuItem("Premotaj unapred (+10s)", null, (_, _) => { _machine.Tape.StepTape(10.0); UpdateTapeMenuState(); FocusScreen(); });
-        _miTapeResetCounter = new ToolStripMenuItem("Resetuj brojač (000)", null, (_, _) => { _machine.Tape.ResetCounter(); UpdateTapeMenuState(); FocusScreen(); });
+        _miTapeEject = new ToolStripMenuItem("Izbaci kasetu", null, (_, _) => { _machine.Tape.Eject(); UpdateTapeMenuState(); });
+        var miLoadTap = new ToolStripMenuItem("Brzo učitaj TAP u RAM...", null, (_, _) => LoadTapDialog());
+        _miTapePlay = new ToolStripMenuItem("Play (Pokreni kasetu)", null, (_, _) => { _machine.Tape.Play(); UpdateTapeMenuState(); });
+        _miTapeRecord = new ToolStripMenuItem("Record (Snimaj od pozicije)", null, (_, _) => { _machine.Tape.StartRecording(); UpdateTapeMenuState(); });
+        _miTapeStop = new ToolStripMenuItem("Stop (Zaustavi kasetu)", null, (_, _) => { _machine.Tape.Stop(); UpdateTapeMenuState(); });
+        _miTapeRewind = new ToolStripMenuItem("Premotaj na početak (Rewind)", null, (_, _) => { _machine.Tape.Rewind(); UpdateTapeMenuState(); });
+        _miTapeStepBack = new ToolStripMenuItem("Premotaj unazad (-10s)", null, (_, _) => { _machine.Tape.StepTape(-10.0); UpdateTapeMenuState(); });
+        _miTapeStepFwd = new ToolStripMenuItem("Premotaj unapred (+10s)", null, (_, _) => { _machine.Tape.StepTape(10.0); UpdateTapeMenuState(); });
+        _miTapeResetCounter = new ToolStripMenuItem("Resetuj brojač (000)", null, (_, _) => { _machine.Tape.ResetCounter(); UpdateTapeMenuState(); });
         _miTapeTurbo = new ToolStripMenuItem("Turbo učitavanje / snimanje (brzo)", null, (_, _) =>
         {
             _tapeTurbo = !_tapeTurbo;
             _miTapeTurbo.Checked = _tapeTurbo;
-            FocusScreen();
         })
         { Checked = true };
 
         miTapeRoot.DropDownItems.AddRange([
-            miTapeInsert, _miTapeEject, new ToolStripSeparator(),
+            miTapeInsert, _miTapeEject, miLoadTap, new ToolStripSeparator(),
             _miTapePlay, _miTapeRecord, _miTapeStop,
             new ToolStripSeparator(),
             _miTapeRewind, _miTapeStepBack, _miTapeStepFwd, _miTapeResetCounter,
             new ToolStripSeparator(), _miTapeTurbo
         ]);
 
-        // Sekcija 4b: Memorija (DMP)
+        // Sekcija 5: Memorija (DMP)
         var miMemoryRoot = new ToolStripMenuItem("Memorija (DMP)");
         var miDumpLoad = new ToolStripMenuItem("Učitaj dump memorije (DMP / BIN / TXT)...", null, (_, _) => LoadMemoryDumpDialog());
         var miDumpSaveSnapshot = new ToolStripMenuItem("Sačuvaj stanje emulatora (.dmp — 32 KB + CPU)...", null, (_, _) => SaveMemorySnapshot32KDialog());
@@ -187,27 +217,32 @@ public sealed class OraoEmulatorControl : UserControl
             miDumpSaveSnapshot, miDumpSaveRaw64K, miDumpSaveText64K
         ]);
 
-        // Sekcija 5: Zvuk
-        _miSoundEnabled = new ToolStripMenuItem("Zvuk (Beeper)", null, (_, _) =>
+        var miCloseMenu = new ToolStripMenuItem("✕ Zatvori meni", null, (_, _) =>
         {
-            _machine.Audio.Enabled = !_machine.Audio.Enabled;
-            _miSoundEnabled.Checked = _machine.Audio.Enabled;
+            CloseSettingsMenu();
             FocusScreen();
-        })
-        { Checked = true };
-
-        // Sekcija 6: Reset
-        var miWarmReset = new ToolStripMenuItem("Warm Reset", null, (_, _) => { _machine.WarmReset(); UpdateTapeMenuState(); FocusScreen(); });
-        var miColdReset = new ToolStripMenuItem("Cold Reset", null, (_, _) => { _machine.ColdReset(); UpdateTapeMenuState(); FocusScreen(); });
+        });
 
         _settingsMenu.Items.AddRange([
-            miZoomRoot, miColorRoot, miSpeedRoot, miRomRoot,
-            miLoadTap, miTapeRoot, miMemoryRoot, _miSoundEnabled,
-            new ToolStripSeparator(), miWarmReset, miColdReset
+            miComponentsRoot,
+            new ToolStripSeparator(),
+            miMonitorRoot,
+            miComputerRoot,
+            miTapeRoot,
+            miMemoryRoot,
+            new ToolStripSeparator(),
+            miCloseMenu
         ]);
 
+        AttachPersistentMenuBehavior(_settingsMenu);
         _settingsMenu.Closed += (_, _) => FocusScreen();
-        _btnSettings.Click += (_, _) => _settingsMenu.Show(_btnSettings, new Point(0, _btnSettings.Height));
+        _btnSettings.Click += (_, _) =>
+        {
+            if (_settingsMenu.Visible)
+                CloseSettingsMenu();
+            else
+                _settingsMenu.Show(_btnSettings, new Point(0, _btnSettings.Height));
+        };
         _topPanel.Controls.Add(_btnSettings);
 
         _tapeToolTip = new ToolTip
@@ -219,13 +254,12 @@ public sealed class OraoEmulatorControl : UserControl
 
         _tapeDeckPanel = new FlowLayoutPanel
         {
-            Location = new Point(142, 5),
             AutoSize = true,
             AutoSizeMode = AutoSizeMode.GrowAndShrink,
             WrapContents = false,
             FlowDirection = FlowDirection.LeftToRight,
             BackColor = Color.Black,
-            Margin = Padding.Empty,
+            Margin = new Padding(0, 0, 12, 2),
             Padding = Padding.Empty
         };
 
@@ -308,6 +342,14 @@ public sealed class OraoEmulatorControl : UserControl
         ]);
         _topPanel.Controls.Add(_tapeDeckPanel);
 
+        _diskDeckPanel = CreatePlaceholderPeripheralPanel("Disketna jedinica:", "U pripremi");
+        _diskDeckPanel.Visible = false;
+        _topPanel.Controls.Add(_diskDeckPanel);
+
+        _printerDeckPanel = CreatePlaceholderPeripheralPanel("Štampač:", "U pripremi");
+        _printerDeckPanel.Visible = false;
+        _topPanel.Controls.Add(_printerDeckPanel);
+
         _screenHost = new Panel
         {
             Dock = DockStyle.Fill,
@@ -366,6 +408,69 @@ public sealed class OraoEmulatorControl : UserControl
         LayoutScreen();
         ScaleRequested?.Invoke(_screenScale);
         FocusScreen();
+    }
+
+    private void CloseSettingsMenu()
+    {
+        _allowCloseSettingsMenu = true;
+        _settingsMenu.Close();
+        _allowCloseSettingsMenu = false;
+    }
+
+    private void AttachPersistentMenuBehavior(ToolStripDropDown dropDown)
+    {
+        dropDown.Closing += (_, e) =>
+        {
+            if (e.CloseReason == ToolStripDropDownCloseReason.ItemClicked && !_allowCloseSettingsMenu)
+                e.Cancel = true;
+        };
+
+        foreach (ToolStripItem item in dropDown.Items)
+        {
+            if (item is ToolStripMenuItem menuItem && menuItem.HasDropDownItems)
+                AttachPersistentMenuBehavior(menuItem.DropDown);
+        }
+    }
+
+    private static void ToggleComponentPanel(ToolStripMenuItem menuItem, Control panel)
+    {
+        panel.Visible = !panel.Visible;
+        menuItem.Checked = panel.Visible;
+    }
+
+    private static FlowLayoutPanel CreatePlaceholderPeripheralPanel(string title, string statusText)
+    {
+        var panel = new FlowLayoutPanel
+        {
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = false,
+            FlowDirection = FlowDirection.LeftToRight,
+            BackColor = Color.FromArgb(20, 20, 24),
+            BorderStyle = BorderStyle.FixedSingle,
+            Margin = new Padding(0, 0, 12, 2),
+            Padding = new Padding(6, 3, 8, 3)
+        };
+
+        panel.Controls.Add(new Label
+        {
+            AutoSize = true,
+            ForeColor = Color.FromArgb(215, 215, 225),
+            BackColor = Color.Transparent,
+            Margin = new Padding(0, 2, 6, 0),
+            Text = title
+        });
+
+        panel.Controls.Add(new Label
+        {
+            AutoSize = true,
+            ForeColor = Color.FromArgb(140, 180, 145),
+            BackColor = Color.Transparent,
+            Margin = new Padding(0, 2, 0, 0),
+            Text = statusText
+        });
+
+        return panel;
     }
 
     private void LayoutScreen()
@@ -475,6 +580,7 @@ public sealed class OraoEmulatorControl : UserControl
 
     private void ChooseCustomScreenColor()
     {
+        CloseSettingsMenu();
         using var dialog = new ColorDialog { Color = _screenColor, FullOpen = true };
         if (dialog.ShowDialog(this) == DialogResult.OK)
             SetScreenColor(dialog.Color);
@@ -561,6 +667,7 @@ public sealed class OraoEmulatorControl : UserControl
 
     private void LoadRomOrCrtDialog()
     {
+        CloseSettingsMenu();
         string epromDir = Path.Combine(AppContext.BaseDirectory, "EPROM");
         string initialDir = Directory.Exists(epromDir) ? epromDir : AppContext.BaseDirectory;
 
@@ -586,6 +693,7 @@ public sealed class OraoEmulatorControl : UserControl
 
     private void LoadTapDialog()
     {
+        CloseSettingsMenu();
         using var dialog = new OpenFileDialog
         {
             Title = "Izaberi ORAO TAP datoteku",
@@ -664,6 +772,7 @@ public sealed class OraoEmulatorControl : UserControl
 
     private void InsertTapeDialog()
     {
+        CloseSettingsMenu();
         using var dialog = new OpenFileDialog
         {
             Title = "Izaberi ORAO kasetu (TAP ili WAV)",
@@ -690,6 +799,7 @@ public sealed class OraoEmulatorControl : UserControl
 
     private void LoadMemoryDumpDialog()
     {
+        CloseSettingsMenu();
         using var dialog = new OpenFileDialog
         {
             Title = "Učitaj dump memorije (DMP / BIN / TXT)",
@@ -737,6 +847,7 @@ public sealed class OraoEmulatorControl : UserControl
 
     private void SaveMemorySnapshot32KDialog()
     {
+        CloseSettingsMenu();
         using var dialog = new SaveFileDialog
         {
             Title = "Sačuvaj stanje emulatora (32 KB RAM + CPU)",
@@ -770,6 +881,7 @@ public sealed class OraoEmulatorControl : UserControl
 
     private void SaveMemoryRaw64KDialog()
     {
+        CloseSettingsMenu();
         using var dialog = new SaveFileDialog
         {
             Title = "Sačuvaj pun dump memorije (64 KB)",
@@ -803,6 +915,7 @@ public sealed class OraoEmulatorControl : UserControl
 
     private void SaveMemoryText64KDialog()
     {
+        CloseSettingsMenu();
         using var dialog = new SaveFileDialog
         {
             Title = "Sačuvaj tekstualni dump memorije (64 KB)",
