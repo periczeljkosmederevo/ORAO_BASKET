@@ -40,6 +40,7 @@ public sealed class OraoEmulatorControl : UserControl
     private readonly ToolStripMenuItem _miRom102;
     private readonly ToolStripMenuItem _miSoundEnabled;
 
+    private readonly ToolStripMenuItem _miTapeEject;
     private readonly ToolStripMenuItem _miTapePlay;
     private readonly ToolStripMenuItem _miTapeRecord;
     private readonly ToolStripMenuItem _miTapeStop;
@@ -47,7 +48,6 @@ public sealed class OraoEmulatorControl : UserControl
     private readonly ToolStripMenuItem _miTapeStepBack;
     private readonly ToolStripMenuItem _miTapeStepFwd;
     private readonly ToolStripMenuItem _miTapeResetCounter;
-    private readonly ToolStripMenuItem _miTapeSaveWav;
     private readonly ToolStripMenuItem _miTapeTurbo;
 
     private int _screenScale = 0; // 0 = Auto-fit (popuni dostupan prostor)
@@ -56,9 +56,22 @@ public sealed class OraoEmulatorControl : UserControl
     private bool _tapeTurbo = true;
     private bool _paused;
 
+    private readonly ToolTip _tapeToolTip;
+    private readonly FlowLayoutPanel _tapeDeckPanel;
+    private readonly Panel _cassetteVisual;
+    private readonly NonSelectableButton _btnTapeEject;
+    private readonly NonSelectableButton _btnTapeRewind;
+    private readonly NonSelectableButton _btnTapeStepBack;
+    private readonly NonSelectableButton _btnTapePlay;
+    private readonly NonSelectableButton _btnTapePause;
+    private readonly NonSelectableButton _btnTapeStop;
+    private readonly NonSelectableButton _btnTapeStepFwd;
+    private readonly NonSelectableButton _btnTapeRecord;
     private readonly Label _lblTapeCounter;
     private readonly Panel _tapeProgressBar;
     private readonly Label _lblTapeStatus;
+    private float _cassetteReelAngle;
+    private string _lastTapeVisualKey = string.Empty;
 
     public event Action<string>? StatusTitleChanged;
     public event Action<int>? ScaleRequested;
@@ -139,7 +152,7 @@ public sealed class OraoEmulatorControl : UserControl
         var miLoadTap = new ToolStripMenuItem("Brzo učitaj TAP u RAM...", null, (_, _) => LoadTapDialog());
         var miTapeRoot = new ToolStripMenuItem("Kasetofon (TAP / WAV)");
         var miTapeInsert = new ToolStripMenuItem("Ubaci kasetu (TAP / WAV)...", null, (_, _) => InsertTapeDialog());
-        var miTapeBlank = new ToolStripMenuItem("Ubaci praznu traku i snimaj (REC)", null, (_, _) => { _machine.Tape.InsertBlankTapeAndRecord(); UpdateTapeMenuState(); FocusScreen(); });
+        _miTapeEject = new ToolStripMenuItem("Izbaci kasetu", null, (_, _) => { _machine.Tape.Eject(); UpdateTapeMenuState(); FocusScreen(); });
         _miTapePlay = new ToolStripMenuItem("Play (Pokreni kasetu)", null, (_, _) => { _machine.Tape.Play(); UpdateTapeMenuState(); FocusScreen(); });
         _miTapeRecord = new ToolStripMenuItem("Record (Dodaj / Snimaj od pozicije)", null, (_, _) => { _machine.Tape.StartRecording(); UpdateTapeMenuState(); FocusScreen(); });
         _miTapeStop = new ToolStripMenuItem("Stop (Zaustavi kasetu)", null, (_, _) => { _machine.Tape.Stop(); UpdateTapeMenuState(); FocusScreen(); });
@@ -147,7 +160,6 @@ public sealed class OraoEmulatorControl : UserControl
         _miTapeStepBack = new ToolStripMenuItem("Premotaj unazad (-10s)", null, (_, _) => { _machine.Tape.StepTape(-10.0); UpdateTapeMenuState(); FocusScreen(); });
         _miTapeStepFwd = new ToolStripMenuItem("Premotaj unapred (+10s)", null, (_, _) => { _machine.Tape.StepTape(10.0); UpdateTapeMenuState(); FocusScreen(); });
         _miTapeResetCounter = new ToolStripMenuItem("Resetuj brojač (000)", null, (_, _) => { _machine.Tape.ResetCounter(); UpdateTapeMenuState(); FocusScreen(); });
-        _miTapeSaveWav = new ToolStripMenuItem("Sačuvaj snimljenu kasetu (WAV)...", null, (_, _) => SaveRecordedTapeDialog());
         _miTapeTurbo = new ToolStripMenuItem("Turbo učitavanje / snimanje (brzo)", null, (_, _) =>
         {
             _tapeTurbo = !_tapeTurbo;
@@ -157,11 +169,10 @@ public sealed class OraoEmulatorControl : UserControl
         { Checked = true };
 
         miTapeRoot.DropDownItems.AddRange([
-            miTapeInsert, miTapeBlank, new ToolStripSeparator(),
+            miTapeInsert, _miTapeEject, new ToolStripSeparator(),
             _miTapePlay, _miTapeRecord, _miTapeStop,
             new ToolStripSeparator(),
             _miTapeRewind, _miTapeStepBack, _miTapeStepFwd, _miTapeResetCounter,
-            new ToolStripSeparator(), _miTapeSaveWav,
             new ToolStripSeparator(), _miTapeTurbo
         ]);
 
@@ -199,28 +210,67 @@ public sealed class OraoEmulatorControl : UserControl
         _btnSettings.Click += (_, _) => _settingsMenu.Show(_btnSettings, new Point(0, _btnSettings.Height));
         _topPanel.Controls.Add(_btnSettings);
 
+        _tapeToolTip = new ToolTip
+        {
+            AutoPopDelay = 5000,
+            InitialDelay = 350,
+            ReshowDelay = 150
+        };
+
+        _tapeDeckPanel = new FlowLayoutPanel
+        {
+            Location = new Point(142, 5),
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = false,
+            FlowDirection = FlowDirection.LeftToRight,
+            BackColor = Color.Black,
+            Margin = Padding.Empty,
+            Padding = Padding.Empty
+        };
+
+        _cassetteVisual = new DoubleBufferedPanel
+        {
+            Size = new Size(44, 28),
+            Margin = new Padding(0, 1, 6, 0),
+            BackColor = Color.FromArgb(24, 24, 26),
+            BorderStyle = BorderStyle.FixedSingle,
+            Cursor = Cursors.Hand
+        };
+        _cassetteVisual.Paint += PaintCassetteVisual;
+        _cassetteVisual.Click += (_, _) => ToggleInsertEjectTape();
+        _tapeToolTip.SetToolTip(_cassetteVisual, "Kasetofon — klikni za ubacivanje / izbacivanje kasete");
+
+        _btnTapeEject = CreateTapeButton("⏏ Ubaci", 70, "Ubaci kasetu (TAP / WAV)...", (_, _) => ToggleInsertEjectTape());
+        _btnTapeRewind = CreateTapeButton("⏮", 32, "Premotaj na početak (Rewind -> 000)", (_, _) => { _machine.Tape.Rewind(); UpdateTapeMenuState(); FocusScreen(); });
+        _btnTapeStepBack = CreateTapeButton("⏪", 32, "Premotaj unazad (-10s)", (_, _) => { _machine.Tape.StepTape(-10.0); UpdateTapeMenuState(); FocusScreen(); });
+        _btnTapePlay = CreateTapeButton("▶", 34, "Play (Pokreni kasetu)", (_, _) => { _machine.Tape.Play(); UpdateTapeMenuState(); FocusScreen(); });
+        _btnTapePause = CreateTapeButton("⏸", 32, "Pause (Pauziraj / Nastavi na trenutnoj poziciji)", (_, _) => { _machine.Tape.TogglePause(); UpdateTapeMenuState(); FocusScreen(); });
+        _btnTapeStop = CreateTapeButton("⏹", 32, "Stop (Zaustavi kasetu)", (_, _) => { _machine.Tape.Stop(); UpdateTapeMenuState(); FocusScreen(); });
+        _btnTapeStepFwd = CreateTapeButton("⏩", 32, "Premotaj unapred (+10s)", (_, _) => { _machine.Tape.StepTape(10.0); UpdateTapeMenuState(); FocusScreen(); });
+        _btnTapeRecord = CreateTapeButton("●", 32, "Record (Snimaj sa SAVE / DMEM)", (_, _) => { _machine.Tape.StartRecording(); UpdateTapeMenuState(); FocusScreen(); });
+
         _lblTapeCounter = new Label
         {
-            Location = new Point(144, 10),
-            Size = new Size(46, 20),
+            Size = new Size(44, 24),
+            Margin = new Padding(6, 3, 6, 0),
             BackColor = Color.FromArgb(18, 22, 18),
             ForeColor = Color.FromArgb(110, 240, 120),
             BorderStyle = BorderStyle.FixedSingle,
             Font = new Font("Consolas", 10f, FontStyle.Bold),
             TextAlign = ContentAlignment.MiddleCenter,
             Text = "000",
-            Visible = false,
             Cursor = Cursors.Hand
         };
         _lblTapeCounter.Click += (_, _) => { _machine.Tape.ResetCounter(); UpdateTapeMenuState(); FocusScreen(); };
+        _tapeToolTip.SetToolTip(_lblTapeCounter, "Brojač trake (klikni za reset na 000)");
 
-        _tapeProgressBar = new Panel
+        _tapeProgressBar = new DoubleBufferedPanel
         {
-            Location = new Point(196, 12),
-            Size = new Size(150, 16),
+            Size = new Size(130, 18),
+            Margin = new Padding(0, 6, 8, 0),
             BackColor = Color.FromArgb(28, 28, 28),
-            BorderStyle = BorderStyle.FixedSingle,
-            Visible = false
+            BorderStyle = BorderStyle.FixedSingle
         };
         _tapeProgressBar.Paint += (_, e) =>
         {
@@ -243,16 +293,20 @@ public sealed class OraoEmulatorControl : UserControl
 
         _lblTapeStatus = new Label
         {
-            Location = new Point(354, 11),
             AutoSize = true,
+            Margin = new Padding(0, 7, 0, 0),
             ForeColor = Color.FromArgb(200, 200, 200),
             BackColor = Color.Black,
             Text = string.Empty
         };
 
-        _topPanel.Controls.Add(_lblTapeCounter);
-        _topPanel.Controls.Add(_tapeProgressBar);
-        _topPanel.Controls.Add(_lblTapeStatus);
+        _tapeDeckPanel.Controls.AddRange([
+            _cassetteVisual,
+            _btnTapeEject,
+            _btnTapeRewind, _btnTapeStepBack, _btnTapePlay, _btnTapePause, _btnTapeStop, _btnTapeStepFwd, _btnTapeRecord,
+            _lblTapeCounter, _tapeProgressBar, _lblTapeStatus
+        ]);
+        _topPanel.Controls.Add(_tapeDeckPanel);
 
         _screenHost = new Panel
         {
@@ -594,6 +648,20 @@ public sealed class OraoEmulatorControl : UserControl
         FocusScreen();
     }
 
+    private void ToggleInsertEjectTape()
+    {
+        if (_machine.Tape.IsLoaded)
+        {
+            _machine.Tape.Eject();
+            _pressedKeys.Clear();
+            UpdateTapeMenuState();
+            FocusScreen();
+            return;
+        }
+
+        InsertTapeDialog();
+    }
+
     private void InsertTapeDialog()
     {
         using var dialog = new OpenFileDialog
@@ -766,77 +834,151 @@ public sealed class OraoEmulatorControl : UserControl
         FocusScreen();
     }
 
-    private void SaveRecordedTapeDialog()
+    private NonSelectableButton CreateTapeButton(string text, int width, string tooltip, EventHandler onClick)
     {
-        using var dialog = new SaveFileDialog
+        var btn = new NonSelectableButton
         {
-            Title = "Sačuvaj snimljenu kasetu (WAV)",
-            InitialDirectory = AppContext.BaseDirectory,
-            DefaultExt = "wav",
-            FileName = string.IsNullOrWhiteSpace(_machine.Tape.TapeName) ? "snimljena_kaseta.wav" : _machine.Tape.TapeName,
-            Filter = "ORAO WAV fajlovi (*.wav)|*.wav|Svi fajlovi (*.*)|*.*"
+            Text = text,
+            Size = new Size(width, 28),
+            Margin = new Padding(0, 0, 3, 0),
+            Padding = Padding.Empty,
+            Font = new Font("Segoe UI Symbol", 9f, FontStyle.Regular)
         };
+        btn.Click += onClick;
+        _tapeToolTip.SetToolTip(btn, tooltip);
+        return btn;
+    }
 
-        if (dialog.ShowDialog(this) != DialogResult.OK)
+    private void PaintCassetteVisual(object? sender, PaintEventArgs e)
+    {
+        var g = e.Graphics;
+        g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+        int w = _cassetteVisual.ClientSize.Width;
+        int h = _cassetteVisual.ClientSize.Height;
+
+        bool loaded = _machine.Tape.IsLoaded;
+        bool recording = _machine.Tape.IsRecording;
+
+        // Top label strip
+        Color labelColor = recording
+            ? Color.FromArgb(165, 45, 45)
+            : (loaded ? Color.FromArgb(45, 110, 170) : Color.FromArgb(55, 55, 60));
+        using (var labelBrush = new SolidBrush(labelColor))
         {
-            _pressedKeys.Clear();
-            FocusScreen();
-            return;
+            g.FillRectangle(labelBrush, 3, 3, w - 6, 6);
         }
 
-        try
+        // Tape window
+        using (var winBrush = new SolidBrush(Color.FromArgb(14, 14, 16)))
         {
-            _machine.Tape.SaveRecordedWav(dialog.FileName);
-            UpdateTapeMenuState();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(this, ex.Message, "Greška pri čuvanju WAV kasete", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            g.FillRectangle(winBrush, 5, 11, w - 10, 12);
         }
 
-        _pressedKeys.Clear();
-        _frameClock.Restart();
-        FocusScreen();
+        // Two cassette reels
+        DrawReel(g, 13, 17, 4.5f, loaded || recording);
+        DrawReel(g, w - 13, 17, 4.5f, loaded || recording);
+    }
+
+    private void DrawReel(Graphics g, float cx, float cy, float radius, bool hasTape)
+    {
+        Color reelColor = hasTape ? Color.FromArgb(220, 220, 220) : Color.FromArgb(85, 85, 90);
+        using var pen = new Pen(reelColor, 1.3f);
+        g.DrawEllipse(pen, cx - radius, cy - radius, radius * 2, radius * 2);
+
+        for (int i = 0; i < 3; i++)
+        {
+            double rad = (_cassetteReelAngle + i * 120.0) * Math.PI / 180.0;
+            float x2 = cx + (float)(Math.Cos(rad) * radius);
+            float y2 = cy + (float)(Math.Sin(rad) * radius);
+            g.DrawLine(pen, cx, cy, x2, y2);
+        }
+    }
+
+    private static void StyleTapeButton(NonSelectableButton btn, Color? activeBack = null, Color? activeFore = null)
+    {
+        btn.Enabled = true;
+        btn.FlatAppearance.BorderColor = Color.FromArgb(82, 82, 90);
+        if (activeBack.HasValue)
+        {
+            btn.BackColor = activeBack.Value;
+            btn.ForeColor = activeFore ?? Color.White;
+        }
+        else
+        {
+            btn.BackColor = Color.FromArgb(26, 26, 30);
+            btn.ForeColor = activeFore ?? Color.FromArgb(245, 245, 245);
+        }
     }
 
     private void UpdateTapeMenuState()
     {
         bool loaded = _machine.Tape.IsLoaded;
         bool playing = _machine.Tape.IsPlaying;
+        bool paused = _machine.Tape.IsPaused;
         bool recording = _machine.Tape.IsRecording;
         int pct = _machine.Tape.ProgressPercent;
 
-        _miTapePlay.Enabled = loaded && !playing && !recording && _machine.Tape.HasRecordedData || (!_machine.Tape.IsWavTape && loaded && !playing);
-        _miTapeRecord.Enabled = !recording && (!loaded || _machine.Tape.IsWavTape);
-        _miTapeStop.Enabled = (loaded && playing) || recording;
-        _miTapeRewind.Enabled = loaded && !recording;
-        _miTapeStepBack.Enabled = loaded && _machine.Tape.IsWavTape && !recording;
-        _miTapeStepFwd.Enabled = loaded && _machine.Tape.IsWavTape && !recording;
+        bool hasData = _machine.Tape.HasTapeData;
+        bool canPlay = loaded && !playing && !recording && hasData;
+        bool canRecord = loaded && !recording;
+        bool canStop = (loaded && (playing || paused)) || recording;
+        bool canRewind = loaded && !recording;
+        bool canStep = loaded && _machine.Tape.IsWavTape && !recording;
+
+        string visualKey = $"{loaded}|{playing}|{paused}|{recording}|{hasData}|{pct}|{_machine.Tape.Counter}|{_machine.Tape.TapeName}|{(recording ? _machine.Tape.RecordedSeconds.ToString("F1") : string.Empty)}";
+        if (visualKey == _lastTapeVisualKey)
+            return;
+        _lastTapeVisualKey = visualKey;
+
+        _miTapeEject.Enabled = loaded;
+        _miTapePlay.Enabled = canPlay;
+        _miTapeRecord.Enabled = canRecord;
+        _miTapeStop.Enabled = canStop;
+        _miTapeRewind.Enabled = canRewind;
+        _miTapeStepBack.Enabled = canStep;
+        _miTapeStepFwd.Enabled = canStep;
         _miTapeResetCounter.Enabled = loaded || recording;
-        _miTapeSaveWav.Enabled = _machine.Tape.HasRecordedData;
-        _lblTapeCounter.Visible = loaded || recording;
+
+        _btnTapeEject.Text = loaded ? "⏏ Izbaci" : "⏏ Ubaci";
+        _tapeToolTip.SetToolTip(_btnTapeEject, loaded ? "Izbaci kasetu i resetuj kasetofon" : "Ubaci kasetu (TAP / WAV)...");
+
+        StyleTapeButton(_btnTapeEject);
+        StyleTapeButton(_btnTapeRewind);
+        StyleTapeButton(_btnTapeStepBack);
+        StyleTapeButton(_btnTapePlay, playing ? Color.FromArgb(0, 125, 65) : null);
+        StyleTapeButton(_btnTapePause, paused ? Color.FromArgb(170, 115, 20) : null);
+        StyleTapeButton(_btnTapeStop);
+        StyleTapeButton(_btnTapeStepFwd);
+        StyleTapeButton(_btnTapeRecord, recording ? Color.FromArgb(170, 32, 32) : null, recording ? Color.White : Color.FromArgb(235, 75, 75));
+
         _lblTapeCounter.Text = $"{_machine.Tape.Counter:000}";
-        _tapeProgressBar.Visible = loaded || recording;
+        _lblTapeCounter.ForeColor = (loaded || recording) ? Color.FromArgb(110, 240, 120) : Color.FromArgb(75, 110, 80);
 
         if (recording)
         {
-            string state = _machine.Tape.RecordedSeconds > 0
-                ? $"REC {_machine.Tape.RecordedSeconds:F1}s"
-                : "REC (čeka SAVE/DMEM...)";
+            string state = _machine.Tape.IsPaused
+                ? $"REC PAUZA {_machine.Tape.RecordedSeconds:F1}s"
+                : $"REC {_machine.Tape.RecordedSeconds:F1}s";
             _lblTapeStatus.Text = $"{_machine.Tape.TapeName} — {state}";
             _tapeProgressBar.Invalidate();
+            _cassetteVisual.Invalidate();
             StatusTitleChanged?.Invoke($"ORAO Emulator — Kasetofon: {_machine.Tape.TapeName} [{state}]");
         }
         else if (!loaded)
         {
-            _lblTapeStatus.Text = string.Empty;
+            _lblTapeStatus.Text = "Nema kasete (klikni ⏏ Ubaci)";
+            _tapeProgressBar.Invalidate();
+            _cassetteVisual.Invalidate();
             StatusTitleChanged?.Invoke("ORAO Emulator — C# WinForms (.NET 10)");
         }
         else
         {
-            string state = playing ? $"PLAY {pct}%" : (pct >= 100 ? "KRAJ 100%" : $"STOP {pct}%");
+            string state = !hasData
+                ? "PRAZNA (spremna za REC)"
+                : (playing ? $"PLAY {pct}%" : (paused ? $"PAUZA {pct}%" : (pct >= 100 ? "KRAJ 100%" : $"STOP {pct}%")));
             _lblTapeStatus.Text = $"{_machine.Tape.TapeName} — {state}";
             _tapeProgressBar.Invalidate();
+            _cassetteVisual.Invalidate();
             StatusTitleChanged?.Invoke($"ORAO Emulator — Kasetofon: {_machine.Tape.TapeName} [{state}]");
         }
     }
@@ -869,9 +1011,18 @@ public sealed class OraoEmulatorControl : UserControl
             ? Math.Max(1.0, cycles / (elapsedSec * 1_000_000.0))
             : Math.Max(1.0, _cpuSpeedFactor);
 
+        bool wasTapeMoving = _machine.Tape.IsPlaying || _machine.Tape.IsRecording;
         _machine.StepCycles(cycles, audioScale);
+        _machine.Tape.AdvanceFreeRun(elapsedSec, _machine.Cpu.Cycles);
 
-        if (_machine.Tape.IsLoaded || _machine.Tape.IsRecording)
+        bool isTapeMoving = _machine.Tape.IsPlaying || (_machine.Tape.IsRecording && !_machine.Tape.IsPaused);
+        if (_machine.Tape.IsPlaying || (_machine.Tape.IsRecording && _machine.Tape.RecordedSeconds > 0))
+        {
+            _cassetteReelAngle = (_cassetteReelAngle + 14f) % 360f;
+            _cassetteVisual.Invalidate();
+        }
+
+        if (isTapeMoving || wasTapeMoving)
             UpdateTapeMenuState();
 
         OraoVideoRenderer.Render(
@@ -914,9 +1065,20 @@ public sealed class OraoEmulatorControl : UserControl
         {
             _tickTimer.Stop();
             _tickTimer.Dispose();
+            _machine.Tape.Stop();
+            _tapeToolTip.Dispose();
             _machine.Dispose();
             _screenBitmap.Dispose();
         }
         base.Dispose(disposing);
+    }
+
+    private sealed class DoubleBufferedPanel : Panel
+    {
+        public DoubleBufferedPanel()
+        {
+            DoubleBuffered = true;
+            ResizeRedraw = true;
+        }
     }
 }
