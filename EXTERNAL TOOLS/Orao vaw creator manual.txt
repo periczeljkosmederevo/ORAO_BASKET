@@ -1,0 +1,144 @@
+﻿================================================================================
+                        ORAO WAV CREATOR - USER MANUAL
+================================================================================
+
+1. OVERVIEW
+--------------------------------------------------------------------------------
+ORAO WAV Creator is a Windows utility for converting PEL Varazdin ORAO
+programs into WAV cassette audio files. The generated WAV files can be loaded
+directly onto a real ORAO computer (via cassette interface/audio cable) or
+into an ORAO emulator.
+
+The program supports two modes:
+  - BASIC     : Converts plain ASCII ORAO BASIC source files (.txt)
+  - ASSEMBLER : Converts raw 6502 binary files (.bin) or hex dump text files
+
+
+2. SYSTEM REQUIREMENTS & FILES
+--------------------------------------------------------------------------------
+  - Operating System : Windows 7 / 10 / 11
+  - Runtime          : Microsoft .NET Framework 4.8
+  - Required Folder  : "External tools\makewav.exe" must be present in the
+                       same directory as OraoWavCreator.exe.
+
+
+3. USER INTERFACE OVERVIEW
+--------------------------------------------------------------------------------
+  - Source file name (top-left)       : Displays the currently selected input file.
+  - Destination file name (top-right) : Displays the target WAV filename.
+  - Preview Box (center)              : Shows the loaded BASIC/hex text, or a
+                                        formatted hex view when a .bin file is
+                                        selected.
+  - Select source file                : Opens a file dialog to choose the input.
+  - Select destination file           : Optional. By default, output files are
+                                        saved to your Desktop (in a subfolder
+                                        named after the program). Use this
+                                        button to choose a different folder or
+                                        filename.
+  - Language (BASIC / ASSEMBLER)      : Selects the conversion mode.
+  - Address                           : Decimal loading address (0 - 65535)
+                                        used in ASSEMBLER mode.
+  - Create WAV file                   : Starts the WAV conversion and saves the
+                                        output files.
+
+
+4. STEP-BY-STEP INSTRUCTIONS
+--------------------------------------------------------------------------------
+A) Converting a BASIC Program
+  1. Select "BASIC" under Language.
+     (The Address box is disabled because BASIC programs load automatically.)
+  2. Click "Select source file" and choose your .basic.txt or .txt file.
+  3. Review the listing in the preview box.
+  4. By default, the output folder is set to your Desktop.
+     (Optional) Click "Select destination file" to choose a different folder.
+  5. Click "Create WAV file" and wait for the progress bar to finish.
+
+B) Converting an ASSEMBLER / Binary Program
+  1. Select "ASSEMBLER" under Language.
+  2. Click "Select source file" and choose either:
+       - A raw binary machine-code file (.bin), OR
+       - A text file containing a 6502 hex dump (.assembler.txt, .txt).
+  3. Check the "Address" box:
+       - If you loaded a hex dump with 4-digit hex line addresses (for example,
+         "1000 A9" or "2000 A9"), the starting decimal address is detected and
+         filled in automatically (e.g., $1000 = 4096, $2000 = 8192).
+       - If you loaded a .bin file or a hex dump without addresses, enter the
+         target decimal loading address manually (default is 4096 / $1000).
+  4. By default, the output folder is set to your Desktop.
+     (Optional) Click "Select destination file" to choose a different folder.
+  5. Click "Create WAV file" and wait for the progress bar to finish.
+
+
+5. SUPPORTED HEX DUMP FORMATS (ASSEMBLER MODE)
+--------------------------------------------------------------------------------
+When using a text file in ASSEMBLER mode, the built-in parser accepts:
+
+  1) Plain hex bytes separated by spaces, commas, or new lines:
+       A9 00 A9 0C 20 62 E7 60
+
+  2) Addressed hex dumps with optional prefixes ($, 0x) and comments (;):
+       1000 A9
+       1001 0C
+       1002 20 62 E7 ; Call ROM character print routine
+       1005 60
+
+  3) Non-contiguous address blocks:
+     If an addressed hex dump jumps over unused memory (for example, from $1005
+     to $2000), the gap is automatically padded with 0x00 bytes so that the
+     second block loads at its exact target address ($2000).
+
+     WARNING: Avoid spanning a single contiguous block across ORAO Video RAM
+     ($6000 - $7FFF / 24576 - 32767) unless you intend to overwrite the screen.
+
+
+6. OUTPUT FILES & TAPE NAMING
+--------------------------------------------------------------------------------
+By default, output files are saved to your Desktop inside a subfolder named
+after the program:
+
+  Desktop\<ProgramName>\<ProgramName>.wav
+  Desktop\<ProgramName>\<ProgramName>.<original_extension>
+
+For example, converting "Slika.bin" creates:
+  Desktop\Slika\Slika.wav
+  Desktop\Slika\Slika.bin
+
+The ORAO cassette header supports up to 10 characters for the program name.
+OraoWavCreator automatically passes a clean short name (e.g., "SLIKA") to the
+WAV encoder so the ORAO screen displays the true program name during loading.
+
+
+7. LOADING THE WAV FILE ON THE ORAO COMPUTER
+--------------------------------------------------------------------------------
+BASIC programs:
+  1. Type:  LOAD
+     (or:   LOAD""  ) and press ENTER.
+  2. Play the generated .wav file.
+  3. Once loaded, type RUN and press ENTER.
+
+ASSEMBLER / Binary programs:
+  1. Type:  LMEM""  and press ENTER.
+  2. Play the generated .wav file.
+  3. Wait until READY / EXIT appears.
+  4. Run the program from BASIC using:
+       CALL <decimal_address>    (example: CALL 4096)
+     Or from the Monitor using:
+       G <hex_address>           (example: G 1000)
+
+
+8. TROUBLESHOOTING
+--------------------------------------------------------------------------------
+- "External tool 'makewav.exe' was not found..."
+  Make sure the "External tools" folder containing makewav.exe is located in
+  the same folder as OraoWavCreator.exe.
+
+- "No valid hexadecimal bytes were found in the selected file."
+  In ASSEMBLER mode, .txt files must contain valid 2-digit hex byte pairs
+  (00-FF), not 6502 assembly mnemonics like "LDA #$0C". Assemble your code into
+  a hex dump or .bin file first.
+
+- Wrong loading address in memory:
+  Verify that the decimal Address field matches your program's .ORG address
+  (for example: $1000 = 4096, $2000 = 8192, $6000 = 24576).
+
+================================================================================

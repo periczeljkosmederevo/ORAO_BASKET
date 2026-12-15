@@ -31,24 +31,6 @@
     <None Update="EPROM\ORAO13.ROM">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="EXTERNAL TOOLS\MAKE ASSEMBLER WAV.BAT">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="EXTERNAL TOOLS\MAKE BASIC WAV.BAT">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="EXTERNAL TOOLS\MAKE BIN.BAT">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="EXTERNAL TOOLS\MAKE TAP.BAT">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="EXTERNAL TOOLS\maketap.exe">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="EXTERNAL TOOLS\makewav.exe">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Update="EXTERNAL TOOLS\OraoWavCreator.exe">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -56,9 +38,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="EXTERNAL TOOLS\OraoWavCreator.pdb">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="EXTERNAL TOOLS\wav2orao.exe">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO ASSEMBLER\CIrcle.assembler.txt">

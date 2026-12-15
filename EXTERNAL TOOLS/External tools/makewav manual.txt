@@ -1,0 +1,30 @@
+﻿
+
+ORAO2WAV / MAKEWAV.EXE - Manual Usage Guide
+===========================================
+
+Syntax:
+  makewav.exe [/A] [/B] filename [addr]
+
+Parameters:
+  filename  Input file path.
+  /A        ASCII text mode (for ORAO BASIC .txt programs).
+  /B        Binary mode (for raw 6502 machine code .bin files).
+  addr      Decimal loading address for binary files (required with /B).
+
+Examples:
+  1) Convert a BASIC program:
+     makewav.exe /A "program.basic.txt"
+
+  2) Convert a binary machine-code program to load at $1000 (4096):
+     makewav.exe /B "program.bin" 4096
+
+  3) Convert a binary screen dump to load at $6000 (24576):
+     makewav.exe /B "slika.bin" 24576
+
+Notes:
+  - In /B mode, the input file MUST contain raw binary bytes (NOT hex or decimal text).
+  - The output .wav file is created in the same folder as the input file.
+  - makewav.exe writes the first 10 characters of the passed filename argument
+    into the ORAO tape header. Run it from the file's directory with a short
+    filename (e.g., "slika.bin") to avoid folder paths in the tape name.
