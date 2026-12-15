@@ -31,6 +31,15 @@
     <None Update="EPROM\ORAO13.ROM">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="EXTERNAL TOOLS\External tools\makewav manual.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EXTERNAL TOOLS\External tools\makewav.exe">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EXTERNAL TOOLS\Orao vaw creator manual.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="EXTERNAL TOOLS\OraoWavCreator.exe">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
