@@ -67,6 +67,7 @@
 
 using ORAO_BASKET.EMULATOR.Controls;
 using ORAO_BASKET.HELPERS;
+using System.Diagnostics;
 using System.Drawing.Imaging;
 using System.Text;
 
@@ -432,7 +433,6 @@ namespace ORAO_BASKET
             _emulatorControl.SetPaused(true);
             tabPage9.Controls.Add(_emulatorControl);
             this.Deactivate += (s, e) => _emulatorControl.ClearPressedKeys();
-
             ApplyMainFormLocalization();
             LOCALIZATION_HELPER.LanguageChanged += OnMainFormLanguageChanged;
             this.FormClosed += (_, _) => LOCALIZATION_HELPER.LanguageChanged -= OnMainFormLanguageChanged;
@@ -634,7 +634,7 @@ namespace ORAO_BASKET
 
                 if (DASM[n].Syntax_Ok != " Syntax OK")
                 {
-                    MessageBox.Show(DASM[n].Syntax_Ok, " Syntax Error !",
+                    MessageBox.Show(DASM[n].Syntax_Ok, LOCALIZATION_HELPER.GetString("mf.caption.syntax_error"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Error);
 
@@ -672,7 +672,7 @@ namespace ORAO_BASKET
             if (!DASM_OK)
             {
                 if (!IGNORE_WARNINGS.Checked)
-                    MessageBox.Show(" THERE IS NO SINGLE BYTE OF ASSEMBLER PROGRAM CODE !   ", " Warning !",
+                    MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.no_asm_code"), LOCALIZATION_HELPER.GetString("mf.caption.warning"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Warning);
             }
@@ -713,8 +713,7 @@ namespace ORAO_BASKET
 
                 if (!Label_Ok)
                 {
-                    MessageBox.Show("   Missing LABEL error.   \n\n   Label reference " +
-                                    d.Operand_ADDRESS_Value + " is missing.   ", " Syntax Error !",
+                    MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.missing_label", d.Operand_ADDRESS_Value), LOCALIZATION_HELPER.GetString("mf.caption.syntax_error"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Error);
 
@@ -760,12 +759,8 @@ namespace ORAO_BASKET
                 if (!Label_Ok && IGNORE_WARNINGS.Checked == false)
                 {
                     DialogResult result =
-                        MessageBox.Show( "   Unused LABEL warning.   \n\n" +
-                                        "   Label " + d.Label +
-                                        " is not referenced anywhere in program.   \n\n" +
-                                        "   To ignore warning click YES.   \n\n" +
-                                        "   To correct error click NO.   \n\n",
-                                        " Warning !",
+                        MessageBox.Show( LOCALIZATION_HELPER.GetString("mf.msg.unused_label", d.Label),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.warning"),
                                         MessageBoxButtons.YesNo,
                                         MessageBoxIcon.Warning );
 
@@ -813,17 +808,13 @@ namespace ORAO_BASKET
                 {
                     k--;
                     if (d.Label == ":START ADDRESS:")
-                        MessageBox.Show("   Same :START ADDRESS: VALUE error.   \n\n" +
-                                        "   Label " + d.Label + " " + d.Operand_ADDRESS_Value +
-                                        " has " + k + " duplicate inside program code.   \n\n",
-                                        " Logical Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.same_start_addr", d.Label, d.Operand_ADDRESS_Value, k),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.logical_error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Warning);
                     else
-                        MessageBox.Show("   Duplicate LABEL error.   \n\n" +
-                                        "   Label " + d.Label +
-                                        " has " + k + " duplicate inside program code.   \n\n",
-                                        " Logical Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.dup_label", d.Label, k),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.logical_error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Warning);
 
@@ -871,10 +862,8 @@ namespace ORAO_BASKET
 
                     if (!Label_Ok)
                     {
-                        MessageBox.Show("   Missing :END DATA: LABEL error.   \n\n" +
-                                        "   Label " + DASM[j - 1].Label + " has no coresponding   \n\n" +
-                                        "   :END " + DASM[j - 1].Label.Remove(0, 1) + " label anywhere in program.   ",
-                                        " Syntax Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.missing_end_data", DASM[j - 1].Label, DASM[j - 1].Label.Remove(0, 1)),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.syntax_error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Warning);
 
@@ -887,10 +876,8 @@ namespace ORAO_BASKET
                 }
                 else if (DASM[j].Label.StartsWith(":END DATA"))
                 {
-                    MessageBox.Show("   Missing :DATA: LABEL error.   \n\n   " +
-                                    "   Label " + DASM[j].Label + " has no coresponding   \n\n" +
-                                    DASM[j].Label.Remove(1, 4) + " label anywhere in program.   ",
-                                    " Syntax Error !",
+                    MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.missing_data_label", DASM[j].Label, DASM[j].Label.Remove(1, 4)),
+                                    LOCALIZATION_HELPER.GetString("mf.caption.syntax_error"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Warning);
 
@@ -934,10 +921,8 @@ namespace ORAO_BASKET
                         DASM[j].Mnemonic == string.Empty &&
                         DASM[j].Operand_ADDRESS_Value != string.Empty)
                 {
-                    MessageBox.Show("   Data block out of :DATA: => :END DATA: label range error.   \n\n   " +
-                                    "Data block " + DASM[j].Operand_ADDRESS +
-                                    " is out of :DATA: => :END DATA: label range. ",
-                                    " Syntax Error !",
+                    MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.data_out_of_range", DASM[j].Operand_ADDRESS),
+                                    LOCALIZATION_HELPER.GetString("mf.caption.syntax_error"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Warning);
 
@@ -979,9 +964,8 @@ namespace ORAO_BASKET
                         else if (DASM[i].Label != string.Empty ||
                                 DASM[i].Mnemonic != string.Empty)
                         {
-                            MessageBox.Show("   Only DATA are permitted inside " +
-                                            ":DATA: => :END DATA: label range error.   \n\n   ",
-                                            " Syntax Error !",
+                            MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.only_data_permitted"),
+                                            LOCALIZATION_HELPER.GetString("mf.caption.syntax_error"),
                                             MessageBoxButtons.OK,
                                             MessageBoxIcon.Warning);
 
@@ -1035,9 +1019,8 @@ namespace ORAO_BASKET
 
                     if (!Label_Ok)
                     {
-                        MessageBox.Show("   There is no any data inside " +
-                                            ":DATA: => :END DATA: label range.   \n\n   ",
-                                            " Empty Data Block Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.empty_data_block"),
+                                            LOCALIZATION_HELPER.GetString("mf.caption.empty_data"),
                                             MessageBoxButtons.OK,
                                             MessageBoxIcon.Warning);
 
@@ -1403,14 +1386,8 @@ namespace ORAO_BASKET
                    NEW_DASM[i + 1].Current_Instruction_Memory_ADDRESS)
                 {
                     Syntax_Ok = false;
-                    MessageBox.Show("   Same Program Line ADDRESS Error.   \n\n" +
-                                    "   ADDRESS : $" + NEW_DASM[i].Current_Instruction_Memory_ADDRESS + "   \n\n" +
-                                    "   There are same program line ADDRESS values.   \n\n" +
-                                    "   Check :START ADDRESS: $HHLL values and   \n\n" +
-                                    "   number of total instruction bytes   \n\n" +
-                                    "   between :START ADDRESS: labels   \n\n" +
-                                    "   for program line ADDRESS overlap.   ",
-                                    " Program Line ADDRESS Value Error !",
+                    MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.same_line_addr", NEW_DASM[i].Current_Instruction_Memory_ADDRESS),
+                                    LOCALIZATION_HELPER.GetString("mf.caption.addr_error"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Error);
 
@@ -1423,15 +1400,8 @@ namespace ORAO_BASKET
                 {
                     Syntax_Ok = false;
                     DialogResult result =
-                        MessageBox.Show( "   Too Small Program Line ADDRESS Warning.   \n\n" +
-                                        "   ADDRESS : $" + m.Current_Instruction_Memory_ADDRESS +
-                                        " " + m.Label + " " + m.Mnemonic + " " + m.Operand + "   \n\n" +
-                                        "   Program line ADDRESS value is less than $0400.   \n\n" +
-                                        "   BASIC RAM ADDRESS space is from $0400 to $5FFF" +
-                                        "   Check :START ADDRESS: $HHLL values.   \n\n" +
-                                        "   To ignore warning click YES.   \n\n" +
-                                        "   To correct error click NO.   \n\n",
-                                        " Program Line ADDRESS Value Warning !",
+                        MessageBox.Show( LOCALIZATION_HELPER.GetString("mf.msg.small_line_addr", m.Current_Instruction_Memory_ADDRESS, m.Label, m.Mnemonic, m.Operand),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.addr_warning"),
                                         MessageBoxButtons.YesNo,
                                         MessageBoxIcon.Warning );
 
@@ -1475,16 +1445,8 @@ namespace ORAO_BASKET
                 {
                     Syntax_Ok = false;
                     DialogResult result =
-                        MessageBox.Show( "   Too Big Program Line ADDRESS Warning.   \n\n" +
-                                        "   ADDRESS : $" + m.Current_Instruction_Memory_ADDRESS +
-                                        " " + m.Label + " " + m.Mnemonic + " " + m.Operand + "   \n\n" +
-                                        "   Program line ADDRESS value is greater than $5FFF.   \n\n" +
-                                        "   BASIC RAM ADDRESS space is from $0400 to $5FFF   \n\n" +
-                                        "   Check :START ADDRESS: $HHLL values,   \n\n" +
-                                        "   and number of total instruction bytes.   \n\n" +
-                                        "   To ignore warning click YES.   \n\n" +
-                                        "   To correct error click NO.   \n\n",
-                                        " Program Line ADDRESS Value Warning !",
+                        MessageBox.Show( LOCALIZATION_HELPER.GetString("mf.msg.big_line_addr_warn", m.Current_Instruction_Memory_ADDRESS, m.Label, m.Mnemonic, m.Operand),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.addr_warning"),
                                         MessageBoxButtons.YesNo,
                                         MessageBoxIcon.Warning );
 
@@ -1528,14 +1490,8 @@ namespace ORAO_BASKET
                 {
                     Syntax_Ok = false;
                     DialogResult result =
-                        MessageBox.Show( "   Too Big Program Line ADDRESS Error.   \n\n" +
-                                        "   ADDRESS : $" + m.Current_Instruction_Memory_ADDRESS +
-                                        " " + m.Label + " " + m.Mnemonic + " " + m.Operand + "   \n\n" +
-                                        "   Program line ADDRESS value is greater than $FFFF.   \n\n" +
-                                        "   ORAO ADDRESS space is from $0000 to $FFFF   \n\n" +
-                                        "   Check :START ADDRESS: $HHLL values,   \n\n" +
-                                        "   and number of total instruction bytes.   \n\n",
-                                        " Program Line ADDRESS Value Error !",
+                        MessageBox.Show( LOCALIZATION_HELPER.GetString("mf.msg.big_line_addr_err", m.Current_Instruction_Memory_ADDRESS, m.Label, m.Mnemonic, m.Operand),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.addr_error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error );
 
@@ -1598,12 +1554,8 @@ namespace ORAO_BASKET
                     if (!Syntax_Ok && IGNORE_WARNINGS.Checked == false)
                     {
                         DialogResult result =
-                            MessageBox.Show( "   Instruction ADDRESS do not exists in program code.   \n\n" +
-                                            "   Check : " + m.Mnemonic + " " +
-                                            m.Operand + " : line.   \n\n" +
-                                            "   To ignore warning click YES.   \n\n" +
-                                            "   To correct error click NO.   \n\n",
-                                            " Operand ADDRESS Value Warning !",
+                            MessageBox.Show( LOCALIZATION_HELPER.GetString("mf.msg.op_addr_missing", m.Mnemonic, m.Operand),
+                                            LOCALIZATION_HELPER.GetString("mf.caption.op_addr_warning"),
                                             MessageBoxButtons.YesNo,
                                             MessageBoxIcon.Warning );
 
@@ -1661,12 +1613,8 @@ namespace ORAO_BASKET
                     if (Math.Abs(bb - ba) > 127)
                     {
                         Syntax_Ok = false;
-                        MessageBox.Show("   Branching instruction relative ADDRESS is larger than 127.   \n\n" +
-                                        "   Jump ADDRESS too far.   \n\n" +
-                                        "   Check   " +
-                                        nd.Mnemonic + " " +
-                                        nd.Operand + " line. ",
-                                        " Operand ADDRESS Value Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.branch_too_far", nd.Mnemonic, nd.Operand),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.op_addr_error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
 
@@ -1948,9 +1896,8 @@ namespace ORAO_BASKET
                     }
                     else
                     {
-                        MessageBox.Show("   Line number is greater than 63999.   \n\n" +
-                                        "   Check first line number and step value.   \n\n",
-                                        " Basic Line Number Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.line_gt_63999"),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.line_num_error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
                         break;
@@ -2163,9 +2110,9 @@ namespace ORAO_BASKET
         {
             if (ASSEMBLER_BASIC_BUTTON.Checked)
             {
-                ASSEMBLER_EXPORT_GROUP_BOX.Text = "BASIC PROGRAM";
+                ASSEMBLER_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.group.basic_program");
 
-                SAVE_TAP_DOCUMENT.Text = "Export to basic TAP document";
+                SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_bas_tap");
 
                 ASSEMBLER_SET_LINE_NUMBERS.Enabled = true;
                 if (ASSEMBLER_SET_LINE_NUMBERS.Checked)
@@ -2180,9 +2127,9 @@ namespace ORAO_BASKET
             }
             else if (ASSEMBLER_HEXDUMP_BUTTON.Checked)
             {
-                ASSEMBLER_EXPORT_GROUP_BOX.Text = "HEX DUMP";
+                ASSEMBLER_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.btn.hexdump");
 
-                SAVE_TAP_DOCUMENT.Text = "Export to assembler TAP document";
+                SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_asm_tap");
 
                 ASSEMBLER_SET_LINE_NUMBERS.Enabled = false;
                 label1.Enabled = false;
@@ -2198,9 +2145,9 @@ namespace ORAO_BASKET
         {
             if (ASSEMBLER_DISASSEMBLER_BUTTON.Checked)
             {
-                ASSEMBLER_EXPORT_GROUP_BOX.Text = "DISASSEMBLER";
+                ASSEMBLER_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.btn.disassembler");
 
-                SAVE_TAP_DOCUMENT.Text = "Export to assembler TAP document";
+                SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_asm_tap");
 
                 ASSEMBLER_SET_LINE_NUMBERS.Enabled = false;
                 label1.Enabled = false;
@@ -2212,9 +2159,9 @@ namespace ORAO_BASKET
             }
             else if (ASSEMBLER_HEXDUMP_BUTTON.Checked)
             {
-                ASSEMBLER_EXPORT_GROUP_BOX.Text = "HEX DUMP";
+                ASSEMBLER_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.btn.hexdump");
 
-                SAVE_TAP_DOCUMENT.Text = "Export to assembler TAP document";
+                SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_asm_tap");
 
                 ASSEMBLER_SET_LINE_NUMBERS.Enabled = false;
                 label1.Enabled = false;
@@ -2230,9 +2177,9 @@ namespace ORAO_BASKET
         {
             if (ASSEMBLER_BASIC_BUTTON.Checked)
             {
-                ASSEMBLER_EXPORT_GROUP_BOX.Text = "BASIC PROGRAM";
+                ASSEMBLER_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.group.basic_program");
 
-                SAVE_TAP_DOCUMENT.Text = "Export to basic TAP document";
+                SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_bas_tap");
 
                 ASSEMBLER_SET_LINE_NUMBERS.Enabled = true;
                 if (ASSEMBLER_SET_LINE_NUMBERS.Checked)
@@ -2247,9 +2194,9 @@ namespace ORAO_BASKET
             }
             else if (ASSEMBLER_DISASSEMBLER_BUTTON.Checked)
             {
-                ASSEMBLER_EXPORT_GROUP_BOX.Text = "DISASSEMBLER";
+                ASSEMBLER_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.btn.disassembler");
 
-                SAVE_TAP_DOCUMENT.Text = "Export to assembler TAP document";
+                SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_asm_tap");
 
                 ASSEMBLER_SET_LINE_NUMBERS.Enabled = false;
                 label1.Enabled = false;
@@ -2346,8 +2293,8 @@ namespace ORAO_BASKET
                 SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO DISASSEMBLER";
                 SAVE_DIALOG.FileName = "Select document";
                 SAVE_DIALOG.DefaultExt = "disassembler.txt";
-                SAVE_DIALOG.Filter = "Disassembler documents|*.disassembler.txt|Text documents|*.txt|All documents|*.*";
-                SAVE_DIALOG.Title = "Select document to save Disassembled program code";
+                SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.dasm");
+                SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_dasm");
                 SAVE_DIALOG.SupportMultiDottedExtensions = true;
                 SAVE_DIALOG.RestoreDirectory = true;
             }
@@ -2358,8 +2305,8 @@ namespace ORAO_BASKET
                     SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO BASIC";
                     SAVE_DIALOG.FileName = "Select document";
                     SAVE_DIALOG.DefaultExt = "basic.txt";
-                    SAVE_DIALOG.Filter = "Basic documents|*.basic.txt|Text documents|*.txt|All documents|*.*";
-                    SAVE_DIALOG.Title = "Select document to save Basic program code";
+                    SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic");
+                    SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic");
                     SAVE_DIALOG.SupportMultiDottedExtensions = true;
                     SAVE_DIALOG.RestoreDirectory = true;
                 }
@@ -2368,8 +2315,8 @@ namespace ORAO_BASKET
                     SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO OSNOVNI";
                     SAVE_DIALOG.FileName = "Select document";
                     SAVE_DIALOG.DefaultExt = "osnovni.txt";
-                    SAVE_DIALOG.Filter = "Basic source documents|*.osnovni.txt|Text documents|*.txt|All documents|*.*";
-                    SAVE_DIALOG.Title = "Select document to save Basic source program code";
+                    SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src");
+                    SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic_src");
                     SAVE_DIALOG.SupportMultiDottedExtensions = true;
                     SAVE_DIALOG.RestoreDirectory = true;
                 }
@@ -2379,8 +2326,8 @@ namespace ORAO_BASKET
                 SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO HEXDUMP";
                 SAVE_DIALOG.FileName = "Select document";
                 SAVE_DIALOG.DefaultExt = "hexdump.txt";
-                SAVE_DIALOG.Filter = "Hexdump documents|*.hexdump.txt|Text documents|*.txt|All documents|*.*";
-                SAVE_DIALOG.Title = "Select document to save Hex dump program code";
+                SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.hexdump");
+                SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_hexdump");
                 SAVE_DIALOG.SupportMultiDottedExtensions = true;
                 SAVE_DIALOG.RestoreDirectory = true;
             }
@@ -2400,8 +2347,8 @@ namespace ORAO_BASKET
             SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO ASSEMBLER";
             SAVE_DIALOG.FileName = "Select document";
             SAVE_DIALOG.DefaultExt = "assembler.txt";
-            SAVE_DIALOG.Filter = "Assembler documents|*.assembler.txt|Text documents|*.txt|All files|*.*";
-            SAVE_DIALOG.Title = "Select document to save Assembler program code";
+            SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.asm.filter_txt");
+            SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm");
             SAVE_DIALOG.SupportMultiDottedExtensions = true;
             SAVE_DIALOG.RestoreDirectory = true;
 
@@ -2439,8 +2386,8 @@ namespace ORAO_BASKET
             LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO ASSEMBLER";
             LOAD_DIALOG.FileName = "Select document";
             LOAD_DIALOG.DefaultExt = "assembler.txt";
-            LOAD_DIALOG.Filter = "Assembler documents|*.assembler.txt|Text documents|*.txt|All files|*.*";
-            LOAD_DIALOG.Title = "Select text document with Assembler program code";
+            LOAD_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.asm.filter_txt");
+            LOAD_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.load_asm");
             LOAD_DIALOG.SupportMultiDottedExtensions = true;
             LOAD_DIALOG.RestoreDirectory = true;
             LOAD_DIALOG.Multiselect = false;
@@ -2508,9 +2455,8 @@ namespace ORAO_BASKET
         {
 
             if (!ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
-                MessageBox.Show(" YUSCII code table must be applied   \n" +
-                                " before exporting to TAP document.   ",
-                                " Error !",
+                MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.yuscii_tap_req"),
+                                LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Error);
 
@@ -2523,8 +2469,8 @@ namespace ORAO_BASKET
                 SAVE_TAP_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TAP";
                 SAVE_TAP_DIALOG.FileName = "Select TAP document";
                 SAVE_TAP_DIALOG.DefaultExt = "assembler.tap";
-                SAVE_TAP_DIALOG.Filter = "Assembler TAP documents|*.assembler.tap|Text documents|*.txt|All documents|*.*";
-                SAVE_TAP_DIALOG.Title = "Select TAP document to save ASSEMBLER program";
+                SAVE_TAP_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.asm.filter_tap");
+                SAVE_TAP_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm_tap");
                 SAVE_DIALOG.SupportMultiDottedExtensions = true;
                 SAVE_DIALOG.RestoreDirectory = true;
 
@@ -2608,8 +2554,8 @@ namespace ORAO_BASKET
                         }
                         else
                         {
-                            MessageBox.Show(" Max length of TAP file name is ten characters.",
-                                            " Error !",
+                            MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
+                                            LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                             MessageBoxButtons.OK,
                                             MessageBoxIcon.Error);
                             OK = false;
@@ -2627,16 +2573,14 @@ namespace ORAO_BASKET
         void CREATE_BASIC_TAP()
         {
             if (!ASSEMBLER_SET_LINE_NUMBERS.Checked)
-                MessageBox.Show(" Basic line numbers must be set   \n" +
-                                " before exporting to TAP document.   ",
-                                " Error !",
+                MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.basic_lines_tap_req"),
+                                LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Error);
 
             else if (!ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
-                MessageBox.Show(" YUSCII code table must be applied   \n" +
-                                " before exporting to TAP document.   ",
-                                " Error !",
+                MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.yuscii_tap_req"),
+                                LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Error);
 
@@ -2648,8 +2592,8 @@ namespace ORAO_BASKET
                 SAVE_TAP_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TAP";
                 SAVE_TAP_DIALOG.FileName = "Select TAP document";
                 SAVE_DIALOG.DefaultExt = "basic.tap";
-                SAVE_TAP_DIALOG.Filter = "Basic TAP documents|*.basic.tap|Text documents|*.txt|All documents|*.*";
-                SAVE_TAP_DIALOG.Title = "Select TAP document to save BASIC program";
+                SAVE_TAP_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.bas_tap");
+                SAVE_TAP_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_bas_tap");
                 SAVE_DIALOG.SupportMultiDottedExtensions = true;
                 SAVE_DIALOG.RestoreDirectory = true;
 
@@ -2733,8 +2677,8 @@ namespace ORAO_BASKET
                         }
                         else
                         {
-                            MessageBox.Show(" Max length of TAP file name is ten characters.",
-                                            " Error !",
+                            MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
+                                            LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                             MessageBoxButtons.OK,
                                             MessageBoxIcon.Error);
                             OK = false;
@@ -2854,10 +2798,8 @@ namespace ORAO_BASKET
 
                 if (c > 0)
                 {
-                    MessageBox.Show("   Pronađen je duplikat labele.   \n\n" +
-                                    "   Labela " + labela[i, 0] +
-                                    " ima duplikat u programskom kodu.   \n\n",
-                                    " Greška !",
+                    MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.bas_dup_label", labela[i, 0]),
+                                    LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Warning);
 
@@ -2879,9 +2821,8 @@ namespace ORAO_BASKET
                         kopija[i] = kopija[i].Insert(0, (n + (i * k)).ToString() + " ");
                     else
                     {
-                        MessageBox.Show("   Broj linije je veći od 63999.   \n\n" +
-                                        "   Proveri vrednosti broja prve linije i koraka.   \n\n",
-                                        " Greška !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.line_gt_63999"),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
 
@@ -2922,8 +2863,8 @@ namespace ORAO_BASKET
             {
                 if (labela[j, 2] == string.Empty)
                 {
-                    MessageBox.Show("   Labela " + labela[j, 0] + " nije upotrebljena.   \n\n",
-                                    " Upozorenje !",
+                    MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.bas_unused_label", labela[j, 0]),
+                                    LOCALIZATION_HELPER.GetString("mf.caption.warning"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Warning);
                 }
@@ -2980,8 +2921,8 @@ namespace ORAO_BASKET
 
             if (!OK)
             {
-                MessageBox.Show(" Neki redovi imaju više od " + m + " karaktera.",
-                                " Greška - Prevelika dužina reda",
+                MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.bas_line_too_long", m),
+                                LOCALIZATION_HELPER.GetString("mf.caption.line_too_long"),
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Error);
             }
@@ -3016,8 +2957,8 @@ namespace ORAO_BASKET
                 Izvorni_Program.Select(f + result.ErrorColumn, 1);
 
                 MessageBox.Show(
-                    $"Sintaksna greška u programskoj liniji {result.ErrorLine + 1}.\n\n{result.ErrorMessage}",
-                    " Sintaksna greška !",
+                    LOCALIZATION_HELPER.GetString("mf.msg.bas_syntax_err", result.ErrorLine + 1, result.ErrorMessage),
+                    LOCALIZATION_HELPER.GetString("mf.caption.syntax_error"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
 
@@ -3078,8 +3019,8 @@ namespace ORAO_BASKET
                 Numerisani_Program.Select(f + result.ErrorColumn, 1);
 
                 MessageBox.Show(
-                    $"Sintaksna greška u programskoj liniji {j + result.ErrorLine * k}.\n\n{result.ErrorMessage}",
-                    " Sintaksna greška !",
+                    LOCALIZATION_HELPER.GetString("mf.msg.bas_syntax_err", j + result.ErrorLine * k, result.ErrorMessage),
+                    LOCALIZATION_HELPER.GetString("mf.caption.syntax_error"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
 
@@ -3151,8 +3092,8 @@ namespace ORAO_BASKET
             Učitaj_Dokument_Dijalog.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO OSNOVNI";
             Učitaj_Dokument_Dijalog.FileName = " Izaberite dokument";
             Učitaj_Dokument_Dijalog.DefaultExt = ".osnovni.txt";
-            Učitaj_Dokument_Dijalog.Filter = "Osnovni dokumenti|*.osnovni.txt|Tekstualni dokumenti|*.txt|Svi dokumenti|*.*";
-            Učitaj_Dokument_Dijalog.Title = " Izaberite dokument sa izvornim BASIC programskim kodom   ";
+            Učitaj_Dokument_Dijalog.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src");
+            Učitaj_Dokument_Dijalog.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_load_src");
             Učitaj_Dokument_Dijalog.Multiselect = false;
             Učitaj_Dokument_Dijalog.SupportMultiDottedExtensions = true;
             Učitaj_Dokument_Dijalog.RestoreDirectory = true;
@@ -3172,8 +3113,8 @@ namespace ORAO_BASKET
             SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO OSNOVNI";
             SNIMI_DOKUMENT_DIJALOG.FileName = " Izaberite dokument";
             SNIMI_DOKUMENT_DIJALOG.DefaultExt = ".osnovni.txt";
-            SNIMI_DOKUMENT_DIJALOG.Filter = "Osnovni dokumenti|*.osnovni.txt|Tekstualni dokumenti|*.txt|Svi dokumenti|*.*";
-            SNIMI_DOKUMENT_DIJALOG.Title = " Izaberite dokument za snimanje izvornog BASIC programskog koda   ";
+            SNIMI_DOKUMENT_DIJALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src");
+            SNIMI_DOKUMENT_DIJALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_save_src");
             SNIMI_DOKUMENT_DIJALOG.SupportMultiDottedExtensions = true;
             SNIMI_DOKUMENT_DIJALOG.RestoreDirectory = true;
 
@@ -3194,8 +3135,8 @@ namespace ORAO_BASKET
             SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO BASIC";
             SNIMI_DOKUMENT_DIJALOG.FileName = " Izaberite dokument";
             SNIMI_DOKUMENT_DIJALOG.DefaultExt = ".basic.txt";
-            SNIMI_DOKUMENT_DIJALOG.Filter = "Basic dokumenti|*.basic.txt|Tekstualni dokumenti|*.txt|Svi dokumenti|*.*";
-            SNIMI_DOKUMENT_DIJALOG.Title = " Izaberite dokument za snimanje numerisanog BASIC programskog koda   ";
+            SNIMI_DOKUMENT_DIJALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic");
+            SNIMI_DOKUMENT_DIJALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_save_num");
             SNIMI_DOKUMENT_DIJALOG.SupportMultiDottedExtensions = true;
             SNIMI_DOKUMENT_DIJALOG.RestoreDirectory = true;
 
@@ -3269,8 +3210,8 @@ namespace ORAO_BASKET
                 SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TEMP";
                 SNIMI_DOKUMENT_DIJALOG.FileName = " Izaberite naziv novih dokumenta";
                 SNIMI_DOKUMENT_DIJALOG.DefaultExt = "txt";
-                SNIMI_DOKUMENT_DIJALOG.Filter = "Tekstualni dokumenti|*.txt|Svi dokumenti|*.*";
-                SNIMI_DOKUMENT_DIJALOG.Title = " Snimanje osnovnog i finalnog basic dokumenta u odabranu fasciklu   ";
+                SNIMI_DOKUMENT_DIJALOG.Filter = LOCALIZATION_HELPER.GetString("mf.bas.filter_txt");
+                SNIMI_DOKUMENT_DIJALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_save_both");
                 SNIMI_DOKUMENT_DIJALOG.SupportMultiDottedExtensions = true;
                 SNIMI_DOKUMENT_DIJALOG.RestoreDirectory = true;
 
@@ -3295,8 +3236,8 @@ namespace ORAO_BASKET
                 SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TAP";
                 SNIMI_DOKUMENT_DIJALOG.FileName = " Izaberite naziv TAP dokumenta";
                 SNIMI_DOKUMENT_DIJALOG.DefaultExt = "basic.tap";
-                SNIMI_DOKUMENT_DIJALOG.Filter = "Basic tap|*.basic.tap|Tekstualni dokumenti|*.txt|Svi dokumenti|*.*";
-                SNIMI_DOKUMENT_DIJALOG.Title = " Snimanje TAP dokumenta u odabranu fasciklu   ";
+                SNIMI_DOKUMENT_DIJALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.bas_tap");
+                SNIMI_DOKUMENT_DIJALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_save_tap");
                 SNIMI_DOKUMENT_DIJALOG.SupportMultiDottedExtensions = true;
                 SNIMI_DOKUMENT_DIJALOG.RestoreDirectory = true;
 
@@ -3380,8 +3321,8 @@ namespace ORAO_BASKET
                         }
                         else
                         {
-                            MessageBox.Show(" Maksimalna dužina naziva programa je deset slova.",
-                                            " Greška !",
+                            MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
+                                            LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                             MessageBoxButtons.OK,
                                             MessageBoxIcon.Error);
                             OK = false;
@@ -3396,10 +3337,8 @@ namespace ORAO_BASKET
             }
             else
             {
-                MessageBox.Show(" YUSCII kodna strana mora biti selektovana   \n" +
-                                " pre konverzije u TAP dokument.   \n\n" +
-                                " Proverite na tabu Opcije.   \n\n",
-                                " Greška !",
+                MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.bas_yuscii_tab"),
+                                LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Error);
             }
@@ -3542,9 +3481,8 @@ namespace ORAO_BASKET
 
                             B -= Numerisani_Program.Text.Length;
                             if (B > 0)
-                                MessageBox.Show("Programski kod je kraći za " +
-                                                B.ToString() + " bajtova.   \n",
-                                                " Obaveštenje o stepenu kompresije programskog koda ",
+                                MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.bas_compressed", B),
+                                                LOCALIZATION_HELPER.GetString("mf.caption.compression"),
                                                 MessageBoxButtons.OK,
                                                 MessageBoxIcon.Information);
                         }
@@ -3622,8 +3560,8 @@ namespace ORAO_BASKET
             IMAGE_LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO IMAGES";
             IMAGE_LOAD_DIALOG.FileName = "Select document";
             IMAGE_LOAD_DIALOG.DefaultExt = "bmp";
-            IMAGE_LOAD_DIALOG.Filter = "Monochrome bitmap images|*.bmp|All files|*.*";
-            IMAGE_LOAD_DIALOG.Title = "Select monochrome image";
+            IMAGE_LOAD_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.img.dlg_filter");
+            IMAGE_LOAD_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.img.dlg_title");
             IMAGE_LOAD_DIALOG.SupportMultiDottedExtensions = true;
             IMAGE_LOAD_DIALOG.RestoreDirectory = true;
             IMAGE_LOAD_DIALOG.Multiselect = false;
@@ -3637,20 +3575,13 @@ namespace ORAO_BASKET
                 Bitmap ORG = new Bitmap( IMAGE_LOAD_DIALOG.FileName );
 
                 if (ORG.PixelFormat != PixelFormat.Format1bppIndexed)
-                    MessageBox.Show("Selected image is not in correct format.   \n\n" +
-                                    "Check image collor format.   \n\n" +
-                                    "Only black and white monochrome images,   \n\n" +
-                                    "one bit per pixel, 1bpp image pixel format.   \n\n",
-                                    "Image format error",
+                    MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.img_bpp_err"),
+                                    LOCALIZATION_HELPER.GetString("mf.caption.img_format_error"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Error);
                 else if (ORG.Width > 255 || ORG.Height > 255)
-                    MessageBox.Show("Selected image is not in correct format.   \n\n" +
-                                    "Check image width and height.   \n\n" +
-                                    "Raster image max size 255 x 255 pixels   \n\n" +
-                                    "Sprite image exact size 16 x 16 pixels   \n\n" +
-                                    "Font image exact size 8 x 8 pixels   \n\n",
-                                    "Image format error",
+                    MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.img_size_err"),
+                                    LOCALIZATION_HELPER.GetString("mf.caption.img_format_error"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Error);
                 else
@@ -3674,8 +3605,8 @@ namespace ORAO_BASKET
                     SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO BASIC";
                     SAVE_DIALOG.FileName = "Select document";
                     SAVE_DIALOG.DefaultExt = "basic.txt";
-                    SAVE_DIALOG.Filter = "Basic documents|*.basic.txt|Text documents|*.txt|All documents|*.*";
-                    SAVE_DIALOG.Title = "Select document to save Basic program code";
+                    SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic");
+                    SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic");
                     SAVE_DIALOG.SupportMultiDottedExtensions = true;
                     SAVE_DIALOG.RestoreDirectory = true;
                 }
@@ -3684,8 +3615,8 @@ namespace ORAO_BASKET
                     SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO OSNOVNI";
                     SAVE_DIALOG.FileName = "Select document";
                     SAVE_DIALOG.DefaultExt = "osnovni.txt";
-                    SAVE_DIALOG.Filter = "Basic source documents|*.osnovni.txt|Text documents|*.txt|All documents|*.*";
-                    SAVE_DIALOG.Title = "Select document to save Basic source program code";
+                    SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src");
+                    SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic_src");
                     SAVE_DIALOG.SupportMultiDottedExtensions = true;
                     SAVE_DIALOG.RestoreDirectory = true;
                 }
@@ -3695,8 +3626,8 @@ namespace ORAO_BASKET
                 SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO HEXDUMP";
                 SAVE_DIALOG.FileName = "Select document";
                 SAVE_DIALOG.DefaultExt = "hexdump.txt";
-                SAVE_DIALOG.Filter = "Hexdump documents|*.hexdump.txt|Text documents|*.txt|All documents|*.*";
-                SAVE_DIALOG.Title = "Select document to save Hex dump program code";
+                SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.hexdump");
+                SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_hexdump");
                 SAVE_DIALOG.SupportMultiDottedExtensions = true;
                 SAVE_DIALOG.RestoreDirectory = true;
             }
@@ -3706,7 +3637,7 @@ namespace ORAO_BASKET
                 SAVE_DIALOG.FileName = "Select document";
                 SAVE_DIALOG.DefaultExt = "assembler.txt";
                 SAVE_DIALOG.Filter = "Assembler documents|*.assembler.txt|Text documents|*.txt|All documents|*.*";
-                SAVE_DIALOG.Title = "Select document to save Assembler program code";
+                SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm");
                 SAVE_DIALOG.SupportMultiDottedExtensions = true;
                 SAVE_DIALOG.RestoreDirectory = true;
             }
@@ -3739,9 +3670,8 @@ namespace ORAO_BASKET
         void SAVE_IMAGE_BASIC_DOCUMENT()
         {
             if (!IMAGE_SET_LINE_NUMBERS.Checked)
-                MessageBox.Show(" Basic line numbers must be set   \n" +
-                                " before exporting to TAP document.   ",
-                                " Error !",
+                MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.basic_lines_tap_req"),
+                                LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Error);
             else
@@ -3752,8 +3682,8 @@ namespace ORAO_BASKET
                 SAVE_TAP_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TAP";
                 SAVE_TAP_DIALOG.FileName = "Select TAP document";
                 SAVE_DIALOG.DefaultExt = "basic.tap";
-                SAVE_TAP_DIALOG.Filter = "Basic TAP documents|*.basic.tap|Text documents|*.txt|All documents|*.*";
-                SAVE_TAP_DIALOG.Title = "Select TAP document to save BASIC program";
+                SAVE_TAP_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.bas_tap");
+                SAVE_TAP_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_bas_tap");
                 SAVE_DIALOG.SupportMultiDottedExtensions = true;
                 SAVE_DIALOG.RestoreDirectory = true;
 
@@ -3839,8 +3769,8 @@ namespace ORAO_BASKET
                         }
                         else
                         {
-                            MessageBox.Show(" Max length of TAP file name is ten characters.",
-                                            " Error !",
+                            MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
+                                            LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                             MessageBoxButtons.OK,
                                             MessageBoxIcon.Error);
                             OK = false;
@@ -3862,8 +3792,8 @@ namespace ORAO_BASKET
             SAVE_TAP_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TAP";
             SAVE_TAP_DIALOG.FileName = "Select TAP document";
             SAVE_TAP_DIALOG.DefaultExt = "assembler.tap";
-            SAVE_TAP_DIALOG.Filter = "Assembler TAP documents|*.assembler.tap|Text documents|*.txt|All documents|*.*";
-            SAVE_TAP_DIALOG.Title = "Select TAP document to save ASSEMBLER program";
+            SAVE_TAP_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.asm.filter_tap");
+            SAVE_TAP_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm_tap");
             SAVE_DIALOG.SupportMultiDottedExtensions = true;
             SAVE_DIALOG.RestoreDirectory = true;
 
@@ -3947,8 +3877,8 @@ namespace ORAO_BASKET
                     }
                     else
                     {
-                        MessageBox.Show(" Max length of TAP file name is ten characters.",
-                                        " Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
                         OK = false;
@@ -3969,8 +3899,8 @@ namespace ORAO_BASKET
             SAVE_TAP_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TAP";
             SAVE_TAP_DIALOG.FileName = "Select TAP document";
             SAVE_TAP_DIALOG.DefaultExt = "assembler.tap";
-            SAVE_TAP_DIALOG.Filter = "Assembler TAP documents|*.assembler.tap|Text documents|*.txt|All documents|*.*";
-            SAVE_TAP_DIALOG.Title = "Select TAP document to save ASSEMBLER program";
+            SAVE_TAP_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.asm.filter_tap");
+            SAVE_TAP_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm_tap");
             SAVE_DIALOG.SupportMultiDottedExtensions = true;
             SAVE_DIALOG.RestoreDirectory = true;
 
@@ -4056,8 +3986,8 @@ namespace ORAO_BASKET
                     }
                     else
                     {
-                        MessageBox.Show(" Max length of TAP file name is ten characters.",
-                                        " Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
                         OK = false;
@@ -4115,9 +4045,9 @@ namespace ORAO_BASKET
         {
             if (IMAGE_HEXDUMP_BUTTON.Checked)
             {
-                IMAGE_EXPORT_GROUP_BOX.Text = "HEX DUMP";
+                IMAGE_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.btn.hexdump");
 
-                IMAGE_SAVE_TAP_DOCUMENT.Text = "Export to assembler TAP document";
+                IMAGE_SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_asm_tap");
 
 
                 IMAGE_SET_LINE_NUMBERS.Enabled = false;
@@ -4150,9 +4080,9 @@ namespace ORAO_BASKET
         {
             if (IMAGE_ASSEMBLER_BUTTON.Checked)
             {
-                IMAGE_EXPORT_GROUP_BOX.Text = "ASSEMBLER PROGRAM";
+                IMAGE_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.group.asm_program");
 
-                IMAGE_SAVE_TAP_DOCUMENT.Text = "Export to assembler TAP document";
+                IMAGE_SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_asm_tap");
 
                 IMAGE_SET_LINE_NUMBERS.Enabled = false;
                 label10.Enabled = false;
@@ -4185,9 +4115,9 @@ namespace ORAO_BASKET
         {
             if (IMAGE_BASIC_BUTTON.Checked)
             {
-                IMAGE_EXPORT_GROUP_BOX.Text = "BASIC PROGRAM";
+                IMAGE_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.group.basic_program");
 
-                IMAGE_SAVE_TAP_DOCUMENT.Text = "Export to basic TAP document";
+                IMAGE_SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_bas_tap");
 
                 IMAGE_SET_LINE_NUMBERS.Enabled = true;
                 if (IMAGE_SET_LINE_NUMBERS.Checked)
@@ -4539,9 +4469,8 @@ namespace ORAO_BASKET
                         copy[i] = copy[i].Insert(0, (n + (i * k)).ToString() + " ");
                     else
                     {
-                        MessageBox.Show("   Program Line Number Greater Than 63999.   \n\n" +
-                                        "   Check first line number and step value inside options.   \n\n",
-                                        " Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.line_gt_63999"),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
 
@@ -5582,9 +5511,9 @@ namespace ORAO_BASKET
         {
             if (SPRITE_HEXDUMP_BUTTON.Checked)
             {
-                SPRITE_EXPORT_GROUP_BOX.Text = "HEX DUMP";
+                SPRITE_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.btn.hexdump");
 
-                SPRITE_SAVE_TAP_DOCUMENT.Text = "Export to assembler TAP document";
+                SPRITE_SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_asm_tap");
 
 
                 SPRITE_SET_LINE_NUMBERS.Enabled = false;
@@ -5606,9 +5535,9 @@ namespace ORAO_BASKET
         {
             if (SPRITE_ASSEMBLER_BUTTON.Checked)
             {
-                SPRITE_EXPORT_GROUP_BOX.Text = "ASSEMBLER PROGRAM";
+                SPRITE_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.group.asm_program");
 
-                SPRITE_SAVE_TAP_DOCUMENT.Text = "Export to assembler TAP document";
+                SPRITE_SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_asm_tap");
 
                 SPRITE_SET_LINE_NUMBERS.Enabled = false;
                 label15.Enabled = false;
@@ -5630,9 +5559,9 @@ namespace ORAO_BASKET
         {
             if (SPRITE_BASIC_BUTTON.Checked)
             {
-                SPRITE_EXPORT_GROUP_BOX.Text = "BASIC PROGRAM";
+                SPRITE_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.group.basic_program");
 
-                SPRITE_SAVE_TAP_DOCUMENT.Text = "Export to basic TAP document";
+                SPRITE_SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_bas_tap");
 
                 SPRITE_SET_LINE_NUMBERS.Enabled = true;
                 if (SPRITE_SET_LINE_NUMBERS.Checked)
@@ -5822,9 +5751,8 @@ namespace ORAO_BASKET
                         copy[i] = copy[i].Insert(0, (n + (i * k)).ToString() + " ");
                     else
                     {
-                        MessageBox.Show("   Program Line Number Greater Than 63999.   \n\n" +
-                                        "   Check first line number and step value inside options.   \n\n",
-                                        " Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.line_gt_63999"),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
 
@@ -5950,8 +5878,8 @@ namespace ORAO_BASKET
                     SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO BASIC";
                     SAVE_DIALOG.FileName = "Select document";
                     SAVE_DIALOG.DefaultExt = "basic.txt";
-                    SAVE_DIALOG.Filter = "Basic documents|*.basic.txt|Text documents|*.txt|All documents|*.*";
-                    SAVE_DIALOG.Title = "Select document to save Basic program code";
+                    SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic");
+                    SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic");
                     SAVE_DIALOG.SupportMultiDottedExtensions = true;
                     SAVE_DIALOG.RestoreDirectory = true;
                 }
@@ -5960,8 +5888,8 @@ namespace ORAO_BASKET
                     SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO OSNOVNI";
                     SAVE_DIALOG.FileName = "Select document";
                     SAVE_DIALOG.DefaultExt = "osnovni.txt";
-                    SAVE_DIALOG.Filter = "Basic source documents|*.osnovni.txt|Text documents|*.txt|All documents|*.*";
-                    SAVE_DIALOG.Title = "Select document to save Basic source program code";
+                    SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src");
+                    SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic_src");
                     SAVE_DIALOG.SupportMultiDottedExtensions = true;
                     SAVE_DIALOG.RestoreDirectory = true;
                 }
@@ -5971,8 +5899,8 @@ namespace ORAO_BASKET
                 SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO HEXDUMP";
                 SAVE_DIALOG.FileName = "Select document";
                 SAVE_DIALOG.DefaultExt = "hexdump.txt";
-                SAVE_DIALOG.Filter = "Hexdump documents|*.hexdump.txt|Text documents|*.txt|All documents|*.*";
-                SAVE_DIALOG.Title = "Select document to save Hex dump program code";
+                SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.hexdump");
+                SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_hexdump");
                 SAVE_DIALOG.SupportMultiDottedExtensions = true;
                 SAVE_DIALOG.RestoreDirectory = true;
             }
@@ -5982,7 +5910,7 @@ namespace ORAO_BASKET
                 SAVE_DIALOG.FileName = "Select document";
                 SAVE_DIALOG.DefaultExt = "assembler.txt";
                 SAVE_DIALOG.Filter = "Assembler documents|*.assembler.txt|Text documents|*.txt|All documents|*.*";
-                SAVE_DIALOG.Title = "Select document to save Assembler program code";
+                SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm");
                 SAVE_DIALOG.SupportMultiDottedExtensions = true;
                 SAVE_DIALOG.RestoreDirectory = true;
             }
@@ -6015,9 +5943,8 @@ namespace ORAO_BASKET
         void SAVE_SPRITE_BASIC_DOCUMENT()
         {
             if (!SPRITE_SET_LINE_NUMBERS.Checked)
-                MessageBox.Show(" Basic line numbers must be set   \n" +
-                                " before exporting to TAP document.   ",
-                                " Error !",
+                MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.basic_lines_tap_req"),
+                                LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Error);
             else
@@ -6028,8 +5955,8 @@ namespace ORAO_BASKET
                 SAVE_TAP_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TAP";
                 SAVE_TAP_DIALOG.FileName = "Select TAP document";
                 SAVE_DIALOG.DefaultExt = "basic.tap";
-                SAVE_TAP_DIALOG.Filter = "Basic TAP documents|*.basic.tap|Text documents|*.txt|All documents|*.*";
-                SAVE_TAP_DIALOG.Title = "Select TAP document to save BASIC program";
+                SAVE_TAP_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.bas_tap");
+                SAVE_TAP_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_bas_tap");
                 SAVE_DIALOG.SupportMultiDottedExtensions = true;
                 SAVE_DIALOG.RestoreDirectory = true;
 
@@ -6115,8 +6042,8 @@ namespace ORAO_BASKET
                         }
                         else
                         {
-                            MessageBox.Show(" Max length of TAP file name is ten characters.",
-                                            " Error !",
+                            MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
+                                            LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                             MessageBoxButtons.OK,
                                             MessageBoxIcon.Error);
                             OK = false;
@@ -6138,8 +6065,8 @@ namespace ORAO_BASKET
             SAVE_TAP_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TAP";
             SAVE_TAP_DIALOG.FileName = "Select TAP document";
             SAVE_TAP_DIALOG.DefaultExt = "assembler.tap";
-            SAVE_TAP_DIALOG.Filter = "Assembler TAP documents|*.assembler.tap|Text documents|*.txt|All documents|*.*";
-            SAVE_TAP_DIALOG.Title = "Select TAP document to save ASSEMBLER program";
+            SAVE_TAP_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.asm.filter_tap");
+            SAVE_TAP_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm_tap");
             SAVE_DIALOG.SupportMultiDottedExtensions = true;
             SAVE_DIALOG.RestoreDirectory = true;
 
@@ -6223,8 +6150,8 @@ namespace ORAO_BASKET
                     }
                     else
                     {
-                        MessageBox.Show(" Max length of TAP file name is ten characters.",
-                                        " Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
                         OK = false;
@@ -6245,8 +6172,8 @@ namespace ORAO_BASKET
             SAVE_TAP_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TAP";
             SAVE_TAP_DIALOG.FileName = "Select TAP document";
             SAVE_TAP_DIALOG.DefaultExt = "assembler.tap";
-            SAVE_TAP_DIALOG.Filter = "Assembler TAP documents|*.assembler.tap|Text documents|*.txt|All documents|*.*";
-            SAVE_TAP_DIALOG.Title = "Select TAP document to save ASSEMBLER program";
+            SAVE_TAP_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.asm.filter_tap");
+            SAVE_TAP_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm_tap");
             SAVE_DIALOG.SupportMultiDottedExtensions = true;
             SAVE_DIALOG.RestoreDirectory = true;
 
@@ -6332,8 +6259,8 @@ namespace ORAO_BASKET
                     }
                     else
                     {
-                        MessageBox.Show(" Max length of TAP file name is ten characters.",
-                                        " Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
                         OK = false;
@@ -6354,8 +6281,8 @@ namespace ORAO_BASKET
             SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO SPRITES";
             SAVE_DIALOG.FileName = "Select document";
             SAVE_DIALOG.DefaultExt = "basic.txt";
-            SAVE_DIALOG.Filter = "Sprite documents|*.sprite.txt|Text documents|*.txt|All documents|*.*";
-            SAVE_DIALOG.Title = "Select document to save Sprite object code";
+            SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.sprite");
+            SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_sprite");
             SAVE_DIALOG.SupportMultiDottedExtensions = true;
             SAVE_DIALOG.RestoreDirectory = true;
 
@@ -6387,8 +6314,8 @@ namespace ORAO_BASKET
             LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO SPRITES";
             LOAD_DIALOG.FileName = "Select document";
             LOAD_DIALOG.DefaultExt = "basic.txt";
-            LOAD_DIALOG.Filter = "Sprite documents|*.sprite.txt|Text documents|*.txt|All documents|*.*";
-            LOAD_DIALOG.Title = "Select document to load Sprite object code";
+            LOAD_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.sprite");
+            LOAD_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.load_sprite");
             LOAD_DIALOG.SupportMultiDottedExtensions = true;
             LOAD_DIALOG.RestoreDirectory = true;
 
@@ -6423,8 +6350,8 @@ namespace ORAO_BASKET
             SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO SPRITE IMAGES";
             SAVE_DIALOG.FileName = "Select document";
             SAVE_DIALOG.DefaultExt = "sprite.bmp";
-            SAVE_DIALOG.Filter = "Sprite image documents|*.sprite.bmp|Text documents|*.txt|All documents|*.*";
-            SAVE_DIALOG.Title = "Select document to save Sprite image";
+            SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.sprite_bmp");
+            SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_sprite_bmp");
             SAVE_DIALOG.SupportMultiDottedExtensions = true;
             SAVE_DIALOG.RestoreDirectory = true;
 
@@ -6442,8 +6369,8 @@ namespace ORAO_BASKET
             LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO SPRITE IMAGES";
             LOAD_DIALOG.FileName = "Select document";
             LOAD_DIALOG.DefaultExt = "sprite.bmp";
-            LOAD_DIALOG.Filter = "Sprite image documents|*.sprite.bmp|Text documents|*.txt|All documents|*.*";
-            LOAD_DIALOG.Title = "Select Sprite image to load";
+            LOAD_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.sprite_bmp");
+            LOAD_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.load_sprite_bmp");
             LOAD_DIALOG.SupportMultiDottedExtensions = true;
             LOAD_DIALOG.RestoreDirectory = true;
 
@@ -7572,9 +7499,9 @@ namespace ORAO_BASKET
         {
             if (FONT_HEXDUMP_BUTTON.Checked)
             {
-                FONT_EXPORT_GROUP_BOX.Text = "HEX DUMP";
+                FONT_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.btn.hexdump");
 
-                FONT_SAVE_TAP_DOCUMENT.Text = "Export to assembler TAP document";
+                FONT_SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_asm_tap");
 
 
                 FONT_SET_LINE_NUMBERS.Enabled = false;
@@ -7596,9 +7523,9 @@ namespace ORAO_BASKET
         {
             if (FONT_ASSEMBLER_BUTTON.Checked)
             {
-                FONT_EXPORT_GROUP_BOX.Text = "ASSEMBLER PROGRAM";
+                FONT_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.group.asm_program");
 
-                FONT_SAVE_TAP_DOCUMENT.Text = "Export to assembler TAP document";
+                FONT_SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_asm_tap");
 
                 FONT_SET_LINE_NUMBERS.Enabled = false;
                 label20.Enabled = false;
@@ -7620,9 +7547,9 @@ namespace ORAO_BASKET
         {
             if (FONT_BASIC_BUTTON.Checked)
             {
-                FONT_EXPORT_GROUP_BOX.Text = "BASIC PROGRAM";
+                FONT_EXPORT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.group.basic_program");
 
-                FONT_SAVE_TAP_DOCUMENT.Text = "Export to basic TAP document";
+                FONT_SAVE_TAP_DOCUMENT.Text = LOCALIZATION_HELPER.GetString("mf.action.export_bas_tap");
 
                 FONT_SET_LINE_NUMBERS.Enabled = true;
                 if (FONT_SET_LINE_NUMBERS.Checked)
@@ -7847,9 +7774,8 @@ namespace ORAO_BASKET
                         copy[i] = copy[i].Insert(0, (n + (i * k)).ToString() + " ");
                     else
                     {
-                        MessageBox.Show("   Program Line Number Greater Than 63999.   \n\n" +
-                                        "   Check first line number and step value inside options.   \n\n",
-                                        " Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.line_gt_63999"),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
 
@@ -7986,8 +7912,8 @@ namespace ORAO_BASKET
                     SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO BASIC";
                     SAVE_DIALOG.FileName = "Select document";
                     SAVE_DIALOG.DefaultExt = "basic.txt";
-                    SAVE_DIALOG.Filter = "Basic documents|*.basic.txt|Text documents|*.txt|All documents|*.*";
-                    SAVE_DIALOG.Title = "Select document to save Basic program code";
+                    SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic");
+                    SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic");
                     SAVE_DIALOG.SupportMultiDottedExtensions = true;
                     SAVE_DIALOG.RestoreDirectory = true;
                 }
@@ -7996,8 +7922,8 @@ namespace ORAO_BASKET
                     SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO OSNOVNI";
                     SAVE_DIALOG.FileName = "Select document";
                     SAVE_DIALOG.DefaultExt = "osnovni.txt";
-                    SAVE_DIALOG.Filter = "Basic source documents|*.osnovni.txt|Text documents|*.txt|All documents|*.*";
-                    SAVE_DIALOG.Title = "Select document to save Basic source program code";
+                    SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src");
+                    SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic_src");
                     SAVE_DIALOG.SupportMultiDottedExtensions = true;
                     SAVE_DIALOG.RestoreDirectory = true;
                 }
@@ -8007,8 +7933,8 @@ namespace ORAO_BASKET
                 SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO HEXDUMP";
                 SAVE_DIALOG.FileName = "Select document";
                 SAVE_DIALOG.DefaultExt = "hexdump.txt";
-                SAVE_DIALOG.Filter = "Hexdump documents|*.hexdump.txt|Text documents|*.txt|All documents|*.*";
-                SAVE_DIALOG.Title = "Select document to save Hex dump program code";
+                SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.hexdump");
+                SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_hexdump");
                 SAVE_DIALOG.SupportMultiDottedExtensions = true;
                 SAVE_DIALOG.RestoreDirectory = true;
             }
@@ -8018,7 +7944,7 @@ namespace ORAO_BASKET
                 SAVE_DIALOG.FileName = "Select document";
                 SAVE_DIALOG.DefaultExt = "assembler.txt";
                 SAVE_DIALOG.Filter = "Assembler documents|*.assembler.txt|Text documents|*.txt|All documents|*.*";
-                SAVE_DIALOG.Title = "Select document to save Assembler program code";
+                SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm");
                 SAVE_DIALOG.SupportMultiDottedExtensions = true;
                 SAVE_DIALOG.RestoreDirectory = true;
             }
@@ -8051,9 +7977,8 @@ namespace ORAO_BASKET
         void SAVE_FONT_BASIC_DOCUMENT()
         {
             if (!FONT_SET_LINE_NUMBERS.Checked)
-                MessageBox.Show(" Basic line numbers must be set   \n" +
-                                " before exporting to TAP document.   ",
-                                " Error !",
+                MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.basic_lines_tap_req"),
+                                LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Error);
             else
@@ -8064,8 +7989,8 @@ namespace ORAO_BASKET
                 SAVE_TAP_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TAP";
                 SAVE_TAP_DIALOG.FileName = "Select TAP document";
                 SAVE_DIALOG.DefaultExt = "basic.tap";
-                SAVE_TAP_DIALOG.Filter = "Basic TAP documents|*.basic.tap|Text documents|*.txt|All documents|*.*";
-                SAVE_TAP_DIALOG.Title = "Select TAP document to save BASIC program";
+                SAVE_TAP_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.bas_tap");
+                SAVE_TAP_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_bas_tap");
                 SAVE_DIALOG.SupportMultiDottedExtensions = true;
                 SAVE_DIALOG.RestoreDirectory = true;
 
@@ -8151,8 +8076,8 @@ namespace ORAO_BASKET
                         }
                         else
                         {
-                            MessageBox.Show(" Max length of TAP file name is ten characters.",
-                                            " Error !",
+                            MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
+                                            LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                             MessageBoxButtons.OK,
                                             MessageBoxIcon.Error);
                             OK = false;
@@ -8174,8 +8099,8 @@ namespace ORAO_BASKET
             SAVE_TAP_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TAP";
             SAVE_TAP_DIALOG.FileName = "Select TAP document";
             SAVE_TAP_DIALOG.DefaultExt = "assembler.tap";
-            SAVE_TAP_DIALOG.Filter = "Assembler TAP documents|*.assembler.tap|Text documents|*.txt|All documents|*.*";
-            SAVE_TAP_DIALOG.Title = "Select TAP document to save ASSEMBLER program";
+            SAVE_TAP_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.asm.filter_tap");
+            SAVE_TAP_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm_tap");
             SAVE_DIALOG.SupportMultiDottedExtensions = true;
             SAVE_DIALOG.RestoreDirectory = true;
 
@@ -8259,8 +8184,8 @@ namespace ORAO_BASKET
                     }
                     else
                     {
-                        MessageBox.Show(" Max length of TAP file name is ten characters.",
-                                        " Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
                         OK = false;
@@ -8281,8 +8206,8 @@ namespace ORAO_BASKET
             SAVE_TAP_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TAP";
             SAVE_TAP_DIALOG.FileName = "Select TAP document";
             SAVE_TAP_DIALOG.DefaultExt = "assembler.tap";
-            SAVE_TAP_DIALOG.Filter = "Assembler TAP documents|*.assembler.tap|Text documents|*.txt|All documents|*.*";
-            SAVE_TAP_DIALOG.Title = "Select TAP document to save ASSEMBLER program";
+            SAVE_TAP_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.asm.filter_tap");
+            SAVE_TAP_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm_tap");
             SAVE_DIALOG.SupportMultiDottedExtensions = true;
             SAVE_DIALOG.RestoreDirectory = true;
 
@@ -8368,8 +8293,8 @@ namespace ORAO_BASKET
                     }
                     else
                     {
-                        MessageBox.Show(" Max length of TAP file name is ten characters.",
-                                        " Error !",
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
                         OK = false;
@@ -8392,8 +8317,8 @@ namespace ORAO_BASKET
             SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO LETTERS";
             SAVE_DIALOG.FileName = "Select document";
             SAVE_DIALOG.DefaultExt = "letter.txt";
-            SAVE_DIALOG.Filter = "Letter documents|*.letter.txt|Text documents|*.txt|All documents|*.*";
-            SAVE_DIALOG.Title = "Select document to save letter object code";
+            SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.letter");
+            SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_letter");
             SAVE_DIALOG.SupportMultiDottedExtensions = true;
             SAVE_DIALOG.RestoreDirectory = true;
 
@@ -8425,8 +8350,8 @@ namespace ORAO_BASKET
             LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO LETTERS";
             LOAD_DIALOG.FileName = "Select document";
             LOAD_DIALOG.DefaultExt = "letter.txt";
-            LOAD_DIALOG.Filter = "Letter documents|*.letter.txt|Text documents|*.txt|All documents|*.*";
-            LOAD_DIALOG.Title = "Select document to load letter object code";
+            LOAD_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.letter");
+            LOAD_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.load_letter");
             LOAD_DIALOG.SupportMultiDottedExtensions = true;
             LOAD_DIALOG.RestoreDirectory = true;
 
@@ -8464,8 +8389,8 @@ namespace ORAO_BASKET
             SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO LETTER IMAGES";
             SAVE_DIALOG.FileName = "Select document";
             SAVE_DIALOG.DefaultExt = "letter.bmp";
-            SAVE_DIALOG.Filter = "Letter image documents|*.letter.bmp|Text documents|*.txt|All documents|*.*";
-            SAVE_DIALOG.Title = "Select document to save letter image";
+            SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.letter_bmp");
+            SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_letter_bmp");
             SAVE_DIALOG.SupportMultiDottedExtensions = true;
             SAVE_DIALOG.RestoreDirectory = true;
 
@@ -8483,8 +8408,8 @@ namespace ORAO_BASKET
             LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO LETTER IMAGES";
             LOAD_DIALOG.FileName = "Select document";
             LOAD_DIALOG.DefaultExt = "letter.bmp";
-            LOAD_DIALOG.Filter = "Letter image documents|*.letter.bmp|Text documents|*.txt|All documents|*.*";
-            LOAD_DIALOG.Title = "Select letter image to load";
+            LOAD_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.letter_bmp");
+            LOAD_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.load_letter_bmp");
             LOAD_DIALOG.SupportMultiDottedExtensions = true;
             LOAD_DIALOG.RestoreDirectory = true;
 
@@ -8525,8 +8450,8 @@ namespace ORAO_BASKET
                 LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO LETTERS";
                 LOAD_DIALOG.FileName = "Select document";
                 LOAD_DIALOG.DefaultExt = "letter.txt";
-                LOAD_DIALOG.Filter = "Letter documents|*.letter.txt|Text documents|*.txt|All documents|*.*";
-                LOAD_DIALOG.Title = "Select document to load letter object code";
+                LOAD_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.letter");
+                LOAD_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.load_letter");
                 LOAD_DIALOG.SupportMultiDottedExtensions = true;
                 LOAD_DIALOG.RestoreDirectory = true;
 
@@ -8561,8 +8486,8 @@ namespace ORAO_BASKET
                 }
             }
             else
-                MessageBox.Show(" ORAO character set limit is 32 characters.   \n\n\n",
-                                " Warning !", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.font_limit_32"),
+                                LOCALIZATION_HELPER.GetString("mf.caption.warning"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         void FONT_I_O_ERASE_LETTERClick(object sender, EventArgs e)
@@ -8594,8 +8519,8 @@ namespace ORAO_BASKET
 
             }
             else
-                MessageBox.Show(" \n\n\n There is no any letter to erase.   \n\n\n",
-                                " Warning !", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.no_letter_erase"),
+                                LOCALIZATION_HELPER.GetString("mf.caption.warning"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         void FONT_I_O_ERASE_ALL_LETTERSClick(object sender, EventArgs e)
@@ -8611,8 +8536,8 @@ namespace ORAO_BASKET
 
             }
             else
-                MessageBox.Show(" \n\n\n There is no any letter to erase.   \n\n\n",
-                                " Warning !", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.no_letter_erase"),
+                                LOCALIZATION_HELPER.GetString("mf.caption.warning"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
 
@@ -8623,8 +8548,8 @@ namespace ORAO_BASKET
             SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO FONTS";
             SAVE_DIALOG.FileName = "Select document";
             SAVE_DIALOG.DefaultExt = "font.txt";
-            SAVE_DIALOG.Filter = "Font documents|*.font.txt|Text documents|*.txt|All documents|*.*";
-            SAVE_DIALOG.Title = "Select document to save font object code";
+            SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.font");
+            SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_font");
             SAVE_DIALOG.SupportMultiDottedExtensions = true;
             SAVE_DIALOG.RestoreDirectory = true;
 
@@ -8655,8 +8580,8 @@ namespace ORAO_BASKET
             LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO FONTS";
             LOAD_DIALOG.FileName = "Select document";
             LOAD_DIALOG.DefaultExt = "font.txt";
-            LOAD_DIALOG.Filter = "Font documents|*.font.txt|Text documents|*.txt|All documents|*.*";
-            LOAD_DIALOG.Title = "Select document to load font object code";
+            LOAD_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.font");
+            LOAD_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.load_font");
             LOAD_DIALOG.SupportMultiDottedExtensions = true;
             LOAD_DIALOG.RestoreDirectory = true;
 
@@ -8706,8 +8631,8 @@ namespace ORAO_BASKET
             SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO FONT IMAGES";
             SAVE_DIALOG.FileName = "Select document";
             SAVE_DIALOG.DefaultExt = "font.bmp";
-            SAVE_DIALOG.Filter = "Font image documents|*.font.bmp|Text documents|*.txt|All documents|*.*";
-            SAVE_DIALOG.Title = "Select document to save font image";
+            SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.font_bmp");
+            SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_font_bmp");
             SAVE_DIALOG.SupportMultiDottedExtensions = true;
             SAVE_DIALOG.RestoreDirectory = true;
 
@@ -8725,8 +8650,8 @@ namespace ORAO_BASKET
             LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO FONT IMAGES";
             LOAD_DIALOG.FileName = "Select document";
             LOAD_DIALOG.DefaultExt = "font.bmp";
-            LOAD_DIALOG.Filter = "Font image documents|*.font.bmp|Text documents|*.txt|All documents|*.*";
-            LOAD_DIALOG.Title = "Select font image to load";
+            LOAD_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.font_bmp");
+            LOAD_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.load_font_bmp");
             LOAD_DIALOG.SupportMultiDottedExtensions = true;
             LOAD_DIALOG.RestoreDirectory = true;
 
@@ -8834,9 +8759,8 @@ namespace ORAO_BASKET
             if (!lineNumbersSet)
             {
                 MessageBox.Show(
-                    " Basic line numbers must be set   \n" +
-                    " before sending program to emulator.   ",
-                    " Error !",
+                    LOCALIZATION_HELPER.GetString("mf.msg.emu_lines_req"),
+                    LOCALIZATION_HELPER.GetString("mf.caption.error"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 return;
@@ -8906,9 +8830,8 @@ namespace ORAO_BASKET
                 if (!ASSEMBLER_SET_LINE_NUMBERS.Checked)
                 {
                     MessageBox.Show(
-                        " Basic line numbers must be set   \n" +
-                        " before sending program to emulator.   ",
-                        " Error !",
+                        LOCALIZATION_HELPER.GetString("mf.msg.emu_lines_req"),
+                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                     return;
@@ -8979,27 +8902,27 @@ namespace ORAO_BASKET
         {
             if (GLAVNI_TAB.SelectedIndex == 0)
             {
-                this.Text = " ORAO   MOS   6502   ASSEMBLER";
+                this.Text = LOCALIZATION_HELPER.GetString("mf.win.assembler");
             }
             else if (GLAVNI_TAB.SelectedIndex == 1)
             {
-                this.Text = " ORAO   BASIC   TEXT   EDITOR";
+                this.Text = LOCALIZATION_HELPER.GetString("mf.win.basic");
             }
             else if (GLAVNI_TAB.SelectedIndex == 2)
             {
-                this.Text = " ORAO   IMAGE   TO   CODE";
+                this.Text = LOCALIZATION_HELPER.GetString("mf.win.image");
             }
             else if (GLAVNI_TAB.SelectedIndex == 3)
             {
-                this.Text = " ORAO   SPRITE   DESIGNER";
+                this.Text = LOCALIZATION_HELPER.GetString("mf.win.sprite");
             }
             else if (GLAVNI_TAB.SelectedIndex == 4)
             {
-                this.Text = " ORAO   FONT   DESIGNER";
+                this.Text = LOCALIZATION_HELPER.GetString("mf.win.font");
             }
             else if (GLAVNI_TAB.SelectedIndex == 5)
             {
-                this.Text = " ORAO   EMULATOR";
+                this.Text = LOCALIZATION_HELPER.GetString("mf.win.emulator");
             }
         }
 
@@ -9067,8 +8990,8 @@ namespace ORAO_BASKET
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Greška prilikom kreiranja WAV fajla:\n" + ex.Message,
-                    "Greška !",
+                    LOCALIZATION_HELPER.GetString("mf.msg.wav_create_err", ex.Message),
+                    LOCALIZATION_HELPER.GetString("mf.caption.error"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
@@ -9079,8 +9002,8 @@ namespace ORAO_BASKET
             if (!ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
             {
                 MessageBox.Show(
-                    " YUSCII code table must be applied   \n before exporting to WAV document.   ",
-                    " Error !",
+                    LOCALIZATION_HELPER.GetString("mf.msg.yuscii_wav_req"),
+                    LOCALIZATION_HELPER.GetString("mf.caption.error"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 return;
@@ -9091,8 +9014,8 @@ namespace ORAO_BASKET
                 if (!ASSEMBLER_SET_LINE_NUMBERS.Checked)
                 {
                     MessageBox.Show(
-                        " Basic line numbers must be set   \n before exporting to WAV document.   ",
-                        " Error !",
+                        LOCALIZATION_HELPER.GetString("mf.msg.basic_lines_wav_req"),
+                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                     return;
@@ -9117,8 +9040,8 @@ namespace ORAO_BASKET
             if (!BASIC_YUSCII_CODE_TABLE_CHECKBOX.Checked)
             {
                 MessageBox.Show(
-                    " YUSCII kodna strana mora biti selektovana   \n pre izvoza u WAV dokument.   ",
-                    " Greška !",
+                    LOCALIZATION_HELPER.GetString("mf.msg.yuscii_wav_req"),
+                    LOCALIZATION_HELPER.GetString("mf.caption.error"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 return;
@@ -9140,8 +9063,8 @@ namespace ORAO_BASKET
                 if (!IMAGE_SET_LINE_NUMBERS.Checked)
                 {
                     MessageBox.Show(
-                        " Basic line numbers must be set   \n before exporting to WAV document.   ",
-                        " Error !",
+                        LOCALIZATION_HELPER.GetString("mf.msg.basic_lines_wav_req"),
+                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                     return;
@@ -9164,8 +9087,8 @@ namespace ORAO_BASKET
                 if (!SPRITE_SET_LINE_NUMBERS.Checked)
                 {
                     MessageBox.Show(
-                        " Basic line numbers must be set   \n before exporting to WAV document.   ",
-                        " Error !",
+                        LOCALIZATION_HELPER.GetString("mf.msg.basic_lines_wav_req"),
+                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                     return;
@@ -9188,8 +9111,8 @@ namespace ORAO_BASKET
                 if (!FONT_SET_LINE_NUMBERS.Checked)
                 {
                     MessageBox.Show(
-                        " Basic line numbers must be set   \n before exporting to WAV document.   ",
-                        " Error !",
+                        LOCALIZATION_HELPER.GetString("mf.msg.basic_lines_wav_req"),
+                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                     return;
@@ -9210,8 +9133,8 @@ namespace ORAO_BASKET
 
             using var dlg = new SaveFileDialog
             {
-                InitialDirectory = Directory.Exists(Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV"))
-                    ? Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV")
+                InitialDirectory = Directory.Exists(Path.Combine(Directory.GetCurrentDirectory(), "ORAO TAP"))
+                    ? Path.Combine(Directory.GetCurrentDirectory(), "ORAO TAP")
                     : Directory.GetCurrentDirectory(),
                 FileName = "PROGRAM",
                 DefaultExt = defaultExt,
@@ -9231,8 +9154,8 @@ namespace ORAO_BASKET
             ORAO_WAV_EXPORTER.ExportBasicToWav(basicText, progName, dlg.FileName);
 
             MessageBox.Show(
-                "WAV fajl je uspešno kreiran:\n" + dlg.FileName,
-                "ORAO WAV Exporter",
+                LOCALIZATION_HELPER.GetString("mf.msg.wav_created", dlg.FileName),
+                LOCALIZATION_HELPER.GetString("mf.caption.wav_exporter"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
         }
@@ -9244,8 +9167,8 @@ namespace ORAO_BASKET
 
             using var dlg = new SaveFileDialog
             {
-                InitialDirectory = Directory.Exists(Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV"))
-                    ? Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV")
+                InitialDirectory = Directory.Exists(Path.Combine(Directory.GetCurrentDirectory(), "ORAO TAP"))
+                    ? Path.Combine(Directory.GetCurrentDirectory(), "ORAO TAP")
                     : Directory.GetCurrentDirectory(),
                 FileName = "PROGRAM",
                 DefaultExt = defaultExt,
@@ -9265,8 +9188,8 @@ namespace ORAO_BASKET
             ORAO_WAV_EXPORTER.ExportAssemblerToWav(hexdumpLines, progName, dlg.FileName);
 
             MessageBox.Show(
-                "WAV fajl je uspešno kreiran:\n" + dlg.FileName,
-                "ORAO WAV Exporter",
+                LOCALIZATION_HELPER.GetString("mf.msg.wav_created", dlg.FileName),
+                LOCALIZATION_HELPER.GetString("mf.caption.wav_exporter"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
         }

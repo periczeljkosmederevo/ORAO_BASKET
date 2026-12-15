@@ -118,21 +118,47 @@ namespace ORAO_BASKET.HELPERS
             return list;
         }
 
-        public static string GetString(string key, string fallback = "")
+        public static string GetString(string key)
         {
             if (_translations.TryGetValue(key, out string? value))
             {
                 return value;
             }
 
-            return !string.IsNullOrEmpty(fallback) ? fallback : key;
+            return key;
+        }
+
+        public static string GetString(string key, string fallbackOrArg)
+        {
+            if (_translations.TryGetValue(key, out string? value))
+            {
+                if (value.Contains("{0}"))
+                {
+                    try
+                    {
+                        return string.Format(value, fallbackOrArg ?? string.Empty);
+                    }
+                    catch (FormatException)
+                    {
+                        return value;
+                    }
+                }
+                return value;
+            }
+
+            return !string.IsNullOrEmpty(fallbackOrArg) ? fallbackOrArg : key;
         }
 
         public static string GetString(string key, params object[] args)
         {
+            return Format(key, args);
+        }
+
+        public static string Format(string key, params object[] args)
+        {
             if (_translations.TryGetValue(key, out string? value))
             {
-                if (args.Length == 0)
+                if (args == null || args.Length == 0)
                     return value;
 
                 try
