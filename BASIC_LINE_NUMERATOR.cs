@@ -52,6 +52,8 @@
  ************************************
  ************************************/
 
+using ORAO_BASKET.HELPERS;
+
 namespace ORAO_BASKET
 {
     /// <summary>
@@ -130,10 +132,8 @@ namespace ORAO_BASKET
 
                 if (c > 0)
                 {
-                    MessageBox.Show("   Pronađen je duplikat labele.   \n\n" +
-                                    "   Labela " + labela[i, 0] +
-                                    " ima duplikat u programskom kodu.   \n\n",
-                                    " Greška !",
+                    MessageBox.Show(LOCALIZATION_HELPER.Format("num.err.dup_label_msg", labela[i, 0]),
+                                    LOCALIZATION_HELPER.GetString("num.err.dup_label_title"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Warning);
 

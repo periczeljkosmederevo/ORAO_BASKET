@@ -72,6 +72,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using ORAO_BASKET.HELPERS;
 
 namespace ORAO_BASKET
 {
@@ -226,7 +227,7 @@ namespace ORAO_BASKET
                     else if (!IsAtEnd)
                     {
                         throw new ParseException(Current.Line, Current.Column,
-                            $"Neočekivan token '{Current.Text}' na kraju linije.");
+                            LOCALIZATION_HELPER.Format("bas.err.unexpected_eol_token", Current.Text));
                     }
                 }
 
@@ -237,7 +238,7 @@ namespace ORAO_BASKET
                         if (!_definedLabels.ContainsKey(name))
                         {
                             throw new ParseException(line, col,
-                                $"Labela {name} nije definisana ni na jednoj liniji programa.");
+                                LOCALIZATION_HELPER.Format("bas.err.undefined_label", name));
                         }
                     }
                 }
@@ -257,20 +258,20 @@ namespace ORAO_BASKET
                 if (Current.Type != TokenType.Integer)
                 {
                     throw new ParseException(Current.Line, Current.Column,
-                        "U finalnom dokumentu svaka linija mora počinjati brojem linije.");
+                        LOCALIZATION_HELPER.GetString("bas.err.line_must_start_num"));
                 }
 
                 Token numTok = Advance();
                 if (!int.TryParse(numTok.Text, out int lineNum) || lineNum < 0 || lineNum > 63999)
                 {
                     throw new ParseException(numTok.Line, numTok.Column,
-                        $"Broj linije '{numTok.Text}' mora biti ceo broj između 0 i 63999.");
+                        LOCALIZATION_HELPER.Format("bas.err.line_num_range", numTok.Text));
                 }
 
                 if (checkWholeDocumentSemantics && previousLineNumber.HasValue && lineNum <= previousLineNumber.Value)
                 {
                     throw new ParseException(numTok.Line, numTok.Column,
-                        $"Broj linije {lineNum} mora biti veći od prethodne linije ({previousLineNumber.Value}).");
+                        LOCALIZATION_HELPER.Format("bas.err.line_num_order", lineNum, previousLineNumber.Value));
                 }
 
                 previousLineNumber = lineNum;
@@ -286,7 +287,7 @@ namespace ORAO_BASKET
                         if (_definedLabels.ContainsKey(lbl.Text))
                         {
                             throw new ParseException(lbl.Line, lbl.Column,
-                                $"Duplikat labele {lbl.Text}.");
+                                LOCALIZATION_HELPER.Format("bas.err.dup_label", lbl.Text));
                         }
                         _definedLabels[lbl.Text] = lbl.Line;
                     }
@@ -297,7 +298,7 @@ namespace ORAO_BASKET
                     if (!int.TryParse(numTok.Text, out int lineNum) || lineNum < 0 || lineNum > 63999)
                     {
                         throw new ParseException(numTok.Line, numTok.Column,
-                            $"Neispravan broj linije '{numTok.Text}'.");
+                            LOCALIZATION_HELPER.Format("bas.err.invalid_line_num", numTok.Text));
                     }
                 }
             }
@@ -333,7 +334,7 @@ namespace ORAO_BASKET
                 if (!IsLineEnd)
                 {
                     throw new ParseException(Current.Line, Current.Column,
-                        $"Neočekivan tekst '{Current.Text}'. Očekivan je ':' ili kraj linije.");
+                        LOCALIZATION_HELPER.Format("bas.err.expected_colon_or_eol", Current.Text));
                 }
 
                 break;
@@ -372,7 +373,7 @@ namespace ORAO_BASKET
             if (tok.Type != TokenType.Keyword)
             {
                 throw new ParseException(tok.Line, tok.Column,
-                    $"Neočekivan token '{tok.Text}'. Očekivana je naredba ili dodela vrednosti.");
+                    LOCALIZATION_HELPER.Format("bas.err.expected_stmt_or_assign", tok.Text));
             }
 
             Advance(); // konzumiraj ključnu reč
@@ -393,7 +394,7 @@ namespace ORAO_BASKET
                 case "DDT":
                     if (Current.Type != TokenType.Identifier)
                         throw new ParseException(Current.Line, Current.Column,
-                            $"Posle '{tok.Text}' mora slediti ime promenljive.");
+                            LOCALIZATION_HELPER.Format("bas.err.expected_var_after", tok.Text));
                     ParseAssignment();
                     break;
 
@@ -457,7 +458,7 @@ namespace ORAO_BASKET
                     else
                     {
                         throw new ParseException(Current.Line, Current.Column,
-                            "Posle 'GO' mora slediti 'TO' ili 'SUB'.");
+                            LOCALIZATION_HELPER.GetString("bas.err.go_to_sub"));
                     }
                     break;
 
@@ -474,7 +475,7 @@ namespace ORAO_BASKET
                     else
                     {
                         throw new ParseException(Current.Line, Current.Column,
-                            "U 'ON' naredbi očekivano je 'GOTO' ili 'GOSUB'.");
+                            LOCALIZATION_HELPER.GetString("bas.err.on_goto_gosub"));
                     }
                     break;
 
@@ -512,12 +513,12 @@ namespace ORAO_BASKET
                     break;
 
                 case "DEF":
-                    ExpectKeyword("FN", "Posle 'DEF' mora slediti 'FN'.");
+                    ExpectKeyword("FN", LOCALIZATION_HELPER.GetString("bas.err.def_fn"));
                     ParseIdentifierOnly();
-                    Expect(TokenType.LParen, "Očekivana je '(' kod 'DEF FN'.");
+                    Expect(TokenType.LParen, LOCALIZATION_HELPER.GetString("bas.err.def_lparen"));
                     ParseIdentifierOnly();
-                    Expect(TokenType.RParen, "Očekivana je ')' kod 'DEF FN'.");
-                    ExpectOperator("=", "Očekivan je znak '=' kod 'DEF FN'.");
+                    Expect(TokenType.RParen, LOCALIZATION_HELPER.GetString("bas.err.def_rparen"));
+                    ExpectOperator("=", LOCALIZATION_HELPER.GetString("bas.err.def_eq"));
                     ParseExpression();
                     break;
 
@@ -560,14 +561,14 @@ namespace ORAO_BASKET
                 case "SMOVE":
                 case "CHAR":
                     ParseExpression();
-                    Expect(TokenType.Comma, $"Naredba '{tok.Text}' zahteva zarez između argumenata.");
+                    Expect(TokenType.Comma, LOCALIZATION_HELPER.Format("bas.err.stmt_comma", tok.Text));
                     ParseExpression();
                     break;
 
                 // Naredbe sa 2 ili 3 izraza
                 case "WAIT":
                     ParseExpression();
-                    Expect(TokenType.Comma, "Naredba 'WAIT' zahteva najmanje 2 argumenta.");
+                    Expect(TokenType.Comma, LOCALIZATION_HELPER.GetString("bas.err.wait_args"));
                     ParseExpression();
                     if (Match(TokenType.Comma))
                         ParseExpression();
@@ -577,21 +578,21 @@ namespace ORAO_BASKET
                 case "CIR":
                 case "LETTER":
                     ParseExpression();
-                    Expect(TokenType.Comma, $"Naredba '{tok.Text}' zahteva 3 argumenta odvojena zarezom.");
+                    Expect(TokenType.Comma, LOCALIZATION_HELPER.Format("bas.err.stmt_3args", tok.Text));
                     ParseExpression();
-                    Expect(TokenType.Comma, $"Naredba '{tok.Text}' zahteva 3 argumenta odvojena zarezom.");
+                    Expect(TokenType.Comma, LOCALIZATION_HELPER.Format("bas.err.stmt_3args", tok.Text));
                     ParseExpression();
                     break;
 
                 // Naredbe sa 2 ili 4 izraza (DRAW, VDU)
                 case "DRAW":
                     ParseExpression();
-                    Expect(TokenType.Comma, "Naredba 'DRAW' zahteva najmanje 2 argumenta.");
+                    Expect(TokenType.Comma, LOCALIZATION_HELPER.GetString("bas.err.draw_2args"));
                     ParseExpression();
                     if (Match(TokenType.Comma))
                     {
                         ParseExpression();
-                        Expect(TokenType.Comma, "Naredba 'DRAW' sa 4 argumenta zahteva četvrti parametar.");
+                        Expect(TokenType.Comma, LOCALIZATION_HELPER.GetString("bas.err.draw_4args"));
                         ParseExpression();
                     }
                     break;
@@ -600,11 +601,11 @@ namespace ORAO_BASKET
                     if (!IsStatementEnd)
                     {
                         ParseExpression();
-                        Expect(TokenType.Comma, "Naredba 'VDU' zahteva 4 argumenta (VDU x1, x2, y1, y2) ili nijedan.");
+                        Expect(TokenType.Comma, LOCALIZATION_HELPER.GetString("bas.err.vdu_4or0"));
                         ParseExpression();
-                        Expect(TokenType.Comma, "Naredba 'VDU' zahteva 4 argumenta (VDU x1, x2, y1, y2).");
+                        Expect(TokenType.Comma, LOCALIZATION_HELPER.GetString("bas.err.vdu_4"));
                         ParseExpression();
-                        Expect(TokenType.Comma, "Naredba 'VDU' zahteva 4 argumenta (VDU x1, x2, y1, y2).");
+                        Expect(TokenType.Comma, LOCALIZATION_HELPER.GetString("bas.err.vdu_4"));
                         ParseExpression();
                     }
                     break;
@@ -618,22 +619,22 @@ namespace ORAO_BASKET
 
                 case "DMEM":
                     ParseExpression();
-                    Expect(TokenType.Comma, "Naredba 'DMEM' zahteva 3 argumenta: DMEM \"ime\", od, do.");
+                    Expect(TokenType.Comma, LOCALIZATION_HELPER.GetString("bas.err.dmem_3args"));
                     ParseExpression();
-                    Expect(TokenType.Comma, "Naredba 'DMEM' zahteva 3 argumenta: DMEM \"ime\", od, do.");
+                    Expect(TokenType.Comma, LOCALIZATION_HELPER.GetString("bas.err.dmem_3args"));
                     ParseExpression();
                     break;
 
                 default:
                     throw new ParseException(tok.Line, tok.Column,
-                        $"Ključna reč '{tok.Text}' ne može stajati kao samostalna naredba.");
+                        LOCALIZATION_HELPER.Format("bas.err.kw_not_stmt", tok.Text));
             }
         }
 
         private void ParseAssignment()
         {
             ParseLValue();
-            ExpectOperator("=", "Očekivan je znak '=' za dodelu vrednosti.");
+            ExpectOperator("=", LOCALIZATION_HELPER.GetString("bas.err.assign_eq"));
             ParseExpression();
         }
 
@@ -642,7 +643,7 @@ namespace ORAO_BASKET
             if (Current.Type != TokenType.Identifier)
             {
                 throw new ParseException(Current.Line, Current.Column,
-                    $"Očekivana je promenljiva umesto '{Current.Text}'.");
+                    LOCALIZATION_HELPER.Format("bas.err.expected_var", Current.Text));
             }
 
             Advance();
@@ -652,7 +653,7 @@ namespace ORAO_BASKET
                 ParseExpression();
                 while (Match(TokenType.Comma))
                     ParseExpression();
-                Expect(TokenType.RParen, "Nedostaje zatvorena zagrada ')' kod elementa niza.");
+                Expect(TokenType.RParen, LOCALIZATION_HELPER.GetString("bas.err.arr_rparen"));
             }
         }
 
@@ -661,7 +662,7 @@ namespace ORAO_BASKET
             if (Current.Type != TokenType.Identifier)
             {
                 throw new ParseException(Current.Line, Current.Column,
-                    $"Očekivano je ime promenljive umesto '{Current.Text}'.");
+                    LOCALIZATION_HELPER.Format("bas.err.expected_var_name", Current.Text));
             }
             Advance();
         }
@@ -681,11 +682,11 @@ namespace ORAO_BASKET
             while (true)
             {
                 ParseIdentifierOnly();
-                Expect(TokenType.LParen, "Naredba 'DIM' zahteva dimenzije u zagradama, npr. DIM A(10).");
+                Expect(TokenType.LParen, LOCALIZATION_HELPER.GetString("bas.err.dim_lparen"));
                 ParseExpression();
                 while (Match(TokenType.Comma))
                     ParseExpression();
-                Expect(TokenType.RParen, "Nedostaje zatvorena zagrada ')' u 'DIM' naredbi.");
+                Expect(TokenType.RParen, LOCALIZATION_HELPER.GetString("bas.err.dim_rparen"));
 
                 if (!Match(TokenType.Comma))
                     break;
@@ -700,7 +701,7 @@ namespace ORAO_BASKET
                 if (!Match(TokenType.Semicolon) && !Match(TokenType.Comma))
                 {
                     throw new ParseException(Current.Line, Current.Column,
-                        "Posle prompt stringa u 'INPUT' naredbi očekivan je ';' ili ','.");
+                        LOCALIZATION_HELPER.GetString("bas.err.input_sep"));
                 }
             }
             ParseVariableList(singleOnly: false);
@@ -709,9 +710,9 @@ namespace ORAO_BASKET
         private void ParseForStatement()
         {
             ParseIdentifierOnly();
-            ExpectOperator("=", "Očekivan je znak '=' u 'FOR' petlji.");
+            ExpectOperator("=", LOCALIZATION_HELPER.GetString("bas.err.for_eq"));
             ParseExpression();
-            ExpectKeyword("TO", "Nedostaje 'TO' u 'FOR' petlji.");
+            ExpectKeyword("TO", LOCALIZATION_HELPER.GetString("bas.err.for_to"));
             ParseExpression();
             if (MatchKeyword("STEP"))
             {
@@ -729,7 +730,7 @@ namespace ORAO_BASKET
                 return;
             }
 
-            ExpectKeyword("THEN", "Posle uslova u 'IF' naredbi očekivano je 'THEN' ili 'GOTO'.");
+            ExpectKeyword("THEN", LOCALIZATION_HELPER.GetString("bas.err.if_then"));
 
             if (Current.Type == TokenType.Integer || Current.Type == TokenType.Label)
             {
@@ -758,7 +759,7 @@ namespace ORAO_BASKET
                 if (!int.TryParse(numTok.Text, out int target) || target < 0 || target > 63999)
                 {
                     throw new ParseException(numTok.Line, numTok.Column,
-                        $"Ciljni broj linije '{numTok.Text}' mora biti između 0 i 63999.");
+                        LOCALIZATION_HELPER.Format("bas.err.target_line_range", numTok.Text));
                 }
                 return;
             }
@@ -768,7 +769,7 @@ namespace ORAO_BASKET
                 if (_mode == BasicParseMode.FinalniDokument)
                 {
                     throw new ParseException(Current.Line, Current.Column,
-                        $"Labela {Current.Text} nije dozvoljena u finalnom numerisanom dokumentu.");
+                        LOCALIZATION_HELPER.Format("bas.err.label_not_allowed_final", Current.Text));
                 }
 
                 Token lbl = Advance();
@@ -778,8 +779,8 @@ namespace ORAO_BASKET
 
             throw new ParseException(Current.Line, Current.Column,
                 _mode == BasicParseMode.OsnovniDokument
-                    ? "Očekivan je broj linije ili :LABELA: za skok."
-                    : "Očekivan je broj linije za skok.");
+                    ? LOCALIZATION_HELPER.GetString("bas.err.expected_line_or_label")
+                    : LOCALIZATION_HELPER.GetString("bas.err.expected_line_jump"));
         }
 
         private void ParsePrintList()
@@ -795,9 +796,9 @@ namespace ORAO_BASKET
                 if (Current.Type == TokenType.Keyword && (Current.Text == "TAB" || Current.Text == "SPC"))
                 {
                     Token fn = Advance();
-                    Expect(TokenType.LParen, $"Funkcija '{fn.Text}' zahteva zagradu '('.");
+                    Expect(TokenType.LParen, LOCALIZATION_HELPER.Format("bas.err.fn_lparen_name", fn.Text));
                     ParseExpression();
-                    Expect(TokenType.RParen, $"Nedostaje ')' kod '{fn.Text}'.");
+                    Expect(TokenType.RParen, LOCALIZATION_HELPER.Format("bas.err.fn_rparen_name", fn.Text));
                 }
                 else
                 {
@@ -906,7 +907,7 @@ namespace ORAO_BASKET
             if (Match(TokenType.LParen))
             {
                 ParseExpression();
-                Expect(TokenType.RParen, "Nedostaje zatvorena zagrada ')'.");
+                Expect(TokenType.RParen, LOCALIZATION_HELPER.GetString("bas.err.missing_rparen"));
                 return;
             }
 
@@ -918,7 +919,7 @@ namespace ORAO_BASKET
                     ParseExpression();
                     while (Match(TokenType.Comma))
                         ParseExpression();
-                    Expect(TokenType.RParen, "Nedostaje zatvorena zagrada ')' kod indeksa niza.");
+                    Expect(TokenType.RParen, LOCALIZATION_HELPER.GetString("bas.err.missing_rparen_index"));
                 }
                 return;
             }
@@ -934,33 +935,33 @@ namespace ORAO_BASKET
                 if (SingleArgFunctions.Contains(tok.Text))
                 {
                     Advance();
-                    Expect(TokenType.LParen, $"Funkcija '{tok.Text}' zahteva argument u zagradama.");
+                    Expect(TokenType.LParen, LOCALIZATION_HELPER.Format("bas.err.fn_requires_arg", tok.Text));
                     ParseExpression();
-                    Expect(TokenType.RParen, $"Nedostaje ')' kod funkcije '{tok.Text}'.");
+                    Expect(TokenType.RParen, LOCALIZATION_HELPER.Format("bas.err.fn_missing_rparen", tok.Text));
                     return;
                 }
 
                 if (tok.Text == "LEFT$" || tok.Text == "RIGHT$")
                 {
                     Advance();
-                    Expect(TokenType.LParen, $"Funkcija '{tok.Text}' zahteva zagrade.");
+                    Expect(TokenType.LParen, LOCALIZATION_HELPER.Format("bas.err.fn_requires_parens", tok.Text));
                     ParseExpression();
-                    Expect(TokenType.Comma, $"Funkcija '{tok.Text}' zahteva 2 argumenta: {tok.Text}(S$, N).");
+                    Expect(TokenType.Comma, LOCALIZATION_HELPER.Format("bas.err.fn_requires_2args", tok.Text));
                     ParseExpression();
-                    Expect(TokenType.RParen, $"Nedostaje ')' kod funkcije '{tok.Text}'.");
+                    Expect(TokenType.RParen, LOCALIZATION_HELPER.Format("bas.err.fn_missing_rparen", tok.Text));
                     return;
                 }
 
                 if (tok.Text == "MID$")
                 {
                     Advance();
-                    Expect(TokenType.LParen, "Funkcija 'MID$' zahteva zagrade.");
+                    Expect(TokenType.LParen, LOCALIZATION_HELPER.GetString("bas.err.mid_parens"));
                     ParseExpression();
-                    Expect(TokenType.Comma, "Funkcija 'MID$' zahteva najmanje 2 argumenta.");
+                    Expect(TokenType.Comma, LOCALIZATION_HELPER.GetString("bas.err.mid_2args"));
                     ParseExpression();
                     if (Match(TokenType.Comma))
                         ParseExpression();
-                    Expect(TokenType.RParen, "Nedostaje ')' kod funkcije 'MID$'.");
+                    Expect(TokenType.RParen, LOCALIZATION_HELPER.GetString("bas.err.mid_rparen"));
                     return;
                 }
 
@@ -968,15 +969,15 @@ namespace ORAO_BASKET
                 {
                     Advance();
                     ParseIdentifierOnly();
-                    Expect(TokenType.LParen, "Poziv korisničke funkcije 'FN' zahteva argument u zagradama.");
+                    Expect(TokenType.LParen, LOCALIZATION_HELPER.GetString("bas.err.fn_user_arg"));
                     ParseExpression();
-                    Expect(TokenType.RParen, "Nedostaje ')' kod poziva 'FN'.");
+                    Expect(TokenType.RParen, LOCALIZATION_HELPER.GetString("bas.err.fn_user_rparen"));
                     return;
                 }
             }
 
             throw new ParseException(tok.Line, tok.Column,
-                $"Neočekivan izraz ili token '{tok.Text}'.");
+                LOCALIZATION_HELPER.Format("bas.err.unexpected_expr", tok.Text));
         }
 
         private static bool IsComparisonOperator(string op) =>
@@ -1034,12 +1035,12 @@ namespace ORAO_BASKET
                     }
                     if (i >= text.Length || text[i] != '"')
                     {
-                        throw new ParseException(line, startCol, "Nezatvoren string (nedostaje završni znak '\"').");
+                        throw new ParseException(line, startCol, LOCALIZATION_HELPER.GetString("bas.err.unclosed_string"));
                     }
                     int stringContentLength = i - start - 1;
                     if (stringContentLength > 255)
                     {
-                        throw new ParseException(line, startCol, "String je duži od maksimalnih 255 znakova (?LS ERROR).");
+                        throw new ParseException(line, startCol, LOCALIZATION_HELPER.GetString("bas.err.string_too_long"));
                     }
                     i++;
                     col++;
@@ -1098,7 +1099,7 @@ namespace ORAO_BASKET
                         }
                         if (i >= text.Length || !char.IsDigit(text[i]))
                         {
-                            throw new ParseException(line, startCol, "Neispravan eksponent u broju.");
+                            throw new ParseException(line, startCol, LOCALIZATION_HELPER.GetString("bas.err.invalid_exponent"));
                         }
                         while (i < text.Length && char.IsDigit(text[i]))
                         { i++; col++; }
@@ -1236,7 +1237,7 @@ namespace ORAO_BASKET
                     continue;
                 }
 
-                throw new ParseException(line, col, $"Nepoznat znak '{ch}'.");
+                throw new ParseException(line, col, LOCALIZATION_HELPER.Format("bas.err.unknown_char", ch));
             }
 
             tokens.Add(new Token(TokenType.Eof, string.Empty, line, col));

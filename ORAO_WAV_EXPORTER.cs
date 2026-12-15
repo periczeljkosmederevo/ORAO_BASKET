@@ -33,6 +33,7 @@
 using System;
 using System.IO;
 using System.Text;
+using ORAO_BASKET.HELPERS;
 
 namespace ORAO_BASKET
 {
@@ -62,7 +63,7 @@ namespace ORAO_BASKET
         public static void ConvertTapFileToWav(string tapFilePath, string outputWavPath)
         {
             if (string.IsNullOrWhiteSpace(tapFilePath) || !File.Exists(tapFilePath))
-                throw new FileNotFoundException("TAP fajl nije pronađen.", tapFilePath);
+                throw new FileNotFoundException(LOCALIZATION_HELPER.GetString("wav.err.tap_not_found"), tapFilePath);
 
             byte[] tapBytes = File.ReadAllBytes(tapFilePath);
             ExportTapBytesToWav(tapBytes, outputWavPath);
@@ -74,7 +75,7 @@ namespace ORAO_BASKET
         public static void ExportTapStringToWav(string tapContent, string outputWavPath)
         {
             if (string.IsNullOrEmpty(tapContent))
-                throw new ArgumentException("TAP sadržaj je prazan.", nameof(tapContent));
+                throw new ArgumentException(LOCALIZATION_HELPER.GetString("wav.err.tap_empty"), nameof(tapContent));
 
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
             Encoding yuscii = Encoding.GetEncoding("windows-1251");
@@ -88,7 +89,7 @@ namespace ORAO_BASKET
         public static void ExportBasicToWav(string basicText, string programName, string outputWavPath)
         {
             if (string.IsNullOrWhiteSpace(basicText))
-                throw new ArgumentException("BASIC program je prazan.", nameof(basicText));
+                throw new ArgumentException(LOCALIZATION_HELPER.GetString("wav.err.basic_empty"), nameof(basicText));
 
             string yusciiName = NormalizeTapeProgramName(programName);
             string normalizedBasic = basicText.Replace("\r\n", "\r").Replace("\n", "\r");
@@ -105,7 +106,7 @@ namespace ORAO_BASKET
         public static void ExportAssemblerToWav(string[] hexdumpLines, string programName, string outputWavPath)
         {
             if (hexdumpLines == null || hexdumpLines.Length == 0)
-                throw new ArgumentException("HEXDUMP sadržaj je prazan.", nameof(hexdumpLines));
+                throw new ArgumentException(LOCALIZATION_HELPER.GetString("wav.err.hexdump_empty"), nameof(hexdumpLines));
 
             string yusciiName = NormalizeTapeProgramName(programName);
 
@@ -120,7 +121,7 @@ namespace ORAO_BASKET
         public static void ExportTapBytesToWav(ReadOnlySpan<byte> tapBytes, string outputWavPath)
         {
             if (string.IsNullOrWhiteSpace(outputWavPath))
-                throw new ArgumentException("Putanja izlaznog WAV fajla nije zadata.", nameof(outputWavPath));
+                throw new ArgumentException(LOCALIZATION_HELPER.GetString("wav.err.out_path_empty"), nameof(outputWavPath));
 
             byte[] wavBytes = CreateWavFromTapBytes(tapBytes);
 
@@ -139,7 +140,7 @@ namespace ORAO_BASKET
         public static byte[] CreateWavFromTapBytes(ReadOnlySpan<byte> tapBytes)
         {
             if (tapBytes.IsEmpty)
-                throw new ArgumentException("TAP podaci su prazni.", nameof(tapBytes));
+                throw new ArgumentException(LOCALIZATION_HELPER.GetString("wav.err.tap_bytes_empty"), nameof(tapBytes));
 
             int streamStart = DetectTapeStreamStart(tapBytes);
             ReadOnlySpan<byte> stream = tapBytes.Slice(streamStart);
