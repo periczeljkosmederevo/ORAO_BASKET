@@ -1339,6 +1339,12 @@
     <None Update="ORAO WAV\ORAO BASIC WAV\Empty file.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="TRANSLATIONS\en.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="TRANSLATIONS\sr.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="UPUTSTVO\orao_manual.pdf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

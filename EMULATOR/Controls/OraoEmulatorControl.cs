@@ -1,4 +1,5 @@
-﻿using ORAO_BASKET.EMULATOR.Emulation;
+﻿using ORAO_BASKET.HELPERS;
+using ORAO_BASKET.EMULATOR.Emulation;
 using ORAO_BASKET.EMULATOR.IO;
 using System.Diagnostics;
 
@@ -49,9 +50,29 @@ public sealed class OraoEmulatorControl : UserControl
     private readonly ToolStripMenuItem _miTapeStepFwd;
     private readonly ToolStripMenuItem _miTapeResetCounter;
     private readonly ToolStripMenuItem _miTapeTurbo;
+    private readonly ToolStripMenuItem _miComponentsRoot;
     private readonly ToolStripMenuItem _miShowTapeDeck;
     private readonly ToolStripMenuItem _miShowDiskDeck;
     private readonly ToolStripMenuItem _miShowPrinterDeck;
+    private readonly ToolStripMenuItem _miMonitorRoot;
+    private readonly ToolStripMenuItem _miZoomRoot;
+    private readonly ToolStripMenuItem _miColorRoot;
+    private readonly ToolStripMenuItem _miComputerRoot;
+    private readonly ToolStripMenuItem _miRomRoot;
+    private readonly ToolStripMenuItem _miRomCustom;
+    private readonly ToolStripMenuItem _miSpeedRoot;
+    private readonly ToolStripMenuItem _miWarmReset;
+    private readonly ToolStripMenuItem _miColdReset;
+    private readonly ToolStripMenuItem _miTapeRoot;
+    private readonly ToolStripMenuItem _miTapeInsert;
+    private readonly ToolStripMenuItem _miLoadTap;
+    private readonly ToolStripMenuItem _miMemoryRoot;
+    private readonly ToolStripMenuItem _miDumpLoad;
+    private readonly ToolStripMenuItem _miDumpSaveSnapshot;
+    private readonly ToolStripMenuItem _miDumpSaveRaw64K;
+    private readonly ToolStripMenuItem _miDumpSaveText64K;
+    private readonly ToolStripMenuItem _miLanguageRoot;
+    private readonly ToolStripMenuItem _miCloseMenu;
     private bool _allowCloseSettingsMenu;
 
     private int _screenScale = 0; // 0 = Auto-fit (popuni dostupan prostor)
@@ -64,6 +85,10 @@ public sealed class OraoEmulatorControl : UserControl
     private readonly FlowLayoutPanel _tapeDeckPanel;
     private readonly FlowLayoutPanel _diskDeckPanel;
     private readonly FlowLayoutPanel _printerDeckPanel;
+    private readonly Label _lblDiskTitle;
+    private readonly Label _lblDiskStatus;
+    private readonly Label _lblPrinterTitle;
+    private readonly Label _lblPrinterStatus;
     private readonly Panel _cassetteVisual;
     private readonly NonSelectableButton _btnTapeEject;
     private readonly NonSelectableButton _btnTapeRewind;
@@ -121,49 +146,49 @@ public sealed class OraoEmulatorControl : UserControl
         };
 
         // Sekcija 1: Aktivne komponente (prikaz UI kontrola na traci)
-        var miComponentsRoot = new ToolStripMenuItem("Komponente (UI kontrole)");
+        _miComponentsRoot = new ToolStripMenuItem();
         _miShowTapeDeck = new ToolStripMenuItem("Kasetofon (TAP / WAV)", null, (_, _) => ToggleComponentPanel(_miShowTapeDeck, _tapeDeckPanel)) { Checked = true };
         _miShowDiskDeck = new ToolStripMenuItem("Disketna jedinica (Flopi)", null, (_, _) => ToggleComponentPanel(_miShowDiskDeck, _diskDeckPanel)) { Checked = false };
         _miShowPrinterDeck = new ToolStripMenuItem("Štampač", null, (_, _) => ToggleComponentPanel(_miShowPrinterDeck, _printerDeckPanel)) { Checked = false };
-        miComponentsRoot.DropDownItems.AddRange([_miShowTapeDeck, _miShowDiskDeck, _miShowPrinterDeck]);
+        _miComponentsRoot.DropDownItems.AddRange([_miShowTapeDeck, _miShowDiskDeck, _miShowPrinterDeck]);
 
         // Sekcija 2: Monitor (Ekran i boja)
-        var miMonitorRoot = new ToolStripMenuItem("Monitor (Ekran)");
-        var miZoomRoot = new ToolStripMenuItem("Veličina (Zoom)");
+        _miMonitorRoot = new ToolStripMenuItem();
+        _miZoomRoot = new ToolStripMenuItem();
         _miZoomFit = new ToolStripMenuItem("Auto (Prilagodi tabu)", null, (_, _) => SetScreenScale(0));
         _miZoom1x = new ToolStripMenuItem("1x (256×256)", null, (_, _) => SetScreenScale(1));
         _miZoom2x = new ToolStripMenuItem("2x (512×512)", null, (_, _) => SetScreenScale(2));
         _miZoom3x = new ToolStripMenuItem("3x (768×768)", null, (_, _) => SetScreenScale(3));
-        miZoomRoot.DropDownItems.AddRange([_miZoomFit, _miZoom1x, _miZoom2x, _miZoom3x]);
+        _miZoomRoot.DropDownItems.AddRange([_miZoomFit, _miZoom1x, _miZoom2x, _miZoom3x]);
 
-        var miColorRoot = new ToolStripMenuItem("Boja ekrana");
+        _miColorRoot = new ToolStripMenuItem();
         _miColorWhite = new ToolStripMenuItem("Bela (klasična)", null, (_, _) => SetScreenColor(Color.White));
         _miColorGreen = new ToolStripMenuItem("Zelena (fosfor)", null, (_, _) => SetScreenColor(Color.FromArgb(51, 255, 51)));
         _miColorAmber = new ToolStripMenuItem("Ćilibarska (Amber)", null, (_, _) => SetScreenColor(Color.FromArgb(255, 176, 0)));
         _miColorCyan = new ToolStripMenuItem("Svetloplava (Cijan)", null, (_, _) => SetScreenColor(Color.FromArgb(0, 235, 255)));
         _miColorCustom = new ToolStripMenuItem("Izaberi boju...", null, (_, _) => ChooseCustomScreenColor());
-        miColorRoot.DropDownItems.AddRange([
+        _miColorRoot.DropDownItems.AddRange([
             _miColorWhite, _miColorGreen, _miColorAmber, _miColorCyan,
             new ToolStripSeparator(), _miColorCustom
         ]);
-        miMonitorRoot.DropDownItems.AddRange([miZoomRoot, miColorRoot]);
+        _miMonitorRoot.DropDownItems.AddRange([_miZoomRoot, _miColorRoot]);
 
         // Sekcija 3: Računar ORAO (CPU, ROM, Zvuk, Reset)
-        var miComputerRoot = new ToolStripMenuItem("Računar (ORAO)");
-        var miRomRoot = new ToolStripMenuItem("Vrsta ROM-a");
+        _miComputerRoot = new ToolStripMenuItem();
+        _miRomRoot = new ToolStripMenuItem();
         _miRom13 = new ToolStripMenuItem("ORAO 13 (16 KB — ORAO13.ROM)", null, (_, _) => LoadPresetRom16K("ORAO13.ROM"));
         _miRom103 = new ToolStripMenuItem("ORAO 103 (BAS13 + CRT13)", null, (_, _) => LoadPresetRomPair("BAS13.ROM", "CRT13.ROM"));
         _miRom102 = new ToolStripMenuItem("ORAO 102 (BAS12 + CRT12)", null, (_, _) => LoadPresetRomPair("BAS12.ROM", "CRT12.ROM"));
-        var miRomCustom = new ToolStripMenuItem("Učitaj ROM/CRT iz fajla...", null, (_, _) => LoadRomOrCrtDialog());
-        miRomRoot.DropDownItems.AddRange([_miRom13, _miRom103, _miRom102, new ToolStripSeparator(), miRomCustom]);
+        _miRomCustom = new ToolStripMenuItem(string.Empty, null, (_, _) => LoadRomOrCrtDialog());
+        _miRomRoot.DropDownItems.AddRange([_miRom13, _miRom103, _miRom102, new ToolStripSeparator(), _miRomCustom]);
 
-        var miSpeedRoot = new ToolStripMenuItem("Brzina CPU");
+        _miSpeedRoot = new ToolStripMenuItem();
         _miSpeed100 = new ToolStripMenuItem("100% (1 MHz — normalno)", null, (_, _) => SetCpuSpeed(1.0));
         _miSpeed200 = new ToolStripMenuItem("200% (2 MHz)", null, (_, _) => SetCpuSpeed(2.0));
         _miSpeed500 = new ToolStripMenuItem("500% (5 MHz)", null, (_, _) => SetCpuSpeed(5.0));
         _miSpeed1000 = new ToolStripMenuItem("1000% (10 MHz)", null, (_, _) => SetCpuSpeed(10.0));
         _miSpeedMax = new ToolStripMenuItem("Maksimalno (bez ograničenja)", null, (_, _) => SetCpuSpeed(0.0));
-        miSpeedRoot.DropDownItems.AddRange([_miSpeed100, _miSpeed200, _miSpeed500, _miSpeed1000, _miSpeedMax]);
+        _miSpeedRoot.DropDownItems.AddRange([_miSpeed100, _miSpeed200, _miSpeed500, _miSpeed1000, _miSpeedMax]);
 
         _miSoundEnabled = new ToolStripMenuItem("Zvuk (Beeper)", null, (_, _) =>
         {
@@ -172,18 +197,18 @@ public sealed class OraoEmulatorControl : UserControl
         })
         { Checked = true };
 
-        var miWarmReset = new ToolStripMenuItem("Warm Reset", null, (_, _) => { _machine.WarmReset(); UpdateTapeMenuState(); });
-        var miColdReset = new ToolStripMenuItem("Cold Reset", null, (_, _) => { _machine.ColdReset(); UpdateTapeMenuState(); });
-        miComputerRoot.DropDownItems.AddRange([
-            miRomRoot, miSpeedRoot, _miSoundEnabled,
-            new ToolStripSeparator(), miWarmReset, miColdReset
+        _miWarmReset = new ToolStripMenuItem(string.Empty, null, (_, _) => { _machine.WarmReset(); UpdateTapeMenuState(); });
+        _miColdReset = new ToolStripMenuItem(string.Empty, null, (_, _) => { _machine.ColdReset(); UpdateTapeMenuState(); });
+        _miComputerRoot.DropDownItems.AddRange([
+            _miRomRoot, _miSpeedRoot, _miSoundEnabled,
+            new ToolStripSeparator(), _miWarmReset, _miColdReset
         ]);
 
         // Sekcija 4: Kasetofon (TAP / WAV)
-        var miTapeRoot = new ToolStripMenuItem("Kasetofon (TAP / WAV)");
-        var miTapeInsert = new ToolStripMenuItem("Ubaci kasetu (TAP / WAV)...", null, (_, _) => InsertTapeDialog());
+        _miTapeRoot = new ToolStripMenuItem();
+        _miTapeInsert = new ToolStripMenuItem(string.Empty, null, (_, _) => InsertTapeDialog());
         _miTapeEject = new ToolStripMenuItem("Izbaci kasetu", null, (_, _) => { _machine.Tape.Eject(); UpdateTapeMenuState(); });
-        var miLoadTap = new ToolStripMenuItem("Brzo učitaj TAP u RAM...", null, (_, _) => LoadTapDialog());
+        _miLoadTap = new ToolStripMenuItem(string.Empty, null, (_, _) => LoadTapDialog());
         _miTapePlay = new ToolStripMenuItem("Play (Pokreni kasetu)", null, (_, _) => { _machine.Tape.Play(); UpdateTapeMenuState(); });
         _miTapeRecord = new ToolStripMenuItem("Record (Snimaj od pozicije)", null, (_, _) => { _machine.Tape.StartRecording(); UpdateTapeMenuState(); });
         _miTapeStop = new ToolStripMenuItem("Stop (Zaustavi kasetu)", null, (_, _) => { _machine.Tape.Stop(); UpdateTapeMenuState(); });
@@ -198,8 +223,8 @@ public sealed class OraoEmulatorControl : UserControl
         })
         { Checked = true };
 
-        miTapeRoot.DropDownItems.AddRange([
-            miTapeInsert, _miTapeEject, miLoadTap, new ToolStripSeparator(),
+        _miTapeRoot.DropDownItems.AddRange([
+            _miTapeInsert, _miTapeEject, _miLoadTap, new ToolStripSeparator(),
             _miTapePlay, _miTapeRecord, _miTapeStop,
             new ToolStripSeparator(),
             _miTapeRewind, _miTapeStepBack, _miTapeStepFwd, _miTapeResetCounter,
@@ -207,31 +232,36 @@ public sealed class OraoEmulatorControl : UserControl
         ]);
 
         // Sekcija 5: Memorija (DMP)
-        var miMemoryRoot = new ToolStripMenuItem("Memorija (DMP)");
-        var miDumpLoad = new ToolStripMenuItem("Učitaj dump memorije (DMP / BIN / TXT)...", null, (_, _) => LoadMemoryDumpDialog());
-        var miDumpSaveSnapshot = new ToolStripMenuItem("Sačuvaj stanje emulatora (.dmp — 32 KB + CPU)...", null, (_, _) => SaveMemorySnapshot32KDialog());
-        var miDumpSaveRaw64K = new ToolStripMenuItem("Sačuvaj pun dump memorije (.dmp / .bin — 64 KB)...", null, (_, _) => SaveMemoryRaw64KDialog());
-        var miDumpSaveText64K = new ToolStripMenuItem("Sačuvaj tekstualni dump memorije (.txt — 64 KB)...", null, (_, _) => SaveMemoryText64KDialog());
-        miMemoryRoot.DropDownItems.AddRange([
-            miDumpLoad, new ToolStripSeparator(),
-            miDumpSaveSnapshot, miDumpSaveRaw64K, miDumpSaveText64K
+        _miMemoryRoot = new ToolStripMenuItem();
+        _miDumpLoad = new ToolStripMenuItem(string.Empty, null, (_, _) => LoadMemoryDumpDialog());
+        _miDumpSaveSnapshot = new ToolStripMenuItem(string.Empty, null, (_, _) => SaveMemorySnapshot32KDialog());
+        _miDumpSaveRaw64K = new ToolStripMenuItem(string.Empty, null, (_, _) => SaveMemoryRaw64KDialog());
+        _miDumpSaveText64K = new ToolStripMenuItem(string.Empty, null, (_, _) => SaveMemoryText64KDialog());
+        _miMemoryRoot.DropDownItems.AddRange([
+            _miDumpLoad, new ToolStripSeparator(),
+            _miDumpSaveSnapshot, _miDumpSaveRaw64K, _miDumpSaveText64K
         ]);
 
-        var miCloseMenu = new ToolStripMenuItem("✕ Zatvori meni", null, (_, _) =>
+        _miLanguageRoot = new ToolStripMenuItem();
+        RebuildLanguageMenu();
+
+        _miCloseMenu = new ToolStripMenuItem(string.Empty, null, (_, _) =>
         {
             CloseSettingsMenu();
             FocusScreen();
         });
 
         _settingsMenu.Items.AddRange([
-            miComponentsRoot,
+            _miComponentsRoot,
             new ToolStripSeparator(),
-            miMonitorRoot,
-            miComputerRoot,
-            miTapeRoot,
-            miMemoryRoot,
+            _miMonitorRoot,
+            _miComputerRoot,
+            _miTapeRoot,
+            _miMemoryRoot,
             new ToolStripSeparator(),
-            miCloseMenu
+            _miLanguageRoot,
+            new ToolStripSeparator(),
+            _miCloseMenu
         ]);
 
         AttachPersistentMenuBehavior(_settingsMenu);
@@ -342,11 +372,11 @@ public sealed class OraoEmulatorControl : UserControl
         ]);
         _topPanel.Controls.Add(_tapeDeckPanel);
 
-        _diskDeckPanel = CreatePlaceholderPeripheralPanel("Disketna jedinica:", "U pripremi");
+        (_diskDeckPanel, _lblDiskTitle, _lblDiskStatus) = CreatePlaceholderPeripheralPanel();
         _diskDeckPanel.Visible = false;
         _topPanel.Controls.Add(_diskDeckPanel);
 
-        _printerDeckPanel = CreatePlaceholderPeripheralPanel("Štampač:", "U pripremi");
+        (_printerDeckPanel, _lblPrinterTitle, _lblPrinterStatus) = CreatePlaceholderPeripheralPanel();
         _printerDeckPanel.Visible = false;
         _topPanel.Controls.Add(_printerDeckPanel);
 
@@ -372,7 +402,8 @@ public sealed class OraoEmulatorControl : UserControl
         SetScreenColor(Color.White);
         SetCpuSpeed(1.0);
         LoadInitialEpromFiles();
-        UpdateTapeMenuState();
+        ApplyLocalization();
+        LOCALIZATION_HELPER.LanguageChanged += OnLanguageChanged;
 
         _tickTimer = new System.Windows.Forms.Timer { Interval = 20 };
         _tickTimer.Tick += OnTimerTick;
@@ -410,6 +441,113 @@ public sealed class OraoEmulatorControl : UserControl
         FocusScreen();
     }
 
+    private void OnLanguageChanged()
+    {
+        if (InvokeRequired)
+        {
+            BeginInvoke(ApplyLocalization);
+            return;
+        }
+        ApplyLocalization();
+    }
+
+    private void RebuildLanguageMenu()
+    {
+        _miLanguageRoot.DropDownItems.Clear();
+        foreach (var (code, displayName) in LOCALIZATION_HELPER.GetAvailableLanguages())
+        {
+            string langCode = code;
+            var item = new ToolStripMenuItem(displayName, null, (_, _) => LOCALIZATION_HELPER.SetLanguage(langCode))
+            {
+                Checked = string.Equals(LOCALIZATION_HELPER.CurrentLanguage, langCode, StringComparison.OrdinalIgnoreCase)
+            };
+            _miLanguageRoot.DropDownItems.Add(item);
+        }
+    }
+
+    public void ApplyLocalization()
+    {
+        _btnSettings.Text = LOCALIZATION_HELPER.GetString("emu.btn.settings", "Podešavanja ▾");
+
+        _miComponentsRoot.Text = LOCALIZATION_HELPER.GetString("emu.menu.components");
+        _miShowTapeDeck.Text = LOCALIZATION_HELPER.GetString("emu.menu.comp.tape");
+        _miShowDiskDeck.Text = LOCALIZATION_HELPER.GetString("emu.menu.comp.disk");
+        _miShowPrinterDeck.Text = LOCALIZATION_HELPER.GetString("emu.menu.comp.printer");
+
+        _miMonitorRoot.Text = LOCALIZATION_HELPER.GetString("emu.menu.monitor");
+        _miZoomRoot.Text = LOCALIZATION_HELPER.GetString("emu.menu.zoom");
+        _miZoomFit.Text = LOCALIZATION_HELPER.GetString("emu.menu.zoom.auto");
+        _miZoom1x.Text = LOCALIZATION_HELPER.GetString("emu.menu.zoom.1x");
+        _miZoom2x.Text = LOCALIZATION_HELPER.GetString("emu.menu.zoom.2x");
+        _miZoom3x.Text = LOCALIZATION_HELPER.GetString("emu.menu.zoom.3x");
+
+        _miColorRoot.Text = LOCALIZATION_HELPER.GetString("emu.menu.color");
+        _miColorWhite.Text = LOCALIZATION_HELPER.GetString("emu.menu.color.white");
+        _miColorGreen.Text = LOCALIZATION_HELPER.GetString("emu.menu.color.green");
+        _miColorAmber.Text = LOCALIZATION_HELPER.GetString("emu.menu.color.amber");
+        _miColorCyan.Text = LOCALIZATION_HELPER.GetString("emu.menu.color.cyan");
+        _miColorCustom.Text = LOCALIZATION_HELPER.GetString("emu.menu.color.custom");
+
+        _miComputerRoot.Text = LOCALIZATION_HELPER.GetString("emu.menu.computer");
+        _miRomRoot.Text = LOCALIZATION_HELPER.GetString("emu.menu.rom");
+        _miRom13.Text = LOCALIZATION_HELPER.GetString("emu.menu.rom.orao13");
+        _miRom103.Text = LOCALIZATION_HELPER.GetString("emu.menu.rom.orao103");
+        _miRom102.Text = LOCALIZATION_HELPER.GetString("emu.menu.rom.orao102");
+        _miRomCustom.Text = LOCALIZATION_HELPER.GetString("emu.menu.rom.custom");
+
+        _miSpeedRoot.Text = LOCALIZATION_HELPER.GetString("emu.menu.speed");
+        _miSpeed100.Text = LOCALIZATION_HELPER.GetString("emu.menu.speed.100");
+        _miSpeed200.Text = LOCALIZATION_HELPER.GetString("emu.menu.speed.200");
+        _miSpeed500.Text = LOCALIZATION_HELPER.GetString("emu.menu.speed.500");
+        _miSpeed1000.Text = LOCALIZATION_HELPER.GetString("emu.menu.speed.1000");
+        _miSpeedMax.Text = LOCALIZATION_HELPER.GetString("emu.menu.speed.max");
+
+        _miSoundEnabled.Text = LOCALIZATION_HELPER.GetString("emu.menu.sound");
+        _miWarmReset.Text = LOCALIZATION_HELPER.GetString("emu.menu.warm_reset");
+        _miColdReset.Text = LOCALIZATION_HELPER.GetString("emu.menu.cold_reset");
+
+        _miTapeRoot.Text = LOCALIZATION_HELPER.GetString("emu.menu.tape");
+        _miTapeInsert.Text = LOCALIZATION_HELPER.GetString("emu.menu.tape.insert");
+        _miTapeEject.Text = LOCALIZATION_HELPER.GetString("emu.menu.tape.eject");
+        _miLoadTap.Text = LOCALIZATION_HELPER.GetString("emu.menu.tape.quick_tap");
+        _miTapePlay.Text = LOCALIZATION_HELPER.GetString("emu.menu.tape.play");
+        _miTapeRecord.Text = LOCALIZATION_HELPER.GetString("emu.menu.tape.record");
+        _miTapeStop.Text = LOCALIZATION_HELPER.GetString("emu.menu.tape.stop");
+        _miTapeRewind.Text = LOCALIZATION_HELPER.GetString("emu.menu.tape.rewind");
+        _miTapeStepBack.Text = LOCALIZATION_HELPER.GetString("emu.menu.tape.step_back");
+        _miTapeStepFwd.Text = LOCALIZATION_HELPER.GetString("emu.menu.tape.step_fwd");
+        _miTapeResetCounter.Text = LOCALIZATION_HELPER.GetString("emu.menu.tape.reset_counter");
+        _miTapeTurbo.Text = LOCALIZATION_HELPER.GetString("emu.menu.tape.turbo");
+
+        _miMemoryRoot.Text = LOCALIZATION_HELPER.GetString("emu.menu.memory");
+        _miDumpLoad.Text = LOCALIZATION_HELPER.GetString("emu.menu.mem.load");
+        _miDumpSaveSnapshot.Text = LOCALIZATION_HELPER.GetString("emu.menu.mem.save_snap");
+        _miDumpSaveRaw64K.Text = LOCALIZATION_HELPER.GetString("emu.menu.mem.save_64k");
+        _miDumpSaveText64K.Text = LOCALIZATION_HELPER.GetString("emu.menu.mem.save_txt");
+
+        _miLanguageRoot.Text = LOCALIZATION_HELPER.GetString("emu.menu.language", "Language");
+        RebuildLanguageMenu();
+        _miCloseMenu.Text = LOCALIZATION_HELPER.GetString("emu.menu.close");
+
+        _lblDiskTitle.Text = LOCALIZATION_HELPER.GetString("emu.periph.disk");
+        _lblDiskStatus.Text = LOCALIZATION_HELPER.GetString("emu.periph.coming_soon");
+        _lblPrinterTitle.Text = LOCALIZATION_HELPER.GetString("emu.periph.printer");
+        _lblPrinterStatus.Text = LOCALIZATION_HELPER.GetString("emu.periph.coming_soon");
+
+        _tapeToolTip.SetToolTip(_cassetteVisual, LOCALIZATION_HELPER.GetString("emu.tape.tip.cassette"));
+        _tapeToolTip.SetToolTip(_btnTapeRewind, LOCALIZATION_HELPER.GetString("emu.tape.tip.rewind"));
+        _tapeToolTip.SetToolTip(_btnTapeStepBack, LOCALIZATION_HELPER.GetString("emu.tape.tip.step_back"));
+        _tapeToolTip.SetToolTip(_btnTapePlay, LOCALIZATION_HELPER.GetString("emu.tape.tip.play"));
+        _tapeToolTip.SetToolTip(_btnTapePause, LOCALIZATION_HELPER.GetString("emu.tape.tip.pause"));
+        _tapeToolTip.SetToolTip(_btnTapeStop, LOCALIZATION_HELPER.GetString("emu.tape.tip.stop"));
+        _tapeToolTip.SetToolTip(_btnTapeStepFwd, LOCALIZATION_HELPER.GetString("emu.tape.tip.step_fwd"));
+        _tapeToolTip.SetToolTip(_btnTapeRecord, LOCALIZATION_HELPER.GetString("emu.tape.tip.record"));
+        _tapeToolTip.SetToolTip(_lblTapeCounter, LOCALIZATION_HELPER.GetString("emu.tape.tip.counter"));
+
+        _lastTapeVisualKey = string.Empty;
+        UpdateTapeMenuState();
+    }
+
     private void CloseSettingsMenu()
     {
         _allowCloseSettingsMenu = true;
@@ -438,7 +576,7 @@ public sealed class OraoEmulatorControl : UserControl
         menuItem.Checked = panel.Visible;
     }
 
-    private static FlowLayoutPanel CreatePlaceholderPeripheralPanel(string title, string statusText)
+    private static (FlowLayoutPanel Panel, Label TitleLabel, Label StatusLabel) CreatePlaceholderPeripheralPanel()
     {
         var panel = new FlowLayoutPanel
         {
@@ -452,25 +590,26 @@ public sealed class OraoEmulatorControl : UserControl
             Padding = new Padding(6, 3, 8, 3)
         };
 
-        panel.Controls.Add(new Label
+        var titleLabel = new Label
         {
             AutoSize = true,
             ForeColor = Color.FromArgb(215, 215, 225),
             BackColor = Color.Transparent,
-            Margin = new Padding(0, 2, 6, 0),
-            Text = title
-        });
+            Margin = new Padding(0, 2, 6, 0)
+        };
 
-        panel.Controls.Add(new Label
+        var statusLabel = new Label
         {
             AutoSize = true,
             ForeColor = Color.FromArgb(140, 180, 145),
             BackColor = Color.Transparent,
-            Margin = new Padding(0, 2, 0, 0),
-            Text = statusText
-        });
+            Margin = new Padding(0, 2, 0, 0)
+        };
 
-        return panel;
+        panel.Controls.Add(titleLabel);
+        panel.Controls.Add(statusLabel);
+
+        return (panel, titleLabel, statusLabel);
     }
 
     private void LayoutScreen()
@@ -673,10 +812,10 @@ public sealed class OraoEmulatorControl : UserControl
 
         using var dialog = new OpenFileDialog
         {
-            Title = "Izaberi jedan ili oba 8KB ROM/CRT fajla (BAS + CRT) ili 16KB ROM",
+            Title = LOCALIZATION_HELPER.GetString("emu.dlg.rom.title"),
             InitialDirectory = initialDir,
             Multiselect = true,
-            Filter = "Orao ROM/CRT fajlovi (*.rom;*.bin)|*.rom;*.bin|Svi fajlovi (*.*)|*.*"
+            Filter = LOCALIZATION_HELPER.GetString("emu.dlg.rom.filter")
         };
 
         if (dialog.ShowDialog(this) != DialogResult.OK)
@@ -696,9 +835,9 @@ public sealed class OraoEmulatorControl : UserControl
         CloseSettingsMenu();
         using var dialog = new OpenFileDialog
         {
-            Title = "Izaberi ORAO TAP datoteku",
+            Title = LOCALIZATION_HELPER.GetString("emu.dlg.tap_ram.title"),
             InitialDirectory = AppContext.BaseDirectory,
-            Filter = "ORAO TAP fajlovi (*.tap)|*.tap|Svi fajlovi (*.*)|*.*"
+            Filter = LOCALIZATION_HELPER.GetString("emu.dlg.tap_ram.filter")
         };
 
         if (dialog.ShowDialog(this) != DialogResult.OK)
@@ -741,14 +880,14 @@ public sealed class OraoEmulatorControl : UserControl
                     else
                     {
                         string summary = string.Join(Environment.NewLine, tap.Segments.Select(s => $"- '{s.Name}' ({s.Bytes.Length} B) -> ${s.StartAddress:X4} ({s.StartAddress})"));
-                        MessageBox.Show(this, $"Objektni kod je učitan u RAM:{Environment.NewLine}{summary}", "TAP učitan", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show(this, LOCALIZATION_HELPER.GetString("emu.dlg.tap_ram.loaded_msg", summary), LOCALIZATION_HELPER.GetString("emu.dlg.tap_ram.loaded_title"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
             }
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, ex.Message, "Greška pri učitavanju TAP fajla", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(this, ex.Message, LOCALIZATION_HELPER.GetString("emu.dlg.tap_ram.err_title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         _pressedKeys.Clear();
@@ -775,9 +914,9 @@ public sealed class OraoEmulatorControl : UserControl
         CloseSettingsMenu();
         using var dialog = new OpenFileDialog
         {
-            Title = "Izaberi ORAO kasetu (TAP ili WAV)",
+            Title = LOCALIZATION_HELPER.GetString("emu.dlg.tape_insert.title"),
             InitialDirectory = AppContext.BaseDirectory,
-            Filter = "ORAO kasete (*.tap;*.wav)|*.tap;*.wav|ORAO TAP fajlovi (*.tap)|*.tap|ORAO WAV fajlovi (*.wav)|*.wav|Svi fajlovi (*.*)|*.*"
+            Filter = LOCALIZATION_HELPER.GetString("emu.dlg.tape_insert.filter")
         };
 
         if (dialog.ShowDialog(this) != DialogResult.OK)
@@ -789,7 +928,7 @@ public sealed class OraoEmulatorControl : UserControl
 
         try
         { _machine.Tape.LoadTapFile(dialog.FileName); }
-        catch (Exception ex) { MessageBox.Show(this, ex.Message, "Greška pri ubacivanju kasete", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        catch (Exception ex) { MessageBox.Show(this, ex.Message, LOCALIZATION_HELPER.GetString("emu.dlg.tape_insert.err_title"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
 
         _pressedKeys.Clear();
         _frameClock.Restart();
@@ -802,9 +941,9 @@ public sealed class OraoEmulatorControl : UserControl
         CloseSettingsMenu();
         using var dialog = new OpenFileDialog
         {
-            Title = "Učitaj dump memorije (DMP / BIN / TXT)",
+            Title = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_load.title"),
             InitialDirectory = AppContext.BaseDirectory,
-            Filter = "ORAO dump memorije (*.dmp;*.bin;*.txt)|*.dmp;*.bin;*.txt|ORAO DMP fajlovi (*.dmp)|*.dmp|Binarni fajlovi (*.bin)|*.bin|Tekstualni dump (*.txt)|*.txt|Svi fajlovi (*.*)|*.*"
+            Filter = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_load.filter")
         };
 
         if (dialog.ShowDialog(this) != DialogResult.OK)
@@ -829,15 +968,15 @@ public sealed class OraoEmulatorControl : UserControl
             {
                 MessageBox.Show(
                     this,
-                    $"Učitano je {result.BytesLoaded} bajtova u memoriju ($0000–$7FFF). Stanje CPU registara nije bilo u fajlu.",
-                    "Dump memorije učitan",
+                    LOCALIZATION_HELPER.GetString("emu.dlg.dmp_load.no_cpu_msg", result.BytesLoaded),
+                    LOCALIZATION_HELPER.GetString("emu.dlg.dmp_load.ok_title"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, ex.Message, "Greška pri učitavanju DMP fajla", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(this, ex.Message, LOCALIZATION_HELPER.GetString("emu.dlg.dmp_load.err_title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         _pressedKeys.Clear();
@@ -850,11 +989,11 @@ public sealed class OraoEmulatorControl : UserControl
         CloseSettingsMenu();
         using var dialog = new SaveFileDialog
         {
-            Title = "Sačuvaj stanje emulatora (32 KB RAM + CPU)",
+            Title = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_snap.title"),
             InitialDirectory = AppContext.BaseDirectory,
             DefaultExt = "dmp",
             FileName = "orao_stanje.dmp",
-            Filter = "ORAO DMP fajlovi (*.dmp)|*.dmp|Svi fajlovi (*.*)|*.*"
+            Filter = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_snap.filter")
         };
 
         if (dialog.ShowDialog(this) != DialogResult.OK)
@@ -871,7 +1010,7 @@ public sealed class OraoEmulatorControl : UserControl
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, ex.Message, "Greška pri čuvanju DMP fajla", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(this, ex.Message, LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_snap.err_title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         _pressedKeys.Clear();
@@ -884,11 +1023,11 @@ public sealed class OraoEmulatorControl : UserControl
         CloseSettingsMenu();
         using var dialog = new SaveFileDialog
         {
-            Title = "Sačuvaj pun dump memorije (64 KB)",
+            Title = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_64k.title"),
             InitialDirectory = AppContext.BaseDirectory,
             DefaultExt = "dmp",
             FileName = "orao_64k.dmp",
-            Filter = "ORAO DMP / BIN fajlovi (*.dmp;*.bin)|*.dmp;*.bin|Svi fajlovi (*.*)|*.*"
+            Filter = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_64k.filter")
         };
 
         if (dialog.ShowDialog(this) != DialogResult.OK)
@@ -905,7 +1044,7 @@ public sealed class OraoEmulatorControl : UserControl
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, ex.Message, "Greška pri čuvanju 64 KB dumpa", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(this, ex.Message, LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_64k.err_title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         _pressedKeys.Clear();
@@ -918,11 +1057,11 @@ public sealed class OraoEmulatorControl : UserControl
         CloseSettingsMenu();
         using var dialog = new SaveFileDialog
         {
-            Title = "Sačuvaj tekstualni dump memorije (64 KB)",
+            Title = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_txt.title"),
             InitialDirectory = AppContext.BaseDirectory,
             DefaultExt = "txt",
             FileName = "orao_memorija.txt",
-            Filter = "Tekstualni dump (*.txt)|*.txt|Svi fajlovi (*.*)|*.*"
+            Filter = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_txt.filter")
         };
 
         if (dialog.ShowDialog(this) != DialogResult.OK)
@@ -939,7 +1078,7 @@ public sealed class OraoEmulatorControl : UserControl
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, ex.Message, "Greška pri čuvanju TXT dumpa", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(this, ex.Message, LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_txt.err_title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         _pressedKeys.Clear();
@@ -1052,8 +1191,12 @@ public sealed class OraoEmulatorControl : UserControl
         _miTapeStepFwd.Enabled = canStep;
         _miTapeResetCounter.Enabled = loaded || recording;
 
-        _btnTapeEject.Text = loaded ? "⏏ Izbaci" : "⏏ Ubaci";
-        _tapeToolTip.SetToolTip(_btnTapeEject, loaded ? "Izbaci kasetu i resetuj kasetofon" : "Ubaci kasetu (TAP / WAV)...");
+        _btnTapeEject.Text = loaded
+            ? LOCALIZATION_HELPER.GetString("emu.tape.btn.eject", "⏏ Izbaci")
+            : LOCALIZATION_HELPER.GetString("emu.tape.btn.insert", "⏏ Ubaci");
+        _tapeToolTip.SetToolTip(_btnTapeEject, loaded
+            ? LOCALIZATION_HELPER.GetString("emu.tape.tip.eject")
+            : LOCALIZATION_HELPER.GetString("emu.tape.tip.insert"));
 
         StyleTapeButton(_btnTapeEject);
         StyleTapeButton(_btnTapeRewind);
@@ -1070,29 +1213,35 @@ public sealed class OraoEmulatorControl : UserControl
         if (recording)
         {
             string state = _machine.Tape.IsPaused
-                ? $"REC PAUZA {_machine.Tape.RecordedSeconds:F1}s"
-                : $"REC {_machine.Tape.RecordedSeconds:F1}s";
+                ? LOCALIZATION_HELPER.GetString("emu.tape.status.rec_pause", _machine.Tape.RecordedSeconds)
+                : LOCALIZATION_HELPER.GetString("emu.tape.status.rec", _machine.Tape.RecordedSeconds);
             _lblTapeStatus.Text = $"{_machine.Tape.TapeName} — {state}";
             _tapeProgressBar.Invalidate();
             _cassetteVisual.Invalidate();
-            StatusTitleChanged?.Invoke($"ORAO Emulator — Kasetofon: {_machine.Tape.TapeName} [{state}]");
+            StatusTitleChanged?.Invoke(LOCALIZATION_HELPER.GetString("emu.title_tape", _machine.Tape.TapeName, state));
         }
         else if (!loaded)
         {
-            _lblTapeStatus.Text = "Nema kasete (klikni ⏏ Ubaci)";
+            _lblTapeStatus.Text = LOCALIZATION_HELPER.GetString("emu.tape.status.empty_deck");
             _tapeProgressBar.Invalidate();
             _cassetteVisual.Invalidate();
-            StatusTitleChanged?.Invoke("ORAO Emulator — C# WinForms (.NET 10)");
+            StatusTitleChanged?.Invoke(LOCALIZATION_HELPER.GetString("emu.title_default"));
         }
         else
         {
             string state = !hasData
-                ? "PRAZNA (spremna za REC)"
-                : (playing ? $"PLAY {pct}%" : (paused ? $"PAUZA {pct}%" : (pct >= 100 ? "KRAJ 100%" : $"STOP {pct}%")));
+                ? LOCALIZATION_HELPER.GetString("emu.tape.status.blank_ready")
+                : (playing
+                    ? LOCALIZATION_HELPER.GetString("emu.tape.status.play", pct)
+                    : (paused
+                        ? LOCALIZATION_HELPER.GetString("emu.tape.status.pause", pct)
+                        : (pct >= 100
+                            ? LOCALIZATION_HELPER.GetString("emu.tape.status.end")
+                            : LOCALIZATION_HELPER.GetString("emu.tape.status.stop", pct))));
             _lblTapeStatus.Text = $"{_machine.Tape.TapeName} — {state}";
             _tapeProgressBar.Invalidate();
             _cassetteVisual.Invalidate();
-            StatusTitleChanged?.Invoke($"ORAO Emulator — Kasetofon: {_machine.Tape.TapeName} [{state}]");
+            StatusTitleChanged?.Invoke(LOCALIZATION_HELPER.GetString("emu.title_tape", _machine.Tape.TapeName, state));
         }
     }
 
@@ -1176,6 +1325,7 @@ public sealed class OraoEmulatorControl : UserControl
     {
         if (disposing)
         {
+            LOCALIZATION_HELPER.LanguageChanged -= OnLanguageChanged;
             _tickTimer.Stop();
             _tickTimer.Dispose();
             _machine.Tape.Stop();

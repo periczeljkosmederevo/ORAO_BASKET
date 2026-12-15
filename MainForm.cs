@@ -66,7 +66,7 @@
  ************************************/
 
 using ORAO_BASKET.EMULATOR.Controls;
-using System.Diagnostics;
+using ORAO_BASKET.HELPERS;
 using System.Drawing.Imaging;
 using System.Text;
 
@@ -432,6 +432,10 @@ namespace ORAO_BASKET
             _emulatorControl.SetPaused(true);
             tabPage9.Controls.Add(_emulatorControl);
             this.Deactivate += (s, e) => _emulatorControl.ClearPressedKeys();
+
+            ApplyMainFormLocalization();
+            LOCALIZATION_HELPER.LanguageChanged += OnMainFormLanguageChanged;
+            this.FormClosed += (_, _) => LOCALIZATION_HELPER.LanguageChanged -= OnMainFormLanguageChanged;
         }
 
         //

@@ -65,6 +65,7 @@
  * New version 2.0                  *
  ************************************/
 
+using ORAO_BASKET.HELPERS;
 using System.Text;
 
 namespace ORAO_BASKET
@@ -83,6 +84,7 @@ namespace ORAO_BASKET
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            LOCALIZATION_HELPER.Initialize(LOCALIZATION_HELPER.ResolveInitialLanguage());
             Application.Run(new MainForm());
         }
 
