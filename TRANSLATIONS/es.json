@@ -140,7 +140,7 @@
   "mf.action.create_wav": "Crear WAV",
   "mf.action.update_export": "ACTUALIZAR DOCUMENTO DE EXPORTACIÓN",
   "mf.opt.doc_options": "OPCIONES",
-  "mf.opt.export_doc": "EXPORTACIÓN",
+  "mf.opt.export_doc": "EXPORTAR",
   "mf.opt.asm_dec_addr": "ENSAMBLADOR primera línea DIRECCIÓN decimal",
   "mf.opt.asm_hex_addr": "ENSAMBLADOR primera línea DIRECCIÓN hexadecimal",
   "mf.opt.set_basic_lines": "Establecer números de línea BASIC",
