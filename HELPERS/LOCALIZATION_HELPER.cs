@@ -59,9 +59,23 @@ namespace ORAO_BASKET.HELPERS
                 // Ignoriši grešku čitanja konfiguracije jezika
             }
 
-            string sysLang = NormalizeLangCode(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
-            if (File.Exists(Path.Combine(TranslationsDirectory, $"{sysLang}.json")))
-                return sysLang;
+            CultureInfo uiCulture = CultureInfo.CurrentUICulture;
+            string[] exactCandidates =
+            [
+                uiCulture.Name,
+                uiCulture.Parent?.Name ?? string.Empty,
+                uiCulture.TwoLetterISOLanguageName
+            ];
+
+            foreach (string candidate in exactCandidates)
+            {
+                if (string.IsNullOrWhiteSpace(candidate))
+                    continue;
+
+                string clean = candidate.Trim().ToLowerInvariant();
+                if (File.Exists(Path.Combine(TranslationsDirectory, $"{clean}.json")))
+                    return clean;
+            }
 
             return "en";
         }
