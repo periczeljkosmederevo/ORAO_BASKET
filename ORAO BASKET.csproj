@@ -1354,6 +1354,9 @@
     <None Update="TRANSLATIONS\cs.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="TRANSLATIONS\cy.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="TRANSLATIONS\da.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -1372,6 +1375,9 @@
     <None Update="TRANSLATIONS\et.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="TRANSLATIONS\eu.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="TRANSLATIONS\fi.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -1379,6 +1385,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="TRANSLATIONS\ga.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="TRANSLATIONS\gl.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="TRANSLATIONS\hr.json">
@@ -1391,6 +1400,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="TRANSLATIONS\it.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="TRANSLATIONS\lb.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="TRANSLATIONS\lt.json">
@@ -1430,6 +1442,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="TRANSLATIONS\sq.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="TRANSLATIONS\sr-cyrl.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="TRANSLATIONS\sr.json">

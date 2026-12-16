@@ -14,7 +14,7 @@ namespace ORAO_BASKET.HELPERS
         public static event Action? LanguageChanged;
 
         private static string TranslationsDirectory =>
-            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TRANSLATIONS");
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Translations");
 
         private static string LanguageConfigPath =>
             Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "language.cfg");
@@ -212,6 +212,9 @@ namespace ORAO_BASKET.HELPERS
                 return "en";
 
             string clean = langCode.Trim().ToLowerInvariant();
+            if (File.Exists(Path.Combine(TranslationsDirectory, $"{clean}.json")))
+                return clean;
+
             int dash = clean.IndexOf('-');
             if (dash > 0)
                 clean = clean[..dash];

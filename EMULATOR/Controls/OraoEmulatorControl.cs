@@ -72,6 +72,9 @@ public sealed class OraoEmulatorControl : UserControl
     private readonly ToolStripMenuItem _miDumpSaveRaw64K;
     private readonly ToolStripMenuItem _miDumpSaveText64K;
     private readonly ToolStripMenuItem _miLanguageRoot;
+    private readonly ListBox _languageListBox;
+    private readonly ToolStripControlHost _languageMenuHost;
+    private int _hoveredLanguageIndex = -1;
     private readonly ToolStripMenuItem _miCloseMenu;
     private bool _allowCloseSettingsMenu;
 
@@ -243,6 +246,22 @@ public sealed class OraoEmulatorControl : UserControl
         ]);
 
         _miLanguageRoot = new ToolStripMenuItem();
+        _languageListBox = CreateLanguageListBox();
+        _languageMenuHost = new ToolStripControlHost(_languageListBox)
+        {
+            Margin = Padding.Empty,
+            Padding = Padding.Empty,
+            AutoSize = false,
+            Size = _languageListBox.Size
+        };
+        _miLanguageRoot.DropDown.Padding = new Padding(1);
+        _miLanguageRoot.DropDown.BackColor = Color.FromArgb(18, 18, 18);
+        _miLanguageRoot.DropDownItems.Add(_languageMenuHost);
+        _miLanguageRoot.DropDownOpened += (_, _) =>
+        {
+            ScrollActiveLanguageIntoView();
+            _languageListBox.Focus();
+        };
         RebuildLanguageMenu();
 
         _miCloseMenu = new ToolStripMenuItem(string.Empty, null, (_, _) =>
@@ -451,19 +470,136 @@ public sealed class OraoEmulatorControl : UserControl
         ApplyLocalization();
     }
 
-    private void RebuildLanguageMenu()
+    private ListBox CreateLanguageListBox()
     {
-        _miLanguageRoot.DropDownItems.Clear();
-        foreach (var (code, displayName) in LOCALIZATION_HELPER.GetAvailableLanguages())
+        var listBox = new ListBox
         {
-            string langCode = code;
-            var item = new ToolStripMenuItem(displayName, null, (_, _) => LOCALIZATION_HELPER.SetLanguage(langCode))
+            Size = new Size(230, 280),
+            IntegralHeight = false,
+            BorderStyle = BorderStyle.None,
+            BackColor = Color.FromArgb(18, 18, 18),
+            ForeColor = Color.FromArgb(230, 230, 230),
+            Font = Font,
+            DrawMode = DrawMode.OwnerDrawFixed,
+            ItemHeight = 24,
+            SelectionMode = SelectionMode.One,
+            Cursor = Cursors.Hand
+        };
+
+        listBox.DrawItem += (_, e) =>
+        {
+            if (e.Index < 0 || e.Index >= listBox.Items.Count)
+                return;
+
+            var entry = (LanguageMenuItem)listBox.Items[e.Index];
+            bool isCurrent = string.Equals(entry.Code, LOCALIZATION_HELPER.CurrentLanguage, StringComparison.OrdinalIgnoreCase);
+            bool isHovered = e.Index == _hoveredLanguageIndex;
+
+            Color bg = isHovered ? Color.FromArgb(42, 42, 42) : Color.FromArgb(18, 18, 18);
+            using (var bgBrush = new SolidBrush(bg))
+                e.Graphics.FillRectangle(bgBrush, e.Bounds);
+
+            if (isCurrent)
             {
-                Checked = string.Equals(LOCALIZATION_HELPER.CurrentLanguage, langCode, StringComparison.OrdinalIgnoreCase)
-            };
-            _miLanguageRoot.DropDownItems.Add(item);
+                var checkRect = new Rectangle(e.Bounds.Left + 6, e.Bounds.Top + (e.Bounds.Height - 16) / 2, 16, 16);
+                using var pen = new Pen(Color.White, 2f);
+                var prevMode = e.Graphics.SmoothingMode;
+                e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                e.Graphics.DrawLines(pen, [
+                    new Point(checkRect.Left + 3, checkRect.Top + checkRect.Height / 2),
+                    new Point(checkRect.Left + checkRect.Width / 2 - 1, checkRect.Bottom - 4),
+                    new Point(checkRect.Right - 3, checkRect.Top + 4)
+                ]);
+                e.Graphics.SmoothingMode = prevMode;
+            }
+
+            var textRect = new Rectangle(e.Bounds.Left + 26, e.Bounds.Top, Math.Max(0, e.Bounds.Width - 30), e.Bounds.Height);
+            TextRenderer.DrawText(
+                e.Graphics,
+                entry.DisplayName,
+                e.Font ?? Font,
+                textRect,
+                Color.FromArgb(230, 230, 230),
+                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+        };
+
+        listBox.MouseMove += (_, e) =>
+        {
+            int idx = listBox.IndexFromPoint(e.Location);
+            if (idx != _hoveredLanguageIndex)
+            {
+                _hoveredLanguageIndex = idx;
+                listBox.Invalidate();
+            }
+        };
+
+        listBox.MouseLeave += (_, _) =>
+        {
+            if (_hoveredLanguageIndex != -1)
+            {
+                _hoveredLanguageIndex = -1;
+                listBox.Invalidate();
+            }
+        };
+
+        listBox.MouseEnter += (_, _) => listBox.Focus();
+
+        listBox.MouseClick += (_, e) =>
+        {
+            int idx = listBox.IndexFromPoint(e.Location);
+            if (idx >= 0 && idx < listBox.Items.Count)
+            {
+                var entry = (LanguageMenuItem)listBox.Items[idx];
+                LOCALIZATION_HELPER.SetLanguage(entry.Code);
+            }
+        };
+
+        listBox.KeyDown += (_, e) =>
+        {
+            if ((e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space) &&
+                listBox.SelectedIndex >= 0 && listBox.SelectedIndex < listBox.Items.Count)
+            {
+                var entry = (LanguageMenuItem)listBox.Items[listBox.SelectedIndex];
+                LOCALIZATION_HELPER.SetLanguage(entry.Code);
+                e.Handled = true;
+            }
+        };
+
+        return listBox;
+    }
+
+    private void ScrollActiveLanguageIntoView()
+    {
+        for (int i = 0; i < _languageListBox.Items.Count; i++)
+        {
+            var entry = (LanguageMenuItem)_languageListBox.Items[i];
+            if (string.Equals(entry.Code, LOCALIZATION_HELPER.CurrentLanguage, StringComparison.OrdinalIgnoreCase))
+            {
+                _languageListBox.SelectedIndex = i;
+                _languageListBox.TopIndex = Math.Max(0, i - 5);
+                break;
+            }
         }
     }
+
+    private void RebuildLanguageMenu()
+    {
+        var languages = LOCALIZATION_HELPER.GetAvailableLanguages();
+        if (_languageListBox.Items.Count != languages.Count)
+        {
+            _languageListBox.BeginUpdate();
+            _languageListBox.Items.Clear();
+            foreach (var (code, displayName) in languages)
+                _languageListBox.Items.Add(new LanguageMenuItem(code, displayName));
+            _languageListBox.EndUpdate();
+        }
+        else
+        {
+            _languageListBox.Invalidate();
+        }
+    }
+
+    private sealed record LanguageMenuItem(string Code, string DisplayName);
 
     public void ApplyLocalization()
     {
