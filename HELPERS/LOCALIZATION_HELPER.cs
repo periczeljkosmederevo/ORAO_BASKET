@@ -14,7 +14,7 @@ namespace ORAO_BASKET.HELPERS
         public static event Action? LanguageChanged;
 
         private static string TranslationsDirectory =>
-            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Translations");
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TRANSLATIONS");
 
         private static string LanguageConfigPath =>
             Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "language.cfg");
