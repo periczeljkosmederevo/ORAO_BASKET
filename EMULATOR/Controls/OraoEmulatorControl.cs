@@ -1072,13 +1072,27 @@ public sealed class OraoEmulatorControl : UserControl
         FocusScreen();
     }
 
+    private static string GetDumpDirectory()
+    {
+        string dumpDir = Path.Combine(AppContext.BaseDirectory, "ORAO DMP");
+        try
+        {
+            Directory.CreateDirectory(dumpDir);
+            return dumpDir;
+        }
+        catch
+        {
+            return Directory.Exists(dumpDir) ? dumpDir : AppContext.BaseDirectory;
+        }
+    }
+
     private void LoadMemoryDumpDialog()
     {
         CloseSettingsMenu();
         using var dialog = new OpenFileDialog
         {
             Title = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_load.title"),
-            InitialDirectory = AppContext.BaseDirectory,
+            InitialDirectory = GetDumpDirectory(),
             Filter = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_load.filter")
         };
 
@@ -1126,7 +1140,7 @@ public sealed class OraoEmulatorControl : UserControl
         using var dialog = new SaveFileDialog
         {
             Title = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_snap.title"),
-            InitialDirectory = AppContext.BaseDirectory,
+            InitialDirectory = GetDumpDirectory(),
             DefaultExt = "dmp",
             FileName = "orao_stanje.dmp",
             Filter = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_snap.filter")
@@ -1160,7 +1174,7 @@ public sealed class OraoEmulatorControl : UserControl
         using var dialog = new SaveFileDialog
         {
             Title = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_64k.title"),
-            InitialDirectory = AppContext.BaseDirectory,
+            InitialDirectory = GetDumpDirectory(),
             DefaultExt = "dmp",
             FileName = "orao_64k.dmp",
             Filter = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_64k.filter")
@@ -1194,7 +1208,7 @@ public sealed class OraoEmulatorControl : UserControl
         using var dialog = new SaveFileDialog
         {
             Title = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_txt.title"),
-            InitialDirectory = AppContext.BaseDirectory,
+            InitialDirectory = GetDumpDirectory(),
             DefaultExt = "txt",
             FileName = "orao_memorija.txt",
             Filter = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_txt.filter")

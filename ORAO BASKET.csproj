@@ -157,6 +157,9 @@
     <None Update="ORAO DISASSEMBLER\Unos teksta.disassembler.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="ORAO DMP\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="ORAO EMULATOR\BAS12.ROM">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
