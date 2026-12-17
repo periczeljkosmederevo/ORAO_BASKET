@@ -744,7 +744,7 @@ namespace ORAO_BASKET
             tabPage6.Location = new Point(4, 4);
             tabPage6.Name = "tabPage6";
             tabPage6.Padding = new Padding(3);
-            tabPage6.Size = new Size(1000, 701);
+            tabPage6.Size = new Size(1000, 695);
             tabPage6.TabIndex = 2;
             tabPage6.Text = "IMAGE IMPORTER";
             // 
@@ -911,7 +911,7 @@ namespace ORAO_BASKET
             IMAGE_PICTUREBOX.BackColor = Color.White;
             IMAGE_PICTUREBOX.BorderStyle = BorderStyle.FixedSingle;
             IMAGE_PICTUREBOX.Image = (Image)resources.GetObject("IMAGE_PICTUREBOX.Image");
-            IMAGE_PICTUREBOX.Location = new Point(29, 28);
+            IMAGE_PICTUREBOX.Location = new Point(23, 28);
             IMAGE_PICTUREBOX.MaximumSize = new Size(255, 255);
             IMAGE_PICTUREBOX.MinimumSize = new Size(255, 255);
             IMAGE_PICTUREBOX.Name = "IMAGE_PICTUREBOX";
@@ -1160,7 +1160,7 @@ namespace ORAO_BASKET
             tabPage2.Location = new Point(4, 4);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1000, 701);
+            tabPage2.Size = new Size(1000, 695);
             tabPage2.TabIndex = 1;
             tabPage2.Text = " BASIC ";
             // 
@@ -1174,7 +1174,7 @@ namespace ORAO_BASKET
             BASIC_TAB.Location = new Point(3, 3);
             BASIC_TAB.Name = "BASIC_TAB";
             BASIC_TAB.SelectedIndex = 0;
-            BASIC_TAB.Size = new Size(994, 695);
+            BASIC_TAB.Size = new Size(994, 689);
             BASIC_TAB.TabIndex = 1;
             BASIC_TAB.SelectedIndexChanged += BASIC_TABSelectedIndexChanged;
             BASIC_TAB.Selecting += BASIC_TABSelecting;
@@ -1187,7 +1187,7 @@ namespace ORAO_BASKET
             tabPage3.Location = new Point(4, 30);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3);
-            tabPage3.Size = new Size(986, 661);
+            tabPage3.Size = new Size(986, 655);
             tabPage3.TabIndex = 1;
             tabPage3.Text = " Pregled osnovnog dokumenta ";
             tabPage3.UseVisualStyleBackColor = true;
@@ -1195,7 +1195,7 @@ namespace ORAO_BASKET
             // Provera_Sintakse_Brojač_1
             // 
             Provera_Sintakse_Brojač_1.Anchor = AnchorStyles.None;
-            Provera_Sintakse_Brojač_1.Location = new Point(323, 324);
+            Provera_Sintakse_Brojač_1.Location = new Point(323, 321);
             Provera_Sintakse_Brojač_1.Name = "Provera_Sintakse_Brojač_1";
             Provera_Sintakse_Brojač_1.Size = new Size(339, 23);
             Provera_Sintakse_Brojač_1.Step = 1;
@@ -1209,7 +1209,7 @@ namespace ORAO_BASKET
             Labela_Provera_Sintakse_1.BackColor = Color.White;
             Labela_Provera_Sintakse_1.BorderStyle = BorderStyle.FixedSingle;
             Labela_Provera_Sintakse_1.Cursor = Cursors.WaitCursor;
-            Labela_Provera_Sintakse_1.Location = new Point(309, 299);
+            Labela_Provera_Sintakse_1.Location = new Point(309, 296);
             Labela_Provera_Sintakse_1.Name = "Labela_Provera_Sintakse_1";
             Labela_Provera_Sintakse_1.Size = new Size(368, 62);
             Labela_Provera_Sintakse_1.TabIndex = 12;
@@ -1232,7 +1232,7 @@ namespace ORAO_BASKET
             Izvorni_Program.Name = "Izvorni_Program";
             Izvorni_Program.ParseMode = BasicParseMode.OsnovniDokument;
             Izvorni_Program.ScrollBars = ScrollBars.Vertical;
-            Izvorni_Program.Size = new Size(980, 655);
+            Izvorni_Program.Size = new Size(980, 649);
             Izvorni_Program.TabIndex = 0;
             Izvorni_Program.Text = "        REM  Osnovni dokument\r\n        CLS\r\n        I=0\r\n:L1:    PRINT I;\".\"\r\n        I=I+1\r\n        IF I<10 THEN :L1:\r\n        END";
             Izvorni_Program.KeyDown += Osnovni_DokumentKeyDown;
@@ -2029,7 +2029,7 @@ namespace ORAO_BASKET
             SPRITE_DRAWING_OPTIONS.RenderMode = ToolStripRenderMode.System;
             SPRITE_DRAWING_OPTIONS.ShowCheckMargin = true;
             SPRITE_DRAWING_OPTIONS.ShowImageMargin = false;
-            SPRITE_DRAWING_OPTIONS.Size = new Size(257, 330);
+            SPRITE_DRAWING_OPTIONS.Size = new Size(257, 308);
             SPRITE_DRAWING_OPTIONS.ItemClicked += SPRITE_DRAWING_OPTIONSItemClicked;
             // 
             // SPRITE_Point
