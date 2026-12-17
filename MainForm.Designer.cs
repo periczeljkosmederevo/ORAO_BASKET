@@ -2029,7 +2029,7 @@ namespace ORAO_BASKET
             SPRITE_DRAWING_OPTIONS.RenderMode = ToolStripRenderMode.System;
             SPRITE_DRAWING_OPTIONS.ShowCheckMargin = true;
             SPRITE_DRAWING_OPTIONS.ShowImageMargin = false;
-            SPRITE_DRAWING_OPTIONS.Size = new Size(257, 308);
+            SPRITE_DRAWING_OPTIONS.Size = new Size(257, 330);
             SPRITE_DRAWING_OPTIONS.ItemClicked += SPRITE_DRAWING_OPTIONSItemClicked;
             // 
             // SPRITE_Point
@@ -2208,7 +2208,7 @@ namespace ORAO_BASKET
             tabPage8.Location = new Point(4, 4);
             tabPage8.Name = "tabPage8";
             tabPage8.Padding = new Padding(3);
-            tabPage8.Size = new Size(1000, 695);
+            tabPage8.Size = new Size(1000, 701);
             tabPage8.TabIndex = 4;
             tabPage8.Text = "FONT DESIGNER";
             // 
@@ -2651,7 +2651,7 @@ namespace ORAO_BASKET
             LETTER_DRAWING_OPTIONS.RenderMode = ToolStripRenderMode.System;
             LETTER_DRAWING_OPTIONS.ShowCheckMargin = true;
             LETTER_DRAWING_OPTIONS.ShowImageMargin = false;
-            LETTER_DRAWING_OPTIONS.Size = new Size(268, 330);
+            LETTER_DRAWING_OPTIONS.Size = new Size(268, 308);
             LETTER_DRAWING_OPTIONS.ItemClicked += LETTER_DRAWING_OPTIONSItemClicked;
             // 
             // LETTER_Point
