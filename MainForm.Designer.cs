@@ -2208,7 +2208,7 @@ namespace ORAO_BASKET
             tabPage8.Location = new Point(4, 4);
             tabPage8.Name = "tabPage8";
             tabPage8.Padding = new Padding(3);
-            tabPage8.Size = new Size(1000, 701);
+            tabPage8.Size = new Size(1000, 695);
             tabPage8.TabIndex = 4;
             tabPage8.Text = "FONT DESIGNER";
             // 
@@ -2385,7 +2385,7 @@ namespace ORAO_BASKET
             FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label20);
             FONT_DOCUMENT_OPTIONS_GROUPBOX.Location = new Point(6, 577);
             FONT_DOCUMENT_OPTIONS_GROUPBOX.Name = "FONT_DOCUMENT_OPTIONS_GROUPBOX";
-            FONT_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(992, 120);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(987, 120);
             FONT_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 15;
             FONT_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
             FONT_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
@@ -2419,10 +2419,10 @@ namespace ORAO_BASKET
             FONT_ASSEMBLER_DECIMAL_ADDRESS.BorderStyle = BorderStyle.FixedSingle;
             FONT_ASSEMBLER_DECIMAL_ADDRESS.Enabled = false;
             FONT_ASSEMBLER_DECIMAL_ADDRESS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            FONT_ASSEMBLER_DECIMAL_ADDRESS.Location = new Point(877, 58);
+            FONT_ASSEMBLER_DECIMAL_ADDRESS.Location = new Point(888, 58);
             FONT_ASSEMBLER_DECIMAL_ADDRESS.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
             FONT_ASSEMBLER_DECIMAL_ADDRESS.Name = "FONT_ASSEMBLER_DECIMAL_ADDRESS";
-            FONT_ASSEMBLER_DECIMAL_ADDRESS.Size = new Size(108, 26);
+            FONT_ASSEMBLER_DECIMAL_ADDRESS.Size = new Size(89, 26);
             FONT_ASSEMBLER_DECIMAL_ADDRESS.TabIndex = 14;
             FONT_ASSEMBLER_DECIMAL_ADDRESS.TextAlign = HorizontalAlignment.Center;
             FONT_ASSEMBLER_DECIMAL_ADDRESS.Value = new decimal(new int[] { 24576, 0, 0, 0 });
@@ -2651,7 +2651,7 @@ namespace ORAO_BASKET
             LETTER_DRAWING_OPTIONS.RenderMode = ToolStripRenderMode.System;
             LETTER_DRAWING_OPTIONS.ShowCheckMargin = true;
             LETTER_DRAWING_OPTIONS.ShowImageMargin = false;
-            LETTER_DRAWING_OPTIONS.Size = new Size(268, 308);
+            LETTER_DRAWING_OPTIONS.Size = new Size(268, 330);
             LETTER_DRAWING_OPTIONS.ItemClicked += LETTER_DRAWING_OPTIONSItemClicked;
             // 
             // LETTER_Point

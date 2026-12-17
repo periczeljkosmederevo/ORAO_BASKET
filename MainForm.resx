@@ -801,6 +801,12 @@ DATA 1,17,18,6</value>
 3006                20
 3007                21</value>
   </data>
+  <metadata name="FONT_I_O.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>318, 155</value>
+  </metadata>
+  <metadata name="LETTER_DRAWING_OPTIONS.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>361, 109</value>
+  </metadata>
   <metadata name="SPRITE_DRAWING_OPTIONS.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 63</value>
   </metadata>
@@ -1342,12 +1348,6 @@ DATA 3,2,3,2,15
 DATA 19,6,77,1,8
 DATA 1,17,18,6</value>
   </data>
-  <metadata name="FONT_I_O.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>318, 155</value>
-  </metadata>
-  <metadata name="LETTER_DRAWING_OPTIONS.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>361, 109</value>
-  </metadata>
   <metadata name="FONT_EXPORT_MENU.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>308, 63</value>
   </metadata>
@@ -1887,6 +1887,6 @@ DATA 19,6,77,1,8
 DATA 1,17,18,6</value>
   </data>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>57</value>
+    <value>212</value>
   </metadata>
 </root>
