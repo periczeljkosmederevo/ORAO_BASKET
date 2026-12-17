@@ -19,11 +19,7 @@
 		<None Remove="ORAO DATA\**\*" />
 		<None Include="ORAO DATA\**\*">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-			<Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
-		</None>
-
-		<None Update="EPROM\**\*;TRANSLATIONS\**\*">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<TargetPath>%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
 		</None>
 	</ItemGroup>
 
