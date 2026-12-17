@@ -124,7 +124,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="ORAO DATA\HELP\" />
+	  <Folder Include="ORAO DATA\HELP\SCREENSHOTS\" />
 	</ItemGroup>
 
 </Project>
