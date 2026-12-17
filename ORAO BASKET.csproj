@@ -30,4 +30,97 @@
 		</Compile>
 	</ItemGroup>
 
+	<ItemGroup>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 1.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 10.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 11.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 12.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 13.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 14.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 15.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 16.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 17.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 171.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 172.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 18.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 181.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 182.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 19 .jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 2.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 3.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 4.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 5.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 6.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 7.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 8.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 81.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO BASKET SCREEN SHOT 9.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO EMULATOR SCREEN SHOT 1.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO EMULATOR SCREEN SHOT 2.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO EMULATOR SCREEN SHOT 3.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\ORAO EMULATOR SCREEN SHOT 4.jpg">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\README.txt">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\README2.txt">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
+
 </Project>
