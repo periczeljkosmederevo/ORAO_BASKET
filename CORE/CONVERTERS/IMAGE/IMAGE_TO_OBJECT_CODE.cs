@@ -55,7 +55,7 @@
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
 {
     public class IMAGE_TO_OBJECT_CODE
     {

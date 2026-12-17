@@ -54,7 +54,7 @@
  ************************************
  ************************************/
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.CONVERTERS.FONT
 {
     /// <summary>
     /// Description of FONT_TO_BASIC.

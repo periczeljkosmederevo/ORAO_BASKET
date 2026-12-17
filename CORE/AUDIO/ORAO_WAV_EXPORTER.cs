@@ -33,7 +33,7 @@
 using ORAO_BASKET.HELPERS;
 using System.Text;
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.AUDIO
 {
     public static class ORAO_WAV_EXPORTER
     {

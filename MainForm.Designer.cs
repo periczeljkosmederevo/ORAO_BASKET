@@ -65,6 +65,9 @@
  * New version 2.0                  *
  ************************************/
 
+using ORAO_BASKET.CORE.BASIC;
+using ORAO_BASKET.CORE.EDITOR;
+
 namespace ORAO_BASKET
 {
     partial class MainForm

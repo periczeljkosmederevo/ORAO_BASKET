@@ -53,7 +53,7 @@
  ************************************
  ************************************/
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
 {
     public class IMAGE_TO_BASIC
     {

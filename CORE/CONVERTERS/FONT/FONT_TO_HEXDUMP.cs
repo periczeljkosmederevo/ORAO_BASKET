@@ -4,12 +4,11 @@
  * Created by    : SharpDevelop                                               *
  * Code author   : Perić Željko                                               *
  * Code language : C#                                                         *
- * Date created  : 13.4.2019                                                  *
- * Time created  : 2:11                                                       *
+ * Date created  : 20.4.2019                                                  *
+ * Time created  : 9:55                                                       *
  *                                                                            *
  *                                                                            *
- * Program Description : Creates BASIC program that shows sprite from,        *
- *                       sprite object code.                                  *
+ * Program Description : Creates Hexdump document from font object code.      * 
  *                                                                            *
  *                                                                            *
  *                                                                            *
@@ -20,7 +19,7 @@
 /************************************************************************
  * Program Licence :                                                    *
  *                                                                      *
- * Copyright  13.4.2019  , Perić Željko                                 *
+ * Copyright  20.4.2019  , Perić Željko                                 *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
  * According to it's main purpose , this program is licensed            *
@@ -53,83 +52,33 @@
  ************************************
  ************************************/
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.CONVERTERS.FONT
 {
     /// <summary>
-    /// Description of SPRITE_TO_BASIC.
+    /// Description of FONT_TO_HEXDUMP.
     /// </summary>
-    public class SPRITE_TO_BASIC
+    public class FONT_TO_HEXDUMP
     {
-        public string Convert_To_Basic(string Object_Code)
+        public string Convert_TO_HEXDUMP(string Object_Code,
+                                         string Start_Address)
         {
-            string BASIC = string.Empty;
+            string hexdump = string.Empty;
+
+            int ADDRESS = Convert.ToInt32(Start_Address);
 
             string [] OC = Object_Code.Split(',');
 
-            int n = 0;
-            int m = 0;
-            int i = 0;
-
-
-            //
-            // DATA LINES
-            //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     SPRITE CODE   *" + "\n";
-            BASIC += "     REM *********************" + "\n";
-
-            n = OC.Length;
-            m = 0;
-            while (m < n)
+            foreach (var o in OC)
             {
-                string line = "     DATA ";
-
-                i = 0;
-                while (m < n && (line.Length + OC[m].Length) < 70)
-                {
-                    line += OC[m] + ',';
-                    m++;
-                    i++;
-                }
-
-                BASIC += line.TrimEnd(',');
-                BASIC += "\n";
+                int x = Convert.ToInt32(o);
+                hexdump += ADDRESS.ToString("X4") + " " + x.ToString("X2") + "\n";
+                ADDRESS++;
             }
-            //
-            // DRAW IMAGE
-            //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     DRAW SPRITE   *" + "\n";
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM" + "\n";
-            BASIC += "     REM Set sprite code to" + "\n";
-            BASIC += "     REM memory, starting at" + "\n";
-            BASIC += "     REM address 4096 decimal" + "\n";
-            BASIC += "     REM $1000 hexadecimal" + "\n";
-            BASIC += "     REM" + "\n";
-            BASIC += "     CLEAR" + "\n";
-            BASIC += "     RESTORE" + "\n";
-            BASIC += "     S=4096" + "\n";
-            BASIC += "     FOR I=0 TO 31" + "\n";
-            BASIC += "     READ J" + "\n";
-            BASIC += "     POKE S+I,J" + "\n";
-            BASIC += "     NEXT I" + "\n";
-            BASIC += "     REM" + "\n";
-            BASIC += "     REM Draw sprite at" + "\n";
-            BASIC += "     REM coordinates 100,100" + "\n";
-            BASIC += "     REM" + "\n";
-            BASIC += "     CLS" + "\n";
-            BASIC += "     X=100" + "\n";
-            BASIC += "     Y=100" + "\n";
-            BASIC += "     MOVE X,Y" + "\n";
-            BASIC += "     SMOVE 0,S" + "\n";
-            BASIC += "     END" + "\n";
-            //
-            //
-            //
 
-            return BASIC;
+            hexdump = hexdump.TrimEnd('\n');
+
+
+            return hexdump;
         }
-
     }
 }

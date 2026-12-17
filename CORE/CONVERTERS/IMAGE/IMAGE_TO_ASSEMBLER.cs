@@ -4,11 +4,11 @@
  * Created by    : SharpDevelop                                               *
  * Code author   : Perić Željko                                               *
  * Code language : C#                                                         *
- * Date created  : 13.4.2019                                                  *
- * Time created  : 2:52                                                       *
+ * Date created  : 9.4.2019                                                   *
+ * Time created  : 18:07                                                      *
  *                                                                            *
  *                                                                            *
- * Class Description : Creates Assembler document from sprite object code.    *
+ * Class Description : Creates Assembler document from image object code.     *
  *                                                                            *
  *                                                                            *
  *                                                                            *
@@ -19,7 +19,7 @@
 /************************************************************************
  * Program Licence :                                                    *
  *                                                                      *
- * Copyright  13.4.2019  , Perić Željko                                 *
+ * Copyright  9.4.2019  , Perić Željko                                  *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
  * According to it's main purpose , this program is licensed            *
@@ -52,12 +52,12 @@
  ************************************
  ************************************/
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
 {
     /// <summary>
-    /// Description of SPRITE_TO_ASSEMBLER.
+    /// Description of IMAGE_TO_ASSEMBLER.
     /// </summary>
-    public class SPRITE_TO_ASSEMBLER
+    public class IMAGE_TO_ASSEMBLER
     {
         public string Convert_TO_ASSEMBLER(string Object_Code, string Start_Address)
         {

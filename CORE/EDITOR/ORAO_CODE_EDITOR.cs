@@ -39,12 +39,13 @@
  ************************************
  ************************************/
 
+using ORAO_BASKET.CORE.BASIC;
 using ORAO_BASKET.HELPERS;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.EDITOR
 {
     public class OraoCodeEditor : UserControl
     {

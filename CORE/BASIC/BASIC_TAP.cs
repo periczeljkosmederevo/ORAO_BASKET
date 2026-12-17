@@ -53,7 +53,7 @@
  ************************************
  ************************************/
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.BASIC
 {
     /// <summary>
     /// Description of BASIC_TAP.

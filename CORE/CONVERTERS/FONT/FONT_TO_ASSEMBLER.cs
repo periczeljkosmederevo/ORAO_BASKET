@@ -1,14 +1,14 @@
 ﻿/******************************************************************************
- * Class name    : IMAGE TO HEXDUMP                                           *
- * Class ver.    : 1.0                                                        *
+ * Program name  : Program                                                    *
+ * Program ver.  : 1.0                                                        *
  * Created by    : SharpDevelop                                               *
  * Code author   : Perić Željko                                               *
  * Code language : C#                                                         *
- * Date created  : 11.8.2018                                                  *
- * Time created  : 18:29                                                      *
+ * Date created  : 20.4.2019                                                  *
+ * Time created  : 9:54                                                       *
  *                                                                            *
  *                                                                            *
- * Class Description : Creates Hexdump document from image object code.       *
+ * Program Description : Creates Assembler document from font object code.    *  
  *                                                                            *
  *                                                                            *
  *                                                                            *
@@ -19,7 +19,7 @@
 /************************************************************************
  * Program Licence :                                                    *
  *                                                                      *
- * Copyright  11.8.2018  , Perić Željko                                 *
+ * Copyright  20.4.2019  , Perić Željko                                 *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
  * According to it's main purpose , this program is licensed            *
@@ -52,34 +52,34 @@
  ************************************
  ************************************/
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.CONVERTERS.FONT
 {
     /// <summary>
-    /// Description of IMAGE_TO_HEXDUMP.
+    /// Description of FONT_TO_ASSEMBLER.
     /// </summary>
-    public class IMAGE_TO_HEXDUMP
+    public class FONT_TO_ASSEMBLER
     {
-        public string Convert_TO_HEXDUMP(string Object_Code,
-                                         string Start_Address,
-                                         string Use_Compression)
+        public string Convert_TO_ASSEMBLER(string Object_Code, string Start_Address)
         {
-            string hexdump = string.Empty;
+            string assembler = string.Empty;
 
             int ADDRESS = Convert.ToInt32(Start_Address);
+
+            assembler += ":START ADDRESS: $" + ADDRESS.ToString("X4") + "\n\n";
+
+            assembler += ":DATA:" + "\n";
 
             string [] OC = Object_Code.Split(',');
 
             foreach (var o in OC)
             {
                 int x = Convert.ToInt32(o);
-                hexdump += ADDRESS.ToString("X4") + " " + x.ToString("X2") + "\n";
-                ADDRESS++;
+                assembler += "	$" + x.ToString("X2") + "\n";
             }
 
-            hexdump = hexdump.TrimEnd('\n');
+            assembler += ":END DATA:";
 
-
-            return hexdump;
+            return assembler;
         }
     }
 }

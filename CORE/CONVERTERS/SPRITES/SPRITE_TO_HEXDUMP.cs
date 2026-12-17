@@ -4,11 +4,11 @@
  * Created by    : SharpDevelop                                               *
  * Code author   : Perić Željko                                               *
  * Code language : C#                                                         *
- * Date created  : 20.4.2019                                                  *
- * Time created  : 9:54                                                       *
+ * Date created  : 13.4.2019                                                  *
+ * Time created  : 2:09                                                       *
  *                                                                            *
  *                                                                            *
- * Program Description : Creates Assembler document from font object code.    *  
+ * Program Description :Creates Hexdump document from sprite object code.     *
  *                                                                            *
  *                                                                            *
  *                                                                            *
@@ -19,7 +19,7 @@
 /************************************************************************
  * Program Licence :                                                    *
  *                                                                      *
- * Copyright  20.4.2019  , Perić Željko                                 *
+ * Copyright  13.4.2019  , Perić Željko                                 *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
  * According to it's main purpose , this program is licensed            *
@@ -52,34 +52,33 @@
  ************************************
  ************************************/
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.CONVERTERS.SPRITES
 {
     /// <summary>
-    /// Description of FONT_TO_ASSEMBLER.
+    /// Description of SPRITE_TO_HEXDUMP.
     /// </summary>
-    public class FONT_TO_ASSEMBLER
+    public class SPRITE_TO_HEXDUMP
     {
-        public string Convert_TO_ASSEMBLER(string Object_Code, string Start_Address)
+        public string Convert_TO_HEXDUMP(string Object_Code,
+                                         string Start_Address)
         {
-            string assembler = string.Empty;
+            string hexdump = string.Empty;
 
             int ADDRESS = Convert.ToInt32(Start_Address);
-
-            assembler += ":START ADDRESS: $" + ADDRESS.ToString("X4") + "\n\n";
-
-            assembler += ":DATA:" + "\n";
 
             string [] OC = Object_Code.Split(',');
 
             foreach (var o in OC)
             {
                 int x = Convert.ToInt32(o);
-                assembler += "	$" + x.ToString("X2") + "\n";
+                hexdump += ADDRESS.ToString("X4") + " " + x.ToString("X2") + "\n";
+                ADDRESS++;
             }
 
-            assembler += ":END DATA:";
+            hexdump = hexdump.TrimEnd('\n');
 
-            return assembler;
+
+            return hexdump;
         }
     }
 }

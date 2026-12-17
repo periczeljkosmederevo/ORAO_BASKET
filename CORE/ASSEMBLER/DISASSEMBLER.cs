@@ -103,7 +103,7 @@
 
 using System.Reflection;
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.ASSEMBLER
 {
     /// <summary>
     /// Description of Class.

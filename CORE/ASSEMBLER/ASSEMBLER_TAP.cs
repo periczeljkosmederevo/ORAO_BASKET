@@ -53,7 +53,7 @@
  ************************************
  ************************************/
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.ASSEMBLER
 {
     /// <summary>
     /// Description of ASSEMBLER_TAP.

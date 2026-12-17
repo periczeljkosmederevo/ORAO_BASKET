@@ -54,7 +54,7 @@
 
 using ORAO_BASKET.HELPERS;
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.BASIC
 {
     /// <summary>
     /// Description of BASIC_LINE_NUMERATOR.

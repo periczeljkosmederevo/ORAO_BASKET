@@ -65,6 +65,13 @@
  * New version 2.0                  *
  ************************************/
 
+using ORAO_BASKET.CORE.ASSEMBLER;
+using ORAO_BASKET.CORE.AUDIO;
+using ORAO_BASKET.CORE.BASIC;
+using ORAO_BASKET.CORE.CONVERTERS.FONT;
+using ORAO_BASKET.CORE.CONVERTERS.IMAGE;
+using ORAO_BASKET.CORE.CONVERTERS.SPRITES;
+using ORAO_BASKET.CORE.EDITOR;
 using ORAO_BASKET.EMULATOR.Controls;
 using ORAO_BASKET.HELPERS;
 using System.Drawing.Imaging;
