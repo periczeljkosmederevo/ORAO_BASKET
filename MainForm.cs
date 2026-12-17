@@ -78,7 +78,7 @@ namespace ORAO_BASKET
     /// </summary>
     public partial class MainForm : Form
     {
-        private readonly OraoEmulatorControl _emulatorControl;
+        private readonly OraoEmulatorControl EMULATOR_CONTROL;
 
         //
         //
@@ -425,13 +425,13 @@ namespace ORAO_BASKET
 
             Program_Initialization();
 
-            _emulatorControl = new OraoEmulatorControl
+            EMULATOR_CONTROL = new OraoEmulatorControl
             {
                 Dock = DockStyle.Fill
             };
-            _emulatorControl.SetPaused(true);
-            tabPage9.Controls.Add(_emulatorControl);
-            this.Deactivate += (s, e) => _emulatorControl.ClearPressedKeys();
+            EMULATOR_CONTROL.SetPaused(true);
+            tabPage9.Controls.Add(EMULATOR_CONTROL);
+            this.Deactivate += (s, e) => EMULATOR_CONTROL.ClearPressedKeys();
             ApplyMainFormLocalization();
             LOCALIZATION_HELPER.LanguageChanged += OnMainFormLanguageChanged;
             this.FormClosed += (_, _) => LOCALIZATION_HELPER.LanguageChanged -= OnMainFormLanguageChanged;
@@ -8706,7 +8706,7 @@ namespace ORAO_BASKET
 
             string yusciiText = ConvertToYuscii(basicText);
             GLAVNI_TAB.SelectedIndex = 5;
-            _emulatorControl.RunBasicCode(yusciiText, coldReset: true, autoStart: autoStart);
+            EMULATOR_CONTROL.RunBasicCode(yusciiText, coldReset: true, autoStart: autoStart);
         }
 
         private void UploadHexdumpToEmulator(ushort? execAddr, bool autoStart, bool enterBasic)
@@ -8755,7 +8755,7 @@ namespace ORAO_BASKET
             ushort startAddress = execAddr ?? segments[0].Address;
 
             GLAVNI_TAB.SelectedIndex = 5;
-            _emulatorControl.RunMachineCode(segments, startAddress, coldReset: true, autoStart: autoStart, enterBasic: enterBasic);
+            EMULATOR_CONTROL.RunMachineCode(segments, startAddress, coldReset: true, autoStart: autoStart, enterBasic: enterBasic);
         }
 
         private void RunAssemblerInEmulator(bool autoStart, bool enterBasic = false)
@@ -8809,7 +8809,7 @@ namespace ORAO_BASKET
             string yusciiText = ConvertToYuscii(Numerisani_Program.Text);
 
             GLAVNI_TAB.SelectedIndex = 5;
-            _emulatorControl.RunBasicCode(yusciiText, coldReset: true, autoStart: autoStart);
+            EMULATOR_CONTROL.RunBasicCode(yusciiText, coldReset: true, autoStart: autoStart);
         }
 
         private static string ConvertToYuscii(string text)
@@ -8883,12 +8883,12 @@ namespace ORAO_BASKET
             }
             if (GLAVNI_TAB.SelectedIndex == 5)
             {
-                _emulatorControl.SetPaused(false);
-                _emulatorControl.FocusScreen();
+                EMULATOR_CONTROL.SetPaused(false);
+                EMULATOR_CONTROL.FocusScreen();
             }
             else
             {
-                _emulatorControl.SetPaused(true);
+                EMULATOR_CONTROL.SetPaused(true);
             }
         }
         #endregion
