@@ -226,6 +226,7 @@ namespace ORAO_BASKET
             SPRITE_PREVIEW_GROUP_BOX = new GroupBox();
             SPRITE_PREVIEW_IMAGE = new PictureBox();
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX = new GroupBox();
+            SPRITE_FIRST_LINE_NUMBER = new NumericUpDown();
             SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS = new TextBox();
             label13 = new Label();
             SPRITE_ASSEMBLER_DECIMAL_ADDRESS = new NumericUpDown();
@@ -233,7 +234,6 @@ namespace ORAO_BASKET
             SPRITE_SET_LINE_NUMBERS = new CheckBox();
             label15 = new Label();
             SPRITE_STEP = new NumericUpDown();
-            SPRITE_FIRST_LINE_NUMBER = new NumericUpDown();
             label16 = new Label();
             SPRITE_EXPORT_DOCUMENT_GROUPBOX = new GroupBox();
             SPRITE_ASSEMBLER_BUTTON = new RadioButton();
@@ -378,9 +378,9 @@ namespace ORAO_BASKET
             SPRITE_PREVIEW_GROUP_BOX.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)SPRITE_PREVIEW_IMAGE).BeginInit();
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)SPRITE_FIRST_LINE_NUMBER).BeginInit();
             ((System.ComponentModel.ISupportInitialize)SPRITE_ASSEMBLER_DECIMAL_ADDRESS).BeginInit();
             ((System.ComponentModel.ISupportInitialize)SPRITE_STEP).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)SPRITE_FIRST_LINE_NUMBER).BeginInit();
             SPRITE_EXPORT_DOCUMENT_GROUPBOX.SuspendLayout();
             SPRITE_GROUP_BOX.SuspendLayout();
             SPRITE_DRAWING_OPTIONS.SuspendLayout();
@@ -769,9 +769,9 @@ namespace ORAO_BASKET
             // 
             IMAGE_BIT_NUMBERING_GROUPBOX.Controls.Add(IMAGE_LSB_0);
             IMAGE_BIT_NUMBERING_GROUPBOX.Controls.Add(IMAGE_MSB_0);
-            IMAGE_BIT_NUMBERING_GROUPBOX.Location = new Point(31, 416);
+            IMAGE_BIT_NUMBERING_GROUPBOX.Location = new Point(17, 416);
             IMAGE_BIT_NUMBERING_GROUPBOX.Name = "IMAGE_BIT_NUMBERING_GROUPBOX";
-            IMAGE_BIT_NUMBERING_GROUPBOX.Size = new Size(255, 81);
+            IMAGE_BIT_NUMBERING_GROUPBOX.Size = new Size(280, 81);
             IMAGE_BIT_NUMBERING_GROUPBOX.TabIndex = 8;
             IMAGE_BIT_NUMBERING_GROUPBOX.TabStop = false;
             IMAGE_BIT_NUMBERING_GROUPBOX.Text = "Bit numbering";
@@ -780,7 +780,7 @@ namespace ORAO_BASKET
             // 
             IMAGE_LSB_0.Location = new Point(19, 48);
             IMAGE_LSB_0.Name = "IMAGE_LSB_0";
-            IMAGE_LSB_0.Size = new Size(214, 24);
+            IMAGE_LSB_0.Size = new Size(243, 24);
             IMAGE_LSB_0.TabIndex = 1;
             IMAGE_LSB_0.Text = "LSBo - sprite";
             IMAGE_LSB_0.UseVisualStyleBackColor = true;
@@ -790,7 +790,7 @@ namespace ORAO_BASKET
             IMAGE_MSB_0.Checked = true;
             IMAGE_MSB_0.Location = new Point(19, 22);
             IMAGE_MSB_0.Name = "IMAGE_MSB_0";
-            IMAGE_MSB_0.Size = new Size(230, 24);
+            IMAGE_MSB_0.Size = new Size(243, 24);
             IMAGE_MSB_0.TabIndex = 0;
             IMAGE_MSB_0.TabStop = true;
             IMAGE_MSB_0.Text = "MSBo - raster,font";
@@ -802,9 +802,9 @@ namespace ORAO_BASKET
             IMAGE_BACKGROUND_GROUPBOX.Controls.Add(IMAGE_BACKGORUND_WHITE_BUTTON);
             IMAGE_BACKGROUND_GROUPBOX.Controls.Add(IMAGE_BACKGROUND_BLACK_BUTTON);
             IMAGE_BACKGROUND_GROUPBOX.Enabled = false;
-            IMAGE_BACKGROUND_GROUPBOX.Location = new Point(31, 608);
+            IMAGE_BACKGROUND_GROUPBOX.Location = new Point(17, 608);
             IMAGE_BACKGROUND_GROUPBOX.Name = "IMAGE_BACKGROUND_GROUPBOX";
-            IMAGE_BACKGROUND_GROUPBOX.Size = new Size(254, 75);
+            IMAGE_BACKGROUND_GROUPBOX.Size = new Size(280, 75);
             IMAGE_BACKGROUND_GROUPBOX.TabIndex = 2;
             IMAGE_BACKGROUND_GROUPBOX.TabStop = false;
             IMAGE_BACKGROUND_GROUPBOX.Text = "Image background";
@@ -814,7 +814,7 @@ namespace ORAO_BASKET
             IMAGE_BACKGORUND_WHITE_BUTTON.Checked = true;
             IMAGE_BACKGORUND_WHITE_BUTTON.Location = new Point(27, 45);
             IMAGE_BACKGORUND_WHITE_BUTTON.Name = "IMAGE_BACKGORUND_WHITE_BUTTON";
-            IMAGE_BACKGORUND_WHITE_BUTTON.Size = new Size(189, 24);
+            IMAGE_BACKGORUND_WHITE_BUTTON.Size = new Size(235, 24);
             IMAGE_BACKGORUND_WHITE_BUTTON.TabIndex = 1;
             IMAGE_BACKGORUND_WHITE_BUTTON.TabStop = true;
             IMAGE_BACKGORUND_WHITE_BUTTON.Text = "white";
@@ -824,7 +824,7 @@ namespace ORAO_BASKET
             // 
             IMAGE_BACKGROUND_BLACK_BUTTON.Location = new Point(27, 20);
             IMAGE_BACKGROUND_BLACK_BUTTON.Name = "IMAGE_BACKGROUND_BLACK_BUTTON";
-            IMAGE_BACKGROUND_BLACK_BUTTON.Size = new Size(189, 24);
+            IMAGE_BACKGROUND_BLACK_BUTTON.Size = new Size(235, 24);
             IMAGE_BACKGROUND_BLACK_BUTTON.TabIndex = 0;
             IMAGE_BACKGROUND_BLACK_BUTTON.Text = "black";
             IMAGE_BACKGROUND_BLACK_BUTTON.UseVisualStyleBackColor = true;
@@ -835,9 +835,9 @@ namespace ORAO_BASKET
             COMPRESSION_METHOD_GROUPBOX.Controls.Add(ASSEMBLER_COMPRESION_METHOD);
             COMPRESSION_METHOD_GROUPBOX.Controls.Add(IMAGE_COMPRESSION);
             COMPRESSION_METHOD_GROUPBOX.Controls.Add(BASIC_COMPRESSION_METHOD);
-            COMPRESSION_METHOD_GROUPBOX.Location = new Point(30, 503);
+            COMPRESSION_METHOD_GROUPBOX.Location = new Point(17, 503);
             COMPRESSION_METHOD_GROUPBOX.Name = "COMPRESSION_METHOD_GROUPBOX";
-            COMPRESSION_METHOD_GROUPBOX.Size = new Size(255, 92);
+            COMPRESSION_METHOD_GROUPBOX.Size = new Size(280, 92);
             COMPRESSION_METHOD_GROUPBOX.TabIndex = 2;
             COMPRESSION_METHOD_GROUPBOX.TabStop = false;
             COMPRESSION_METHOD_GROUPBOX.Text = "Compression method";
@@ -846,7 +846,7 @@ namespace ORAO_BASKET
             // 
             ASSEMBLER_COMPRESION_METHOD.Location = new Point(25, 43);
             ASSEMBLER_COMPRESION_METHOD.Name = "ASSEMBLER_COMPRESION_METHOD";
-            ASSEMBLER_COMPRESION_METHOD.Size = new Size(189, 24);
+            ASSEMBLER_COMPRESION_METHOD.Size = new Size(237, 24);
             ASSEMBLER_COMPRESION_METHOD.TabIndex = 3;
             ASSEMBLER_COMPRESION_METHOD.Text = "assembler";
             ASSEMBLER_COMPRESION_METHOD.UseVisualStyleBackColor = true;
@@ -855,7 +855,7 @@ namespace ORAO_BASKET
             // 
             IMAGE_COMPRESSION.Location = new Point(25, 66);
             IMAGE_COMPRESSION.Name = "IMAGE_COMPRESSION";
-            IMAGE_COMPRESSION.Size = new Size(198, 24);
+            IMAGE_COMPRESSION.Size = new Size(237, 24);
             IMAGE_COMPRESSION.TabIndex = 1;
             IMAGE_COMPRESSION.Text = "use compression";
             IMAGE_COMPRESSION.UseVisualStyleBackColor = true;
@@ -866,7 +866,7 @@ namespace ORAO_BASKET
             BASIC_COMPRESSION_METHOD.Checked = true;
             BASIC_COMPRESSION_METHOD.Location = new Point(25, 20);
             BASIC_COMPRESSION_METHOD.Name = "BASIC_COMPRESSION_METHOD";
-            BASIC_COMPRESSION_METHOD.Size = new Size(189, 24);
+            BASIC_COMPRESSION_METHOD.Size = new Size(237, 24);
             BASIC_COMPRESSION_METHOD.TabIndex = 2;
             BASIC_COMPRESSION_METHOD.TabStop = true;
             BASIC_COMPRESSION_METHOD.Text = "basic";
@@ -877,9 +877,9 @@ namespace ORAO_BASKET
             // 
             CONVERSION_METHOD_GROUPBOX.Controls.Add(IMAGE_CONVERSION_METHOD_LINE_ARRAY);
             CONVERSION_METHOD_GROUPBOX.Controls.Add(IMAGE_CONVERSION_METHOD_BYTE_ARRAY);
-            CONVERSION_METHOD_GROUPBOX.Location = new Point(31, 329);
+            CONVERSION_METHOD_GROUPBOX.Location = new Point(17, 329);
             CONVERSION_METHOD_GROUPBOX.Name = "CONVERSION_METHOD_GROUPBOX";
-            CONVERSION_METHOD_GROUPBOX.Size = new Size(255, 74);
+            CONVERSION_METHOD_GROUPBOX.Size = new Size(280, 74);
             CONVERSION_METHOD_GROUPBOX.TabIndex = 7;
             CONVERSION_METHOD_GROUPBOX.TabStop = false;
             CONVERSION_METHOD_GROUPBOX.Text = "Conversion method";
@@ -888,7 +888,7 @@ namespace ORAO_BASKET
             // 
             IMAGE_CONVERSION_METHOD_LINE_ARRAY.Location = new Point(19, 45);
             IMAGE_CONVERSION_METHOD_LINE_ARRAY.Name = "IMAGE_CONVERSION_METHOD_LINE_ARRAY";
-            IMAGE_CONVERSION_METHOD_LINE_ARRAY.Size = new Size(189, 24);
+            IMAGE_CONVERSION_METHOD_LINE_ARRAY.Size = new Size(243, 24);
             IMAGE_CONVERSION_METHOD_LINE_ARRAY.TabIndex = 1;
             IMAGE_CONVERSION_METHOD_LINE_ARRAY.Text = "line array";
             IMAGE_CONVERSION_METHOD_LINE_ARRAY.UseVisualStyleBackColor = true;
@@ -898,7 +898,7 @@ namespace ORAO_BASKET
             IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Checked = true;
             IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Location = new Point(19, 19);
             IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Name = "IMAGE_CONVERSION_METHOD_BYTE_ARRAY";
-            IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Size = new Size(189, 24);
+            IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Size = new Size(243, 24);
             IMAGE_CONVERSION_METHOD_BYTE_ARRAY.TabIndex = 0;
             IMAGE_CONVERSION_METHOD_BYTE_ARRAY.TabStop = true;
             IMAGE_CONVERSION_METHOD_BYTE_ARRAY.Text = "byte array";
@@ -924,9 +924,9 @@ namespace ORAO_BASKET
             // 
             LOAD_IMAGE_BUTTON.Anchor = AnchorStyles.Top;
             LOAD_IMAGE_BUTTON.FlatStyle = FlatStyle.System;
-            LOAD_IMAGE_BUTTON.Location = new Point(30, 289);
+            LOAD_IMAGE_BUTTON.Location = new Point(17, 289);
             LOAD_IMAGE_BUTTON.Name = "LOAD_IMAGE_BUTTON";
-            LOAD_IMAGE_BUTTON.Size = new Size(255, 27);
+            LOAD_IMAGE_BUTTON.Size = new Size(280, 27);
             LOAD_IMAGE_BUTTON.TabIndex = 1;
             LOAD_IMAGE_BUTTON.Text = "LOAD IMAGE";
             LOAD_IMAGE_BUTTON.UseVisualStyleBackColor = true;
@@ -1017,18 +1017,19 @@ namespace ORAO_BASKET
             // 
             label9.Enabled = false;
             label9.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label9.Location = new Point(62, 193);
+            label9.Location = new Point(43, 192);
             label9.Name = "label9";
-            label9.Size = new Size(53, 22);
+            label9.Size = new Size(150, 22);
             label9.TabIndex = 6;
             label9.Text = "Step";
+            label9.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // IMAGE_STEP
             // 
             IMAGE_STEP.BorderStyle = BorderStyle.FixedSingle;
             IMAGE_STEP.Enabled = false;
             IMAGE_STEP.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            IMAGE_STEP.Location = new Point(96, 218);
+            IMAGE_STEP.Location = new Point(96, 217);
             IMAGE_STEP.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
             IMAGE_STEP.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             IMAGE_STEP.Name = "IMAGE_STEP";
@@ -1043,7 +1044,7 @@ namespace ORAO_BASKET
             IMAGE_FIRST_LINE_NUMBER.BorderStyle = BorderStyle.FixedSingle;
             IMAGE_FIRST_LINE_NUMBER.Enabled = false;
             IMAGE_FIRST_LINE_NUMBER.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            IMAGE_FIRST_LINE_NUMBER.Location = new Point(96, 148);
+            IMAGE_FIRST_LINE_NUMBER.Location = new Point(96, 154);
             IMAGE_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
             IMAGE_FIRST_LINE_NUMBER.Name = "IMAGE_FIRST_LINE_NUMBER";
             IMAGE_FIRST_LINE_NUMBER.Size = new Size(77, 26);
@@ -1056,9 +1057,9 @@ namespace ORAO_BASKET
             // 
             label10.Enabled = false;
             label10.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label10.Location = new Point(62, 101);
+            label10.Location = new Point(43, 87);
             label10.Name = "label10";
-            label10.Size = new Size(121, 44);
+            label10.Size = new Size(150, 64);
             label10.TabIndex = 5;
             label10.Text = "First line number";
             label10.TextAlign = ContentAlignment.MiddleCenter;
@@ -1243,7 +1244,7 @@ namespace ORAO_BASKET
             tabPage4.Location = new Point(4, 24);
             tabPage4.Name = "tabPage4";
             tabPage4.Padding = new Padding(3);
-            tabPage4.Size = new Size(992, 669);
+            tabPage4.Size = new Size(992, 675);
             tabPage4.TabIndex = 2;
             tabPage4.Text = " Pregled finalnog dokumenta ";
             tabPage4.UseVisualStyleBackColor = true;
@@ -1263,7 +1264,7 @@ namespace ORAO_BASKET
             Numerisani_Program.Name = "Numerisani_Program";
             Numerisani_Program.ParseMode = BasicParseMode.FinalniDokument;
             Numerisani_Program.ScrollBars = ScrollBars.Vertical;
-            Numerisani_Program.Size = new Size(986, 663);
+            Numerisani_Program.Size = new Size(986, 669);
             Numerisani_Program.TabIndex = 1;
             Numerisani_Program.Text = "10 REM  Obrađeni dokument\r\n20 CLS\r\n30 I=0\r\n40 PRINT I;\".\"\r\n50 I=I+1\r\n60 IF I=10 THEN 40\r\n70 END";
             Numerisani_Program.KeyDown += Numerisani_ProgramKeyDown;
@@ -1281,7 +1282,7 @@ namespace ORAO_BASKET
             tabPage5.Location = new Point(4, 24);
             tabPage5.Name = "tabPage5";
             tabPage5.Padding = new Padding(3);
-            tabPage5.Size = new Size(992, 669);
+            tabPage5.Size = new Size(992, 675);
             tabPage5.TabIndex = 3;
             tabPage5.Text = " Opcije ";
             tabPage5.UseVisualStyleBackColor = true;
@@ -1289,7 +1290,7 @@ namespace ORAO_BASKET
             // Provera_Sintakse_Brojač
             // 
             Provera_Sintakse_Brojač.Anchor = AnchorStyles.None;
-            Provera_Sintakse_Brojač.Location = new Point(534, 556);
+            Provera_Sintakse_Brojač.Location = new Point(534, 559);
             Provera_Sintakse_Brojač.Name = "Provera_Sintakse_Brojač";
             Provera_Sintakse_Brojač.Size = new Size(339, 23);
             Provera_Sintakse_Brojač.Step = 1;
@@ -1303,7 +1304,7 @@ namespace ORAO_BASKET
             Labela_Provera_Sintakse.BackColor = Color.White;
             Labela_Provera_Sintakse.BorderStyle = BorderStyle.FixedSingle;
             Labela_Provera_Sintakse.Cursor = Cursors.WaitCursor;
-            Labela_Provera_Sintakse.Location = new Point(520, 531);
+            Labela_Provera_Sintakse.Location = new Point(520, 534);
             Labela_Provera_Sintakse.Name = "Labela_Provera_Sintakse";
             Labela_Provera_Sintakse.Size = new Size(368, 62);
             Labela_Provera_Sintakse.TabIndex = 10;
@@ -1468,17 +1469,17 @@ namespace ORAO_BASKET
             // label3
             // 
             label3.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label3.Location = new Point(92, 67);
+            label3.Location = new Point(70, 67);
             label3.Name = "label3";
-            label3.Size = new Size(129, 48);
+            label3.Size = new Size(337, 30);
             label3.TabIndex = 1;
             label3.Text = "Broj prve linije";
-            label3.TextAlign = ContentAlignment.MiddleCenter;
+            label3.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label4
             // 
             label4.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label4.Location = new Point(122, 169);
+            label4.Location = new Point(107, 129);
             label4.Name = "label4";
             label4.Size = new Size(129, 26);
             label4.TabIndex = 3;
@@ -1489,7 +1490,7 @@ namespace ORAO_BASKET
             // 
             Korak.BorderStyle = BorderStyle.FixedSingle;
             Korak.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            Korak.Location = new Point(122, 198);
+            Korak.Location = new Point(107, 158);
             Korak.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
             Korak.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             Korak.Name = "Korak";
@@ -1502,7 +1503,7 @@ namespace ORAO_BASKET
             // 
             Broj_Prve_Linije.BorderStyle = BorderStyle.FixedSingle;
             Broj_Prve_Linije.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            Broj_Prve_Linije.Location = new Point(92, 118);
+            Broj_Prve_Linije.Location = new Point(107, 100);
             Broj_Prve_Linije.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
             Broj_Prve_Linije.Name = "Broj_Prve_Linije";
             Broj_Prve_Linije.Size = new Size(129, 26);
@@ -1536,7 +1537,7 @@ namespace ORAO_BASKET
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label1);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Location = new Point(797, 240);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Name = "ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX";
-            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(203, 454);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(203, 457);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 8;
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
@@ -1623,9 +1624,9 @@ namespace ORAO_BASKET
             // 
             label1.Enabled = false;
             label1.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label1.Location = new Point(54, 243);
+            label1.Location = new Point(16, 236);
             label1.Name = "label1";
-            label1.Size = new Size(129, 48);
+            label1.Size = new Size(181, 55);
             label1.TabIndex = 5;
             label1.Text = "First line number";
             label1.TextAlign = ContentAlignment.MiddleCenter;
@@ -1694,7 +1695,7 @@ namespace ORAO_BASKET
             ASSEMBLER_GROUPBOX.Controls.Add(ASSEMBLER_IMPORT_DOCUMENT);
             ASSEMBLER_GROUPBOX.Location = new Point(387, 6);
             ASSEMBLER_GROUPBOX.Name = "ASSEMBLER_GROUPBOX";
-            ASSEMBLER_GROUPBOX.Size = new Size(404, 691);
+            ASSEMBLER_GROUPBOX.Size = new Size(404, 694);
             ASSEMBLER_GROUPBOX.TabIndex = 3;
             ASSEMBLER_GROUPBOX.TabStop = false;
             ASSEMBLER_GROUPBOX.Text = "ASSEMBLER";
@@ -1710,7 +1711,7 @@ namespace ORAO_BASKET
             ASSEMBLER_IMPORT_DOCUMENT.Location = new Point(3, 25);
             ASSEMBLER_IMPORT_DOCUMENT.MaxLength = 65536;
             ASSEMBLER_IMPORT_DOCUMENT.Name = "ASSEMBLER_IMPORT_DOCUMENT";
-            ASSEMBLER_IMPORT_DOCUMENT.Size = new Size(398, 663);
+            ASSEMBLER_IMPORT_DOCUMENT.Size = new Size(398, 666);
             ASSEMBLER_IMPORT_DOCUMENT.TabIndex = 3;
             ASSEMBLER_IMPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_IMPORT_DOCUMENT.Text");
             ASSEMBLER_IMPORT_DOCUMENT.KeyDown += ASSEMBLERKeyDown;
@@ -1722,7 +1723,7 @@ namespace ORAO_BASKET
             ASSEMBLER_EXPORT_GROUP_BOX.Controls.Add(ASSEMBLER_EXPORT_DOCUMENT);
             ASSEMBLER_EXPORT_GROUP_BOX.Location = new Point(6, 6);
             ASSEMBLER_EXPORT_GROUP_BOX.Name = "ASSEMBLER_EXPORT_GROUP_BOX";
-            ASSEMBLER_EXPORT_GROUP_BOX.Size = new Size(375, 691);
+            ASSEMBLER_EXPORT_GROUP_BOX.Size = new Size(375, 694);
             ASSEMBLER_EXPORT_GROUP_BOX.TabIndex = 4;
             ASSEMBLER_EXPORT_GROUP_BOX.TabStop = false;
             ASSEMBLER_EXPORT_GROUP_BOX.Text = "DISASSEMBLER";
@@ -1741,7 +1742,7 @@ namespace ORAO_BASKET
             ASSEMBLER_EXPORT_DOCUMENT.Name = "ASSEMBLER_EXPORT_DOCUMENT";
             ASSEMBLER_EXPORT_DOCUMENT.ReadOnly = true;
             ASSEMBLER_EXPORT_DOCUMENT.ScrollBars = ScrollBars.Vertical;
-            ASSEMBLER_EXPORT_DOCUMENT.Size = new Size(369, 663);
+            ASSEMBLER_EXPORT_DOCUMENT.Size = new Size(369, 666);
             ASSEMBLER_EXPORT_DOCUMENT.TabIndex = 0;
             ASSEMBLER_EXPORT_DOCUMENT.TabStop = false;
             ASSEMBLER_EXPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_EXPORT_DOCUMENT.Text");
@@ -1807,6 +1808,7 @@ namespace ORAO_BASKET
             // SPRITE_DOCUMENT_OPTIONS_GROUPBOX
             // 
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(SPRITE_FIRST_LINE_NUMBER);
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS);
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label13);
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(SPRITE_ASSEMBLER_DECIMAL_ADDRESS);
@@ -1814,7 +1816,6 @@ namespace ORAO_BASKET
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(SPRITE_SET_LINE_NUMBERS);
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label15);
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(SPRITE_STEP);
-            SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(SPRITE_FIRST_LINE_NUMBER);
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label16);
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Location = new Point(371, 533);
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.MinimumSize = new Size(631, 164);
@@ -1823,6 +1824,20 @@ namespace ORAO_BASKET
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 11;
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
+            // 
+            // SPRITE_FIRST_LINE_NUMBER
+            // 
+            SPRITE_FIRST_LINE_NUMBER.BorderStyle = BorderStyle.FixedSingle;
+            SPRITE_FIRST_LINE_NUMBER.Enabled = false;
+            SPRITE_FIRST_LINE_NUMBER.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            SPRITE_FIRST_LINE_NUMBER.Location = new Point(61, 101);
+            SPRITE_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
+            SPRITE_FIRST_LINE_NUMBER.Name = "SPRITE_FIRST_LINE_NUMBER";
+            SPRITE_FIRST_LINE_NUMBER.Size = new Size(77, 26);
+            SPRITE_FIRST_LINE_NUMBER.TabIndex = 3;
+            SPRITE_FIRST_LINE_NUMBER.TextAlign = HorizontalAlignment.Right;
+            SPRITE_FIRST_LINE_NUMBER.Value = new decimal(new int[] { 10, 0, 0, 0 });
+            SPRITE_FIRST_LINE_NUMBER.ValueChanged += SPRITE_FIRST_LINE_NUMBERValueChanged;
             // 
             // SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS
             // 
@@ -1889,18 +1904,19 @@ namespace ORAO_BASKET
             // 
             label15.Enabled = false;
             label15.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label15.Location = new Point(84, 132);
+            label15.Location = new Point(17, 130);
             label15.Name = "label15";
-            label15.Size = new Size(53, 22);
+            label15.Size = new Size(121, 22);
             label15.TabIndex = 6;
             label15.Text = "Step";
+            label15.TextAlign = ContentAlignment.MiddleRight;
             // 
             // SPRITE_STEP
             // 
             SPRITE_STEP.BorderStyle = BorderStyle.FixedSingle;
             SPRITE_STEP.Enabled = false;
             SPRITE_STEP.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            SPRITE_STEP.Location = new Point(143, 128);
+            SPRITE_STEP.Location = new Point(144, 130);
             SPRITE_STEP.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
             SPRITE_STEP.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             SPRITE_STEP.Name = "SPRITE_STEP";
@@ -1910,30 +1926,15 @@ namespace ORAO_BASKET
             SPRITE_STEP.Value = new decimal(new int[] { 1, 0, 0, 0 });
             SPRITE_STEP.ValueChanged += SPRITE_STEPValueChanged;
             // 
-            // SPRITE_FIRST_LINE_NUMBER
-            // 
-            SPRITE_FIRST_LINE_NUMBER.BorderStyle = BorderStyle.FixedSingle;
-            SPRITE_FIRST_LINE_NUMBER.Enabled = false;
-            SPRITE_FIRST_LINE_NUMBER.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            SPRITE_FIRST_LINE_NUMBER.Location = new Point(143, 86);
-            SPRITE_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
-            SPRITE_FIRST_LINE_NUMBER.Name = "SPRITE_FIRST_LINE_NUMBER";
-            SPRITE_FIRST_LINE_NUMBER.Size = new Size(77, 26);
-            SPRITE_FIRST_LINE_NUMBER.TabIndex = 3;
-            SPRITE_FIRST_LINE_NUMBER.TextAlign = HorizontalAlignment.Right;
-            SPRITE_FIRST_LINE_NUMBER.Value = new decimal(new int[] { 10, 0, 0, 0 });
-            SPRITE_FIRST_LINE_NUMBER.ValueChanged += SPRITE_FIRST_LINE_NUMBERValueChanged;
-            // 
             // label16
             // 
             label16.Enabled = false;
             label16.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label16.Location = new Point(17, 75);
+            label16.Location = new Point(16, 75);
             label16.Name = "label16";
-            label16.Size = new Size(121, 44);
+            label16.Size = new Size(261, 23);
             label16.TabIndex = 5;
             label16.Text = "First line number";
-            label16.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // SPRITE_EXPORT_DOCUMENT_GROUPBOX
             // 
@@ -2439,7 +2440,7 @@ namespace ORAO_BASKET
             FONT_SET_LINE_NUMBERS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             FONT_SET_LINE_NUMBERS.Location = new Point(11, 29);
             FONT_SET_LINE_NUMBERS.Name = "FONT_SET_LINE_NUMBERS";
-            FONT_SET_LINE_NUMBERS.Size = new Size(158, 83);
+            FONT_SET_LINE_NUMBERS.Size = new Size(115, 83);
             FONT_SET_LINE_NUMBERS.TabIndex = 13;
             FONT_SET_LINE_NUMBERS.Text = "Set BASIC  line numbers";
             FONT_SET_LINE_NUMBERS.TextAlign = ContentAlignment.MiddleCenter;
@@ -2489,9 +2490,9 @@ namespace ORAO_BASKET
             // 
             label20.Enabled = false;
             label20.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label20.Location = new Point(175, 29);
+            label20.Location = new Point(132, 29);
             label20.Name = "label20";
-            label20.Size = new Size(121, 44);
+            label20.Size = new Size(164, 44);
             label20.TabIndex = 5;
             label20.Text = "First line number";
             label20.TextAlign = ContentAlignment.MiddleCenter;
@@ -2516,38 +2517,41 @@ namespace ORAO_BASKET
             // 
             groupBox8.Controls.Add(Font_Button);
             groupBox8.Controls.Add(Letter_Button);
-            groupBox8.Location = new Point(198, 13);
+            groupBox8.Location = new Point(189, 13);
             groupBox8.Name = "groupBox8";
-            groupBox8.Size = new Size(130, 142);
+            groupBox8.Size = new Size(139, 142);
             groupBox8.TabIndex = 2;
             groupBox8.TabStop = false;
             // 
             // Font_Button
             // 
             Font_Button.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            Font_Button.Location = new Point(13, 83);
+            Font_Button.Location = new Point(9, 84);
             Font_Button.Name = "Font_Button";
-            Font_Button.Size = new Size(104, 51);
+            Font_Button.Size = new Size(124, 51);
             Font_Button.TabIndex = 19;
             Font_Button.Text = "Export Font";
+            Font_Button.TextAlign = ContentAlignment.TopLeft;
             Font_Button.UseVisualStyleBackColor = true;
             // 
             // Letter_Button
             // 
             Letter_Button.Checked = true;
             Letter_Button.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            Letter_Button.Location = new Point(13, 22);
+            Letter_Button.Location = new Point(9, 18);
             Letter_Button.Name = "Letter_Button";
-            Letter_Button.Size = new Size(104, 55);
+            Letter_Button.Size = new Size(124, 55);
             Letter_Button.TabIndex = 18;
             Letter_Button.TabStop = true;
             Letter_Button.Text = "Export Letter";
+            Letter_Button.TextAlign = ContentAlignment.TopLeft;
             Letter_Button.UseVisualStyleBackColor = true;
             Letter_Button.CheckedChanged += Letter_ButtonCheckedChanged;
             // 
             // FONT_ASSEMBLER_BUTTON
             // 
-            FONT_ASSEMBLER_BUTTON.Location = new Point(16, 47);
+            FONT_ASSEMBLER_BUTTON.Font = new Font("Courier New", 12F);
+            FONT_ASSEMBLER_BUTTON.Location = new Point(16, 40);
             FONT_ASSEMBLER_BUTTON.Name = "FONT_ASSEMBLER_BUTTON";
             FONT_ASSEMBLER_BUTTON.Size = new Size(167, 22);
             FONT_ASSEMBLER_BUTTON.TabIndex = 1;
@@ -2557,7 +2561,8 @@ namespace ORAO_BASKET
             // 
             // FONT_HEXDUMP_BUTTON
             // 
-            FONT_HEXDUMP_BUTTON.Location = new Point(16, 73);
+            FONT_HEXDUMP_BUTTON.Font = new Font("Courier New", 12F);
+            FONT_HEXDUMP_BUTTON.Location = new Point(16, 62);
             FONT_HEXDUMP_BUTTON.Name = "FONT_HEXDUMP_BUTTON";
             FONT_HEXDUMP_BUTTON.Size = new Size(167, 22);
             FONT_HEXDUMP_BUTTON.TabIndex = 0;
@@ -2568,7 +2573,8 @@ namespace ORAO_BASKET
             // FONT_BASIC_BUTTON
             // 
             FONT_BASIC_BUTTON.Checked = true;
-            FONT_BASIC_BUTTON.Location = new Point(16, 21);
+            FONT_BASIC_BUTTON.Font = new Font("Courier New", 12F);
+            FONT_BASIC_BUTTON.Location = new Point(16, 20);
             FONT_BASIC_BUTTON.Name = "FONT_BASIC_BUTTON";
             FONT_BASIC_BUTTON.Size = new Size(167, 22);
             FONT_BASIC_BUTTON.TabIndex = 0;
@@ -2580,9 +2586,9 @@ namespace ORAO_BASKET
             // FONT_UPDATE_BUTTON
             // 
             FONT_UPDATE_BUTTON.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            FONT_UPDATE_BUTTON.Location = new Point(12, 104);
+            FONT_UPDATE_BUTTON.Location = new Point(12, 85);
             FONT_UPDATE_BUTTON.Name = "FONT_UPDATE_BUTTON";
-            FONT_UPDATE_BUTTON.Size = new Size(177, 50);
+            FONT_UPDATE_BUTTON.Size = new Size(171, 72);
             FONT_UPDATE_BUTTON.TabIndex = 0;
             FONT_UPDATE_BUTTON.TabStop = false;
             FONT_UPDATE_BUTTON.Text = "UPDATE EXPORT DOCUMENT";
@@ -2877,9 +2883,9 @@ namespace ORAO_BASKET
             ((System.ComponentModel.ISupportInitialize)SPRITE_PREVIEW_IMAGE).EndInit();
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.ResumeLayout(false);
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)SPRITE_FIRST_LINE_NUMBER).EndInit();
             ((System.ComponentModel.ISupportInitialize)SPRITE_ASSEMBLER_DECIMAL_ADDRESS).EndInit();
             ((System.ComponentModel.ISupportInitialize)SPRITE_STEP).EndInit();
-            ((System.ComponentModel.ISupportInitialize)SPRITE_FIRST_LINE_NUMBER).EndInit();
             SPRITE_EXPORT_DOCUMENT_GROUPBOX.ResumeLayout(false);
             SPRITE_GROUP_BOX.ResumeLayout(false);
             SPRITE_DRAWING_OPTIONS.ResumeLayout(false);
