@@ -69,9 +69,6 @@
  *                 2. FinalniDokument (strict numbered ORAO BASIC ROM 13)     *
  ******************************************************************************/
 
-using System;
-using System.Collections.Generic;
-using System.Text;
 using ORAO_BASKET.HELPERS;
 
 namespace ORAO_BASKET

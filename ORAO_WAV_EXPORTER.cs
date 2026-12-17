@@ -30,10 +30,8 @@
  * Since it is Free Software this program has no warranty of any kind.  *
  ************************************************************************/
 
-using System;
-using System.IO;
-using System.Text;
 using ORAO_BASKET.HELPERS;
+using System.Text;
 
 namespace ORAO_BASKET
 {

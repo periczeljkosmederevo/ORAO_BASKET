@@ -67,7 +67,6 @@
 
 using ORAO_BASKET.EMULATOR.Controls;
 using ORAO_BASKET.HELPERS;
-using System.Diagnostics;
 using System.Drawing.Imaging;
 using System.Text;
 

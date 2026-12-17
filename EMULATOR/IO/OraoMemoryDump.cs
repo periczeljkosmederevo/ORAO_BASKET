@@ -1,6 +1,6 @@
-﻿using System.Globalization;
+﻿using ORAO_BASKET.EMULATOR.Emulation;
+using System.Globalization;
 using System.Text;
-using ORAO_BASKET.EMULATOR.Emulation;
 
 namespace ORAO_BASKET.EMULATOR.IO;
 
