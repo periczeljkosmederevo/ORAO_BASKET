@@ -1186,7 +1186,7 @@ namespace ORAO_BASKET
             tabPage3.Location = new Point(4, 30);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3);
-            tabPage3.Size = new Size(992, 669);
+            tabPage3.Size = new Size(992, 663);
             tabPage3.TabIndex = 1;
             tabPage3.Text = " Pregled osnovnog dokumenta ";
             tabPage3.UseVisualStyleBackColor = true;
@@ -1194,7 +1194,7 @@ namespace ORAO_BASKET
             // Provera_Sintakse_Brojač_1
             // 
             Provera_Sintakse_Brojač_1.Anchor = AnchorStyles.None;
-            Provera_Sintakse_Brojač_1.Location = new Point(326, 328);
+            Provera_Sintakse_Brojač_1.Location = new Point(326, 325);
             Provera_Sintakse_Brojač_1.Name = "Provera_Sintakse_Brojač_1";
             Provera_Sintakse_Brojač_1.Size = new Size(339, 23);
             Provera_Sintakse_Brojač_1.Step = 1;
@@ -1208,7 +1208,7 @@ namespace ORAO_BASKET
             Labela_Provera_Sintakse_1.BackColor = Color.White;
             Labela_Provera_Sintakse_1.BorderStyle = BorderStyle.FixedSingle;
             Labela_Provera_Sintakse_1.Cursor = Cursors.WaitCursor;
-            Labela_Provera_Sintakse_1.Location = new Point(312, 303);
+            Labela_Provera_Sintakse_1.Location = new Point(312, 300);
             Labela_Provera_Sintakse_1.Name = "Labela_Provera_Sintakse_1";
             Labela_Provera_Sintakse_1.Size = new Size(368, 62);
             Labela_Provera_Sintakse_1.TabIndex = 12;
@@ -1231,7 +1231,7 @@ namespace ORAO_BASKET
             Izvorni_Program.Name = "Izvorni_Program";
             Izvorni_Program.ParseMode = BasicParseMode.OsnovniDokument;
             Izvorni_Program.ScrollBars = ScrollBars.Vertical;
-            Izvorni_Program.Size = new Size(986, 663);
+            Izvorni_Program.Size = new Size(986, 657);
             Izvorni_Program.TabIndex = 0;
             Izvorni_Program.Text = "        REM  Osnovni dokument\r\n        CLS\r\n        I=0\r\n:L1:    PRINT I;\".\"\r\n        I=I+1\r\n        IF I<10 THEN :L1:\r\n        END";
             Izvorni_Program.KeyDown += Osnovni_DokumentKeyDown;
@@ -1243,7 +1243,7 @@ namespace ORAO_BASKET
             tabPage4.Location = new Point(4, 24);
             tabPage4.Name = "tabPage4";
             tabPage4.Padding = new Padding(3);
-            tabPage4.Size = new Size(992, 675);
+            tabPage4.Size = new Size(992, 669);
             tabPage4.TabIndex = 2;
             tabPage4.Text = " Pregled finalnog dokumenta ";
             tabPage4.UseVisualStyleBackColor = true;
@@ -1263,7 +1263,7 @@ namespace ORAO_BASKET
             Numerisani_Program.Name = "Numerisani_Program";
             Numerisani_Program.ParseMode = BasicParseMode.FinalniDokument;
             Numerisani_Program.ScrollBars = ScrollBars.Vertical;
-            Numerisani_Program.Size = new Size(986, 669);
+            Numerisani_Program.Size = new Size(986, 663);
             Numerisani_Program.TabIndex = 1;
             Numerisani_Program.Text = "10 REM  Obrađeni dokument\r\n20 CLS\r\n30 I=0\r\n40 PRINT I;\".\"\r\n50 I=I+1\r\n60 IF I=10 THEN 40\r\n70 END";
             Numerisani_Program.KeyDown += Numerisani_ProgramKeyDown;
@@ -1289,7 +1289,7 @@ namespace ORAO_BASKET
             // Provera_Sintakse_Brojač
             // 
             Provera_Sintakse_Brojač.Anchor = AnchorStyles.None;
-            Provera_Sintakse_Brojač.Location = new Point(326, 325);
+            Provera_Sintakse_Brojač.Location = new Point(534, 553);
             Provera_Sintakse_Brojač.Name = "Provera_Sintakse_Brojač";
             Provera_Sintakse_Brojač.Size = new Size(339, 23);
             Provera_Sintakse_Brojač.Step = 1;
@@ -1303,7 +1303,7 @@ namespace ORAO_BASKET
             Labela_Provera_Sintakse.BackColor = Color.White;
             Labela_Provera_Sintakse.BorderStyle = BorderStyle.FixedSingle;
             Labela_Provera_Sintakse.Cursor = Cursors.WaitCursor;
-            Labela_Provera_Sintakse.Location = new Point(312, 300);
+            Labela_Provera_Sintakse.Location = new Point(520, 528);
             Labela_Provera_Sintakse.Name = "Labela_Provera_Sintakse";
             Labela_Provera_Sintakse.Size = new Size(368, 62);
             Labela_Provera_Sintakse.TabIndex = 10;
@@ -1325,18 +1325,20 @@ namespace ORAO_BASKET
             // 
             // Ukloni_REM_Komentare
             // 
-            Ukloni_REM_Komentare.Location = new Point(12, 64);
+            Ukloni_REM_Komentare.Font = new Font("Courier New", 12F);
+            Ukloni_REM_Komentare.Location = new Point(38, 64);
             Ukloni_REM_Komentare.Name = "Ukloni_REM_Komentare";
-            Ukloni_REM_Komentare.Size = new Size(303, 30);
+            Ukloni_REM_Komentare.Size = new Size(436, 30);
             Ukloni_REM_Komentare.TabIndex = 8;
             Ukloni_REM_Komentare.Text = "Zameni REM komentare ':'";
             Ukloni_REM_Komentare.UseVisualStyleBackColor = true;
             // 
             // Ukloni_Space_Karaktere
             // 
-            Ukloni_Space_Karaktere.Location = new Point(12, 28);
+            Ukloni_Space_Karaktere.Font = new Font("Courier New", 12F);
+            Ukloni_Space_Karaktere.Location = new Point(38, 28);
             Ukloni_Space_Karaktere.Name = "Ukloni_Space_Karaktere";
-            Ukloni_Space_Karaktere.Size = new Size(309, 30);
+            Ukloni_Space_Karaktere.Size = new Size(436, 30);
             Ukloni_Space_Karaktere.TabIndex = 2;
             Ukloni_Space_Karaktere.Text = "Ukloni 'space' karaktere";
             Ukloni_Space_Karaktere.UseVisualStyleBackColor = true;
@@ -1357,12 +1359,12 @@ namespace ORAO_BASKET
             // 
             Proveri_Sintaksu_Finalnog_Dokumenta.Checked = true;
             Proveri_Sintaksu_Finalnog_Dokumenta.CheckState = CheckState.Checked;
+            Proveri_Sintaksu_Finalnog_Dokumenta.Font = new Font("Courier New", 12F);
             Proveri_Sintaksu_Finalnog_Dokumenta.Location = new Point(38, 64);
             Proveri_Sintaksu_Finalnog_Dokumenta.Name = "Proveri_Sintaksu_Finalnog_Dokumenta";
-            Proveri_Sintaksu_Finalnog_Dokumenta.Size = new Size(237, 30);
+            Proveri_Sintaksu_Finalnog_Dokumenta.Size = new Size(436, 30);
             Proveri_Sintaksu_Finalnog_Dokumenta.TabIndex = 8;
             Proveri_Sintaksu_Finalnog_Dokumenta.Text = "Finalni dokument";
-            Proveri_Sintaksu_Finalnog_Dokumenta.TextAlign = ContentAlignment.MiddleCenter;
             Proveri_Sintaksu_Finalnog_Dokumenta.UseVisualStyleBackColor = true;
             Proveri_Sintaksu_Finalnog_Dokumenta.CheckedChanged += Proveri_Sintaksu_Finalnog_Dokumenta_CheckedChanged;
             // 
@@ -1370,12 +1372,12 @@ namespace ORAO_BASKET
             // 
             Proveri_Sintaksu_Osnovnog_Dokumenta.Checked = true;
             Proveri_Sintaksu_Osnovnog_Dokumenta.CheckState = CheckState.Checked;
+            Proveri_Sintaksu_Osnovnog_Dokumenta.Font = new Font("Courier New", 12F);
             Proveri_Sintaksu_Osnovnog_Dokumenta.Location = new Point(38, 28);
             Proveri_Sintaksu_Osnovnog_Dokumenta.Name = "Proveri_Sintaksu_Osnovnog_Dokumenta";
-            Proveri_Sintaksu_Osnovnog_Dokumenta.Size = new Size(237, 30);
+            Proveri_Sintaksu_Osnovnog_Dokumenta.Size = new Size(436, 30);
             Proveri_Sintaksu_Osnovnog_Dokumenta.TabIndex = 2;
             Proveri_Sintaksu_Osnovnog_Dokumenta.Text = "Osnovni dokument";
-            Proveri_Sintaksu_Osnovnog_Dokumenta.TextAlign = ContentAlignment.MiddleCenter;
             Proveri_Sintaksu_Osnovnog_Dokumenta.UseVisualStyleBackColor = true;
             Proveri_Sintaksu_Osnovnog_Dokumenta.CheckedChanged += Proveri_Sintaksu_Osnovnog_Dokumenta_CheckedChanged;
             // 
@@ -1394,12 +1396,12 @@ namespace ORAO_BASKET
             // 
             BASIC_YUSCII_CODE_TABLE_CHECKBOX.Checked = true;
             BASIC_YUSCII_CODE_TABLE_CHECKBOX.CheckState = CheckState.Checked;
-            BASIC_YUSCII_CODE_TABLE_CHECKBOX.Location = new Point(137, 41);
+            BASIC_YUSCII_CODE_TABLE_CHECKBOX.Font = new Font("Courier New", 12F);
+            BASIC_YUSCII_CODE_TABLE_CHECKBOX.Location = new Point(41, 43);
             BASIC_YUSCII_CODE_TABLE_CHECKBOX.Name = "BASIC_YUSCII_CODE_TABLE_CHECKBOX";
-            BASIC_YUSCII_CODE_TABLE_CHECKBOX.Size = new Size(202, 52);
+            BASIC_YUSCII_CODE_TABLE_CHECKBOX.Size = new Size(435, 30);
             BASIC_YUSCII_CODE_TABLE_CHECKBOX.TabIndex = 2;
             BASIC_YUSCII_CODE_TABLE_CHECKBOX.Text = "YUSCII windows-1251";
-            BASIC_YUSCII_CODE_TABLE_CHECKBOX.TextAlign = ContentAlignment.MiddleCenter;
             BASIC_YUSCII_CODE_TABLE_CHECKBOX.UseVisualStyleBackColor = true;
             // 
             // groupBox2
@@ -1416,10 +1418,10 @@ namespace ORAO_BASKET
             // 
             // label5
             // 
-            label5.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label5.Location = new Point(6, 35);
+            label5.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label5.Location = new Point(57, 32);
             label5.Name = "label5";
-            label5.Size = new Size(232, 26);
+            label5.Size = new Size(419, 26);
             label5.TabIndex = 1;
             label5.Text = "Maksimalno karaktera";
             label5.TextAlign = ContentAlignment.MiddleLeft;
@@ -1427,11 +1429,11 @@ namespace ORAO_BASKET
             // Maksimalno_Karaktera
             // 
             Maksimalno_Karaktera.BorderStyle = BorderStyle.FixedSingle;
-            Maksimalno_Karaktera.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            Maksimalno_Karaktera.Location = new Point(244, 35);
+            Maksimalno_Karaktera.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Maksimalno_Karaktera.Location = new Point(57, 64);
             Maksimalno_Karaktera.Maximum = new decimal(new int[] { 72, 0, 0, 0 });
             Maksimalno_Karaktera.Name = "Maksimalno_Karaktera";
-            Maksimalno_Karaktera.Size = new Size(77, 29);
+            Maksimalno_Karaktera.Size = new Size(129, 26);
             Maksimalno_Karaktera.TabIndex = 0;
             Maksimalno_Karaktera.TextAlign = HorizontalAlignment.Right;
             Maksimalno_Karaktera.Value = new decimal(new int[] { 72, 0, 0, 0 });
@@ -1446,7 +1448,7 @@ namespace ORAO_BASKET
             groupBox1.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
             groupBox1.Location = new Point(9, 243);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(480, 240);
+            groupBox1.Size = new Size(480, 247);
             groupBox1.TabIndex = 4;
             groupBox1.TabStop = false;
             groupBox1.Text = "Opcije numeracije linija";
@@ -1455,43 +1457,43 @@ namespace ORAO_BASKET
             // 
             Numeriši_Linije.Checked = true;
             Numeriši_Linije.CheckState = CheckState.Checked;
-            Numeriši_Linije.Location = new Point(32, 34);
+            Numeriši_Linije.Font = new Font("Courier New", 12F);
+            Numeriši_Linije.Location = new Point(38, 34);
             Numeriši_Linije.Name = "Numeriši_Linije";
             Numeriši_Linije.Size = new Size(237, 30);
             Numeriši_Linije.TabIndex = 4;
             Numeriši_Linije.Text = "Numeriši linije";
-            Numeriši_Linije.TextAlign = ContentAlignment.MiddleCenter;
             Numeriši_Linije.UseVisualStyleBackColor = true;
             // 
             // label3
             // 
-            label3.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label3.Location = new Point(11, 72);
+            label3.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label3.Location = new Point(92, 67);
             label3.Name = "label3";
-            label3.Size = new Size(200, 26);
+            label3.Size = new Size(129, 48);
             label3.TabIndex = 1;
             label3.Text = "Broj prve linije";
-            label3.TextAlign = ContentAlignment.MiddleLeft;
+            label3.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // label4
             // 
-            label4.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label4.Location = new Point(11, 167);
+            label4.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label4.Location = new Point(122, 169);
             label4.Name = "label4";
-            label4.Size = new Size(200, 26);
+            label4.Size = new Size(129, 26);
             label4.TabIndex = 3;
             label4.Text = "Korak";
-            label4.TextAlign = ContentAlignment.MiddleRight;
+            label4.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // Korak
             // 
             Korak.BorderStyle = BorderStyle.FixedSingle;
-            Korak.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            Korak.Location = new Point(217, 167);
+            Korak.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Korak.Location = new Point(122, 198);
             Korak.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
             Korak.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             Korak.Name = "Korak";
-            Korak.Size = new Size(77, 29);
+            Korak.Size = new Size(129, 26);
             Korak.TabIndex = 2;
             Korak.TextAlign = HorizontalAlignment.Right;
             Korak.Value = new decimal(new int[] { 10, 0, 0, 0 });
@@ -1499,11 +1501,11 @@ namespace ORAO_BASKET
             // Broj_Prve_Linije
             // 
             Broj_Prve_Linije.BorderStyle = BorderStyle.FixedSingle;
-            Broj_Prve_Linije.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            Broj_Prve_Linije.Location = new Point(217, 72);
+            Broj_Prve_Linije.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Broj_Prve_Linije.Location = new Point(92, 118);
             Broj_Prve_Linije.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
             Broj_Prve_Linije.Name = "Broj_Prve_Linije";
-            Broj_Prve_Linije.Size = new Size(77, 29);
+            Broj_Prve_Linije.Size = new Size(129, 26);
             Broj_Prve_Linije.TabIndex = 0;
             Broj_Prve_Linije.TextAlign = HorizontalAlignment.Right;
             Broj_Prve_Linije.Value = new decimal(new int[] { 10, 0, 0, 0 });
@@ -1534,7 +1536,7 @@ namespace ORAO_BASKET
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label1);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Location = new Point(797, 240);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Name = "ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX";
-            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(203, 451);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(203, 439);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 8;
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
@@ -1692,7 +1694,7 @@ namespace ORAO_BASKET
             ASSEMBLER_GROUPBOX.Controls.Add(ASSEMBLER_IMPORT_DOCUMENT);
             ASSEMBLER_GROUPBOX.Location = new Point(387, 6);
             ASSEMBLER_GROUPBOX.Name = "ASSEMBLER_GROUPBOX";
-            ASSEMBLER_GROUPBOX.Size = new Size(404, 688);
+            ASSEMBLER_GROUPBOX.Size = new Size(404, 676);
             ASSEMBLER_GROUPBOX.TabIndex = 3;
             ASSEMBLER_GROUPBOX.TabStop = false;
             ASSEMBLER_GROUPBOX.Text = "ASSEMBLER";
@@ -1708,7 +1710,7 @@ namespace ORAO_BASKET
             ASSEMBLER_IMPORT_DOCUMENT.Location = new Point(3, 25);
             ASSEMBLER_IMPORT_DOCUMENT.MaxLength = 65536;
             ASSEMBLER_IMPORT_DOCUMENT.Name = "ASSEMBLER_IMPORT_DOCUMENT";
-            ASSEMBLER_IMPORT_DOCUMENT.Size = new Size(398, 660);
+            ASSEMBLER_IMPORT_DOCUMENT.Size = new Size(398, 648);
             ASSEMBLER_IMPORT_DOCUMENT.TabIndex = 3;
             ASSEMBLER_IMPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_IMPORT_DOCUMENT.Text");
             ASSEMBLER_IMPORT_DOCUMENT.KeyDown += ASSEMBLERKeyDown;
@@ -1720,7 +1722,7 @@ namespace ORAO_BASKET
             ASSEMBLER_EXPORT_GROUP_BOX.Controls.Add(ASSEMBLER_EXPORT_DOCUMENT);
             ASSEMBLER_EXPORT_GROUP_BOX.Location = new Point(6, 6);
             ASSEMBLER_EXPORT_GROUP_BOX.Name = "ASSEMBLER_EXPORT_GROUP_BOX";
-            ASSEMBLER_EXPORT_GROUP_BOX.Size = new Size(375, 688);
+            ASSEMBLER_EXPORT_GROUP_BOX.Size = new Size(375, 676);
             ASSEMBLER_EXPORT_GROUP_BOX.TabIndex = 4;
             ASSEMBLER_EXPORT_GROUP_BOX.TabStop = false;
             ASSEMBLER_EXPORT_GROUP_BOX.Text = "DISASSEMBLER";
@@ -1739,7 +1741,7 @@ namespace ORAO_BASKET
             ASSEMBLER_EXPORT_DOCUMENT.Name = "ASSEMBLER_EXPORT_DOCUMENT";
             ASSEMBLER_EXPORT_DOCUMENT.ReadOnly = true;
             ASSEMBLER_EXPORT_DOCUMENT.ScrollBars = ScrollBars.Vertical;
-            ASSEMBLER_EXPORT_DOCUMENT.Size = new Size(369, 660);
+            ASSEMBLER_EXPORT_DOCUMENT.Size = new Size(369, 648);
             ASSEMBLER_EXPORT_DOCUMENT.TabIndex = 0;
             ASSEMBLER_EXPORT_DOCUMENT.TabStop = false;
             ASSEMBLER_EXPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_EXPORT_DOCUMENT.Text");
