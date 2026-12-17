@@ -123,4 +123,8 @@
 	  </None>
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="ORAO DATA\HELP\" />
+	</ItemGroup>
+
 </Project>

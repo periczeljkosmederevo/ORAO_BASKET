@@ -3553,6 +3553,17 @@ namespace ORAO_BASKET
                 Numerisani_Program.ScrollToCaret();
             }
         }
+
+        private void Proveri_Sintaksu_Osnovnog_Dokumenta_CheckedChanged(object sender, EventArgs e)
+        {
+            Izvorni_Program.EnableLiveSyntaxCheck = Proveri_Sintaksu_Osnovnog_Dokumenta.Checked;
+        }
+
+        private void Proveri_Sintaksu_Finalnog_Dokumenta_CheckedChanged(object sender, EventArgs e)
+        {
+            Numerisani_Program.EnableLiveSyntaxCheck = Proveri_Sintaksu_Finalnog_Dokumenta.Checked;
+        }
+
         #endregion
         #endregion
 
@@ -9211,15 +9222,6 @@ namespace ORAO_BASKET
         }
         #endregion
 
-        private void Proveri_Sintaksu_Osnovnog_Dokumenta_CheckedChanged(object sender, EventArgs e)
-        {
-            Izvorni_Program.EnableLiveSyntaxCheck = Proveri_Sintaksu_Osnovnog_Dokumenta.Checked;
-        }
-
-        private void Proveri_Sintaksu_Finalnog_Dokumenta_CheckedChanged(object sender, EventArgs e)
-        {
-            Numerisani_Program.EnableLiveSyntaxCheck = Proveri_Sintaksu_Finalnog_Dokumenta.Checked;
-        }
 
         private Dictionary<int, string> ValidateOraoAssemblerSyntax(string sourceText)
         {
@@ -9261,5 +9263,41 @@ namespace ORAO_BASKET
 
             return errors;
         }
+
+        private void MainForm_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode != Keys.F1)
+                return;
+
+            string lang = LOCALIZATION_HELPER.CurrentLanguage.ToLowerInvariant() switch
+            {
+                "sr-cyrl" or "sr-rs" or "sr-cyrl-rs" => "sr-cyrl",
+                "sr" or "sr-latn" or "sr-latn-rs" => "sr-latn",
+                _ => "en"
+            };
+
+            string section = GLAVNI_TAB.SelectedIndex switch
+            {
+                0 => "assembler",
+                1 => "basic",
+                2 => "image-importer",
+                3 => "sprite-designer",
+                4 => "font-designer",
+                5 => "emulator",
+                _ => "overview"
+            };
+
+            string helpPath = Path.Combine(AppContext.BaseDirectory, "HELP", "ORAO BASKET — Developer Manual.html");
+            if (!File.Exists(helpPath))
+                return;
+
+            string url = new Uri(helpPath).AbsoluteUri + $"#{lang}/{section}";
+            string redirect = Path.Combine(Path.GetTempPath(), "orao_help.html");
+            File.WriteAllText(redirect, $"<meta http-equiv=\"refresh\" content=\"0;url={url}\">");
+
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(redirect) { UseShellExecute = true });
+            e.Handled = true;
+        }
+
     }
 }

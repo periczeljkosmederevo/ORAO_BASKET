@@ -2840,9 +2840,11 @@ namespace ORAO_BASKET
             Controls.Add(GLAVNI_TAB);
             DoubleBuffered = true;
             Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            KeyPreview = true;
             MinimumSize = new Size(1024, 768);
             Name = "MainForm";
             Text = " ORAO  MOS 6502  ASSEMBLER";
+            KeyDown += MainForm_KeyDown;
             ASSEMBLER_MENI.ResumeLayout(false);
             EXPORT_MENI.ResumeLayout(false);
             BASIC_MENI.ResumeLayout(false);
