@@ -4612,64 +4612,32 @@ namespace ORAO_BASKET
         #region-   SPRITE events   -
         void SPRITE_DRAWING_OPTIONSItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
-            if (
-                e.ClickedItem.Text == "Point" ||
-                e.ClickedItem.Text == "Line" ||
-                e.ClickedItem.Text == "Rectangle" ||
-                e.ClickedItem.Text == "Filled Rectangle" ||
-                e.ClickedItem.Text == "Fill Area" ||
-                e.ClickedItem.Text == "Rubber"
-            )
-            {
-                switch (Sprite_Drawing_Option)
-                {
-                    case "Point":
-                        SPRITE_Point.Checked = false;
-                        break;
-                    case "Line":
-                        SPRITE_Line.Checked = false;
-                        break;
-                    case "Rectangle":
-                        SPRITE_Rectangle.Checked = false;
-                        break;
-                    case "Filled Rectangle":
-                        SPRITE_Filled_Rectangle.Checked = false;
-                        break;
-                    case "Fill Area":
-                        SPRITE_Fill_Area.Checked = false;
-                        break;
-                    case "Rubber":
-                        SPRITE_Rubber.Checked = false;
-                        break;
-                }
-                switch (e.ClickedItem.Text)
-                {
-                    case "Point":
-                        Sprite_Drawing_Option = "Point";
-                        SPRITE_Point.Checked = true;
-                        break;
-                    case "Line":
-                        Sprite_Drawing_Option = "Line";
-                        SPRITE_Line.Checked = true;
-                        break;
-                    case "Rectangle":
-                        Sprite_Drawing_Option = "Rectangle";
-                        SPRITE_Rectangle.Checked = true;
-                        break;
-                    case "Filled Rectangle":
-                        Sprite_Drawing_Option = "Filled Rectangle";
-                        SPRITE_Filled_Rectangle.Checked = true;
-                        break;
-                    case "Fill Area":
-                        Sprite_Drawing_Option = "Fill Area";
-                        SPRITE_Fill_Area.Checked = true;
-                        break;
-                    case "Rubber":
-                        Sprite_Drawing_Option = "Rubber";
-                        SPRITE_Rubber.Checked = true;
-                        break;
-                }
-            }
+            string newOption = null;
+
+            if (e.ClickedItem == SPRITE_Point)
+                newOption = "Point";
+            else if (e.ClickedItem == SPRITE_Line)
+                newOption = "Line";
+            else if (e.ClickedItem == SPRITE_Rectangle)
+                newOption = "Rectangle";
+            else if (e.ClickedItem == SPRITE_Filled_Rectangle)
+                newOption = "Filled Rectangle";
+            else if (e.ClickedItem == SPRITE_Fill_Area)
+                newOption = "Fill Area";
+            else if (e.ClickedItem == SPRITE_Rubber)
+                newOption = "Rubber";
+
+            if (newOption == null)
+                return;
+
+            SPRITE_Point.Checked = (newOption == "Point");
+            SPRITE_Line.Checked = (newOption == "Line");
+            SPRITE_Rectangle.Checked = (newOption == "Rectangle");
+            SPRITE_Filled_Rectangle.Checked = (newOption == "Filled Rectangle");
+            SPRITE_Fill_Area.Checked = (newOption == "Fill Area");
+            SPRITE_Rubber.Checked = (newOption == "Rubber");
+
+            Sprite_Drawing_Option = newOption;
         }
 
         void SPRITEMouseDown(object sender, MouseEventArgs e)
@@ -6600,64 +6568,32 @@ namespace ORAO_BASKET
         #region-   LETTER events   -
         void LETTER_DRAWING_OPTIONSItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
-            if (
-                e.ClickedItem.Text == "Point" ||
-                e.ClickedItem.Text == "Line" ||
-                e.ClickedItem.Text == "Rectangle" ||
-                e.ClickedItem.Text == "Filled Rectangle" ||
-                e.ClickedItem.Text == "Fill Area" ||
-                e.ClickedItem.Text == "Rubber"
-            )
-            {
-                switch (Letter_Drawing_Option)
-                {
-                    case "Point":
-                        LETTER_Point.Checked = false;
-                        break;
-                    case "Line":
-                        LETTER_Line.Checked = false;
-                        break;
-                    case "Rectangle":
-                        LETTER_Rectangle.Checked = false;
-                        break;
-                    case "Filled Rectangle":
-                        LETTER_Filled_Rectangle.Checked = false;
-                        break;
-                    case "Fill Area":
-                        LETTER_Fill_Area.Checked = false;
-                        break;
-                    case "Rubber":
-                        LETTER_Ruber.Checked = false;
-                        break;
-                }
-                switch (e.ClickedItem.Text)
-                {
-                    case "Point":
-                        Letter_Drawing_Option = "Point";
-                        LETTER_Point.Checked = true;
-                        break;
-                    case "Line":
-                        Letter_Drawing_Option = "Line";
-                        LETTER_Line.Checked = true;
-                        break;
-                    case "Rectangle":
-                        Letter_Drawing_Option = "Rectangle";
-                        LETTER_Rectangle.Checked = true;
-                        break;
-                    case "Filled Rectangle":
-                        Letter_Drawing_Option = "Filled Rectangle";
-                        LETTER_Filled_Rectangle.Checked = true;
-                        break;
-                    case "Fill Area":
-                        Letter_Drawing_Option = "Fill Area";
-                        LETTER_Fill_Area.Checked = true;
-                        break;
-                    case "Rubber":
-                        Letter_Drawing_Option = "Rubber";
-                        LETTER_Ruber.Checked = true;
-                        break;
-                }
-            }
+            string newOption = null;
+
+            if (e.ClickedItem == LETTER_Point)
+                newOption = "Point";
+            else if (e.ClickedItem == LETTER_Line)
+                newOption = "Line";
+            else if (e.ClickedItem == LETTER_Rectangle)
+                newOption = "Rectangle";
+            else if (e.ClickedItem == LETTER_Filled_Rectangle)
+                newOption = "Filled Rectangle";
+            else if (e.ClickedItem == LETTER_Fill_Area)
+                newOption = "Fill Area";
+            else if (e.ClickedItem == LETTER_Ruber)
+                newOption = "Rubber";
+
+            if (newOption == null)
+                return;
+
+            LETTER_Point.Checked = (newOption == "Point");
+            LETTER_Line.Checked = (newOption == "Line");
+            LETTER_Rectangle.Checked = (newOption == "Rectangle");
+            LETTER_Filled_Rectangle.Checked = (newOption == "Filled Rectangle");
+            LETTER_Fill_Area.Checked = (newOption == "Fill Area");
+            LETTER_Ruber.Checked = (newOption == "Rubber");
+
+            Letter_Drawing_Option = newOption;
         }
 
         void LETTERMouseDown(object sender, MouseEventArgs e)
