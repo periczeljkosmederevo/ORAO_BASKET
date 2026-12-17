@@ -744,7 +744,7 @@ namespace ORAO_BASKET
             tabPage6.Location = new Point(4, 4);
             tabPage6.Name = "tabPage6";
             tabPage6.Padding = new Padding(3);
-            tabPage6.Size = new Size(1006, 709);
+            tabPage6.Size = new Size(1006, 703);
             tabPage6.TabIndex = 2;
             tabPage6.Text = "IMAGE IMPORTER";
             // 
@@ -1006,7 +1006,7 @@ namespace ORAO_BASKET
             IMAGE_SET_LINE_NUMBERS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             IMAGE_SET_LINE_NUMBERS.Location = new Point(16, 28);
             IMAGE_SET_LINE_NUMBERS.Name = "IMAGE_SET_LINE_NUMBERS";
-            IMAGE_SET_LINE_NUMBERS.Size = new Size(167, 44);
+            IMAGE_SET_LINE_NUMBERS.Size = new Size(167, 68);
             IMAGE_SET_LINE_NUMBERS.TabIndex = 13;
             IMAGE_SET_LINE_NUMBERS.Text = "Set BASIC  line numbers";
             IMAGE_SET_LINE_NUMBERS.TextAlign = ContentAlignment.MiddleCenter;
@@ -1017,7 +1017,7 @@ namespace ORAO_BASKET
             // 
             label9.Enabled = false;
             label9.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label9.Location = new Point(62, 167);
+            label9.Location = new Point(62, 193);
             label9.Name = "label9";
             label9.Size = new Size(53, 22);
             label9.TabIndex = 6;
@@ -1028,7 +1028,7 @@ namespace ORAO_BASKET
             IMAGE_STEP.BorderStyle = BorderStyle.FixedSingle;
             IMAGE_STEP.Enabled = false;
             IMAGE_STEP.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            IMAGE_STEP.Location = new Point(96, 192);
+            IMAGE_STEP.Location = new Point(96, 218);
             IMAGE_STEP.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
             IMAGE_STEP.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             IMAGE_STEP.Name = "IMAGE_STEP";
@@ -1043,7 +1043,7 @@ namespace ORAO_BASKET
             IMAGE_FIRST_LINE_NUMBER.BorderStyle = BorderStyle.FixedSingle;
             IMAGE_FIRST_LINE_NUMBER.Enabled = false;
             IMAGE_FIRST_LINE_NUMBER.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            IMAGE_FIRST_LINE_NUMBER.Location = new Point(96, 122);
+            IMAGE_FIRST_LINE_NUMBER.Location = new Point(96, 148);
             IMAGE_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
             IMAGE_FIRST_LINE_NUMBER.Name = "IMAGE_FIRST_LINE_NUMBER";
             IMAGE_FIRST_LINE_NUMBER.Size = new Size(77, 26);
@@ -1056,7 +1056,7 @@ namespace ORAO_BASKET
             // 
             label10.Enabled = false;
             label10.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label10.Location = new Point(62, 75);
+            label10.Location = new Point(62, 101);
             label10.Name = "label10";
             label10.Size = new Size(121, 44);
             label10.TabIndex = 5;
@@ -1137,6 +1137,7 @@ namespace ORAO_BASKET
             // IMAGE_EXPORT_DOCUMENT
             // 
             IMAGE_EXPORT_DOCUMENT.BackColor = Color.White;
+            IMAGE_EXPORT_DOCUMENT.BorderStyle = BorderStyle.FixedSingle;
             IMAGE_EXPORT_DOCUMENT.ContextMenuStrip = IMAGE_EXPORT_MENU;
             IMAGE_EXPORT_DOCUMENT.Dock = DockStyle.Fill;
             IMAGE_EXPORT_DOCUMENT.GutterBackColor = Color.FromArgb(20, 56, 128);
@@ -1158,7 +1159,7 @@ namespace ORAO_BASKET
             tabPage2.Location = new Point(4, 4);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1006, 709);
+            tabPage2.Size = new Size(1006, 703);
             tabPage2.TabIndex = 1;
             tabPage2.Text = " BASIC ";
             // 
@@ -1172,7 +1173,7 @@ namespace ORAO_BASKET
             BASIC_TAB.Location = new Point(3, 3);
             BASIC_TAB.Name = "BASIC_TAB";
             BASIC_TAB.SelectedIndex = 0;
-            BASIC_TAB.Size = new Size(1000, 703);
+            BASIC_TAB.Size = new Size(1000, 697);
             BASIC_TAB.TabIndex = 1;
             BASIC_TAB.SelectedIndexChanged += BASIC_TABSelectedIndexChanged;
             BASIC_TAB.Selecting += BASIC_TABSelecting;
@@ -1185,7 +1186,7 @@ namespace ORAO_BASKET
             tabPage3.Location = new Point(4, 30);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3);
-            tabPage3.Size = new Size(992, 669);
+            tabPage3.Size = new Size(992, 663);
             tabPage3.TabIndex = 1;
             tabPage3.Text = " Pregled osnovnog dokumenta ";
             tabPage3.UseVisualStyleBackColor = true;
@@ -1193,7 +1194,7 @@ namespace ORAO_BASKET
             // Provera_Sintakse_Brojač_1
             // 
             Provera_Sintakse_Brojač_1.Anchor = AnchorStyles.None;
-            Provera_Sintakse_Brojač_1.Location = new Point(326, 328);
+            Provera_Sintakse_Brojač_1.Location = new Point(326, 325);
             Provera_Sintakse_Brojač_1.Name = "Provera_Sintakse_Brojač_1";
             Provera_Sintakse_Brojač_1.Size = new Size(339, 23);
             Provera_Sintakse_Brojač_1.Step = 1;
@@ -1207,7 +1208,7 @@ namespace ORAO_BASKET
             Labela_Provera_Sintakse_1.BackColor = Color.White;
             Labela_Provera_Sintakse_1.BorderStyle = BorderStyle.FixedSingle;
             Labela_Provera_Sintakse_1.Cursor = Cursors.WaitCursor;
-            Labela_Provera_Sintakse_1.Location = new Point(312, 303);
+            Labela_Provera_Sintakse_1.Location = new Point(312, 300);
             Labela_Provera_Sintakse_1.Name = "Labela_Provera_Sintakse_1";
             Labela_Provera_Sintakse_1.Size = new Size(368, 62);
             Labela_Provera_Sintakse_1.TabIndex = 12;
@@ -1230,7 +1231,7 @@ namespace ORAO_BASKET
             Izvorni_Program.Name = "Izvorni_Program";
             Izvorni_Program.ParseMode = BasicParseMode.OsnovniDokument;
             Izvorni_Program.ScrollBars = ScrollBars.Vertical;
-            Izvorni_Program.Size = new Size(986, 663);
+            Izvorni_Program.Size = new Size(986, 657);
             Izvorni_Program.TabIndex = 0;
             Izvorni_Program.Text = "        REM  Osnovni dokument\r\n        CLS\r\n        I=0\r\n:L1:    PRINT I;\".\"\r\n        I=I+1\r\n        IF I<10 THEN :L1:\r\n        END";
             Izvorni_Program.KeyDown += Osnovni_DokumentKeyDown;
@@ -1242,7 +1243,7 @@ namespace ORAO_BASKET
             tabPage4.Location = new Point(4, 24);
             tabPage4.Name = "tabPage4";
             tabPage4.Padding = new Padding(3);
-            tabPage4.Size = new Size(992, 669);
+            tabPage4.Size = new Size(992, 675);
             tabPage4.TabIndex = 2;
             tabPage4.Text = " Pregled finalnog dokumenta ";
             tabPage4.UseVisualStyleBackColor = true;
@@ -1262,7 +1263,7 @@ namespace ORAO_BASKET
             Numerisani_Program.Name = "Numerisani_Program";
             Numerisani_Program.ParseMode = BasicParseMode.FinalniDokument;
             Numerisani_Program.ScrollBars = ScrollBars.Vertical;
-            Numerisani_Program.Size = new Size(986, 663);
+            Numerisani_Program.Size = new Size(986, 669);
             Numerisani_Program.TabIndex = 1;
             Numerisani_Program.Text = "10 REM  Obrađeni dokument\r\n20 CLS\r\n30 I=0\r\n40 PRINT I;\".\"\r\n50 I=I+1\r\n60 IF I=10 THEN 40\r\n70 END";
             Numerisani_Program.KeyDown += Numerisani_ProgramKeyDown;
@@ -1280,7 +1281,7 @@ namespace ORAO_BASKET
             tabPage5.Location = new Point(4, 24);
             tabPage5.Name = "tabPage5";
             tabPage5.Padding = new Padding(3);
-            tabPage5.Size = new Size(992, 669);
+            tabPage5.Size = new Size(992, 675);
             tabPage5.TabIndex = 3;
             tabPage5.Text = " Opcije ";
             tabPage5.UseVisualStyleBackColor = true;
@@ -1288,7 +1289,7 @@ namespace ORAO_BASKET
             // Provera_Sintakse_Brojač
             // 
             Provera_Sintakse_Brojač.Anchor = AnchorStyles.None;
-            Provera_Sintakse_Brojač.Location = new Point(326, 328);
+            Provera_Sintakse_Brojač.Location = new Point(326, 331);
             Provera_Sintakse_Brojač.Name = "Provera_Sintakse_Brojač";
             Provera_Sintakse_Brojač.Size = new Size(339, 23);
             Provera_Sintakse_Brojač.Step = 1;
@@ -1302,7 +1303,7 @@ namespace ORAO_BASKET
             Labela_Provera_Sintakse.BackColor = Color.White;
             Labela_Provera_Sintakse.BorderStyle = BorderStyle.FixedSingle;
             Labela_Provera_Sintakse.Cursor = Cursors.WaitCursor;
-            Labela_Provera_Sintakse.Location = new Point(312, 303);
+            Labela_Provera_Sintakse.Location = new Point(312, 306);
             Labela_Provera_Sintakse.Name = "Labela_Provera_Sintakse";
             Labela_Provera_Sintakse.Size = new Size(368, 62);
             Labela_Provera_Sintakse.TabIndex = 10;
@@ -1533,7 +1534,7 @@ namespace ORAO_BASKET
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label1);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Location = new Point(797, 240);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Name = "ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX";
-            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(203, 460);
+            ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(203, 457);
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 8;
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.TabStop = false;
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Text = "DOCUMENT OPTIONS";
@@ -1544,7 +1545,7 @@ namespace ORAO_BASKET
             ASSEMBLER_SET_LINE_NUMBERS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             ASSEMBLER_SET_LINE_NUMBERS.Location = new Point(16, 162);
             ASSEMBLER_SET_LINE_NUMBERS.Name = "ASSEMBLER_SET_LINE_NUMBERS";
-            ASSEMBLER_SET_LINE_NUMBERS.Size = new Size(167, 44);
+            ASSEMBLER_SET_LINE_NUMBERS.Size = new Size(167, 78);
             ASSEMBLER_SET_LINE_NUMBERS.TabIndex = 13;
             ASSEMBLER_SET_LINE_NUMBERS.Text = "Set BASIC  line numbers";
             ASSEMBLER_SET_LINE_NUMBERS.TextAlign = ContentAlignment.MiddleCenter;
@@ -1580,7 +1581,7 @@ namespace ORAO_BASKET
             // 
             label2.Enabled = false;
             label2.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label2.Location = new Point(72, 317);
+            label2.Location = new Point(72, 339);
             label2.Name = "label2";
             label2.Size = new Size(53, 22);
             label2.TabIndex = 6;
@@ -1591,7 +1592,7 @@ namespace ORAO_BASKET
             ASSEMBLER_STEP.BorderStyle = BorderStyle.FixedSingle;
             ASSEMBLER_STEP.Enabled = false;
             ASSEMBLER_STEP.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            ASSEMBLER_STEP.Location = new Point(106, 342);
+            ASSEMBLER_STEP.Location = new Point(106, 364);
             ASSEMBLER_STEP.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
             ASSEMBLER_STEP.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             ASSEMBLER_STEP.Name = "ASSEMBLER_STEP";
@@ -1606,7 +1607,7 @@ namespace ORAO_BASKET
             ASSEMBLER_FIRST_LINE_NUMBER.BorderStyle = BorderStyle.FixedSingle;
             ASSEMBLER_FIRST_LINE_NUMBER.Enabled = false;
             ASSEMBLER_FIRST_LINE_NUMBER.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            ASSEMBLER_FIRST_LINE_NUMBER.Location = new Point(106, 272);
+            ASSEMBLER_FIRST_LINE_NUMBER.Location = new Point(106, 294);
             ASSEMBLER_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
             ASSEMBLER_FIRST_LINE_NUMBER.Name = "ASSEMBLER_FIRST_LINE_NUMBER";
             ASSEMBLER_FIRST_LINE_NUMBER.Size = new Size(77, 26);
@@ -1619,7 +1620,7 @@ namespace ORAO_BASKET
             // 
             label1.Enabled = false;
             label1.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label1.Location = new Point(72, 225);
+            label1.Location = new Point(72, 247);
             label1.Name = "label1";
             label1.Size = new Size(121, 44);
             label1.TabIndex = 5;
@@ -1718,7 +1719,7 @@ namespace ORAO_BASKET
             ASSEMBLER_EXPORT_GROUP_BOX.Controls.Add(ASSEMBLER_EXPORT_DOCUMENT);
             ASSEMBLER_EXPORT_GROUP_BOX.Location = new Point(6, 6);
             ASSEMBLER_EXPORT_GROUP_BOX.Name = "ASSEMBLER_EXPORT_GROUP_BOX";
-            ASSEMBLER_EXPORT_GROUP_BOX.Size = new Size(375, 691);
+            ASSEMBLER_EXPORT_GROUP_BOX.Size = new Size(375, 694);
             ASSEMBLER_EXPORT_GROUP_BOX.TabIndex = 4;
             ASSEMBLER_EXPORT_GROUP_BOX.TabStop = false;
             ASSEMBLER_EXPORT_GROUP_BOX.Text = "DISASSEMBLER";
@@ -1737,7 +1738,7 @@ namespace ORAO_BASKET
             ASSEMBLER_EXPORT_DOCUMENT.Name = "ASSEMBLER_EXPORT_DOCUMENT";
             ASSEMBLER_EXPORT_DOCUMENT.ReadOnly = true;
             ASSEMBLER_EXPORT_DOCUMENT.ScrollBars = ScrollBars.Vertical;
-            ASSEMBLER_EXPORT_DOCUMENT.Size = new Size(369, 663);
+            ASSEMBLER_EXPORT_DOCUMENT.Size = new Size(369, 666);
             ASSEMBLER_EXPORT_DOCUMENT.TabIndex = 0;
             ASSEMBLER_EXPORT_DOCUMENT.TabStop = false;
             ASSEMBLER_EXPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_EXPORT_DOCUMENT.Text");
@@ -1773,7 +1774,7 @@ namespace ORAO_BASKET
             tabPage7.Location = new Point(4, 4);
             tabPage7.Name = "tabPage7";
             tabPage7.Padding = new Padding(3);
-            tabPage7.Size = new Size(1006, 709);
+            tabPage7.Size = new Size(1006, 703);
             tabPage7.TabIndex = 3;
             tabPage7.Text = "SPRITE DESIGNER";
             // 
@@ -1874,7 +1875,7 @@ namespace ORAO_BASKET
             SPRITE_SET_LINE_NUMBERS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             SPRITE_SET_LINE_NUMBERS.Location = new Point(16, 28);
             SPRITE_SET_LINE_NUMBERS.Name = "SPRITE_SET_LINE_NUMBERS";
-            SPRITE_SET_LINE_NUMBERS.Size = new Size(167, 44);
+            SPRITE_SET_LINE_NUMBERS.Size = new Size(204, 44);
             SPRITE_SET_LINE_NUMBERS.TabIndex = 13;
             SPRITE_SET_LINE_NUMBERS.Text = "Set BASIC  line numbers";
             SPRITE_SET_LINE_NUMBERS.TextAlign = ContentAlignment.MiddleCenter;
@@ -2128,6 +2129,7 @@ namespace ORAO_BASKET
             // 
             SPRITE_EXPORT_DOCUMENT.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             SPRITE_EXPORT_DOCUMENT.BackColor = Color.White;
+            SPRITE_EXPORT_DOCUMENT.BorderStyle = BorderStyle.FixedSingle;
             SPRITE_EXPORT_DOCUMENT.ContextMenuStrip = SPRITE_EXPORT_MENU;
             SPRITE_EXPORT_DOCUMENT.GutterBackColor = Color.FromArgb(20, 56, 128);
             SPRITE_EXPORT_DOCUMENT.GutterForeColor = Color.White;
@@ -2198,7 +2200,7 @@ namespace ORAO_BASKET
             tabPage8.Location = new Point(4, 4);
             tabPage8.Name = "tabPage8";
             tabPage8.Padding = new Padding(3);
-            tabPage8.Size = new Size(1006, 709);
+            tabPage8.Size = new Size(1006, 703);
             tabPage8.TabIndex = 4;
             tabPage8.Text = "FONT DESIGNER";
             // 
@@ -2434,7 +2436,7 @@ namespace ORAO_BASKET
             FONT_SET_LINE_NUMBERS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             FONT_SET_LINE_NUMBERS.Location = new Point(11, 29);
             FONT_SET_LINE_NUMBERS.Name = "FONT_SET_LINE_NUMBERS";
-            FONT_SET_LINE_NUMBERS.Size = new Size(144, 83);
+            FONT_SET_LINE_NUMBERS.Size = new Size(158, 83);
             FONT_SET_LINE_NUMBERS.TabIndex = 13;
             FONT_SET_LINE_NUMBERS.Text = "Set BASIC  line numbers";
             FONT_SET_LINE_NUMBERS.TextAlign = ContentAlignment.MiddleCenter;
@@ -2445,7 +2447,7 @@ namespace ORAO_BASKET
             // 
             label19.Enabled = false;
             label19.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label19.Location = new Point(286, 51);
+            label19.Location = new Point(302, 51);
             label19.Name = "label19";
             label19.Size = new Size(53, 22);
             label19.TabIndex = 6;
@@ -2456,7 +2458,7 @@ namespace ORAO_BASKET
             FONT_STEP.BorderStyle = BorderStyle.FixedSingle;
             FONT_STEP.Enabled = false;
             FONT_STEP.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            FONT_STEP.Location = new Point(286, 86);
+            FONT_STEP.Location = new Point(302, 86);
             FONT_STEP.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
             FONT_STEP.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             FONT_STEP.Name = "FONT_STEP";
@@ -2471,7 +2473,7 @@ namespace ORAO_BASKET
             FONT_FIRST_LINE_NUMBER.BorderStyle = BorderStyle.FixedSingle;
             FONT_FIRST_LINE_NUMBER.Enabled = false;
             FONT_FIRST_LINE_NUMBER.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            FONT_FIRST_LINE_NUMBER.Location = new Point(161, 86);
+            FONT_FIRST_LINE_NUMBER.Location = new Point(177, 86);
             FONT_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
             FONT_FIRST_LINE_NUMBER.Name = "FONT_FIRST_LINE_NUMBER";
             FONT_FIRST_LINE_NUMBER.Size = new Size(77, 26);
@@ -2484,7 +2486,7 @@ namespace ORAO_BASKET
             // 
             label20.Enabled = false;
             label20.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label20.Location = new Point(159, 29);
+            label20.Location = new Point(175, 29);
             label20.Name = "label20";
             label20.Size = new Size(121, 44);
             label20.TabIndex = 5;
@@ -2744,6 +2746,7 @@ namespace ORAO_BASKET
             // 
             FONT_EXPORT_DOCUMENT.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             FONT_EXPORT_DOCUMENT.BackColor = Color.White;
+            FONT_EXPORT_DOCUMENT.BorderStyle = BorderStyle.FixedSingle;
             FONT_EXPORT_DOCUMENT.ContextMenuStrip = FONT_EXPORT_MENU;
             FONT_EXPORT_DOCUMENT.GutterBackColor = Color.FromArgb(20, 56, 128);
             FONT_EXPORT_DOCUMENT.GutterForeColor = Color.White;
