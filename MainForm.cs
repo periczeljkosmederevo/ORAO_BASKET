@@ -3564,41 +3564,25 @@ namespace ORAO_BASKET
         void LOAD_IMAGE_BUTTONClick(object sender, EventArgs e)
         {
             IMAGE_LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO IMAGES";
-            IMAGE_LOAD_DIALOG.FileName = "Select document";
-            IMAGE_LOAD_DIALOG.DefaultExt = "bmp";
-            IMAGE_LOAD_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.img.dlg_filter");
+            IMAGE_LOAD_DIALOG.FileName = "";
+            IMAGE_LOAD_DIALOG.DefaultExt = "png";
+            IMAGE_LOAD_DIALOG.Filter = "Slike|*.bmp;*.png;*.jpg;*.jpeg;*.gif;*.tif;*.tiff|BMP|*.bmp|PNG|*.png|JPEG|*.jpg;*.jpeg|Svi fajlovi|*.*";
             IMAGE_LOAD_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.img.dlg_title");
             IMAGE_LOAD_DIALOG.SupportMultiDottedExtensions = true;
             IMAGE_LOAD_DIALOG.RestoreDirectory = true;
             IMAGE_LOAD_DIALOG.Multiselect = false;
 
+            if (IMAGE_LOAD_DIALOG.ShowDialog() != DialogResult.OK)
+                return;
 
+            using Bitmap loaded = new Bitmap(IMAGE_LOAD_DIALOG.FileName);
+            Bitmap prepared = PrepareOraoMonochromeBitmap(loaded, maxSize: 255, threshold: 128, useDithering: true);
 
-            DialogResult result = IMAGE_LOAD_DIALOG.ShowDialog();
+            IMAGE_PICTUREBOX.Image?.Dispose();
+            IMAGE_PICTUREBOX.Image = prepared;
 
-            if (result == DialogResult.OK)
-            {
-                Bitmap ORG = new Bitmap( IMAGE_LOAD_DIALOG.FileName );
-
-                if (ORG.PixelFormat != PixelFormat.Format1bppIndexed)
-                    MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.img_bpp_err"),
-                                    LOCALIZATION_HELPER.GetString("mf.caption.img_format_error"),
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Error);
-                else if (ORG.Width > 255 || ORG.Height > 255)
-                    MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.img_size_err"),
-                                    LOCALIZATION_HELPER.GetString("mf.caption.img_format_error"),
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Error);
-                else
-                {
-                    IMAGE_PICTUREBOX.Image = ORG;
-
-                    Refresh();
-
-                    UPDATE_IMAGE_EXPORT_DOCUMENT();
-                }
-            }
+            Refresh();
+            UPDATE_IMAGE_EXPORT_DOCUMENT();
         }
 
         void IMAGE_SAVE_EXPORT_DOCUMENTClick(object sender, EventArgs e)
@@ -4006,6 +3990,98 @@ namespace ORAO_BASKET
                 }
             }
         }
+
+        private static Bitmap PrepareOraoMonochromeBitmap(Bitmap source, int maxSize = 255, int threshold = 128, bool useDithering = true)
+        {
+            // Ako je već 1bpp i unutar 255x255, samo napravi kopiju bez izmena
+            if (source.PixelFormat == PixelFormat.Format1bppIndexed && source.Width <= maxSize && source.Height <= maxSize)
+            {
+                return (Bitmap)source.Clone();
+            }
+
+            // Proporcionalno skaliranje da duža strana ne prelazi maxSize (255 px)
+            int newW = source.Width;
+            int newH = source.Height;
+            if (newW > maxSize || newH > maxSize)
+            {
+                double ratio = Math.Min((double)maxSize / newW, (double)maxSize / newH);
+                newW = Math.Max(1, (int)Math.Round(newW * ratio));
+                newH = Math.Max(1, (int)Math.Round(newH * ratio));
+            }
+
+            // Iscrtaj na 32bpp belu pozadinu (rešava providnost kod PNG/GIF)
+            using Bitmap scaled = new Bitmap(newW, newH, PixelFormat.Format32bppArgb);
+            using (Graphics g = Graphics.FromImage(scaled))
+            {
+                g.Clear(Color.White);
+                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                g.DrawImage(source, 0, 0, newW, newH);
+            }
+
+            // Pretvori u sive tonove (0..255)
+            float[,] gray = new float[newH, newW];
+            for (int y = 0; y < newH; y++)
+            {
+                for (int x = 0; x < newW; x++)
+                {
+                    Color c = scaled.GetPixel(x, y);
+                    gray[y, x] = 0.299f * c.R + 0.587f * c.G + 0.114f * c.B;
+                }
+            }
+
+            // Kreiraj pravi 1bpp monohromatski Bitmap (0 = crna, 1 = bela)
+            Bitmap mono = new Bitmap(newW, newH, PixelFormat.Format1bppIndexed);
+            ColorPalette palette = mono.Palette;
+            palette.Entries[0] = Color.Black;
+            palette.Entries[1] = Color.White;
+            mono.Palette = palette;
+
+            BitmapData data = mono.LockBits(new Rectangle(0, 0, newW, newH), ImageLockMode.WriteOnly, PixelFormat.Format1bppIndexed);
+            try
+            {
+                byte[] rowBuffer = new byte[data.Stride];
+                for (int y = 0; y < newH; y++)
+                {
+                    Array.Clear(rowBuffer, 0, rowBuffer.Length);
+
+                    for (int x = 0; x < newW; x++)
+                    {
+                        float oldPixel = Math.Clamp(gray[y, x], 0f, 255f);
+                        bool isWhite = oldPixel >= threshold;
+                        float newPixel = isWhite ? 255f : 0f;
+
+                        if (isWhite)
+                        {
+                            rowBuffer[x >> 3] |= (byte)(0x80 >> (x & 7));
+                        }
+
+                        if (useDithering)
+                        {
+                            float err = oldPixel - newPixel;
+                            if (x + 1 < newW)
+                                gray[y, x + 1] += err * (7f / 16f);
+                            if (y + 1 < newH)
+                            {
+                                if (x > 0)
+                                    gray[y + 1, x - 1] += err * (3f / 16f);
+                                gray[y + 1, x] += err * (5f / 16f);
+                                if (x + 1 < newW)
+                                    gray[y + 1, x + 1] += err * (1f / 16f);
+                            }
+                        }
+                    }
+
+                    System.Runtime.InteropServices.Marshal.Copy(rowBuffer, 0, data.Scan0 + y * data.Stride, data.Stride);
+                }
+            }
+            finally
+            {
+                mono.UnlockBits(data);
+            }
+
+            return mono;
+        }
+
         #endregion
 
         #region-   CONVERT IMAGE TO CODE   -
