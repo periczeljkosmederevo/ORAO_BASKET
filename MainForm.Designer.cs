@@ -744,7 +744,7 @@ namespace ORAO_BASKET
             tabPage6.Location = new Point(4, 4);
             tabPage6.Name = "tabPage6";
             tabPage6.Padding = new Padding(3);
-            tabPage6.Size = new Size(1000, 695);
+            tabPage6.Size = new Size(1000, 701);
             tabPage6.TabIndex = 2;
             tabPage6.Text = "IMAGE IMPORTER";
             // 
@@ -1160,7 +1160,7 @@ namespace ORAO_BASKET
             tabPage2.Location = new Point(4, 4);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1000, 695);
+            tabPage2.Size = new Size(1000, 701);
             tabPage2.TabIndex = 1;
             tabPage2.Text = " BASIC ";
             // 
@@ -1174,7 +1174,7 @@ namespace ORAO_BASKET
             BASIC_TAB.Location = new Point(3, 3);
             BASIC_TAB.Name = "BASIC_TAB";
             BASIC_TAB.SelectedIndex = 0;
-            BASIC_TAB.Size = new Size(994, 689);
+            BASIC_TAB.Size = new Size(994, 695);
             BASIC_TAB.TabIndex = 1;
             BASIC_TAB.SelectedIndexChanged += BASIC_TABSelectedIndexChanged;
             BASIC_TAB.Selecting += BASIC_TABSelecting;
@@ -1187,7 +1187,7 @@ namespace ORAO_BASKET
             tabPage3.Location = new Point(4, 30);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3);
-            tabPage3.Size = new Size(986, 655);
+            tabPage3.Size = new Size(986, 661);
             tabPage3.TabIndex = 1;
             tabPage3.Text = " Pregled osnovnog dokumenta ";
             tabPage3.UseVisualStyleBackColor = true;
@@ -1195,7 +1195,7 @@ namespace ORAO_BASKET
             // Provera_Sintakse_Brojač_1
             // 
             Provera_Sintakse_Brojač_1.Anchor = AnchorStyles.None;
-            Provera_Sintakse_Brojač_1.Location = new Point(323, 321);
+            Provera_Sintakse_Brojač_1.Location = new Point(323, 324);
             Provera_Sintakse_Brojač_1.Name = "Provera_Sintakse_Brojač_1";
             Provera_Sintakse_Brojač_1.Size = new Size(339, 23);
             Provera_Sintakse_Brojač_1.Step = 1;
@@ -1209,7 +1209,7 @@ namespace ORAO_BASKET
             Labela_Provera_Sintakse_1.BackColor = Color.White;
             Labela_Provera_Sintakse_1.BorderStyle = BorderStyle.FixedSingle;
             Labela_Provera_Sintakse_1.Cursor = Cursors.WaitCursor;
-            Labela_Provera_Sintakse_1.Location = new Point(309, 296);
+            Labela_Provera_Sintakse_1.Location = new Point(309, 299);
             Labela_Provera_Sintakse_1.Name = "Labela_Provera_Sintakse_1";
             Labela_Provera_Sintakse_1.Size = new Size(368, 62);
             Labela_Provera_Sintakse_1.TabIndex = 12;
@@ -1232,7 +1232,7 @@ namespace ORAO_BASKET
             Izvorni_Program.Name = "Izvorni_Program";
             Izvorni_Program.ParseMode = BasicParseMode.OsnovniDokument;
             Izvorni_Program.ScrollBars = ScrollBars.Vertical;
-            Izvorni_Program.Size = new Size(980, 649);
+            Izvorni_Program.Size = new Size(980, 655);
             Izvorni_Program.TabIndex = 0;
             Izvorni_Program.Text = "        REM  Osnovni dokument\r\n        CLS\r\n        I=0\r\n:L1:    PRINT I;\".\"\r\n        I=I+1\r\n        IF I<10 THEN :L1:\r\n        END";
             Izvorni_Program.KeyDown += Osnovni_DokumentKeyDown;
@@ -2217,7 +2217,7 @@ namespace ORAO_BASKET
             FONT_GROUP_BOX.ContextMenuStrip = FONT_I_O;
             FONT_GROUP_BOX.Controls.Add(groupBox7);
             FONT_GROUP_BOX.Controls.Add(groupBox5);
-            FONT_GROUP_BOX.Location = new Point(8, 408);
+            FONT_GROUP_BOX.Location = new Point(8, 405);
             FONT_GROUP_BOX.Name = "FONT_GROUP_BOX";
             FONT_GROUP_BOX.Size = new Size(648, 163);
             FONT_GROUP_BOX.TabIndex = 14;
@@ -2383,7 +2383,7 @@ namespace ORAO_BASKET
             FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(FONT_STEP);
             FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(FONT_FIRST_LINE_NUMBER);
             FONT_DOCUMENT_OPTIONS_GROUPBOX.Controls.Add(label20);
-            FONT_DOCUMENT_OPTIONS_GROUPBOX.Location = new Point(6, 577);
+            FONT_DOCUMENT_OPTIONS_GROUPBOX.Location = new Point(6, 569);
             FONT_DOCUMENT_OPTIONS_GROUPBOX.Name = "FONT_DOCUMENT_OPTIONS_GROUPBOX";
             FONT_DOCUMENT_OPTIONS_GROUPBOX.Size = new Size(987, 120);
             FONT_DOCUMENT_OPTIONS_GROUPBOX.TabIndex = 15;
@@ -2509,7 +2509,7 @@ namespace ORAO_BASKET
             FONT_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(FONT_HEXDUMP_BUTTON);
             FONT_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(FONT_BASIC_BUTTON);
             FONT_EXPORT_DOCUMENT_GROUPBOX.Controls.Add(FONT_UPDATE_BUTTON);
-            FONT_EXPORT_DOCUMENT_GROUPBOX.Location = new Point(665, 408);
+            FONT_EXPORT_DOCUMENT_GROUPBOX.Location = new Point(658, 405);
             FONT_EXPORT_DOCUMENT_GROUPBOX.MinimumSize = new Size(201, 163);
             FONT_EXPORT_DOCUMENT_GROUPBOX.Name = "FONT_EXPORT_DOCUMENT_GROUPBOX";
             FONT_EXPORT_DOCUMENT_GROUPBOX.Size = new Size(335, 163);
@@ -2750,7 +2750,7 @@ namespace ORAO_BASKET
             FONT_EXPORT_GROUP_BOX.Controls.Add(FONT_EXPORT_DOCUMENT);
             FONT_EXPORT_GROUP_BOX.Location = new Point(349, 3);
             FONT_EXPORT_GROUP_BOX.Name = "FONT_EXPORT_GROUP_BOX";
-            FONT_EXPORT_GROUP_BOX.Size = new Size(651, 399);
+            FONT_EXPORT_GROUP_BOX.Size = new Size(644, 399);
             FONT_EXPORT_GROUP_BOX.TabIndex = 12;
             FONT_EXPORT_GROUP_BOX.TabStop = false;
             FONT_EXPORT_GROUP_BOX.Text = "BASIC";
@@ -2767,7 +2767,7 @@ namespace ORAO_BASKET
             FONT_EXPORT_DOCUMENT.MaxLength = 65536;
             FONT_EXPORT_DOCUMENT.Name = "FONT_EXPORT_DOCUMENT";
             FONT_EXPORT_DOCUMENT.ReadOnly = true;
-            FONT_EXPORT_DOCUMENT.Size = new Size(645, 367);
+            FONT_EXPORT_DOCUMENT.Size = new Size(638, 367);
             FONT_EXPORT_DOCUMENT.TabIndex = 0;
             FONT_EXPORT_DOCUMENT.TabStop = false;
             FONT_EXPORT_DOCUMENT.Text = resources.GetString("FONT_EXPORT_DOCUMENT.Text");
