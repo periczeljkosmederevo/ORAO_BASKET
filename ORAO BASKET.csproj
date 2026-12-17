@@ -55,6 +55,9 @@
     <None Update="ORAO ASSEMBLER\CLS.assembler.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="ORAO ASSEMBLER\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="ORAO ASSEMBLER\HelloEagle.assembler.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -106,6 +109,9 @@
     <None Update="ORAO BASIC\DBFILTER.basic.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="ORAO BASIC\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="ORAO BASIC\GREBENI.basic.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -131,6 +137,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO DISASSEMBLER\CLS.disassembler.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO DISASSEMBLER\Empty file.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO DISASSEMBLER\HelloEagle.disassembler.txt">
@@ -163,6 +172,9 @@
     <None Update="ORAO EMULATOR\CRT13.ROM">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="ORAO EMULATOR\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="ORAO EMULATOR\Emulatori\oraoemu.zip">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -181,6 +193,9 @@
     <None Update="ORAO EMULATOR\Thumbs.db">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="ORAO FONT IMAGES\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="ORAO FONT IMAGES\ORAO sistem font Mala Slova.font.bmp">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -193,6 +208,9 @@
     <None Update="ORAO FONT IMAGES\Thumbs.db">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="ORAO FONTS\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="ORAO FONTS\ORAO sistem font Mala Slova.font.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -200,6 +218,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO FONTS\ORAO sistem font Velika Slova.font.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO HEXDUMP\Empty file.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO HEXDUMP\Hello Eahle.hexdump.txt">
@@ -232,6 +253,9 @@
     <None Update="ORAO IMAGES\Elipse.bmp">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="ORAO IMAGES\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="ORAO IMAGES\Knight bw.bmp">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -256,6 +280,9 @@
     <None Update="ORAO IMAGES\w.bmp">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="ORAO LETTER IMAGES\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\a.letter.bmp">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -269,6 +296,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\e.letter.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\Empty file.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO LETTER IMAGES\ORAO Mala Slova\f.letter.bmp">
@@ -550,6 +580,9 @@
     <None Update="ORAO LETTER IMAGES\Thumbs.db">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="ORAO LETTERS\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="ORAO LETTERS\ORAO Amazing\-.letter.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -557,6 +590,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO LETTERS\ORAO Amazing\Column.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Amazing\Empty file.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO LETTERS\ORAO Amazing\Full.letter.txt">
@@ -739,6 +775,9 @@
     <None Update="ORAO LETTERS\ORAO Specijalni znaci\comma.letter.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="ORAO LETTERS\ORAO Specijalni znaci\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="ORAO LETTERS\ORAO Specijalni znaci\left.letter.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -779,6 +818,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO LETTERS\ORAO Velika Slova\E.letter.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO LETTERS\ORAO Velika Slova\Empty file.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO LETTERS\ORAO Velika Slova\F.letter.txt">
@@ -916,6 +958,9 @@
     <None Update="ORAO OSNOVNI\DBFILTER.osnovni.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="ORAO OSNOVNI\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="ORAO OSNOVNI\Filtriranje.osnovni.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -1027,6 +1072,9 @@
     <None Update="ORAO SPRITE IMAGES\desktop.ini">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="ORAO SPRITE IMAGES\Empty file.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="ORAO SPRITE IMAGES\pet.sprite.bmp">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -1070,6 +1118,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO SPRITE IMAGES\Thumbs.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO SPRITES\Empty file.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO SPRITES\Select document.sprite.txt">
@@ -1301,6 +1352,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO TAP\COMMODORE PET\UkletaKuca.basic.tap">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ORAO TAP\Empty file.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="ORAO TAP\IBM\Graph 1.basic.tap">
