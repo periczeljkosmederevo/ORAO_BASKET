@@ -59,7 +59,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
 {
     public class IMAGE_TO_OBJECT_CODE
     {
-        public string Number_of_bytes_in_line;
+        public string Number_of_bytes_in_line = string.Empty;
 
         public string Convert_To_Line_Array(Bitmap ORG,
                                             string Background_Color,
