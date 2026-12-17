@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Cadw dymp cof llawn (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Cadw dymp cof testun (.txt — 64 KB)...",
   "emu.menu.language": "Iaith",
-  "emu.menu.close": "✕ Cau'r ddewislen",
+  "emu.menu.close": "Cau'r ddewislen",
   "emu.tape.btn.insert": "⏏ Mewnosod",
   "emu.tape.btn.eject": "⏏ Bwrw allan",
   "emu.tape.tip.cassette": "Dec casét — cliciwch i fewnosod / fwrw casét allan",

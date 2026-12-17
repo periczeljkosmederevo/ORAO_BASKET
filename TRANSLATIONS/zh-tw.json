@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "儲存完整記憶體傾印 (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "儲存文字記憶體傾印 (.txt — 64 KB)...",
   "emu.menu.language": "語言",
-  "emu.menu.close": "✕ 關閉選單",
+  "emu.menu.close": "關閉選單",
   "emu.tape.btn.insert": "⏏ 插入",
   "emu.tape.btn.eject": "⏏ 退出",
   "emu.tape.tip.cassette": "卡式錄音機 — 點擊以插入 / 退出卡帶",

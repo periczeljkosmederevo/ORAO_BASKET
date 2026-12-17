@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Tallenna täysi muistivedos (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Tallenna tekstimuistivedos (.txt — 64 KB)...",
   "emu.menu.language": "Kieli",
-  "emu.menu.close": "✕ Sulje valikko",
+  "emu.menu.close": "Sulje valikko",
   "emu.tape.btn.insert": "⏏ Aseta",
   "emu.tape.btn.eject": "⏏ Poista",
   "emu.tape.tip.cassette": "Kasettiasema — napsauta asettaaksesi / poistaaksesi kasetin",

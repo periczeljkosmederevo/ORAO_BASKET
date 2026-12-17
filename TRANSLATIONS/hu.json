@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Teljes memóriakép mentése (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Szöveges memóriakép mentése (.txt — 64 KB)...",
   "emu.menu.language": "Nyelv",
-  "emu.menu.close": "✕ Menü bezárása",
+  "emu.menu.close": "Menü bezárása",
   "emu.tape.btn.insert": "⏏ Behelyezés",
   "emu.tape.btn.eject": "⏏ Kiadás",
   "emu.tape.tip.cassette": "Kazettás egység — kattintson a kazetta behelyezéséhez / kiadásához",

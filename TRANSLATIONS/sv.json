@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Spara full minnesdump (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Spara textminnesdump (.txt — 64 KB)...",
   "emu.menu.language": "Språk",
-  "emu.menu.close": "✕ Stäng meny",
+  "emu.menu.close": "Stäng meny",
   "emu.tape.btn.insert": "⏏ Sätt i",
   "emu.tape.btn.eject": "⏏ Mata ut",
   "emu.tape.tip.cassette": "Kassettbandspelare — klicka för att sätta i / mata ut kassett",

@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "保存完整内存转储 (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "保存文本内存转储 (.txt — 64 KB)...",
   "emu.menu.language": "语言",
-  "emu.menu.close": "✕ 关闭菜单",
+  "emu.menu.close": "关闭菜单",
   "emu.tape.btn.insert": "⏏ 插入",
   "emu.tape.btn.eject": "⏏ 弹出",
   "emu.tape.tip.cassette": "磁带机 — 点击插入 / 弹出磁带",

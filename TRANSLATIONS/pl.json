@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Zapisz pełny zrzut pamięci (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Zapisz tekstowy zrzut pamięci (.txt — 64 KB)...",
   "emu.menu.language": "Język",
-  "emu.menu.close": "✕ Zamknij menu",
+  "emu.menu.close": "Zamknij menu",
   "emu.tape.btn.insert": "⏏ Włóż",
   "emu.tape.btn.eject": "⏏ Wysuń",
   "emu.tape.tip.cassette": "Magnetofon — kliknij, aby włożyć / wysunąć kasetę",

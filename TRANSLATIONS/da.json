@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Gem fuldt hukommelsesdump (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Gem tekst-hukommelsesdump (.txt — 64 KB)...",
   "emu.menu.language": "Sprog",
-  "emu.menu.close": "✕ Luk menu",
+  "emu.menu.close": "Luk menu",
   "emu.tape.btn.insert": "⏏ Indsæt",
   "emu.tape.btn.eject": "⏏ Skub ud",
   "emu.tape.tip.cassette": "Kassettebåndoptager — klik for at indsætte / skubbe kassette ud",

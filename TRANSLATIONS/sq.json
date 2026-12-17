@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Ruaj kopjen e plotë të memories (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Ruaj kopjen tekstuale të memories (.txt — 64 KB)...",
   "emu.menu.language": "Gjuha",
-  "emu.menu.close": "✕ Mbyll menunë",
+  "emu.menu.close": "Mbyll menunë",
   "emu.tape.btn.insert": "⏏ Fut",
   "emu.tape.btn.eject": "⏏ Nxirr",
   "emu.tape.tip.cassette": "Kasetofoni — kliko për të futur / nxjerrë kasetën",

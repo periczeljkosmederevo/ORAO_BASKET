@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "पूर्ण मेमोरी डंप सहेजें (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "टेक्स्ट मेमोरी डंप सहेजें (.txt — 64 KB)...",
   "emu.menu.language": "भाषा",
-  "emu.menu.close": "✕ मेनू बंद करें",
+  "emu.menu.close": "मेनू बंद करें",
   "emu.tape.btn.insert": "⏏ डालें",
   "emu.tape.btn.eject": "⏏ निकालें",
   "emu.tape.tip.cassette": "कैसेट डेक — कैसेट डालने / निकालने के लिए क्लिक करें",

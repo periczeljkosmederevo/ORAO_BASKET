@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Išsaugoti visą atminties iškeltį (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Išsaugoti tekstinę atminties iškeltį (.txt — 64 KB)...",
   "emu.menu.language": "Kalba",
-  "emu.menu.close": "✕ Uždaryti meniu",
+  "emu.menu.close": "Uždaryti meniu",
   "emu.tape.btn.insert": "⏏ Įdėti",
   "emu.tape.btn.eject": "⏏ Išimti",
   "emu.tape.tip.cassette": "Kasečių grotuvas — spustelėkite kasetei įdėti / išimti",

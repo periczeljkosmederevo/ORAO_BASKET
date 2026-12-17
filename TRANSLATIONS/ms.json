@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Simpan lambakan memori penuh (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Simpan lambakan memori teks (.txt — 64 KB)...",
   "emu.menu.language": "Bahasa",
-  "emu.menu.close": "✕ Tutup menu",
+  "emu.menu.close": "Tutup menu",
   "emu.tape.btn.insert": "⏏ Masukkan",
   "emu.tape.btn.eject": "⏏ Keluarkan",
   "emu.tape.tip.cassette": "Dek kaset — klik untuk memasukkan / mengeluarkan kaset",

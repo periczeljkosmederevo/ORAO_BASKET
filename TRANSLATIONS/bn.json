@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "সম্পূর্ণ মেমরি ডাম্প সংরক্ষণ করুন (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "টেক্সট মেমরি ডাম্প সংরক্ষণ করুন (.txt — 64 KB)...",
   "emu.menu.language": "ভাষা",
-  "emu.menu.close": "✕ মেনু বন্ধ করুন",
+  "emu.menu.close": "মেনু বন্ধ করুন",
   "emu.tape.btn.insert": "⏏ ঢোকান",
   "emu.tape.btn.eject": "⏏ বের করুন",
   "emu.tape.tip.cassette": "ক্যাসেট ডেক — ক্যাসেট ঢোকাতে / বের করতে ক্লিক করুন",

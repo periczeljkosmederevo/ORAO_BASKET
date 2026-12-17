@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "I-save ang buong memory dump (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "I-save ang text memory dump (.txt — 64 KB)...",
   "emu.menu.language": "Wika",
-  "emu.menu.close": "✕ Isara ang menu",
+  "emu.menu.close": "Isara ang menu",
   "emu.tape.btn.insert": "⏏ Ipasok",
   "emu.tape.btn.eject": "⏏ I-eject",
   "emu.tape.tip.cassette": "Cassette deck — i-click para magpasok / mag-eject ng cassette",

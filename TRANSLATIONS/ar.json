@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "حفظ تفريغ الذاكرة الكامل (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "حفظ تفريغ الذاكرة النصي (.txt — 64 KB)...",
   "emu.menu.language": "اللغة",
-  "emu.menu.close": "✕ إغلاق القائمة",
+  "emu.menu.close": "إغلاق القائمة",
   "emu.tape.btn.insert": "⏏ إدخال",
   "emu.tape.btn.eject": "⏏ إخراج",
   "emu.tape.tip.cassette": "مشغل الكاسيت — انقر لإدخال / إخراج الشريط",

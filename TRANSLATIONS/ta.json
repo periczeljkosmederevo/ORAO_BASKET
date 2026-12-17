@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "முழு நினைவக டம்ப் சேமி (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "உரை நினைவக டம்ப் சேமி (.txt — 64 KB)...",
   "emu.menu.language": "மொழி",
-  "emu.menu.close": "✕ மெனுவை மூடு",
+  "emu.menu.close": "மெனுவை மூடு",
   "emu.tape.btn.insert": "⏏ செருகு",
   "emu.tape.btn.eject": "⏏ வெளியே எடு",
   "emu.tape.tip.cassette": "கேசட் டெக் — கேசட்டைச் செருக / வெளியே எடுக்க கிளிக் செய்யவும்",

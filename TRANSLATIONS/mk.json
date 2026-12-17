@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Зачувај целосен дамп (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Зачувај текстуален дамп (.txt — 64 KB)...",
   "emu.menu.language": "Јазик",
-  "emu.menu.close": "✕ Затвори мени",
+  "emu.menu.close": "Затвори мени",
   "emu.tape.btn.insert": "⏏ Вметни",
   "emu.tape.btn.eject": "⏏ Извади",
   "emu.tape.tip.cassette": "Касетофон — кликни за вметнување / вадење касета",

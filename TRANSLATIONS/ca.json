@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Desar bolcat complet de memòria (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Desar bolcat de memòria en text (.txt — 64 KB)...",
   "emu.menu.language": "Idioma",
-  "emu.menu.close": "✕ Tancar menú",
+  "emu.menu.close": "Tancar menú",
   "emu.tape.btn.insert": "⏏ Inserir",
   "emu.tape.btn.eject": "⏏ Expulsar",
   "emu.tape.tip.cassette": "Magnetòfon de casset — feu clic per inserir / expulsar el casset",

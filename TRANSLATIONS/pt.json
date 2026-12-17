@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Guardar despejo completo da memória (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Guardar despejo de memória em texto (.txt — 64 KB)...",
   "emu.menu.language": "Idioma",
-  "emu.menu.close": "✕ Fechar menu",
+  "emu.menu.close": "Fechar menu",
   "emu.tape.btn.insert": "⏏ Inserir",
   "emu.tape.btn.eject": "⏏ Ejetar",
   "emu.tape.tip.cassette": "Gravador de cassetes — clique para inserir / ejetar cassete",

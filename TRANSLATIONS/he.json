@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "שמור תמונת זיכרון מלאה (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "שמור תמונת זיכרון טקסטואלית (.txt — 64 KB)...",
   "emu.menu.language": "שפה",
-  "emu.menu.close": "✕ סגור תפריט",
+  "emu.menu.close": "סגור תפריט",
   "emu.tape.btn.insert": "⏏ הכנס",
   "emu.tape.btn.eject": "⏏ הוצא",
   "emu.tape.tip.cassette": "טייפ קלטות — לחץ להכנסת / הוצאת קלטת",

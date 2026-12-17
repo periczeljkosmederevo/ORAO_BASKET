@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Save full memory dump (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Save text memory dump (.txt — 64 KB)...",
   "emu.menu.language": "Language",
-  "emu.menu.close": "✕ Close menu",
+  "emu.menu.close": "Close menu",
   "emu.tape.btn.insert": "⏏ Insert",
   "emu.tape.btn.eject": "⏏ Eject",
   "emu.tape.tip.cassette": "Cassette deck — click to insert / eject cassette",

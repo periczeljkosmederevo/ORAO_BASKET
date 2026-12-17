@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "مکمل میموری ڈمپ محفوظ کریں (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "ٹیکسٹ میموری ڈمپ محفوظ کریں (.txt — 64 KB)...",
   "emu.menu.language": "زبان",
-  "emu.menu.close": "✕ مینو بند کریں",
+  "emu.menu.close": "مینو بند کریں",
   "emu.tape.btn.insert": "⏏ داخل کریں",
   "emu.tape.btn.eject": "⏏ نکالیں",
   "emu.tape.tip.cassette": "کیسٹ ڈیک — کیسٹ داخل کرنے / نکالنے کے لیے کلک کریں",

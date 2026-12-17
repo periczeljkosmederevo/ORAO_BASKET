@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Adana cikakken kwafin ƙwaƙwalwa (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Adana kwafin ƙwaƙwalwa na rubutu (.txt — 64 KB)...",
   "emu.menu.language": "Harshe",
-  "emu.menu.close": "✕ Rufe menu",
+  "emu.menu.close": "Rufe menu",
   "emu.tape.btn.insert": "⏏ Saka",
   "emu.tape.btn.eject": "⏏ Fitar",
   "emu.tape.tip.cassette": "Na'urar kaset — danna don saka / fitar da kaset",

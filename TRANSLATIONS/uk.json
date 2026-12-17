@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Зберегти повний дамп пам'яті (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Зберегти текстовий дамп пам'яті (.txt — 64 KB)...",
   "emu.menu.language": "Мова",
-  "emu.menu.close": "✕ Закрити меню",
+  "emu.menu.close": "Закрити меню",
   "emu.tape.btn.insert": "⏏ Вставити",
   "emu.tape.btn.eject": "⏏ Витягти",
   "emu.tape.tip.cassette": "Магнітофон — натисніть, щоб вставити / витягти касету",

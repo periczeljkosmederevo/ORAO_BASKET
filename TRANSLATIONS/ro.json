@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Salvează dump complet de memorie (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Salvează dump text de memorie (.txt — 64 KB)...",
   "emu.menu.language": "Limbă",
-  "emu.menu.close": "✕ Închide meniul",
+  "emu.menu.close": "Închide meniul",
   "emu.tape.btn.insert": "⏏ Introdu",
   "emu.tape.btn.eject": "⏏ Scoate",
   "emu.tape.tip.cassette": "Casetofon — clic pentru a introduce / scoate caseta",

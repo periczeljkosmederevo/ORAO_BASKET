@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Uložit úplný výpis paměti (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Uložit textový výpis paměti (.txt — 64 KB)...",
   "emu.menu.language": "Jazyk",
-  "emu.menu.close": "✕ Zavřít nabídku",
+  "emu.menu.close": "Zavřít nabídku",
   "emu.tape.btn.insert": "⏏ Vložit",
   "emu.tape.btn.eject": "⏏ Vysunout",
   "emu.tape.tip.cassette": "Kazetový magnetofon — kliknutím vložíte / vysunete kazetu",

@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "完全メモリダンプを保存 (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "テキストメモリダンプを保存 (.txt — 64 KB)...",
   "emu.menu.language": "言語",
-  "emu.menu.close": "✕ メニューを閉じる",
+  "emu.menu.close": "メニューを閉じる",
   "emu.tape.btn.insert": "⏏ 挿入",
   "emu.tape.btn.eject": "⏏ 取出",
   "emu.tape.tip.cassette": "カセットデッキ — クリックしてカセットを挿入 / 取り出し",

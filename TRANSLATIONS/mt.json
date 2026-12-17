@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Issejvja memory dump sħiħ (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Issejvja text memory dump (.txt — 64 KB)...",
   "emu.menu.language": "Lingwa",
-  "emu.menu.close": "✕ Agħlaq il-menu",
+  "emu.menu.close": "Agħlaq il-menu",
   "emu.tape.btn.insert": "⏏ Daħħal",
   "emu.tape.btn.eject": "⏏ Oħroġ",
   "emu.tape.tip.cassette": "Cassette deck — ikklikkja biex iddaħħal / toħroġ il-cassette",

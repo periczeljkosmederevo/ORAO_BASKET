@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Vollständiges Speicherabbild speichern (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Text-Speicherabbild speichern (.txt — 64 KB)...",
   "emu.menu.language": "Sprache",
-  "emu.menu.close": "✕ Menü schließen",
+  "emu.menu.close": "Menü schließen",
   "emu.tape.btn.insert": "⏏ Einlegen",
   "emu.tape.btn.eject": "⏏ Auswerfen",
   "emu.tape.tip.cassette": "Kassettenrekorder — klicken zum Einlegen / Auswerfen",

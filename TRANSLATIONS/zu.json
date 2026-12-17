@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Londoloza inkumbulo ephelele (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Londoloza ikhophi yenkumbulo yombhalo (.txt — 64 KB)...",
   "emu.menu.language": "Ulimi",
-  "emu.menu.close": "✕ Vala imenyu",
+  "emu.menu.close": "Vala imenyu",
   "emu.tape.btn.insert": "⏏ Faka",
   "emu.tape.btn.eject": "⏏ Khipha",
   "emu.tape.tip.cassette": "Idekhi yekhasethi — chofoza ukuze ufake / ukhiphe ikhasethi",

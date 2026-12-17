@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Shrani celoten izpis (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Shrani besedilni izpis (.txt — 64 KB)...",
   "emu.menu.language": "Jezik",
-  "emu.menu.close": "✕ Zapri meni",
+  "emu.menu.close": "Zapri meni",
   "emu.tape.btn.insert": "⏏ Vstavi",
   "emu.tape.btn.eject": "⏏ Izvrzi",
   "emu.tape.tip.cassette": "Kasetofon — klikni za vstavljanje / izvrženje",

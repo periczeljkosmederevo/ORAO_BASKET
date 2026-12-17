@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "ذخیره دامپ کامل حافظه (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "ذخیره دامپ متنی حافظه (.txt — 64 KB)...",
   "emu.menu.language": "زبان",
-  "emu.menu.close": "✕ بستن منو",
+  "emu.menu.close": "بستن منو",
   "emu.tape.btn.insert": "⏏ قرار دادن",
   "emu.tape.btn.eject": "⏏ خارج کردن",
   "emu.tape.tip.cassette": "کاست‌خوان — برای قرار دادن / خارج کردن کاست کلیک کنید",

@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Enregistrer le dump mémoire complet (.dmp / .bin — 64 Ko)...",
   "emu.menu.mem.save_txt": "Enregistrer le dump mémoire texte (.txt — 64 Ko)...",
   "emu.menu.language": "Langue",
-  "emu.menu.close": "✕ Fermer le menu",
+  "emu.menu.close": "Fermer le menu",
   "emu.tape.btn.insert": "⏏ Insérer",
   "emu.tape.btn.eject": "⏏ Éjecter",
   "emu.tape.tip.cassette": "Magnétophone — cliquer pour insérer / éjecter",

@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Salva dump completo (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Salva dump testo (.txt — 64 KB)...",
   "emu.menu.language": "Lingua",
-  "emu.menu.close": "✕ Chiudi menu",
+  "emu.menu.close": "Chiudi menu",
   "emu.tape.btn.insert": "⏏ Inserisci",
   "emu.tape.btn.eject": "⏏ Espelli",
   "emu.tape.tip.cassette": "Registratore — clicca per inserire / espellere",

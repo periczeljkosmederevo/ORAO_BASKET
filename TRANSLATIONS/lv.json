@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Saglabāt pilnu atmiņas izmeti (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Saglabāt teksta atmiņas izmeti (.txt — 64 KB)...",
   "emu.menu.language": "Valoda",
-  "emu.menu.close": "✕ Aizvērt izvēlni",
+  "emu.menu.close": "Aizvērt izvēlni",
   "emu.tape.btn.insert": "⏏ Ievietot",
   "emu.tape.btn.eject": "⏏ Izņemt",
   "emu.tape.tip.cassette": "Kasešu atskaņotājs — noklikšķiniet, lai ievietotu / izņemtu kaseti",

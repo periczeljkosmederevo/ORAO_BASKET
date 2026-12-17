@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Gardar envorcado completo de memoria (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Gardar envorcado de memoria en texto (.txt — 64 KB)...",
   "emu.menu.language": "Idioma",
-  "emu.menu.close": "✕ Pechar menú",
+  "emu.menu.close": "Pechar menú",
   "emu.tape.btn.insert": "⏏ Inserir",
   "emu.tape.btn.eject": "⏏ Expulsar",
   "emu.tape.tip.cassette": "Platina de casete — preme para inserir / expulsar o casete",

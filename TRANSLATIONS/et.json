@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Salvesta täielik mälutõmmis (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Salvesta tekstiline mälutõmmis (.txt — 64 KB)...",
   "emu.menu.language": "Keel",
-  "emu.menu.close": "✕ Sulge menüü",
+  "emu.menu.close": "Sulge menüü",
   "emu.tape.btn.insert": "⏏ Sisesta",
   "emu.tape.btn.eject": "⏏ Väljasta",
   "emu.tape.tip.cassette": "Kassettmakk — klõpsa kasseti sisestamiseks / väljastamiseks",

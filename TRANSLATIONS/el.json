@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Αποθήκευση πλήρους dump (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Αποθήκευση κειμένου dump (.txt — 64 KB)...",
   "emu.menu.language": "Γλώσσα",
-  "emu.menu.close": "✕ Κλείσιμο μενού",
+  "emu.menu.close": "Κλείσιμο μενού",
   "emu.tape.btn.insert": "⏏ Εισαγωγή",
   "emu.tape.btn.eject": "⏏ Εξαγωγή",
   "emu.tape.tip.cassette": "Κασετόφωνο — κλικ για εισαγωγή / εξαγωγή",

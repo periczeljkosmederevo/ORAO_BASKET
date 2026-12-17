@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "บันทึกดัมพ์หน่วยความจำทั้งหมด (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "บันทึกดัมพ์หน่วยความจำแบบข้อความ (.txt — 64 KB)...",
   "emu.menu.language": "ภาษา",
-  "emu.menu.close": "✕ ปิดเมนู",
+  "emu.menu.close": "ปิดเมนู",
   "emu.tape.btn.insert": "⏏ ใส่เทป",
   "emu.tape.btn.eject": "⏏ นำออก",
   "emu.tape.tip.cassette": "เครื่องเล่นเทปคาสเซ็ต — คลิกเพื่อใส่ / นำเทปออก",

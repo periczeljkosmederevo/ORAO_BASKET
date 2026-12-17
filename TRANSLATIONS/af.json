@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Stoor volle geheue-storting (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Stoor teks-geheuestorting (.txt — 64 KB)...",
   "emu.menu.language": "Taal",
-  "emu.menu.close": "✕ Sluit kieslys",
+  "emu.menu.close": "Sluit kieslys",
   "emu.tape.btn.insert": "⏏ Plaas in",
   "emu.tape.btn.eject": "⏏ Skiet uit",
   "emu.tape.tip.cassette": "Kassetspeler — klik om kasset in te plaas / uit te skiet",

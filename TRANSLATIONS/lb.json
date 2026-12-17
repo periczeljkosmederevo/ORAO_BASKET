@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Komplette Späicher-Dump späicheren (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Text-Späicher-Dump späicheren (.txt — 64 KB)...",
   "emu.menu.language": "Sprooch",
-  "emu.menu.close": "✕ Menü zoumaachen",
+  "emu.menu.close": "Menü zoumaachen",
   "emu.tape.btn.insert": "⏏ Aleeën",
   "emu.tape.btn.eject": "⏏ Eraushuelen",
   "emu.tape.tip.cassette": "Kassettedeck — klicken fir Kassett anzeleeën / erauszehuelen",

@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Fi gbogbo àkójọ ìrántí pamọ́ (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Fi àkójọ ìrántí ọ̀rọ̀ pamọ́ (.txt — 64 KB)...",
   "emu.menu.language": "Èdè",
-  "emu.menu.close": "✕ Pa àtòjọ dé",
+  "emu.menu.close": "Pa àtòjọ dé",
   "emu.tape.btn.insert": "⏏ Fi sí i",
   "emu.tape.btn.eject": "⏏ Yọ jáde",
   "emu.tape.tip.cassette": "Ẹ̀rọ kásẹ́ẹ̀tì — tẹ̀ láti fi sí i / yọ kásẹ́ẹ̀tì jáde",

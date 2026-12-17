@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Lagre full minnedump (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Lagre tekst-minnedump (.txt — 64 KB)...",
   "emu.menu.language": "Språk",
-  "emu.menu.close": "✕ Lukk meny",
+  "emu.menu.close": "Lukk meny",
   "emu.tape.btn.insert": "⏏ Sett inn",
   "emu.tape.btn.eject": "⏏ Løs ut",
   "emu.tape.tip.cassette": "Kassettspiller — klikk for å sette inn / løse ut kassett",

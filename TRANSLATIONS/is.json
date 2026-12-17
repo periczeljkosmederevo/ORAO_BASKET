@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Vista fullt minnisafrit (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Vista textaminnisafrit (.txt — 64 KB)...",
   "emu.menu.language": "Tungumál",
-  "emu.menu.close": "✕ Loka valmynd",
+  "emu.menu.close": "Loka valmynd",
   "emu.tape.btn.insert": "⏏ Setja inn",
   "emu.tape.btn.eject": "⏏ Taka út",
   "emu.tape.tip.cassette": "Snældutæki — smelltu til að setja inn / taka út snældu",

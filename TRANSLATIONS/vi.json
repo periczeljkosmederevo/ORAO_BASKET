@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Lưu toàn bộ kết xuất bộ nhớ (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Lưu kết xuất bộ nhớ dạng văn bản (.txt — 64 KB)...",
   "emu.menu.language": "Ngôn ngữ",
-  "emu.menu.close": "✕ Đóng menu",
+  "emu.menu.close": "Đóng menu",
   "emu.tape.btn.insert": "⏏ Lắp băng",
   "emu.tape.btn.eject": "⏏ Đẩy ra",
   "emu.tape.tip.cassette": "Đầu băng cassette — nhấp để lắp / đẩy băng",

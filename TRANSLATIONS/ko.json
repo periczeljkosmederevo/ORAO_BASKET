@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "전체 메모리 덤프 저장 (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "텍스트 메모리 덤프 저장 (.txt — 64 KB)...",
   "emu.menu.language": "언어",
-  "emu.menu.close": "✕ 메뉴 닫기",
+  "emu.menu.close": "메뉴 닫기",
   "emu.tape.btn.insert": "⏏ 삽입",
   "emu.tape.btn.eject": "⏏ 꺼내기",
   "emu.tape.tip.cassette": "카세트 데크 — 클릭하여 카세트 삽입 / 꺼내기",

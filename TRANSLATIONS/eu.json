@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Gorde memoria-iraulketa osoa (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Gorde testu memoria-iraulketa (.txt — 64 KB)...",
   "emu.menu.language": "Hizkuntza",
-  "emu.menu.close": "✕ Itxi menua",
+  "emu.menu.close": "Itxi menua",
   "emu.tape.btn.insert": "⏏ Sartu",
   "emu.tape.btn.eject": "⏏ Atera",
   "emu.tape.tip.cassette": "Kasete-erreproduzigailua — klikatu kasetea sartzeko / ateratzeko",

@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Guardar volcado completo (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Guardar volcado de texto (.txt — 64 KB)...",
   "emu.menu.language": "Idioma",
-  "emu.menu.close": "✕ Cerrar menú",
+  "emu.menu.close": "Cerrar menú",
   "emu.tape.btn.insert": "⏏ Insertar",
   "emu.tape.btn.eject": "⏏ Expulsar",
   "emu.tape.tip.cassette": "Casete — clic para insertar / expulsar",

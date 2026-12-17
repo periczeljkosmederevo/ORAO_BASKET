@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Hifadhi kumbukumbu kamili (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Hifadhi kumbukumbu kama maandishi (.txt — 64 KB)...",
   "emu.menu.language": "Lugha",
-  "emu.menu.close": "✕ Funga menyu",
+  "emu.menu.close": "Funga menyu",
   "emu.tape.btn.insert": "⏏ Ingiza",
   "emu.tape.btn.eject": "⏏ Toa",
   "emu.tape.tip.cassette": "Kicheza kaseti — bofya kuingiza / kutoa kaseti",

@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Volledige geheugendump opslaan (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Tekst-geheugendump opslaan (.txt — 64 KB)...",
   "emu.menu.language": "Taal",
-  "emu.menu.close": "✕ Menu sluiten",
+  "emu.menu.close": "Menu sluiten",
   "emu.tape.btn.insert": "⏏ Plaatsen",
   "emu.tape.btn.eject": "⏏ Uitwerpen",
   "emu.tape.tip.cassette": "Cassettedeck — klik om cassette te plaatsen / uit te werpen",

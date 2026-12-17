@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "ሙሉ ማህደረ ትውስታ አስቀምጥ (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "የጽሑፍ ማህደረ ትውስታ ቅጂ አስቀምጥ (.txt — 64 KB)...",
   "emu.menu.language": "ቋንቋ",
-  "emu.menu.close": "✕ ምናሌ ዝጋ",
+  "emu.menu.close": "ምናሌ ዝጋ",
   "emu.tape.btn.insert": "⏏ አስገባ",
   "emu.tape.btn.eject": "⏏ አውጣ",
   "emu.tape.tip.cassette": "የካሴት ማጫወቻ — ካሴት ለማስገባት / ለማውጣት ጠቅ ያድርጉ",

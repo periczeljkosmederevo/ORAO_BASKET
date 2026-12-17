@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Tam bellek dökümünü kaydet (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Metin bellek dökümünü kaydet (.txt — 64 KB)...",
   "emu.menu.language": "Dil",
-  "emu.menu.close": "✕ Menüyü kapat",
+  "emu.menu.close": "Menüyü kapat",
   "emu.tape.btn.insert": "⏏ Tak",
   "emu.tape.btn.eject": "⏏ Çıkar",
   "emu.tape.tip.cassette": "Kasetçalar — kaset takmak / çıkarmak için tıklayın",

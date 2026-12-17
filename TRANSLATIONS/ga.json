@@ -59,7 +59,7 @@
   "emu.menu.mem.save_64k": "Sábháil dumpáil iomlán cuimhne (.dmp / .bin — 64 KB)...",
   "emu.menu.mem.save_txt": "Sábháil dumpáil téacs cuimhne (.txt — 64 KB)...",
   "emu.menu.language": "Teanga",
-  "emu.menu.close": "✕ Dún an roghchlár",
+  "emu.menu.close": "Dún an roghchlár",
   "emu.tape.btn.insert": "⏏ Cuir isteach",
   "emu.tape.btn.eject": "⏏ Díchuir",
   "emu.tape.tip.cassette": "Deic chaiséid — cliceáil chun caiséad a chur isteach / a dhíchur",
