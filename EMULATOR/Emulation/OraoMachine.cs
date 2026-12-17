@@ -254,10 +254,12 @@ public sealed class OraoMachine : IDisposable
 
         Tape.CheckAutoStop(Cpu.Cycles);
 
-        if (!IsAutoTyping && !Tape.IsActivelyReading(Cpu.Cycles) && !Tape.IsActivelyWriting(Cpu.Cycles))
+        bool inTapeTurbo = (Tape.IsActivelyReading(Cpu.Cycles) || Tape.IsActivelyWriting(Cpu.Cycles)) && audioSpeedScale > 2.0;
+        if (!IsAutoTyping && !inTapeTurbo)
         {
             Audio.RenderFrame(startCycles, Cpu.Cycles, audioSpeedScale);
         }
+
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -265,8 +267,12 @@ public sealed class OraoMachine : IDisposable
     {
         if (addr == 0x87FF)
         {
-            return Tape.ReadPort(Cpu.Cycles);
+            byte value = Tape.ReadPort(Cpu.Cycles);
+            if (Tape.IsActivelyReading(Cpu.Cycles))
+                Audio.SetSpeakerLevel(Cpu.Cycles, (value & 0x40) != 0);
+            return value;
         }
+
 
         if (addr >= 0x8800 && addr <= 0x8FFF)
         {

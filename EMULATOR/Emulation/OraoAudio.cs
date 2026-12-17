@@ -55,6 +55,19 @@ public sealed class OraoAudio : IDisposable
         }
     }
 
+    public void SetSpeakerLevel(long cpuCycle, bool level)
+    {
+        if (_speakerLevel == level)
+            return;
+
+        _speakerLevel = level;
+        if (Enabled && _initialized)
+        {
+            _toggleEvents.Add((cpuCycle, _speakerLevel));
+        }
+    }
+
+
     public void RenderFrame(long frameStartCycle, long frameEndCycle, double speedScale = 1.0)
     {
         if (!_initialized || !Enabled || frameEndCycle <= frameStartCycle)
