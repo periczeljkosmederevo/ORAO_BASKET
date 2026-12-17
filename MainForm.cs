@@ -4207,10 +4207,8 @@ namespace ORAO_BASKET
             IMAGE_TO_HEXDUMP hd = new IMAGE_TO_HEXDUMP();
 
             HEXDUMP.Lines = hd.Convert_TO_HEXDUMP(Image_Code,
-                                                   Image_Start_Address,
-                                                   Use_Image_Compression).Split('\n');
-            ;
-
+                                                  Image_Start_Address,
+                                                  Use_Image_Compression).Split('\n');
 
             //
             //
