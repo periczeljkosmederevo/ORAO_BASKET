@@ -1,0 +1,43 @@
+WAV2ORAO / WAV2ORAO.EXE - Manual Usage Guide
+=============================================
+
+Syntax:
+  wav2orao.exe file.wav
+
+Parameters:
+  file.wav  Input WAV audio file path (must be 44100 Hz, 8-bit, mono PCM).
+
+Examples:
+  1) Convert an ORAO cassette recording to a BIN file:
+     wav2orao.exe "program.wav"
+
+  2) Convert a WAV file created by makewav.exe:
+     wav2orao.exe "slika.wav"
+
+  3) Run with a full path (wrap paths containing spaces in quotes):
+     wav2orao.exe "C:\ORAO\Tapes\program.wav"
+
+Output:
+  - Creates a .bin file containing the decoded ORAO header and data bytes.
+  - Displays detected program information on screen:
+      Program type:   (or DATA for data blocks)
+      Program name:
+      Program start:
+      Program length:
+
+Notes:
+  - The input WAV file MUST be formatted as 44100 Hz, 8-bit, mono PCM.
+    If the file uses another sample rate, bit depth, or stereo channels,
+    wav2orao.exe stops with:
+    "Invalid WAV format: should be 44100 Hz, 8-bit, mono"
+  - The resulting .bin file can be packaged into a .tap archive using
+    maketap.exe (for Orao emulator v1.34 and compatible emulators).
+  - Common error messages:
+      File program.wav not found
+      Unable to open program.wav for reading
+      Header start byte not found
+      Bad header signature or no header
+      Data start byte not found
+      Unable to open program.bin for writing
+  - Source / Orao Tools:
+  https://www.deltasoft.com.hr/projects/oraotools.php?title=Orao%20tools
