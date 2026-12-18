@@ -1,12 +1,28 @@
 // Auto-generated list of external language packs in manual_translations/<code>.js
 window.MANUAL_EXTRA_LANGUAGES = [
   {
+    "code": "af",
+    "name": "Afrikaans"
+  },
+  {
+    "code": "am",
+    "name": "አማርኛ"
+  },
+  {
+    "code": "ar",
+    "name": "العربية"
+  },
+  {
     "code": "be",
     "name": "Беларуская"
   },
   {
     "code": "bg",
     "name": "Български"
+  },
+  {
+    "code": "bn",
+    "name": "বাংলা"
   },
   {
     "code": "bs",
@@ -49,6 +65,10 @@ window.MANUAL_EXTRA_LANGUAGES = [
     "name": "Euskara"
   },
   {
+    "code": "fa",
+    "name": "فارسی"
+  },
+  {
     "code": "fi",
     "name": "Suomi"
   },
@@ -65,6 +85,18 @@ window.MANUAL_EXTRA_LANGUAGES = [
     "name": "Galego"
   },
   {
+    "code": "ha",
+    "name": "Hausa"
+  },
+  {
+    "code": "he",
+    "name": "עברית"
+  },
+  {
+    "code": "hi",
+    "name": "हिन्दी"
+  },
+  {
     "code": "hr",
     "name": "Hrvatski"
   },
@@ -73,12 +105,24 @@ window.MANUAL_EXTRA_LANGUAGES = [
     "name": "Magyar"
   },
   {
+    "code": "id",
+    "name": "Bahasa Indonesia"
+  },
+  {
     "code": "is",
     "name": "Íslenska"
   },
   {
     "code": "it",
     "name": "Italiano"
+  },
+  {
+    "code": "ja",
+    "name": "日本語"
+  },
+  {
+    "code": "ko",
+    "name": "한국어"
   },
   {
     "code": "lb",
@@ -95,6 +139,10 @@ window.MANUAL_EXTRA_LANGUAGES = [
   {
     "code": "mk",
     "name": "Македонски"
+  },
+  {
+    "code": "ms",
+    "name": "Bahasa Melayu"
   },
   {
     "code": "mt",
@@ -141,11 +189,51 @@ window.MANUAL_EXTRA_LANGUAGES = [
     "name": "Svenska"
   },
   {
+    "code": "sw",
+    "name": "Kiswahili"
+  },
+  {
+    "code": "ta",
+    "name": "தமிழ்"
+  },
+  {
+    "code": "th",
+    "name": "ไทย"
+  },
+  {
+    "code": "tl",
+    "name": "Tagalog"
+  },
+  {
     "code": "tr",
     "name": "Türkçe"
   },
   {
     "code": "uk",
     "name": "Українська"
+  },
+  {
+    "code": "ur",
+    "name": "اردو"
+  },
+  {
+    "code": "vi",
+    "name": "Tiếng Việt"
+  },
+  {
+    "code": "yo",
+    "name": "Yorùbá"
+  },
+  {
+    "code": "zh-cn",
+    "name": "简体中文"
+  },
+  {
+    "code": "zh-tw",
+    "name": "繁體中文"
+  },
+  {
+    "code": "zu",
+    "name": "isiZulu"
   }
 ];
