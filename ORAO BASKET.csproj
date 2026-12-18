@@ -31,4 +31,13 @@
 		</Compile>
 	</ItemGroup>
 
+	<ItemGroup>
+	  <None Update="ORAO DATA\UPUTSTVO\Uputstvo.odt">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	  <None Update="ORAO DATA\UPUTSTVO\UPUTSTVO.pdf">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
+
 </Project>
