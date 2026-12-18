@@ -363,6 +363,11 @@ public sealed class OraoTapeDeck
                 WriteSamplesAtRecordHead(sampleCount, _recLevelHigh ? 0.6f : -0.6f);
             }
         }
+        else
+        {
+            int firstHalfSamples = Math.Max(1, (int)Math.Round(400 * (_wavSampleRate / 1_000_000.0)));
+            WriteSamplesAtRecordHead(firstHalfSamples, _recLevelHigh ? 0.6f : -0.6f);
+        }
 
         _recLevelHigh = !_recLevelHigh;
         _lastWriteCycle = cpuCycles;
