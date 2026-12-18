@@ -9269,13 +9269,6 @@ namespace ORAO_BASKET
             if (e.KeyCode != Keys.F1)
                 return;
 
-            string lang = LOCALIZATION_HELPER.CurrentLanguage.ToLowerInvariant() switch
-            {
-                "sr-cyrl" or "sr-rs" or "sr-cyrl-rs" => "sr-cyrl",
-                "sr" or "sr-latn" or "sr-latn-rs" => "sr-latn",
-                _ => "en"
-            };
-
             string section = GLAVNI_TAB.SelectedIndex switch
             {
                 0 => "assembler",
@@ -9284,19 +9277,20 @@ namespace ORAO_BASKET
                 3 => "sprite-designer",
                 4 => "font-designer",
                 5 => "emulator",
-                _ => "overview"
+                _ => "intro"
             };
 
-            string helpPath = Path.Combine(AppContext.BaseDirectory, "HELP", "ORAO BASKET — Developer Manual.html");
+            string helpPath = Path.Combine(AppContext.BaseDirectory, "HELP", "ORAO BASKET — User Manual.html");
             if (!File.Exists(helpPath))
                 return;
 
-            string url = new Uri(helpPath).AbsoluteUri + $"#{lang}/{section}";
+            string url = new Uri(helpPath).AbsoluteUri + $"#{section}";
             string redirect = Path.Combine(Path.GetTempPath(), "orao_help.html");
             File.WriteAllText(redirect, $"<meta http-equiv=\"refresh\" content=\"0;url={url}\">");
 
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(redirect) { UseShellExecute = true });
             e.Handled = true;
+            e.SuppressKeyPress = true;
         }
 
     }
