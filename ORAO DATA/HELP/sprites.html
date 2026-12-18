@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="sr" data-active-lang="sr-latn" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORAO BASKET - Uputstvo | Dizajner sprajtova</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menuToggle" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">OB</span>
+        <span>ORAO BASKET - Uputstvo</span>
+      </a>
+    </div>
+    <div class="topbar-controls">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-set-lang="sr-latn">SR Lat</button>
+        <button type="button" class="lang-btn" data-set-lang="sr-cyrl">СР Ћир</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" title="Theme">☀️</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="search-wrap">
+      <input type="search" id="searchInput" class="search-input" placeholder="Pretraži uputstvo..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <div class="nav-group-label"><span data-lang="sr-latn">Uvod i računar ORAO</span><span data-lang="sr-cyrl">Увод и рачунар ORAO</span><span data-lang="en">Introduction & ORAO</span></div>
+<a class="nav-link" href="index.html"><span class="nav-num">01</span><span data-lang="sr-latn">Početna i brzi uvod</span><span data-lang="sr-cyrl">Почетна и брзи увод</span><span data-lang="en">Home & Quick Start</span></a>
+<a class="nav-link" href="orao-computer.html"><span class="nav-num">02</span><span data-lang="sr-latn">O računaru ORAO</span><span data-lang="sr-cyrl">О рачунару ORAO</span><span data-lang="en">About the ORAO Computer</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Alati u ORAO BASKET-u</span><span data-lang="sr-cyrl">Алати у ORAO BASKET-у</span><span data-lang="en">ORAO BASKET Workspace</span></div>
+<a class="nav-link" href="assembler.html"><span class="nav-num">03</span><span data-lang="sr-latn">MOS 6502 Asembler</span><span data-lang="sr-cyrl">MOS 6502 Асемблер</span><span data-lang="en">MOS 6502 Assembler</span></a>
+<a class="nav-link" href="basic.html"><span class="nav-num">04</span><span data-lang="sr-latn">BASIC Editor</span><span data-lang="sr-cyrl">BASIC Едитор</span><span data-lang="en">BASIC Editor</span></a>
+<a class="nav-link" href="image-importer.html"><span class="nav-num">05</span><span data-lang="sr-latn">Uvoz slike</span><span data-lang="sr-cyrl">Увоз слике</span><span data-lang="en">Image Importer</span></a>
+<a class="nav-link active" href="sprites.html"><span class="nav-num">06</span><span data-lang="sr-latn">Dizajner sprajtova</span><span data-lang="sr-cyrl">Дизајнер спрајтова</span><span data-lang="en">Sprite Designer</span></a>
+<a class="nav-link" href="fonts.html"><span class="nav-num">07</span><span data-lang="sr-latn">Dizajner fonta</span><span data-lang="sr-cyrl">Дизајнер фонта</span><span data-lang="en">Font Designer</span></a>
+<a class="nav-link" href="emulator.html"><span class="nav-num">08</span><span data-lang="sr-latn">Ugrađeni ORAO Emulator</span><span data-lang="sr-cyrl">Уграђени ORAO Емулатор</span><span data-lang="en">Built-in ORAO Emulator</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Dodatni programi i referenca</span><span data-lang="sr-cyrl">Додатни програми и референца</span><span data-lang="en">Extra Tools & Reference</span></div>
+<a class="nav-link" href="standalone-emulators.html"><span class="nav-num">09</span><span data-lang="sr-latn">Samostalni emulatori</span><span data-lang="sr-cyrl">Самостални емулатори</span><span data-lang="en">Standalone Emulators</span></a>
+<a class="nav-link" href="external-tools.html"><span class="nav-num">10</span><span data-lang="sr-latn">OraoWavCreator i alati</span><span data-lang="sr-cyrl">OraoWavCreator и алати</span><span data-lang="en">OraoWavCreator & Tools</span></a>
+<a class="nav-link" href="reference.html"><span class="nav-num">11</span><span data-lang="sr-latn">Referenca i FAQ</span><span data-lang="sr-cyrl">Референца и FAQ</span><span data-lang="en">Reference & FAQ</span></a>
+  </aside>
+
+  <main class="main">
+    <section data-lang="sr-latn">
+      
+<h1 class="page-title">Dizajner sprajtova (16×16)</h1>
+<p class="page-subtitle">Crtajte klasične ORAO sprajtove veličine 16×16 piksela i izvozite ih direktno za BASIC naredbe <code>MOVE</code> / <code>SMOVE</code>, Asembler ili Hexdump.</p>
+<figure class="shot"><img src="SCREENSHOTS/SPRITE%20%20%20DESIGNER%20TAB%201.png" alt="SPRITE   DESIGNER TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Glavni izgled taba SPRITE DESIGNER.</span><span data-lang="sr-cyrl">Главни изглед таба SPRITE DESIGNER.</span><span data-lang="en">Main view of the SPRITE DESIGNER tab.</span></figcaption></figure>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/SPRITE.png" alt="SPRITE.png" loading="lazy"><figcaption><span data-lang="sr-latn">Mreža za crtanje sprajta 16×16 piksela (klikom uključujete/isključujete tačke).</span><span data-lang="sr-cyrl">Мрежа за цртање спрајта 16×16.</span><span data-lang="en">16×16 sprite drawing grid.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/SPRITE%20PREVIEW.png" alt="SPRITE PREVIEW.png" loading="lazy"><figcaption><span data-lang="sr-latn">Prikaz sprajta u stvarnoj veličini.</span><span data-lang="sr-cyrl">Приказ спрајта у стварној величини.</span><span data-lang="en">Real-size sprite preview.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/SPRITE%20%20%20DESIGNER%20TAB%201%20-%20SPRITE%20CONTEXT%20MENU.png" alt="SPRITE   DESIGNER TAB 1 - SPRITE CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Desni klik na sprajt: alati za crtanje, pomeranje, okretanje, inverziju, učitavanje i snimanje.</span><span data-lang="sr-cyrl">Десни клик на спрајт.</span><span data-lang="en">Sprite context menu: draw, shift, flip, invert, load/save.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/SPRITE%20%20%20DESIGNER%20TAB%201%20-%20SPRITE%20EXPORT%20CONTEXT%20MENU.png" alt="SPRITE   DESIGNER TAB 1 - SPRITE EXPORT CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Desni klik u izvoznom prozoru: TAP izvoz, OraoWavCreator i pokretanje u emulatoru.</span><span data-lang="sr-cyrl">Десни клик у извозном прозору.</span><span data-lang="en">Sprite export context menu.</span></figcaption></figure>
+</div>
+<h2>Korak po korak: Moj prvi sprajt</h2>
+<ol class="steps">
+  <li><strong>Otvorite tab <code>SPRITE DESIGNER</code></strong> i u mreži 16×16 nacrtajte oblik (npr. svemirski brod ili lik).</li>
+  <li><strong>Koristite desni klik na mrežu</strong> za brzo okretanje, pomeranje, inverziju ili čuvanje sprajta u <code>ORAO SPRITES</code>.</li>
+  <li><strong>Izaberite format izvoza</strong> (<code>BASIC</code> za automatski primer sa <code>SMOVE</code>, <code>ASSEMBLER</code> ili <code>HEX DUMP</code>) i kliknite <strong>Update</strong>.</li>
+  <li><strong>Pokrenite u emulatoru:</strong> desni klik na levi prozor → <em>Učitaj i pokreni u emulatoru</em> ili izvezite <code>.tap</code>.</li>
+</ol>
+
+    </section>
+    <section data-lang="sr-cyrl">
+      
+<h1 class="page-title">Дизајнер спрајтова (16×16)</h1>
+<p class="page-subtitle">Цртајте ORAO спрајтове 16×16 пиксела и извозите их за BASIC команде <code>MOVE</code> / <code>SMOVE</code>, Асемблер или Hexdump.</p>
+<figure class="shot"><img src="SCREENSHOTS/SPRITE%20%20%20DESIGNER%20TAB%201.png" alt="SPRITE   DESIGNER TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Главни изглед таба SPRITE DESIGNER.</span><span data-lang="sr-cyrl">Главни изглед таба SPRITE DESIGNER.</span><span data-lang="en">Sprite Designer main view.</span></figcaption></figure>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/SPRITE.png" alt="SPRITE.png" loading="lazy"><figcaption><span data-lang="sr-latn">Мрежа 16×16.</span><span data-lang="sr-cyrl">Мрежа 16×16.</span><span data-lang="en">16×16 grid.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/SPRITE%20PREVIEW.png" alt="SPRITE PREVIEW.png" loading="lazy"><figcaption><span data-lang="sr-latn">Приказ спрајта.</span><span data-lang="sr-cyrl">Приказ спрајта.</span><span data-lang="en">Preview.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/SPRITE%20%20%20DESIGNER%20TAB%201%20-%20SPRITE%20CONTEXT%20MENU.png" alt="SPRITE   DESIGNER TAB 1 - SPRITE CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Алати за цртање и трансформације.</span><span data-lang="sr-cyrl">Алати за цртање и трансформације.</span><span data-lang="en">Sprite context menu.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/SPRITE%20%20%20DESIGNER%20TAB%201%20-%20SPRITE%20EXPORT%20CONTEXT%20MENU.png" alt="SPRITE   DESIGNER TAB 1 - SPRITE EXPORT CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Контекстни мени извоза.</span><span data-lang="sr-cyrl">Контекстни мени извоза.</span><span data-lang="en">Export context menu.</span></figcaption></figure>
+</div>
+<h2>Корак по корак</h2>
+<ol class="steps">
+  <li>Нацртајте спрајт у мрежи 16×16.</li>
+  <li>Десним кликом користите померање, окретање и инверзију.</li>
+  <li>Изаберите формат извоза (<code>BASIC</code> / <code>ASSEMBLER</code> / <code>HEX DUMP</code>) и кликните <strong>Update</strong>.</li>
+  <li>Десни клик на леви прозор → <em>Учитај и покрени у емулатору</em>.</li>
+</ol>
+
+    </section>
+    <section data-lang="en">
+      
+<h1 class="page-title">Sprite Designer (16×16)</h1>
+<p class="page-subtitle">Draw 16×16 ORAO sprites and export them directly for BASIC <code>MOVE</code> / <code>SMOVE</code> routines, Assembler, or Hexdump.</p>
+<figure class="shot"><img src="SCREENSHOTS/SPRITE%20%20%20DESIGNER%20TAB%201.png" alt="SPRITE   DESIGNER TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Main view of SPRITE DESIGNER.</span><span data-lang="sr-cyrl">Главни изглед.</span><span data-lang="en">Main view of the SPRITE DESIGNER tab.</span></figcaption></figure>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/SPRITE.png" alt="SPRITE.png" loading="lazy"><figcaption><span data-lang="sr-latn">16×16 grid.</span><span data-lang="sr-cyrl">Мрежа 16×16.</span><span data-lang="en">16×16 pixel canvas.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/SPRITE%20PREVIEW.png" alt="SPRITE PREVIEW.png" loading="lazy"><figcaption><span data-lang="sr-latn">Preview.</span><span data-lang="sr-cyrl">Приказ.</span><span data-lang="en">Real-size sprite preview.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/SPRITE%20%20%20DESIGNER%20TAB%201%20-%20SPRITE%20CONTEXT%20MENU.png" alt="SPRITE   DESIGNER TAB 1 - SPRITE CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Sprite menu.</span><span data-lang="sr-cyrl">Контекстни мени.</span><span data-lang="en">Draw, shift, flip, invert, load & save.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/SPRITE%20%20%20DESIGNER%20TAB%201%20-%20SPRITE%20EXPORT%20CONTEXT%20MENU.png" alt="SPRITE   DESIGNER TAB 1 - SPRITE EXPORT CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Export menu.</span><span data-lang="sr-cyrl">Извозни мени.</span><span data-lang="en">TAP export, OraoWavCreator, run in emulator.</span></figcaption></figure>
+</div>
+<h2>Step-by-Step: Your First Sprite</h2>
+<ol class="steps">
+  <li>Draw your 16×16 sprite on the pixel grid.</li>
+  <li>Right-click the grid for shift, flip, invert, or save to <code>ORAO SPRITES</code>.</li>
+  <li>Pick <code>BASIC</code>, <code>ASSEMBLER</code>, or <code>HEX DUMP</code> and click <strong>Update</strong>.</li>
+  <li>Right-click the export panel → <em>Load &amp; Run in Emulator</em>.</li>
+</ol>
+
+    </section>
+    <nav class="pager"><a class="prev" href="image-importer.html"><small><span data-lang="sr-latn">← Prethodna strana</span><span data-lang="sr-cyrl">← Претходна страна</span><span data-lang="en">← Previous page</span></small><strong><span data-lang="sr-latn">Uvoz slike</span><span data-lang="sr-cyrl">Увоз слике</span><span data-lang="en">Image Importer</span></strong></a><a class="next" href="fonts.html"><small><span data-lang="sr-latn">Sledeća strana →</span><span data-lang="sr-cyrl">Следећа страна →</span><span data-lang="en">Next page →</span></small><strong><span data-lang="sr-latn">Dizajner fonta</span><span data-lang="sr-cyrl">Дизајнер фонта</span><span data-lang="en">Font Designer</span></strong></a></nav>
+    <footer class="doc-footer">
+      <span data-lang="sr-latn">ORAO BASKET - Uputstvo • Autor projekta: Željko Perić (Smederevo) • Offline HTML priručnik</span>
+      <span data-lang="sr-cyrl">ORAO BASKET - Упутство • Аутор пројекта: Жељко Перић (Смедерево) • Офлајн HTML приручник</span>
+      <span data-lang="en">ORAO BASKET - Manual • Author: Željko Perić (Smederevo) • Offline HTML documentation</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

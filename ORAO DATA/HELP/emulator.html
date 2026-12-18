@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="sr" data-active-lang="sr-latn" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORAO BASKET - Uputstvo | Ugrađeni ORAO Emulator</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menuToggle" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">OB</span>
+        <span>ORAO BASKET - Uputstvo</span>
+      </a>
+    </div>
+    <div class="topbar-controls">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-set-lang="sr-latn">SR Lat</button>
+        <button type="button" class="lang-btn" data-set-lang="sr-cyrl">СР Ћир</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" title="Theme">☀️</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="search-wrap">
+      <input type="search" id="searchInput" class="search-input" placeholder="Pretraži uputstvo..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <div class="nav-group-label"><span data-lang="sr-latn">Uvod i računar ORAO</span><span data-lang="sr-cyrl">Увод и рачунар ORAO</span><span data-lang="en">Introduction & ORAO</span></div>
+<a class="nav-link" href="index.html"><span class="nav-num">01</span><span data-lang="sr-latn">Početna i brzi uvod</span><span data-lang="sr-cyrl">Почетна и брзи увод</span><span data-lang="en">Home & Quick Start</span></a>
+<a class="nav-link" href="orao-computer.html"><span class="nav-num">02</span><span data-lang="sr-latn">O računaru ORAO</span><span data-lang="sr-cyrl">О рачунару ORAO</span><span data-lang="en">About the ORAO Computer</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Alati u ORAO BASKET-u</span><span data-lang="sr-cyrl">Алати у ORAO BASKET-у</span><span data-lang="en">ORAO BASKET Workspace</span></div>
+<a class="nav-link" href="assembler.html"><span class="nav-num">03</span><span data-lang="sr-latn">MOS 6502 Asembler</span><span data-lang="sr-cyrl">MOS 6502 Асемблер</span><span data-lang="en">MOS 6502 Assembler</span></a>
+<a class="nav-link" href="basic.html"><span class="nav-num">04</span><span data-lang="sr-latn">BASIC Editor</span><span data-lang="sr-cyrl">BASIC Едитор</span><span data-lang="en">BASIC Editor</span></a>
+<a class="nav-link" href="image-importer.html"><span class="nav-num">05</span><span data-lang="sr-latn">Uvoz slike</span><span data-lang="sr-cyrl">Увоз слике</span><span data-lang="en">Image Importer</span></a>
+<a class="nav-link" href="sprites.html"><span class="nav-num">06</span><span data-lang="sr-latn">Dizajner sprajtova</span><span data-lang="sr-cyrl">Дизајнер спрајтова</span><span data-lang="en">Sprite Designer</span></a>
+<a class="nav-link" href="fonts.html"><span class="nav-num">07</span><span data-lang="sr-latn">Dizajner fonta</span><span data-lang="sr-cyrl">Дизајнер фонта</span><span data-lang="en">Font Designer</span></a>
+<a class="nav-link active" href="emulator.html"><span class="nav-num">08</span><span data-lang="sr-latn">Ugrađeni ORAO Emulator</span><span data-lang="sr-cyrl">Уграђени ORAO Емулатор</span><span data-lang="en">Built-in ORAO Emulator</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Dodatni programi i referenca</span><span data-lang="sr-cyrl">Додатни програми и референца</span><span data-lang="en">Extra Tools & Reference</span></div>
+<a class="nav-link" href="standalone-emulators.html"><span class="nav-num">09</span><span data-lang="sr-latn">Samostalni emulatori</span><span data-lang="sr-cyrl">Самостални емулатори</span><span data-lang="en">Standalone Emulators</span></a>
+<a class="nav-link" href="external-tools.html"><span class="nav-num">10</span><span data-lang="sr-latn">OraoWavCreator i alati</span><span data-lang="sr-cyrl">OraoWavCreator и алати</span><span data-lang="en">OraoWavCreator & Tools</span></a>
+<a class="nav-link" href="reference.html"><span class="nav-num">11</span><span data-lang="sr-latn">Referenca i FAQ</span><span data-lang="sr-cyrl">Референца и FAQ</span><span data-lang="en">Reference & FAQ</span></a>
+  </aside>
+
+  <main class="main">
+    <section data-lang="sr-latn">
+      
+<h1 class="page-title">Ugrađeni ORAO Emulator</h1>
+<p class="page-subtitle">Kompletan ORAO 102/103 emulator ugrađen direktno u poslednji tab ORAO BASKET-a sa TAP/WAV kasetofonom, zvukom beepera i kasetofona, brzim učitavanjem i radom sa memorijskim snimcima (DMP).</p>
+
+<figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%201.png" alt="ORAO EMULATOR TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Glavni prikaz emulatora: dugme Settings, traka kasetofona (Insert, Play, Pause, Stop, Record, premotavanje, brojač 000, statusna traka) i ORAO ekran.</span><span data-lang="sr-cyrl">Главни приказ емулатора.</span><span data-lang="en">Built-in ORAO Emulator: Settings button, cassette transport bar, counter 000, and ORAO display.</span></figcaption></figure>
+
+<h2>Pregled svih podmenija u dugmetu Settings</h2>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2012.png" alt="ORAO EMULATOR TAB 12.png" loading="lazy"><figcaption><span data-lang="sr-latn">Components (UI controls): prikaz/skrivanje trake kasetofona, floppy diska i štampača.</span><span data-lang="sr-cyrl">Components мени.</span><span data-lang="en">Toggle UI components: Cassette Deck, Floppy Disk Drive, Printer.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2013.png" alt="ORAO EMULATOR TAB 13.png" loading="lazy"><figcaption><span data-lang="sr-latn">Monitor → Size (Zoom): Auto (Fit to tab), 1x (256×256), 2x (512×512), 3x (768×768).</span><span data-lang="sr-cyrl">Величина екрана (Zoom).</span><span data-lang="en">Monitor zoom: Auto, 1x, 2x, 3x.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2014.png" alt="ORAO EMULATOR TAB 14.png" loading="lazy"><figcaption><span data-lang="sr-latn">Monitor → Screen Color: White (Classic), Green (Phosphor), Amber, Cyan ili sopstvena boja.</span><span data-lang="sr-cyrl">Боја екрана.</span><span data-lang="en">Monitor screen color presets or custom color picker.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2015.png" alt="ORAO EMULATOR TAB 15.png" loading="lazy"><figcaption><span data-lang="sr-latn">Computer → ROM Type: ORAO 13 (16 KB), ORAO 103 (BAS13+CRT13), ORAO 102 (BAS12+CRT12) ili sopstveni ROM/CRT.</span><span data-lang="sr-cyrl">Избор ROM-а.</span><span data-lang="en">ROM selection, Sound (Beeper), Warm/Cold Reset.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2016.png" alt="ORAO EMULATOR TAB 16.png" loading="lazy"><figcaption><span data-lang="sr-latn">Computer → CPU Speed: 100% (1 MHz normalno), 200%, 500%, 1000% ili Maximum (unlimited).</span><span data-lang="sr-cyrl">Брзина процесора.</span><span data-lang="en">CPU speed presets from 1 MHz up to Maximum.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2017.png" alt="ORAO EMULATOR TAB 17.png" loading="lazy"><figcaption><span data-lang="sr-latn">Cassette Deck (TAP / WAV): ubacivanje, izbacivanje, brzo učitavanje TAP-a u RAM, Play, Record, Stop, premotavanje, reset brojača i Turbo mod.</span><span data-lang="sr-cyrl">Контрола касетофона (TAP/WAV).</span><span data-lang="en">Cassette deck controls, quick TAP load, and Turbo toggle.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2018.png" alt="ORAO EMULATOR TAB 18.png" loading="lazy"><figcaption><span data-lang="sr-latn">Memory (DMP): učitavanje i snimanje stanja (32 KB + CPU), punog memorijskog dampa (64 KB .dmp/.bin) ili tekstualnog dampa (.txt).</span><span data-lang="sr-cyrl">Рад са меморијским дамповима.</span><span data-lang="en">Load/save memory dumps (32 KB state or 64 KB full/text dump).</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2019.png" alt="ORAO EMULATOR TAB 19.png" loading="lazy"><figcaption><span data-lang="sr-latn">Language: izbor jezika celog ORAO BASKET okruženja.</span><span data-lang="sr-cyrl">Избор језика.</span><span data-lang="en">UI language selector.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2020.png" alt="ORAO EMULATOR TAB 20.png" loading="lazy"><figcaption><span data-lang="sr-latn">Traka kada su uključeni budući dodaci (Floppy Disk Drive i Printer — Coming soon).</span><span data-lang="sr-cyrl">Будуће компоненте (Coming soon).</span><span data-lang="en">Optional Floppy Disk Drive and Printer placeholders.</span></figcaption></figure>
+</div>
+
+<h2>Zvuk, kasetofon i snimanje</h2>
+<ul>
+  <li><strong>Zvuk (Beeper + kasetofon):</strong> opcija <code>Sound (Beeper)</code> sada omogućava i autentičan zvuk snimanja i učitavanja sa kasetofona pri normalnoj brzini (automatski se utišava u brzom turbo režimu).</li>
+  <li><strong>Indikator završetka snimanja:</strong> traka progresa jasno pokazuje kada je pisanje na traku aktivno, odnosno kada je snimanje završeno.</li>
+  <li><strong>Folder <code>ORAO DMP</code>:</strong> podrazumevano mesto za čuvanje i učitavanje <code>.dmp</code>, <code>.bin</code> i <code>.txt</code> memorijskih snimaka.</li>
+</ul>
+
+<h2>Korak po korak: Učitavanje i snimanje TAP/WAV fajla</h2>
+<ol class="steps">
+  <li><strong>Uđite u BASIC:</strong> kliknite na ekran emulatora i ukucajte <code>BC</code> pa pritisnite Enter (ili koristite <em>Quick load TAP into RAM</em>).</li>
+  <li><strong>Ubacite kasetu:</strong> kliknite <strong>▲ Insert</strong> i izaberite <code>.tap</code> ili <code>.wav</code> fajl.</li>
+  <li><strong>Učitajte program:</strong> za BASIC kucajte <code>LOAD""</code> pa Enter (i na kraju <code>RUN</code>). Za mašinski kod kucajte <code>LMEM""</code> pa Enter, a zatim <code>LNK adresa</code>.</li>
+  <li><strong>Snimanje programa:</strong> za čuvanje iz BASIC-a pritisnite crveno dugme <strong>Record (●)</strong>, ukucajte <code>SAVE"IME"</code> (ili za blok memorije <code>DMEM "IME",pocetak,kraj</code>) i sačekajte da indikator snimanja stane.</li>
+</ol>
+
+    </section>
+    <section data-lang="sr-cyrl">
+      
+<h1 class="page-title">Уграђени ORAO Емулатор</h1>
+<p class="page-subtitle">ORAO 102/103 емулатор са TAP/WAV касетофоном, звуком бипера и касетофона, избором ROM-а и радом са DMP снимцима меморије.</p>
+<figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%201.png" alt="ORAO EMULATOR TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Главни приказ емулатора.</span><span data-lang="sr-cyrl">Главни приказ емулатора.</span><span data-lang="en">Emulator main view.</span></figcaption></figure>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2012.png" alt="ORAO EMULATOR TAB 12.png" loading="lazy"><figcaption><span data-lang="sr-latn">Components мени.</span><span data-lang="sr-cyrl">Components мени.</span><span data-lang="en">Components.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2013.png" alt="ORAO EMULATOR TAB 13.png" loading="lazy"><figcaption><span data-lang="sr-latn">Size (Zoom).</span><span data-lang="sr-cyrl">Size (Zoom).</span><span data-lang="en">Zoom.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2014.png" alt="ORAO EMULATOR TAB 14.png" loading="lazy"><figcaption><span data-lang="sr-latn">Screen Color.</span><span data-lang="sr-cyrl">Screen Color.</span><span data-lang="en">Screen color.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2015.png" alt="ORAO EMULATOR TAB 15.png" loading="lazy"><figcaption><span data-lang="sr-latn">ROM Type.</span><span data-lang="sr-cyrl">ROM Type.</span><span data-lang="en">ROM type.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2016.png" alt="ORAO EMULATOR TAB 16.png" loading="lazy"><figcaption><span data-lang="sr-latn">CPU Speed.</span><span data-lang="sr-cyrl">CPU Speed.</span><span data-lang="en">CPU speed.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2017.png" alt="ORAO EMULATOR TAB 17.png" loading="lazy"><figcaption><span data-lang="sr-latn">Cassette Deck (TAP / WAV).</span><span data-lang="sr-cyrl">Cassette Deck (TAP / WAV).</span><span data-lang="en">Cassette deck.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2018.png" alt="ORAO EMULATOR TAB 18.png" loading="lazy"><figcaption><span data-lang="sr-latn">Memory (DMP).</span><span data-lang="sr-cyrl">Memory (DMP).</span><span data-lang="en">Memory dumps.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2019.png" alt="ORAO EMULATOR TAB 19.png" loading="lazy"><figcaption><span data-lang="sr-latn">Language.</span><span data-lang="sr-cyrl">Language.</span><span data-lang="en">Language.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2020.png" alt="ORAO EMULATOR TAB 20.png" loading="lazy"><figcaption><span data-lang="sr-latn">Coming soon компоненте.</span><span data-lang="sr-cyrl">Coming soon компоненте.</span><span data-lang="en">Coming soon.</span></figcaption></figure>
+</div>
+<h2>Корак по корак</h2>
+<ol class="steps">
+  <li>Укуцајте <code>BC</code> и притисните Enter да уђете у BASIC.</li>
+  <li>Кликните <strong>▲ Insert</strong> и изаберите <code>.tap</code> или <code>.wav</code> фајл.</li>
+  <li>За BASIC куцајте <code>LOAD""</code> па <code>RUN</code>; за асемблер <code>LMEM""</code> па <code>LNK адреса</code>.</li>
+  <li>За снимање притисните <strong>Record (●)</strong>, укуцајте <code>SAVE"IME"</code> или <code>DMEM "IME",24576,32767</code>.</li>
+</ol>
+
+    </section>
+    <section data-lang="en">
+      
+<h1 class="page-title">Built-in ORAO Emulator</h1>
+<p class="page-subtitle">Full ORAO 102/103 emulation embedded directly in ORAO BASKET with TAP/WAV cassette audio, CPU speed control, ROM switching, and DMP memory snapshots.</p>
+<figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%201.png" alt="ORAO EMULATOR TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Emulator main view.</span><span data-lang="sr-cyrl">Главни приказ.</span><span data-lang="en">Main view: Settings menu, cassette transport bar, counter 000, and display.</span></figcaption></figure>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2012.png" alt="ORAO EMULATOR TAB 12.png" loading="lazy"><figcaption><span data-lang="sr-latn">Components.</span><span data-lang="sr-cyrl">Components.</span><span data-lang="en">Show/hide Cassette Deck, Floppy Disk Drive, Printer.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2013.png" alt="ORAO EMULATOR TAB 13.png" loading="lazy"><figcaption><span data-lang="sr-latn">Zoom.</span><span data-lang="sr-cyrl">Zoom.</span><span data-lang="en">Monitor size: Auto, 1x, 2x, 3x.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2014.png" alt="ORAO EMULATOR TAB 14.png" loading="lazy"><figcaption><span data-lang="sr-latn">Screen Color.</span><span data-lang="sr-cyrl">Боја екрана.</span><span data-lang="en">White, Green, Amber, Cyan, or custom color.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2015.png" alt="ORAO EMULATOR TAB 15.png" loading="lazy"><figcaption><span data-lang="sr-latn">ROM Type.</span><span data-lang="sr-cyrl">ROM Type.</span><span data-lang="en">ORAO 13, 103, 102, or custom ROM/CRT.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2016.png" alt="ORAO EMULATOR TAB 16.png" loading="lazy"><figcaption><span data-lang="sr-latn">CPU Speed.</span><span data-lang="sr-cyrl">CPU Speed.</span><span data-lang="en">100% (1 MHz) up to Maximum (unlimited).</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2017.png" alt="ORAO EMULATOR TAB 17.png" loading="lazy"><figcaption><span data-lang="sr-latn">Cassette Deck.</span><span data-lang="sr-cyrl">Касетофон.</span><span data-lang="en">Insert/eject, Quick load TAP, Play, Record, Stop, Turbo.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2018.png" alt="ORAO EMULATOR TAB 18.png" loading="lazy"><figcaption><span data-lang="sr-latn">Memory (DMP).</span><span data-lang="sr-cyrl">Memory (DMP).</span><span data-lang="en">Load/save 32 KB state or 64 KB full/text dumps.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2019.png" alt="ORAO EMULATOR TAB 19.png" loading="lazy"><figcaption><span data-lang="sr-latn">Language.</span><span data-lang="sr-cyrl">Language.</span><span data-lang="en">UI language selector.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ORAO%20EMULATOR%20TAB%2020.png" alt="ORAO EMULATOR TAB 20.png" loading="lazy"><figcaption><span data-lang="sr-latn">Future components.</span><span data-lang="sr-cyrl">Будуће компоненте.</span><span data-lang="en">Floppy Disk Drive & Printer placeholders (Coming soon).</span></figcaption></figure>
+</div>
+<h2>Step-by-Step: Loading &amp; Saving TAP/WAV</h2>
+<ol class="steps">
+  <li>Click the emulator screen and type <code>BC</code> + Enter to start BASIC.</li>
+  <li>Click <strong>▲ Insert</strong> and select a <code>.tap</code> or <code>.wav</code> file.</li>
+  <li>Run <code>LOAD""</code> then <code>RUN</code> for BASIC, or <code>LMEM""</code> then <code>LNK addr</code> for machine code.</li>
+  <li>To save, press <strong>Record (●)</strong>, run <code>SAVE"NAME"</code> (or <code>DMEM "NAME",start,end</code>), and wait until the tape activity indicator stops.</li>
+</ol>
+
+    </section>
+    <nav class="pager"><a class="prev" href="fonts.html"><small><span data-lang="sr-latn">← Prethodna strana</span><span data-lang="sr-cyrl">← Претходна страна</span><span data-lang="en">← Previous page</span></small><strong><span data-lang="sr-latn">Dizajner fonta</span><span data-lang="sr-cyrl">Дизајнер фонта</span><span data-lang="en">Font Designer</span></strong></a><a class="next" href="standalone-emulators.html"><small><span data-lang="sr-latn">Sledeća strana →</span><span data-lang="sr-cyrl">Следећа страна →</span><span data-lang="en">Next page →</span></small><strong><span data-lang="sr-latn">Samostalni emulatori</span><span data-lang="sr-cyrl">Самостални емулатори</span><span data-lang="en">Standalone Emulators</span></strong></a></nav>
+    <footer class="doc-footer">
+      <span data-lang="sr-latn">ORAO BASKET - Uputstvo • Autor projekta: Željko Perić (Smederevo) • Offline HTML priručnik</span>
+      <span data-lang="sr-cyrl">ORAO BASKET - Упутство • Аутор пројекта: Жељко Перић (Смедерево) • Офлајн HTML приручник</span>
+      <span data-lang="en">ORAO BASKET - Manual • Author: Željko Perić (Smederevo) • Offline HTML documentation</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

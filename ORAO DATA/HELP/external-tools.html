@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="sr" data-active-lang="sr-latn" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORAO BASKET - Uputstvo | OraoWavCreator i alati</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menuToggle" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">OB</span>
+        <span>ORAO BASKET - Uputstvo</span>
+      </a>
+    </div>
+    <div class="topbar-controls">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-set-lang="sr-latn">SR Lat</button>
+        <button type="button" class="lang-btn" data-set-lang="sr-cyrl">СР Ћир</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" title="Theme">☀️</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="search-wrap">
+      <input type="search" id="searchInput" class="search-input" placeholder="Pretraži uputstvo..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <div class="nav-group-label"><span data-lang="sr-latn">Uvod i računar ORAO</span><span data-lang="sr-cyrl">Увод и рачунар ORAO</span><span data-lang="en">Introduction & ORAO</span></div>
+<a class="nav-link" href="index.html"><span class="nav-num">01</span><span data-lang="sr-latn">Početna i brzi uvod</span><span data-lang="sr-cyrl">Почетна и брзи увод</span><span data-lang="en">Home & Quick Start</span></a>
+<a class="nav-link" href="orao-computer.html"><span class="nav-num">02</span><span data-lang="sr-latn">O računaru ORAO</span><span data-lang="sr-cyrl">О рачунару ORAO</span><span data-lang="en">About the ORAO Computer</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Alati u ORAO BASKET-u</span><span data-lang="sr-cyrl">Алати у ORAO BASKET-у</span><span data-lang="en">ORAO BASKET Workspace</span></div>
+<a class="nav-link" href="assembler.html"><span class="nav-num">03</span><span data-lang="sr-latn">MOS 6502 Asembler</span><span data-lang="sr-cyrl">MOS 6502 Асемблер</span><span data-lang="en">MOS 6502 Assembler</span></a>
+<a class="nav-link" href="basic.html"><span class="nav-num">04</span><span data-lang="sr-latn">BASIC Editor</span><span data-lang="sr-cyrl">BASIC Едитор</span><span data-lang="en">BASIC Editor</span></a>
+<a class="nav-link" href="image-importer.html"><span class="nav-num">05</span><span data-lang="sr-latn">Uvoz slike</span><span data-lang="sr-cyrl">Увоз слике</span><span data-lang="en">Image Importer</span></a>
+<a class="nav-link" href="sprites.html"><span class="nav-num">06</span><span data-lang="sr-latn">Dizajner sprajtova</span><span data-lang="sr-cyrl">Дизајнер спрајтова</span><span data-lang="en">Sprite Designer</span></a>
+<a class="nav-link" href="fonts.html"><span class="nav-num">07</span><span data-lang="sr-latn">Dizajner fonta</span><span data-lang="sr-cyrl">Дизајнер фонта</span><span data-lang="en">Font Designer</span></a>
+<a class="nav-link" href="emulator.html"><span class="nav-num">08</span><span data-lang="sr-latn">Ugrađeni ORAO Emulator</span><span data-lang="sr-cyrl">Уграђени ORAO Емулатор</span><span data-lang="en">Built-in ORAO Emulator</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Dodatni programi i referenca</span><span data-lang="sr-cyrl">Додатни програми и референца</span><span data-lang="en">Extra Tools & Reference</span></div>
+<a class="nav-link" href="standalone-emulators.html"><span class="nav-num">09</span><span data-lang="sr-latn">Samostalni emulatori</span><span data-lang="sr-cyrl">Самостални емулатори</span><span data-lang="en">Standalone Emulators</span></a>
+<a class="nav-link active" href="external-tools.html"><span class="nav-num">10</span><span data-lang="sr-latn">OraoWavCreator i alati</span><span data-lang="sr-cyrl">OraoWavCreator и алати</span><span data-lang="en">OraoWavCreator & Tools</span></a>
+<a class="nav-link" href="reference.html"><span class="nav-num">11</span><span data-lang="sr-latn">Referenca i FAQ</span><span data-lang="sr-cyrl">Референца и FAQ</span><span data-lang="en">Reference & FAQ</span></a>
+  </aside>
+
+  <main class="main">
+    <section data-lang="sr-latn">
+      
+<h1 class="page-title">OraoWavCreator i eksterni alati (EXTERNAL TOOLS)</h1>
+<p class="page-subtitle">Pretvorite svoje BASIC i Asembler programe u prave <code>.wav</code> audio snimke koje možete pustiti direktno sa računara ili telefona na kasetofonski ulaz pravog ORAO računara.</p>
+
+<h2>OraoWavCreator.exe (grafički alat)</h2>
+<p><code>OraoWavCreator.exe</code> je Windows pomoćni program smešten u folderu <code>ORAO DATA\EXTERNAL TOOLS</code> (za rad zahteva .NET Framework 4.8 i podfolder <code>External tools\makewav.exe</code>). Podržava dva režima:</p>
+<ul>
+  <li><strong>BASIC:</strong> pretvara tekstualne ASCII ORAO BASIC fajlove (<code>.basic.txt</code>, <code>.txt</code>). Polje <em>Address</em> je onemogućeno jer se BASIC učitava automatski.</li>
+  <li><strong>ASSEMBLER:</strong> pretvara sirove 6502 binarne fajlove (<code>.bin</code>) ili tekstualne heksdamp fajlove (<code>.assembler.txt</code>, <code>.txt</code>). Ako fajl ima 4-cifrene hex adrese (npr. <code>1000 A9</code>), početna decimalna adresa se automatski prepoznaje (<code>4096</code>).</li>
+</ul>
+
+<h2>Korak po korak: Pravljenje WAV fajla</h2>
+<ol class="steps">
+  <li><strong>Pokrenite <code>OraoWavCreator.exe</code></strong> (direktno iz foldera <code>EXTERNAL TOOLS</code> ili iz kontekstnog menija u ORAO BASKET-u).</li>
+  <li><strong>Izaberite jezik (Language):</strong> <code>BASIC</code> ili <code>ASSEMBLER</code>.</li>
+  <li><strong>Kliknite <em>Select source file</em></strong> i izaberite vaš <code>.txt</code> ili <code>.bin</code> fajl. Proverite prikaz u srednjem prozoru.</li>
+  <li><strong>Za ASSEMBLER proverite polje <em>Address</em></strong> (decimalna adresa učitavanja, npr. <code>$1000 = 4096</code>, <code>$2000 = 8192</code>, <code>$6000 = 24576</code>).</li>
+  <li><strong>Kliknite <em>Create WAV file</em>:</strong> podrazumevano se snimaju <code>Desktop\&lt;ImePrograma&gt;\&lt;ImePrograma&gt;.wav</code> i kopija izvornog fajla (ime na kaseti se skraćuje na najviše 10 znakova koliko ORAO podržava).</li>
+</ol>
+
+<h2>Učitavanje WAV fajla na pravi ORAO računar</h2>
+<ul>
+  <li><strong>BASIC program:</strong> ukucajte <code>LOAD""</code> + Enter, pa pustite WAV fajl. Kad završi, ukucajte <code>RUN</code>.</li>
+  <li><strong>ASSEMBLER / binarni program:</strong> ukucajte <code>LMEM""</code> + Enter, pustite WAV fajl, sačekajte <code>READY / EXIT</code>, pa pokrenite sa <code>CALL adresa</code> (ili u Monitoru <code>G hex_adresa</code> / <code>U hex_adresa</code>).</li>
+</ul>
+
+<h2>makewav.exe (komandna linija)</h2>
+<p>Alat <code>makewav.exe</code> (autor: DeltaSoft) nalazi se u <code>EXTERNAL TOOLS\External tools\</code> i radi iza OraoWavCreator-a, ali ga možete pozvati i ručno:</p>
+<div class="code-block"><div class="code-header"><span>makewav.exe primeri</span><button type="button" class="copy-btn">Copy</button></div><pre><code>makewav.exe /A &quot;program.basic.txt&quot;
+makewav.exe /B &quot;program.bin&quot; 4096
+makewav.exe /B &quot;slika.bin&quot; 24576</code></pre></div>
+<div class="callout tip"><div class="callout-title">Napomena</div>U <code>/B</code> režimu ulazni fajl mora biti čist binarni fajl (ne tekstualni heksdamp ili mnemonici). Za tekstualne heksdamp fajlove uvek koristite <code>OraoWavCreator.exe</code>.</div>
+
+    </section>
+    <section data-lang="sr-cyrl">
+      
+<h1 class="page-title">OraoWavCreator и екстерни алати</h1>
+<p class="page-subtitle">Претворите BASIC и Асемблер програме у праве <code>.wav</code> аудио фајлове за прави ORAO рачунар.</p>
+<h2>Корак по корак са OraoWavCreator.exe</h2>
+<ol class="steps">
+  <li>Покрените <code>OraoWavCreator.exe</code> из фолдера <code>EXTERNAL TOOLS</code>.</li>
+  <li>Изаберите режим: <code>BASIC</code> или <code>ASSEMBLER</code>.</li>
+  <li>Кликните <em>Select source file</em> и одаберите <code>.txt</code> или <code>.bin</code> фајл.</li>
+  <li>За ASSEMBLER проверите децималну адресу у пољу <em>Address</em> (npr. <code>$1000 = 4096</code>).</li>
+  <li>Кликните <em>Create WAV file</em> — фајл се чува на Desktop-у у подфолдеру са именом програма.</li>
+</ol>
+<p>На правом ORAO рачунару: <code>LOAD""</code> + <code>RUN</code> за BASIC, или <code>LMEM""</code> + <code>CALL адреса</code> за асемблер.</p>
+<div class="code-block"><div class="code-header"><span>makewav.exe</span><button type="button" class="copy-btn">Copy</button></div><pre><code>makewav.exe /A &quot;program.basic.txt&quot;
+makewav.exe /B &quot;program.bin&quot; 4096
+makewav.exe /B &quot;slika.bin&quot; 24576</code></pre></div>
+    </section>
+    <section data-lang="en">
+      
+<h1 class="page-title">OraoWavCreator &amp; External Tools</h1>
+<p class="page-subtitle">Convert BASIC and Assembler programs into <code>.wav</code> cassette audio files for real ORAO hardware or emulators.</p>
+<h2>Using OraoWavCreator.exe</h2>
+<p>Located in <code>ORAO DATA\EXTERNAL TOOLS</code> (requires .NET Framework 4.8 and <code>External tools\makewav.exe</code>). Supports two modes: <strong>BASIC</strong> (<code>.txt</code>) and <strong>ASSEMBLER</strong> (raw <code>.bin</code> or addressed hex dumps, auto-detecting hex line addresses).</p>
+<ol class="steps">
+  <li>Launch <code>OraoWavCreator.exe</code> from <code>EXTERNAL TOOLS</code> or from an editor right-click menu.</li>
+  <li>Choose <code>BASIC</code> or <code>ASSEMBLER</code> under Language.</li>
+  <li>Click <em>Select source file</em> and pick your input file.</li>
+  <li>In ASSEMBLER mode, verify the decimal <em>Address</em> field (e.g. <code>$1000 = 4096</code>, <code>$2000 = 8192</code>, <code>$6000 = 24576</code>).</li>
+  <li>Click <em>Create WAV file</em>. Output is saved by default to <code>Desktop\&lt;ProgramName&gt;\&lt;ProgramName&gt;.wav</code> with a clean 10-character ORAO tape name.</li>
+</ol>
+<h2>Loading on Real ORAO Hardware</h2>
+<ul>
+  <li><strong>BASIC:</strong> type <code>LOAD""</code>, play the WAV file, then type <code>RUN</code>.</li>
+  <li><strong>ASSEMBLER / binary:</strong> type <code>LMEM""</code>, play the WAV file, wait for <code>READY / EXIT</code>, then run <code>CALL &lt;decimal_address&gt;</code> (or Monitor <code>G / U &lt;hex&gt;</code>).</li>
+</ul>
+<h2>makewav.exe CLI Reference</h2>
+<div class="code-block"><div class="code-header"><span>makewav.exe examples</span><button type="button" class="copy-btn">Copy</button></div><pre><code>makewav.exe /A &quot;program.basic.txt&quot;
+makewav.exe /B &quot;program.bin&quot; 4096
+makewav.exe /B &quot;slika.bin&quot; 24576</code></pre></div>
+    </section>
+    <nav class="pager"><a class="prev" href="standalone-emulators.html"><small><span data-lang="sr-latn">← Prethodna strana</span><span data-lang="sr-cyrl">← Претходна страна</span><span data-lang="en">← Previous page</span></small><strong><span data-lang="sr-latn">Samostalni emulatori</span><span data-lang="sr-cyrl">Самостални емулатори</span><span data-lang="en">Standalone Emulators</span></strong></a><a class="next" href="reference.html"><small><span data-lang="sr-latn">Sledeća strana →</span><span data-lang="sr-cyrl">Следећа страна →</span><span data-lang="en">Next page →</span></small><strong><span data-lang="sr-latn">Referenca i FAQ</span><span data-lang="sr-cyrl">Референца и FAQ</span><span data-lang="en">Reference & FAQ</span></strong></a></nav>
+    <footer class="doc-footer">
+      <span data-lang="sr-latn">ORAO BASKET - Uputstvo • Autor projekta: Željko Perić (Smederevo) • Offline HTML priručnik</span>
+      <span data-lang="sr-cyrl">ORAO BASKET - Упутство • Аутор пројекта: Жељко Перић (Смедерево) • Офлајн HTML приручник</span>
+      <span data-lang="en">ORAO BASKET - Manual • Author: Željko Perić (Smederevo) • Offline HTML documentation</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

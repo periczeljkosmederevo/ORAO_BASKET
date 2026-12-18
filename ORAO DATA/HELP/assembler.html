@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="sr" data-active-lang="sr-latn" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORAO BASKET - Uputstvo | MOS 6502 Asembler</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menuToggle" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">OB</span>
+        <span>ORAO BASKET - Uputstvo</span>
+      </a>
+    </div>
+    <div class="topbar-controls">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-set-lang="sr-latn">SR Lat</button>
+        <button type="button" class="lang-btn" data-set-lang="sr-cyrl">СР Ћир</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" title="Theme">☀️</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="search-wrap">
+      <input type="search" id="searchInput" class="search-input" placeholder="Pretraži uputstvo..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <div class="nav-group-label"><span data-lang="sr-latn">Uvod i računar ORAO</span><span data-lang="sr-cyrl">Увод и рачунар ORAO</span><span data-lang="en">Introduction & ORAO</span></div>
+<a class="nav-link" href="index.html"><span class="nav-num">01</span><span data-lang="sr-latn">Početna i brzi uvod</span><span data-lang="sr-cyrl">Почетна и брзи увод</span><span data-lang="en">Home & Quick Start</span></a>
+<a class="nav-link" href="orao-computer.html"><span class="nav-num">02</span><span data-lang="sr-latn">O računaru ORAO</span><span data-lang="sr-cyrl">О рачунару ORAO</span><span data-lang="en">About the ORAO Computer</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Alati u ORAO BASKET-u</span><span data-lang="sr-cyrl">Алати у ORAO BASKET-у</span><span data-lang="en">ORAO BASKET Workspace</span></div>
+<a class="nav-link active" href="assembler.html"><span class="nav-num">03</span><span data-lang="sr-latn">MOS 6502 Asembler</span><span data-lang="sr-cyrl">MOS 6502 Асемблер</span><span data-lang="en">MOS 6502 Assembler</span></a>
+<a class="nav-link" href="basic.html"><span class="nav-num">04</span><span data-lang="sr-latn">BASIC Editor</span><span data-lang="sr-cyrl">BASIC Едитор</span><span data-lang="en">BASIC Editor</span></a>
+<a class="nav-link" href="image-importer.html"><span class="nav-num">05</span><span data-lang="sr-latn">Uvoz slike</span><span data-lang="sr-cyrl">Увоз слике</span><span data-lang="en">Image Importer</span></a>
+<a class="nav-link" href="sprites.html"><span class="nav-num">06</span><span data-lang="sr-latn">Dizajner sprajtova</span><span data-lang="sr-cyrl">Дизајнер спрајтова</span><span data-lang="en">Sprite Designer</span></a>
+<a class="nav-link" href="fonts.html"><span class="nav-num">07</span><span data-lang="sr-latn">Dizajner fonta</span><span data-lang="sr-cyrl">Дизајнер фонта</span><span data-lang="en">Font Designer</span></a>
+<a class="nav-link" href="emulator.html"><span class="nav-num">08</span><span data-lang="sr-latn">Ugrađeni ORAO Emulator</span><span data-lang="sr-cyrl">Уграђени ORAO Емулатор</span><span data-lang="en">Built-in ORAO Emulator</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Dodatni programi i referenca</span><span data-lang="sr-cyrl">Додатни програми и референца</span><span data-lang="en">Extra Tools & Reference</span></div>
+<a class="nav-link" href="standalone-emulators.html"><span class="nav-num">09</span><span data-lang="sr-latn">Samostalni emulatori</span><span data-lang="sr-cyrl">Самостални емулатори</span><span data-lang="en">Standalone Emulators</span></a>
+<a class="nav-link" href="external-tools.html"><span class="nav-num">10</span><span data-lang="sr-latn">OraoWavCreator i alati</span><span data-lang="sr-cyrl">OraoWavCreator и алати</span><span data-lang="en">OraoWavCreator & Tools</span></a>
+<a class="nav-link" href="reference.html"><span class="nav-num">11</span><span data-lang="sr-latn">Referenca i FAQ</span><span data-lang="sr-cyrl">Референца и FAQ</span><span data-lang="en">Reference & FAQ</span></a>
+  </aside>
+
+  <main class="main">
+    <section data-lang="sr-latn">
+      
+<h1 class="page-title">MOS 6502 Asembler, Disasembler i Heksdamp</h1>
+<p class="page-subtitle">Prvi tab ORAO BASKET-a služi za pisanje, proveru i prevođenje mašinskog koda za procesor MOS 6502 sa podrškom za labele, blokove podataka i direktno pokretanje u emulatoru.</p>
+
+<figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%201.png" alt="ASSEMBLER TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Glavni izgled taba MOS_6502 ASSEMBLER: levo je izvozni dokument (Disasembler / Hex Dump / BASIC), u sredini izvorni kod, a desno opcije i dugme za ažuriranje.</span><span data-lang="sr-cyrl">Главни изглед таба MOS_6502 ASSEMBLER.</span><span data-lang="en">Main view of the MOS_6502 ASSEMBLER tab: export output on the left, source editor in the middle, format and options on the right.</span></figcaption></figure>
+
+<h2>Tri glavna dela ekrana i opcije</h2>
+<ul>
+  <li><strong>Izvorni kod (sredina):</strong> ovde pišete MOS 6502 mnemonike (<code>LDA</code>, <code>LDX</code>, <code>JSR</code>, <code>RTS</code>…), komentare iza tačka-zareza (<code>;</code>) i labele u dvotačkama (<code>:IME:</code>).</li>
+  <li><strong>Izvozni dokument (levo):</strong> prikazuje prevedeni rezultat. Format birate desno u sekciji <em>Export document format</em>.</li>
+  <li><strong>Format i opcije (desno):</strong>
+    <ul>
+      <li><code>DISASSEMBLER</code> — čitljiv disasemblirani listing sa stvarnim adresama i bajtovima.</li>
+      <li><code>HEX DUMP</code> — čist heksadecimalni ispis spreman za <code>OraoWavCreator</code> ili direktni uvoz.</li>
+      <li><code>BASIC</code> — generiše BASIC program sa <code>DATA</code>, <code>POKE</code> i <code>LNK</code> naredbama koji sam smešta kod u memoriju.</li>
+      <li><strong>Use YUSCII code table</strong> — uključite uvek kada izvozite u TAP za pravi ORAO ili emulator (pretvara Č, Ć, Đ, Š, Ž).</li>
+      <li><strong>Ignore warnings</strong> — preskače upozorenja (ali prave sintaksne greške će uvek biti prikazane!).</li>
+      <li><strong>Set BASIC line numbers</strong> — birate početni broj linije i korak kada izvozite kao BASIC loader.</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/EXPORT%20DOKUMENT%20FORMATS.png" alt="EXPORT DOKUMENT FORMATS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Izbor formata izvoza: Disasembler, Hex Dump ili BASIC loader.</span><span data-lang="sr-cyrl">Избор формата извоза.</span><span data-lang="en">Export format selector: Disassembler, Hex Dump, or BASIC.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/EXPORT%20DOCUMENT%20OPTIONS.png" alt="EXPORT DOCUMENT OPTIONS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Opcije izvoza: YUSCII kodna strana, ignorisanje upozorenja i numeracija BASIC linija.</span><span data-lang="sr-cyrl">Опције извоза.</span><span data-lang="en">Export options: YUSCII, ignore warnings, and BASIC line numbering.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/EXPORT%20DOCUMENT%20OPTIOS%20WITH%20HEX%20ADDRESSES.png" alt="EXPORT DOCUMENT OPTIOS WITH HEX ADDRESSES.png" loading="lazy"><figcaption><span data-lang="sr-latn">Opcije izvoza sa heksadecimalnim adresama za tačno pozicioniranje segmenata.</span><span data-lang="sr-cyrl">Опције извоза са хексадецималним адресама.</span><span data-lang="en">Export options with hexadecimal segment addresses.</span></figcaption></figure>
+</div>
+
+<h2>Ključne direktive i sintaksa</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Oznaka / Direktiva</th><th>Značenje i primer</th></tr></thead>
+  <tbody>
+    <tr><td><code>$HH</code> / <code>$HHLL</code></td><td>Heksadecimalni broj ili adresa (npr. <code>$00</code>, <code>$E762</code>).</td></tr>
+    <tr><td><code>%N</code></td><td>Decimalni broj (npr. <code>%12</code> za brisanje ekrana, automatski se pretvara u hex).</td></tr>
+    <tr><td><code>:IME:</code></td><td>Definicija labele ili skok na nju (npr. <code>:PRINT1:</code>, <code>BNE :PRINT1:</code>).</td></tr>
+    <tr><td><code>:START ADDRESS: $HHLL</code></td><td>Postavlja memorijsku adresu sledeće instrukcije ili bloka podataka (korisnički RAM je <code>$0400–$5FFF</code>).</td></tr>
+    <tr><td><code>:START:</code> / <code>:END:</code></td><td>Označava početnu adresu izvršenja (za <code>LNK</code> / emulator) i kraj programa.</td></tr>
+    <tr><td><code>:DATA:</code> … <code>:END DATA:</code></td><td>Blok podataka u memoriji (može sadržati bajtove i stringove u navodnicima).</td></tr>
+    <tr><td><code>;</code></td><td>Komentar do kraja linije.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2013%20-%20HEX%20DUMP.png" alt="ASSEMBLER TAB 13 - HEX DUMP.png" loading="lazy"><figcaption><span data-lang="sr-latn">Primer generisanog Hex Dump prikaza sa memorijskim adresama.</span><span data-lang="sr-cyrl">Пример Hex Dump приказа.</span><span data-lang="en">Generated Hex Dump output with memory addresses.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2014%20-%20BASIC%20PROGRAM.png" alt="ASSEMBLER TAB 14 - BASIC PROGRAM.png" loading="lazy"><figcaption><span data-lang="sr-latn">Isti asembler program automatski pretvoren u BASIC loader sa FOR/READ/POKE i LNK.</span><span data-lang="sr-cyrl">Асемблер програм претворен у BASIC loader.</span><span data-lang="en">Assembler program automatically wrapped in a BASIC FOR/READ/POKE/LNK loader.</span></figcaption></figure>
+</div>
+
+<h2>Kontekstni meniji i statusna linija</h2>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2012%20-%20ASSEMBLER%20TEXT%20BOX%20CONTEXT%20MENU.png" alt="ASSEMBLER TAB 12 - ASSEMBLER TEXT BOX CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Desni klik u srednjem editoru: učitavanje, snimanje i rad sa izvornim asembler fajlom.</span><span data-lang="sr-cyrl">Десни клик у едитору асемблера.</span><span data-lang="en">Right-click menu in the assembler source editor.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2011%20-%20EXPORT%20TEXT%20BOX%20CONTEXT%20MENU.png" alt="ASSEMBLER TAB 11 - EXPORT TEXT BOX CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Desni klik u levom prozoru: izvoz u TAP, pokretanje OraoWavCreator-a i direktno učitavanje u emulator.</span><span data-lang="sr-cyrl">Десни клик у извозном прозору.</span><span data-lang="en">Right-click menu in the export panel: TAP export, OraoWavCreator, direct emulator upload.</span></figcaption></figure>
+</div>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2015%20-%20ASSEMBLER%20CODE%20ERRORS.png" alt="ASSEMBLER TAB 15 - ASSEMBLER CODE ERRORS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Primer prijave sintaksne greške u asembler kodu.</span><span data-lang="sr-cyrl">Пример грешке у асемблер коду.</span><span data-lang="en">Syntax error reporting in the assembler.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/EDITOR%20STATUS%20LINE.png" alt="EDITOR STATUS LINE.png" loading="lazy"><figcaption><span data-lang="sr-latn">Statusna linija bez grešaka (prikazuje poziciju i stanje analize).</span><span data-lang="sr-cyrl">Статусна линија без грешака.</span><span data-lang="en">Clean editor status bar.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/EDITOR%20STATUS%20LINE%20ERROR.png" alt="EDITOR STATUS LINE ERROR.png" loading="lazy"><figcaption><span data-lang="sr-latn">Statusna linija kada je pronađena greška — proverite označenu liniju.</span><span data-lang="sr-cyrl">Статусна линија са грешком.</span><span data-lang="en">Editor status bar highlighting an error.</span></figcaption></figure>
+</div>
+
+<h2>Korak po korak: Moj prvi Asembler program</h2>
+<ol class="steps">
+  <li><strong>Otvorite tab <code>MOS_6502 ASSEMBLER</code></strong> i u srednji prozor nalepite sledeći kratki program koji briše ekran i ispisuje poruku <em>HELLO ORAO!</em>:
+    <div class="code-block"><div class="code-header"><span>hello_orao.assembler.txt</span><button type="button" class="copy-btn">Copy</button></div><pre><code>:START ADDRESS: $2000
+:START:
+    LDA #%12        ; Obrisi ekran (CHR$(12))
+    JSR $E762       ; ROM rutina za ispis znaka
+    LDX #$00
+:PRINT1:
+    LDA :DATA:,X
+    CMP #$00
+    BEQ :DONE:
+    JSR $E762
+    INX
+    BNE :PRINT1:
+:DONE:
+:END:
+    RTS
+
+:START ADDRESS: $1000
+:DATA:
+    &quot;HELLO ORAO!&quot;
+    $00
+:END DATA:</code></pre></div>
+  </li>
+  <li><strong>Proverite i prevedite kod:</strong> desno izaberite <code>DISASSEMBLER</code> i kliknite na dugme za ažuriranje (<em>Update</em>). Proverite statusnu liniju — ako nema crvene greške, levo ćete videti tačne adrese počev od <code>2000</code>.</li>
+  <li><strong>Varijanta A — direktno u ugrađeni emulator (najbrže):</strong> kliknite desnim tasterom na levi izvozni prozor i izaberite opciju za učitavanje i pokretanje u emulatoru. ORAO BASKET automatski prelazi na tab <code>ORAO EMULATOR</code>, upisuje sve segmente (<code>$1000</code> i <code>$2000</code>) u RAM i pokreće program.</li>
+  <li><strong>Varijanta B — izvoz u TAP fajl:</strong> uključite <code>Use YUSCII code table</code>, kliknite desnim tasterom na levi prozor i izaberite izvoz u <code>.tap</code> (snima se u <code>ORAO TAP</code>). U emulatoru ubacite kasetu, u BASIC-u ukucajte <code>LMEM""</code>, a zatim <code>LNK 8192</code> (jer je <code>$2000 = 8192</code>).</li>
+  <li><strong>Varijanta C — izvoz u WAV za pravi ORAO:</strong> prebacite izvoz na <code>HEX DUMP</code>, snimite fajl i iz istog kontekstnog menija pokrenite <code>OraoWavCreator.exe</code> (detaljno u poglavlju <a href="external-tools.html">OraoWavCreator i alati</a>).</li>
+</ol>
+
+    </section>
+    <section data-lang="sr-cyrl">
+      
+<h1 class="page-title">MOS 6502 Асемблер, Дисасемблер и Хексдамп</h1>
+<p class="page-subtitle">Први таб ORAO BASKET-а служи за писање, проверу и превођење машинског кода за процесор MOS 6502 са подршком за лабеле, блокове података и директно покретање у емулатору.</p>
+
+<figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%201.png" alt="ASSEMBLER TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Главни изглед таба MOS_6502 ASSEMBLER.</span><span data-lang="sr-cyrl">Главни изглед таба MOS_6502 ASSEMBLER.</span><span data-lang="en">Main view of the MOS_6502 ASSEMBLER tab.</span></figcaption></figure>
+
+<h2>Опције и формати извоза</h2>
+<ul>
+  <li><code>DISASSEMBLER</code> — читљив дисасемблирани листинг са адресама и бајтовима.</li>
+  <li><code>HEX DUMP</code> — чист хексадецимални испис спреман за <code>OraoWavCreator</code> или директан увоз.</li>
+  <li><code>BASIC</code> — аутоматски генерише BASIC loader са <code>FOR/READ/POKE</code> и <code>LNK</code>.</li>
+  <li><strong>Use YUSCII code table</strong> — укључите увек при извозу у TAP.</li>
+  <li><strong>Ignore warnings</strong> — прескаче упозорења, али увек приказује синтаксне грешке.</li>
+</ul>
+
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/EXPORT%20DOKUMENT%20FORMATS.png" alt="EXPORT DOKUMENT FORMATS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Избор формата извоза.</span><span data-lang="sr-cyrl">Избор формата извоза.</span><span data-lang="en">Export format selector.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/EXPORT%20DOCUMENT%20OPTIONS.png" alt="EXPORT DOCUMENT OPTIONS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Опције извоза.</span><span data-lang="sr-cyrl">Опције извоза.</span><span data-lang="en">Export options.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/EXPORT%20DOCUMENT%20OPTIOS%20WITH%20HEX%20ADDRESSES.png" alt="EXPORT DOCUMENT OPTIOS WITH HEX ADDRESSES.png" loading="lazy"><figcaption><span data-lang="sr-latn">Опције извоза са хексадецималним адресама.</span><span data-lang="sr-cyrl">Опције извоза са хексадецималним адресама.</span><span data-lang="en">Export options with hex addresses.</span></figcaption></figure>
+</div>
+
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2013%20-%20HEX%20DUMP.png" alt="ASSEMBLER TAB 13 - HEX DUMP.png" loading="lazy"><figcaption><span data-lang="sr-latn">Пример Hex Dump приказа.</span><span data-lang="sr-cyrl">Пример Hex Dump приказа.</span><span data-lang="en">Hex Dump output.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2014%20-%20BASIC%20PROGRAM.png" alt="ASSEMBLER TAB 14 - BASIC PROGRAM.png" loading="lazy"><figcaption><span data-lang="sr-latn">Асемблер код претворен у BASIC програм.</span><span data-lang="sr-cyrl">Асемблер код претворен у BASIC програм.</span><span data-lang="en">Assembler converted to BASIC loader.</span></figcaption></figure>
+</div>
+
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2012%20-%20ASSEMBLER%20TEXT%20BOX%20CONTEXT%20MENU.png" alt="ASSEMBLER TAB 12 - ASSEMBLER TEXT BOX CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Контекстни мени изворног едитора.</span><span data-lang="sr-cyrl">Контекстни мени изворног едитора.</span><span data-lang="en">Source editor context menu.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2011%20-%20EXPORT%20TEXT%20BOX%20CONTEXT%20MENU.png" alt="ASSEMBLER TAB 11 - EXPORT TEXT BOX CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Контекстни мени извозног прозора.</span><span data-lang="sr-cyrl">Контекстни мени извозног прозора.</span><span data-lang="en">Export panel context menu.</span></figcaption></figure>
+</div>
+
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2015%20-%20ASSEMBLER%20CODE%20ERRORS.png" alt="ASSEMBLER TAB 15 - ASSEMBLER CODE ERRORS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Приказ грешака у асемблер коду.</span><span data-lang="sr-cyrl">Приказ грешака у асемблер коду.</span><span data-lang="en">Assembler error reporting.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/EDITOR%20STATUS%20LINE.png" alt="EDITOR STATUS LINE.png" loading="lazy"><figcaption><span data-lang="sr-latn">Статусна линија без грешака.</span><span data-lang="sr-cyrl">Статусна линија без грешака.</span><span data-lang="en">Clean status bar.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/EDITOR%20STATUS%20LINE%20ERROR.png" alt="EDITOR STATUS LINE ERROR.png" loading="lazy"><figcaption><span data-lang="sr-latn">Статусна линија када постоји грешка.</span><span data-lang="sr-cyrl">Статусна линија када постоји грешка.</span><span data-lang="en">Status bar error.</span></figcaption></figure>
+</div>
+
+<h2>Корак по корак: Мој први Асемблер програм</h2>
+<ol class="steps">
+  <li><strong>Налепите пример кода</strong> у средњи прозор:
+    <div class="code-block"><div class="code-header"><span>hello_orao.assembler.txt</span><button type="button" class="copy-btn">Copy</button></div><pre><code>:START ADDRESS: $2000
+:START:
+    LDA #%12        ; Obrisi ekran (CHR$(12))
+    JSR $E762       ; ROM rutina za ispis znaka
+    LDX #$00
+:PRINT1:
+    LDA :DATA:,X
+    CMP #$00
+    BEQ :DONE:
+    JSR $E762
+    INX
+    BNE :PRINT1:
+:DONE:
+:END:
+    RTS
+
+:START ADDRESS: $1000
+:DATA:
+    &quot;HELLO ORAO!&quot;
+    $00
+:END DATA:</code></pre></div>
+  </li>
+  <li><strong>Кликните на дугме за ажурирање</strong> уз изабран <code>DISASSEMBLER</code> и проверите да у статусној линији нема грешака.</li>
+  <li><strong>Директно у емулатор:</strong> десни клик на леви прозор → учитавање и покретање у емулатору.</li>
+  <li><strong>Извоз у TAP:</strong> укључите YUSCII, десни клик → извоз у <code>.tap</code>. У емулатору куцајте <code>LMEM""</code> па <code>LNK 8192</code> (за адресу <code>$2000</code>).</li>
+  <li><strong>Извоз у WAV:</strong> пребаците на <code>HEX DUMP</code>, снимите фајл и покрените <code>OraoWavCreator.exe</code>.</li>
+</ol>
+
+    </section>
+    <section data-lang="en">
+      
+<h1 class="page-title">MOS 6502 Assembler, Disassembler &amp; Hexdump</h1>
+<p class="page-subtitle">Write, validate, and assemble MOS 6502 machine code with symbolic labels, data blocks, and one-click execution in the embedded emulator.</p>
+
+<figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%201.png" alt="ASSEMBLER TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Main view of the MOS_6502 ASSEMBLER tab.</span><span data-lang="sr-cyrl">Главни изглед таба MOS_6502 ASSEMBLER.</span><span data-lang="en">Main view of the MOS_6502 ASSEMBLER tab: export panel (left), source editor (center), options (right).</span></figcaption></figure>
+
+<h2>Key Options &amp; Directives</h2>
+<ul>
+  <li><code>DISASSEMBLER</code> — human-readable disassembly with resolved addresses and bytes.</li>
+  <li><code>HEX DUMP</code> — raw hexadecimal dump ready for <code>OraoWavCreator</code> or direct loading.</li>
+  <li><code>BASIC</code> — wraps your object code in a BASIC <code>FOR/READ/POKE</code> + <code>LNK</code> loader.</li>
+  <li><strong>Use YUSCII code table</strong> — always enable when exporting TAP files for real ORAO hardware or emulators.</li>
+  <li><strong>Ignore warnings</strong> — hides non-fatal warnings while still reporting syntax errors.</li>
+  <li><code>:START ADDRESS: $HHLL</code>, <code>:START:</code>, <code>:END:</code>, <code>:DATA:</code> / <code>:END DATA:</code> control memory layout and entry point.</li>
+</ul>
+
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/EXPORT%20DOKUMENT%20FORMATS.png" alt="EXPORT DOKUMENT FORMATS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Export format selector.</span><span data-lang="sr-cyrl">Избор формата извоза.</span><span data-lang="en">Export format selector: Disassembler, Hex Dump, or BASIC.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/EXPORT%20DOCUMENT%20OPTIONS.png" alt="EXPORT DOCUMENT OPTIONS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Export options.</span><span data-lang="sr-cyrl">Опције извоза.</span><span data-lang="en">Export options: YUSCII, ignore warnings, and BASIC line numbering.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/EXPORT%20DOCUMENT%20OPTIOS%20WITH%20HEX%20ADDRESSES.png" alt="EXPORT DOCUMENT OPTIOS WITH HEX ADDRESSES.png" loading="lazy"><figcaption><span data-lang="sr-latn">Export options with hex addresses.</span><span data-lang="sr-cyrl">Опције извоза са хексадецималним адресама.</span><span data-lang="en">Export options with hexadecimal segment addresses.</span></figcaption></figure>
+</div>
+
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2013%20-%20HEX%20DUMP.png" alt="ASSEMBLER TAB 13 - HEX DUMP.png" loading="lazy"><figcaption><span data-lang="sr-latn">Hex Dump output.</span><span data-lang="sr-cyrl">Пример Hex Dump приказа.</span><span data-lang="en">Generated Hex Dump output with addresses.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2014%20-%20BASIC%20PROGRAM.png" alt="ASSEMBLER TAB 14 - BASIC PROGRAM.png" loading="lazy"><figcaption><span data-lang="sr-latn">BASIC loader output.</span><span data-lang="sr-cyrl">Асемблер претворен у BASIC.</span><span data-lang="en">Assembler program wrapped into a BASIC loader.</span></figcaption></figure>
+</div>
+
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2012%20-%20ASSEMBLER%20TEXT%20BOX%20CONTEXT%20MENU.png" alt="ASSEMBLER TAB 12 - ASSEMBLER TEXT BOX CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Source context menu.</span><span data-lang="sr-cyrl">Контекстни мени изворног едитора.</span><span data-lang="en">Right-click menu in the assembler source editor.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2011%20-%20EXPORT%20TEXT%20BOX%20CONTEXT%20MENU.png" alt="ASSEMBLER TAB 11 - EXPORT TEXT BOX CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Export context menu.</span><span data-lang="sr-cyrl">Контекстни мени извозног прозора.</span><span data-lang="en">Right-click menu in the export panel: TAP export, OraoWavCreator, run in emulator.</span></figcaption></figure>
+</div>
+
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/ASSEMBLER%20TAB%2015%20-%20ASSEMBLER%20CODE%20ERRORS.png" alt="ASSEMBLER TAB 15 - ASSEMBLER CODE ERRORS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Assembler errors.</span><span data-lang="sr-cyrl">Приказ грешака.</span><span data-lang="en">Assembler syntax error output.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/EDITOR%20STATUS%20LINE.png" alt="EDITOR STATUS LINE.png" loading="lazy"><figcaption><span data-lang="sr-latn">Clean status bar.</span><span data-lang="sr-cyrl">Статусна линија без грешака.</span><span data-lang="en">Editor status bar with no errors.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/EDITOR%20STATUS%20LINE%20ERROR.png" alt="EDITOR STATUS LINE ERROR.png" loading="lazy"><figcaption><span data-lang="sr-latn">Error status bar.</span><span data-lang="sr-cyrl">Статусна линија са грешком.</span><span data-lang="en">Editor status bar indicating an error.</span></figcaption></figure>
+</div>
+
+<h2>Step-by-Step: Your First Assembler Program</h2>
+<ol class="steps">
+  <li><strong>Paste this sample</strong> into the middle editor:
+    <div class="code-block"><div class="code-header"><span>hello_orao.assembler.txt</span><button type="button" class="copy-btn">Copy</button></div><pre><code>:START ADDRESS: $2000
+:START:
+    LDA #%12        ; Obrisi ekran (CHR$(12))
+    JSR $E762       ; ROM rutina za ispis znaka
+    LDX #$00
+:PRINT1:
+    LDA :DATA:,X
+    CMP #$00
+    BEQ :DONE:
+    JSR $E762
+    INX
+    BNE :PRINT1:
+:DONE:
+:END:
+    RTS
+
+:START ADDRESS: $1000
+:DATA:
+    &quot;HELLO ORAO!&quot;
+    $00
+:END DATA:</code></pre></div>
+  </li>
+  <li><strong>Assemble:</strong> select <code>DISASSEMBLER</code> on the right and click Update. Confirm the status bar shows zero errors.</li>
+  <li><strong>Option A — Run straight in the emulator:</strong> right-click the left export panel and choose to load &amp; run in the emulator. All segments (<code>$1000</code> and <code>$2000</code>) are placed into RAM automatically.</li>
+  <li><strong>Option B — Export to TAP:</strong> enable YUSCII, right-click the export panel, and save as <code>.tap</code> inside <code>ORAO TAP</code>. In the emulator run <code>LMEM""</code> and then <code>LNK 8192</code> (<code>$2000</code>).</li>
+  <li><strong>Option C — Export to WAV:</strong> switch to <code>HEX DUMP</code>, save the file, and open <code>OraoWavCreator.exe</code> (see <a href="external-tools.html">OraoWavCreator &amp; Tools</a>).</li>
+</ol>
+
+    </section>
+    <nav class="pager"><a class="prev" href="orao-computer.html"><small><span data-lang="sr-latn">← Prethodna strana</span><span data-lang="sr-cyrl">← Претходна страна</span><span data-lang="en">← Previous page</span></small><strong><span data-lang="sr-latn">O računaru ORAO</span><span data-lang="sr-cyrl">О рачунару ORAO</span><span data-lang="en">About the ORAO Computer</span></strong></a><a class="next" href="basic.html"><small><span data-lang="sr-latn">Sledeća strana →</span><span data-lang="sr-cyrl">Следећа страна →</span><span data-lang="en">Next page →</span></small><strong><span data-lang="sr-latn">BASIC Editor</span><span data-lang="sr-cyrl">BASIC Едитор</span><span data-lang="en">BASIC Editor</span></strong></a></nav>
+    <footer class="doc-footer">
+      <span data-lang="sr-latn">ORAO BASKET - Uputstvo • Autor projekta: Željko Perić (Smederevo) • Offline HTML priručnik</span>
+      <span data-lang="sr-cyrl">ORAO BASKET - Упутство • Аутор пројекта: Жељко Перић (Смедерево) • Офлајн HTML приручник</span>
+      <span data-lang="en">ORAO BASKET - Manual • Author: Željko Perić (Smederevo) • Offline HTML documentation</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

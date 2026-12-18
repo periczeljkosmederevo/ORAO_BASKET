@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="sr" data-active-lang="sr-latn" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORAO BASKET - Uputstvo | Početna i brzi uvod</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menuToggle" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">OB</span>
+        <span>ORAO BASKET - Uputstvo</span>
+      </a>
+    </div>
+    <div class="topbar-controls">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-set-lang="sr-latn">SR Lat</button>
+        <button type="button" class="lang-btn" data-set-lang="sr-cyrl">СР Ћир</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" title="Theme">☀️</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="search-wrap">
+      <input type="search" id="searchInput" class="search-input" placeholder="Pretraži uputstvo..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <div class="nav-group-label"><span data-lang="sr-latn">Uvod i računar ORAO</span><span data-lang="sr-cyrl">Увод и рачунар ORAO</span><span data-lang="en">Introduction & ORAO</span></div>
+<a class="nav-link active" href="index.html"><span class="nav-num">01</span><span data-lang="sr-latn">Početna i brzi uvod</span><span data-lang="sr-cyrl">Почетна и брзи увод</span><span data-lang="en">Home & Quick Start</span></a>
+<a class="nav-link" href="orao-computer.html"><span class="nav-num">02</span><span data-lang="sr-latn">O računaru ORAO</span><span data-lang="sr-cyrl">О рачунару ORAO</span><span data-lang="en">About the ORAO Computer</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Alati u ORAO BASKET-u</span><span data-lang="sr-cyrl">Алати у ORAO BASKET-у</span><span data-lang="en">ORAO BASKET Workspace</span></div>
+<a class="nav-link" href="assembler.html"><span class="nav-num">03</span><span data-lang="sr-latn">MOS 6502 Asembler</span><span data-lang="sr-cyrl">MOS 6502 Асемблер</span><span data-lang="en">MOS 6502 Assembler</span></a>
+<a class="nav-link" href="basic.html"><span class="nav-num">04</span><span data-lang="sr-latn">BASIC Editor</span><span data-lang="sr-cyrl">BASIC Едитор</span><span data-lang="en">BASIC Editor</span></a>
+<a class="nav-link" href="image-importer.html"><span class="nav-num">05</span><span data-lang="sr-latn">Uvoz slike</span><span data-lang="sr-cyrl">Увоз слике</span><span data-lang="en">Image Importer</span></a>
+<a class="nav-link" href="sprites.html"><span class="nav-num">06</span><span data-lang="sr-latn">Dizajner sprajtova</span><span data-lang="sr-cyrl">Дизајнер спрајтова</span><span data-lang="en">Sprite Designer</span></a>
+<a class="nav-link" href="fonts.html"><span class="nav-num">07</span><span data-lang="sr-latn">Dizajner fonta</span><span data-lang="sr-cyrl">Дизајнер фонта</span><span data-lang="en">Font Designer</span></a>
+<a class="nav-link" href="emulator.html"><span class="nav-num">08</span><span data-lang="sr-latn">Ugrađeni ORAO Emulator</span><span data-lang="sr-cyrl">Уграђени ORAO Емулатор</span><span data-lang="en">Built-in ORAO Emulator</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Dodatni programi i referenca</span><span data-lang="sr-cyrl">Додатни програми и референца</span><span data-lang="en">Extra Tools & Reference</span></div>
+<a class="nav-link" href="standalone-emulators.html"><span class="nav-num">09</span><span data-lang="sr-latn">Samostalni emulatori</span><span data-lang="sr-cyrl">Самостални емулатори</span><span data-lang="en">Standalone Emulators</span></a>
+<a class="nav-link" href="external-tools.html"><span class="nav-num">10</span><span data-lang="sr-latn">OraoWavCreator i alati</span><span data-lang="sr-cyrl">OraoWavCreator и алати</span><span data-lang="en">OraoWavCreator & Tools</span></a>
+<a class="nav-link" href="reference.html"><span class="nav-num">11</span><span data-lang="sr-latn">Referenca i FAQ</span><span data-lang="sr-cyrl">Референца и FAQ</span><span data-lang="en">Reference & FAQ</span></a>
+  </aside>
+
+  <main class="main">
+    <section data-lang="sr-latn">
+      
+<div class="hero">
+  <h1>ORAO BASKET – Uputstvo</h1>
+  <p>Kompletno radno okruženje za programiranje 8-bitnog računara <strong>ORAO</strong> (PEL Varaždin) u modernom Windows okruženju (.NET 10). Pišite MOS 6502 asembler i BASIC programe, pripremajte slike, sprajtove i fontove, i testirajte ih jednim klikom u ugrađenom emulatoru.</p>
+</div>
+
+<h2>Brzi početak za 60 sekundi</h2>
+<ol class="steps">
+  <li><strong>Pokrenite ORAO BASKET</strong> i u gornjem meniju emulatora (<code>Settings → Language</code>) po potrebi izaberite jezik interfejsa. Pritisak na taster <strong>F1</strong> u bilo kom trenutku otvara upravo ovo uputstvo na aktivnom jeziku i tabu.</li>
+  <li><strong>Izaberite alat u donjoj traci tabova:</strong> <code>MOS_6502 ASSEMBLER</code>, <code>BASIC</code>, <code>IMAGE IMPORTER</code>, <code>SPRITE DESIGNER</code>, <code>FONT DESIGNER</code> ili <code>ORAO EMULATOR</code>.</li>
+  <li><strong>Testirajte odmah:</strong> napisani kod možete izvesti u <code>.tap</code> fajl, pretvoriti u <code>.wav</code> preko <code>OraoWavCreator.exe</code> za pravi ORAO računar, ili učitati direktno u memoriju ugrađenog emulatora jednim klikom iz kontekstnog menija.</li>
+</ol>
+
+<h2>Poglavlja ovog priručnika</h2>
+<div class="card-grid">
+  <a class="card" href="orao-computer.html"><div class="card-title">02 · O računaru ORAO</div><p class="card-desc">Kratak istorijat (PEL Varaždin, 1984), osnovni tehnički podaci i razlike između modela 102 i 103.</p></a>
+  <a class="card" href="assembler.html"><div class="card-title">03 · MOS 6502 Asembler</div><p class="card-desc">Sintaksa, labele, blokovi podataka, disasembler, heksdamp i prvi program korak po korak.</p></a>
+  <a class="card" href="basic.html"><div class="card-title">04 · BASIC Editor</div><p class="card-desc">Pisanje bez brojeva linija, numeracija, kompresija, YUSCII, ORAO TEMP rezervne kopije.</p></a>
+  <a class="card" href="image-importer.html"><div class="card-title">05 · Uvoz slike</div><p class="card-desc">Automatska konverzija u 1bpp monohrom (255×255), dithering i objašnjenje preskoka 32 − W.</p></a>
+  <a class="card" href="sprites.html"><div class="card-title">06 · Dizajner sprajtova</div><p class="card-desc">Crtanje sprajtova 16×16 piksela, transformacije i izvoz za MOVE/SMOVE.</p></a>
+  <a class="card" href="fonts.html"><div class="card-title">07 · Dizajner fonta</div><p class="card-desc">Izrada sopstvenih slova i 3 seta karaktera po 32 znaka.</p></a>
+  <a class="card" href="emulator.html"><div class="card-title">08 · Ugrađeni Emulator</div><p class="card-desc">ROM izbor, brzine CPU-a, TAP/WAV kasetofon sa zvukom, DMEM/LMEM i ORAO DMP.</p></a>
+  <a class="card" href="standalone-emulators.html"><div class="card-title">09 · Samostalni emulatori</div><p class="card-desc">Vodič za OraoEmulator.exe, oraoemu.exe, INI podešavanja i ROM fajlove.</p></a>
+  <a class="card" href="external-tools.html"><div class="card-title">10 · OraoWavCreator i alati</div><p class="card-desc">Pretvaranje programa u WAV zvuk za kasetofon i prenos na pravi ORAO računar.</p></a>
+  <a class="card" href="reference.html"><div class="card-title">11 · Referenca i FAQ</div><p class="card-desc">Memorijska mapa ORAO 102/103, YUSCII tabela, F1 prečice i česta pitanja.</p></a>
+</div>
+
+<h2>Mapa foldera projekta (ORAO DATA)</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Folder</th><th>Čemu služi</th></tr></thead>
+  <tbody>
+    <tr><td><code>ORAO ASSEMBLER</code></td><td>Izvorni <code>.assembler.txt</code> programi pisani u MOS 6502 asembleru.</td></tr>
+    <tr><td><code>ORAO DISASSEMBLER</code></td><td>Izvezeni disasemblirani listinzi sa stvarnim adresama i mašinskim kodom.</td></tr>
+    <tr><td><code>ORAO HEXDUMP</code></td><td>Tekstualni heksadecimalni ispisi (heksdamp) spremni za pregled ili konverziju.</td></tr>
+    <tr><td><code>ORAO BASIC</code> / <code>ORAO OSNOVNI</code></td><td>Finalni numerisani BASIC programi i izvorni dokumenti sa labelama (bez brojeva linija).</td></tr>
+    <tr><td><code>ORAO TEMP</code></td><td>Privremene i automatske rezervne kopije koje program čuva pre izvoza u TAP.</td></tr>
+    <tr><td><code>ORAO TAP</code> / <code>ORAO WAV</code></td><td>Fajlovi za kasetofon: <code>.tap</code> za emulatore i <code>.wav</code> zvuk za pravi računar ORAO.</td></tr>
+    <tr><td><code>ORAO DMP</code></td><td>Snimci memorije i stanja emulatora (<code>.dmp</code>, <code>.bin</code>, <code>.txt</code> 64 KB).</td></tr>
+    <tr><td><code>ORAO IMAGES / SPRITES / FONTS</code></td><td>Grafički resursi i eksportovani podaci (uključujući <code>* IMAGES</code> i <code>ORAO LETTERS</code>).</td></tr>
+    <tr><td><code>EPROM</code></td><td>ROM slike (<code>BAS12.ROM</code>, <code>BAS13.ROM</code>, <code>CRT12.ROM</code>, <code>CRT13.ROM</code>, <code>ORAO13.ROM</code>).</td></tr>
+    <tr><td><code>EXTERNAL TOOLS</code></td><td><code>OraoWavCreator.exe</code> i podfolder <code>External tools\makewav.exe</code> za pravljenje WAV fajlova.</td></tr>
+    <tr><td><code>ORAO EMULATOR</code></td><td>Samostalni emulatori (<code>OraoEmulator.exe</code>, <code>oraoemu.exe</code>, <code>OraoEmulator.ini</code>) i arhive.</td></tr>
+    <tr><td><code>HELP</code></td><td>Ovo offline HTML uputstvo i podfolder <code>SCREENSHOTS</code> sa slikama ekrana.</td></tr>
+    <tr><td><code>TRANSLATIONS</code></td><td>Jezički <code>.json</code> fajlovi za interfejs ORAO BASKET-a.</td></tr>
+    <tr><td><code>UPUTSTVO</code></td><td>Originalni fabrički priručnici (<code>orao_manual.pdf</code>, <code>Orao_prirucnik_102_103.pdf</code>, <code>UPUTSTVO.pdf</code>).</td></tr>
+  </tbody>
+</table></div>
+<div class="callout tip"><div class="callout-title">Savet za korišćenje uputstva</div>Koristite polje za pretragu u levom meniju, dugmad <strong>Prethodna / Sledeća</strong> na dnu svake strane kao u knjizi, i <strong>kliknite na bilo koju sliku</strong> da biste je uvećali preko celog ekrana.</div>
+
+    </section>
+    <section data-lang="sr-cyrl">
+      
+<div class="hero">
+  <h1>ORAO BASKET – Упутство</h1>
+  <p>Комплетно радно окружење за програмирање 8-битног рачунара <strong>ORAO</strong> (PEL Varaždin) у модерном Windows окружењу (.NET 10). Пишите MOS 6502 асемблер и BASIC програме, припремајте слике, спрајтове и фонтове, и тестирајте их једним кликом у уграђеном емулатору.</p>
+</div>
+
+<h2>Брзи почетак за 60 секунди</h2>
+<ol class="steps">
+  <li><strong>Покрените ORAO BASKET</strong> и у горњем менију емулатора (<code>Settings → Language</code>) по потреби изаберите језик интерфејса. Притисак на тастер <strong>F1</strong> у било ком тренутку отвара управо ово упутство на активном језику и табу.</li>
+  <li><strong>Изаберите алат у доњој траци табова:</strong> <code>MOS_6502 ASSEMBLER</code>, <code>BASIC</code>, <code>IMAGE IMPORTER</code>, <code>SPRITE DESIGNER</code>, <code>FONT DESIGNER</code> или <code>ORAO EMULATOR</code>.</li>
+  <li><strong>Тестирајте одмах:</strong> написани код можете извести у <code>.tap</code> фајл, претворити у <code>.wav</code> преко <code>OraoWavCreator.exe</code> за прави ORAO рачунар, или учитати директно у меморију уграђеног емулатора једним кликом из контекстног менија.</li>
+</ol>
+
+<h2>Поглавља овог приручника</h2>
+<div class="card-grid">
+  <a class="card" href="orao-computer.html"><div class="card-title">02 · О рачунару ORAO</div><p class="card-desc">Кратак историјат (PEL Varaždin, 1984), основни технички подаци и разлике између модела 102 и 103.</p></a>
+  <a class="card" href="assembler.html"><div class="card-title">03 · MOS 6502 Асемблер</div><p class="card-desc">Синтакса, лабеле, блокови података, дисасемблер, хексдамп и први програм корак по корак.</p></a>
+  <a class="card" href="basic.html"><div class="card-title">04 · BASIC Едитор</div><p class="card-desc">Писање без бројева линија, нумерација, компресија, YUSCII, ORAO TEMP резервне копије.</p></a>
+  <a class="card" href="image-importer.html"><div class="card-title">05 · Увоз слике</div><p class="card-desc">Аутоматска конверзија у 1bpp монохром (255×255), дитеринг и објашњење прескока 32 − W.</p></a>
+  <a class="card" href="sprites.html"><div class="card-title">06 · Дизајнер спрајтова</div><p class="card-desc">Цртање спрајтова 16×16 пиксела, трансформације и извоз за MOVE/SMOVE.</p></a>
+  <a class="card" href="fonts.html"><div class="card-title">07 · Дизајнер фонта</div><p class="card-desc">Израда сопствених слова и 3 сета карактера по 32 знака.</p></a>
+  <a class="card" href="emulator.html"><div class="card-title">08 · Уграђени Емулатор</div><p class="card-desc">ROM избор, брзине CPU-а, TAP/WAV касетофон са звуком, DMEM/LMEM и ORAO DMP.</p></a>
+  <a class="card" href="standalone-emulators.html"><div class="card-title">09 · Самостални емулатори</div><p class="card-desc">Водич за OraoEmulator.exe, oraoemu.exe, INI подешавања и ROM фајлове.</p></a>
+  <a class="card" href="external-tools.html"><div class="card-title">10 · OraoWavCreator и алати</div><p class="card-desc">Претварање програма у WAV звук за касетофон и пренос на прави ORAO рачунар.</p></a>
+  <a class="card" href="reference.html"><div class="card-title">11 · Референца и FAQ</div><p class="card-desc">Меморијска мапа ORAO 102/103, YUSCII табела, F1 пречице и честа питања.</p></a>
+</div>
+
+<h2>Мапа фолдера пројекта (ORAO DATA)</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Фолдер</th><th>Чему служи</th></tr></thead>
+  <tbody>
+    <tr><td><code>ORAO ASSEMBLER</code></td><td>Изворни <code>.assembler.txt</code> програми писани у MOS 6502 асемблеру.</td></tr>
+    <tr><td><code>ORAO DISASSEMBLER</code></td><td>Извезени дисасемблирани листинзи са стварним адресама и машинским кодом.</td></tr>
+    <tr><td><code>ORAO HEXDUMP</code></td><td>Текстуални хексадецимални исписи (хексдамп) спремни за преглед или конверзију.</td></tr>
+    <tr><td><code>ORAO BASIC</code> / <code>ORAO OSNOVNI</code></td><td>Финални нумерисани BASIC програми и изворни документи са лабелама.</td></tr>
+    <tr><td><code>ORAO TEMP</code></td><td>Привремене и аутоматске резервне копије пре извоза у TAP.</td></tr>
+    <tr><td><code>ORAO TAP</code> / <code>ORAO WAV</code></td><td>Фајлови за касетофон: <code>.tap</code> за емулаторе и <code>.wav</code> звук за прави рачунар.</td></tr>
+    <tr><td><code>ORAO DMP</code></td><td>Снимци меморије и стања емулатора (<code>.dmp</code>, <code>.bin</code>, <code>.txt</code> 64 KB).</td></tr>
+    <tr><td><code>ORAO IMAGES / SPRITES / FONTS</code></td><td>Графички ресурси и експортовани подаци.</td></tr>
+    <tr><td><code>EPROM</code></td><td>ROM слике (<code>BAS12.ROM</code>, <code>BAS13.ROM</code>, <code>CRT12.ROM</code>, <code>CRT13.ROM</code>, <code>ORAO13.ROM</code>).</td></tr>
+    <tr><td><code>EXTERNAL TOOLS</code></td><td><code>OraoWavCreator.exe</code> и подфолдер <code>External tools\makewav.exe</code>.</td></tr>
+    <tr><td><code>ORAO EMULATOR</code></td><td>Самостални емулатори (<code>OraoEmulator.exe</code>, <code>oraoemu.exe</code>, <code>OraoEmulator.ini</code>) и архиве.</td></tr>
+    <tr><td><code>HELP</code></td><td>Ово офлајн HTML упутство и подфолдер <code>SCREENSHOTS</code>.</td></tr>
+    <tr><td><code>TRANSLATIONS</code></td><td>Језички <code>.json</code> фајлови за интерфејс ORAO BASKET-а.</td></tr>
+    <tr><td><code>UPUTSTVO</code></td><td>Оригинални фабрички приручници (<code>orao_manual.pdf</code>, <code>Orao_prirucnik_102_103.pdf</code>, <code>UPUTSTVO.pdf</code>).</td></tr>
+  </tbody>
+</table></div>
+
+    </section>
+    <section data-lang="en">
+      
+<div class="hero">
+  <h1>ORAO BASKET – User Manual</h1>
+  <p>A complete, open-source Windows IDE (.NET 10) for programming the 8-bit <strong>ORAO</strong> computer (PEL Varaždin). Write MOS 6502 assembly and BASIC, prepare images, sprites, and custom fonts, and test everything in the built-in emulator with a single click.</p>
+</div>
+
+<h2>60-Second Quick Start</h2>
+<ol class="steps">
+  <li><strong>Launch ORAO BASKET</strong> and optionally pick your UI language via <code>Settings → Language</code> inside the emulator menu. Pressing <strong>F1</strong> at any time opens this manual directly on the matching language and active tab.</li>
+  <li><strong>Select a workspace tab at the bottom:</strong> <code>MOS_6502 ASSEMBLER</code>, <code>BASIC</code>, <code>IMAGE IMPORTER</code>, <code>SPRITE DESIGNER</code>, <code>FONT DESIGNER</code>, or <code>ORAO EMULATOR</code>.</li>
+  <li><strong>Run or export immediately:</strong> export to <code>.tap</code>, convert to <code>.wav</code> using <code>OraoWavCreator.exe</code> for real ORAO hardware, or upload directly into the built-in emulator memory from the right-click menu.</li>
+</ol>
+
+<h2>Manual Chapters</h2>
+<div class="card-grid">
+  <a class="card" href="orao-computer.html"><div class="card-title">02 · About ORAO</div><p class="card-desc">Brief history (PEL Varaždin, 1984), technical specs, and ORAO 102 vs. 103 differences.</p></a>
+  <a class="card" href="assembler.html"><div class="card-title">03 · MOS 6502 Assembler</div><p class="card-desc">Syntax, labels, data blocks, disassembler, hexdump, and step-by-step first program.</p></a>
+  <a class="card" href="basic.html"><div class="card-title">04 · BASIC Editor</div><p class="card-desc">Label-based authoring, numbering, compression, YUSCII, and ORAO TEMP backups.</p></a>
+  <a class="card" href="image-importer.html"><div class="card-title">05 · Image Importer</div><p class="card-desc">Automatic 1bpp monochrome conversion (255×255), dithering, and the 32 − W stride rule.</p></a>
+  <a class="card" href="sprites.html"><div class="card-title">06 · Sprite Designer</div><p class="card-desc">16×16 sprite editor, transforms, and export for MOVE/SMOVE.</p></a>
+  <a class="card" href="fonts.html"><div class="card-title">07 · Font Designer</div><p class="card-desc">Custom glyphs and 3 character sets of 32 glyphs each.</p></a>
+  <a class="card" href="emulator.html"><div class="card-title">08 · Built-in Emulator</div><p class="card-desc">ROM selection, CPU speed, TAP/WAV cassette audio, DMEM/LMEM, and ORAO DMP.</p></a>
+  <a class="card" href="standalone-emulators.html"><div class="card-title">09 · Standalone Emulators</div><p class="card-desc">Guide to OraoEmulator.exe, oraoemu.exe, INI settings, and ROM files.</p></a>
+  <a class="card" href="external-tools.html"><div class="card-title">10 · OraoWavCreator &amp; Tools</div><p class="card-desc">Creating WAV audio files for cassette loading on a real ORAO computer.</p></a>
+  <a class="card" href="reference.html"><div class="card-title">11 · Reference &amp; FAQ</div><p class="card-desc">ORAO 102/103 memory map, YUSCII table, F1 shortcuts, and troubleshooting.</p></a>
+</div>
+
+<h2>Project Folder Map (ORAO DATA)</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Folder</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><code>ORAO ASSEMBLER</code></td><td>MOS 6502 assembly source files (<code>.assembler.txt</code>).</td></tr>
+    <tr><td><code>ORAO DISASSEMBLER</code></td><td>Disassembled listings with resolved addresses and machine bytes.</td></tr>
+    <tr><td><code>ORAO HEXDUMP</code></td><td>Plain hexadecimal dumps ready for inspection or conversion.</td></tr>
+    <tr><td><code>ORAO BASIC</code> / <code>ORAO OSNOVNI</code></td><td>Numbered final BASIC programs and unnumbered label-based sources.</td></tr>
+    <tr><td><code>ORAO TEMP</code></td><td>Automatic backup copies saved before TAP export.</td></tr>
+    <tr><td><code>ORAO TAP</code> / <code>ORAO WAV</code></td><td>Cassette formats: <code>.tap</code> for emulators and <code>.wav</code> audio for real hardware.</td></tr>
+    <tr><td><code>ORAO DMP</code></td><td>Emulator memory &amp; CPU state dumps (<code>.dmp</code>, <code>.bin</code>, <code>.txt</code> 64 KB).</td></tr>
+    <tr><td><code>ORAO IMAGES / SPRITES / FONTS</code></td><td>Graphics assets and exported code.</td></tr>
+    <tr><td><code>EPROM</code></td><td>ROM images (<code>BAS12.ROM</code>, <code>BAS13.ROM</code>, <code>CRT12.ROM</code>, <code>CRT13.ROM</code>, <code>ORAO13.ROM</code>).</td></tr>
+    <tr><td><code>EXTERNAL TOOLS</code></td><td><code>OraoWavCreator.exe</code> and <code>External tools\makewav.exe</code>.</td></tr>
+    <tr><td><code>ORAO EMULATOR</code></td><td>Standalone emulators (<code>OraoEmulator.exe</code>, <code>oraoemu.exe</code>, <code>OraoEmulator.ini</code>) and archives.</td></tr>
+    <tr><td><code>HELP</code></td><td>This offline HTML manual and the <code>SCREENSHOTS</code> folder.</td></tr>
+    <tr><td><code>TRANSLATIONS</code></td><td>UI translation <code>.json</code> files.</td></tr>
+    <tr><td><code>UPUTSTVO</code></td><td>Original manuals (<code>orao_manual.pdf</code>, <code>Orao_prirucnik_102_103.pdf</code>, <code>UPUTSTVO.pdf</code>).</td></tr>
+  </tbody>
+</table></div>
+
+    </section>
+    <nav class="pager"><div></div><a class="next" href="orao-computer.html"><small><span data-lang="sr-latn">Sledeća strana →</span><span data-lang="sr-cyrl">Следећа страна →</span><span data-lang="en">Next page →</span></small><strong><span data-lang="sr-latn">O računaru ORAO</span><span data-lang="sr-cyrl">О рачунару ORAO</span><span data-lang="en">About the ORAO Computer</span></strong></a></nav>
+    <footer class="doc-footer">
+      <span data-lang="sr-latn">ORAO BASKET - Uputstvo • Autor projekta: Željko Perić (Smederevo) • Offline HTML priručnik</span>
+      <span data-lang="sr-cyrl">ORAO BASKET - Упутство • Аутор пројекта: Жељко Перић (Смедерево) • Офлајн HTML приручник</span>
+      <span data-lang="en">ORAO BASKET - Manual • Author: Željko Perić (Smederevo) • Offline HTML documentation</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

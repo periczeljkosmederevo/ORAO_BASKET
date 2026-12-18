@@ -1,1339 +1,1251 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ORAO BASKET - Uputstvo</title>
-    <style>
-        :root {
-            --bg: #0f1419;
-            --bg-elev: #161d26;
-            --bg-card: #1b2430;
-            --border: #2a3647;
-            --text: #e6edf3;
-            --text-muted: #9fb0c4;
-            --accent: #3ddc84;
-            --accent-soft: rgba(61, 220, 132, 0.14);
-            --accent-2: #58a6ff;
-            --warn: #f0b429;
-            --warn-soft: rgba(240, 180, 41, 0.12);
-            --code-bg: #0b0f14;
-            --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-            --sidebar-w: 270px;
-        }
-
-        [data-theme="light"] {
-            --bg: #f6f8fa;
-            --bg-elev: #ffffff;
-            --bg-card: #ffffff;
-            --border: #d8dee6;
-            --text: #1b2430;
-            --text-muted: #526071;
-            --accent: #0f8a4b;
-            --accent-soft: rgba(15, 138, 75, 0.10);
-            --accent-2: #0969da;
-            --warn: #9a6700;
-            --warn-soft: rgba(154, 103, 0, 0.08);
-            --code-bg: #eef2f6;
-            --shadow: 0 4px 18px rgba(16, 24, 40, 0.08);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.62;
-            font-size: 15px;
-        }
-
-        /* Topbar */
-        header.topbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 60px;
-            background: var(--bg-elev);
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 18px;
-            z-index: 100;
-            gap: 12px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 700;
-            font-size: 16px;
-            letter-spacing: 0.3px;
-            white-space: nowrap;
-        }
-
-        .brand-badge {
-            width: 28px;
-            height: 28px;
-            border-radius: 7px;
-            background: linear-gradient(135deg, #102a1d, #0f8a4b);
-            border: 1px solid var(--accent);
-            display: grid;
-            place-items: center;
-            color: #9effc3;
-            font-family: "Consolas", "Courier New", monospace;
-            font-weight: 800;
-            font-size: 13px;
-        }
-
-        .brand-sub {
-            color: var(--text-muted);
-            font-weight: 400;
-            font-size: 13px;
-            margin-left: 4px;
-        }
-
-        .controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: nowrap;
-        }
-
-        .search-wrap {
-            position: relative;
-            width: 220px;
-        }
-
-            .search-wrap input {
-                width: 100%;
-                padding: 7px 10px 7px 30px;
-                border-radius: 8px;
-                border: 1px solid var(--border);
-                background: var(--bg);
-                color: var(--text);
-                font-size: 13px;
-                outline: none;
-            }
-
-                .search-wrap input:focus {
-                    border-color: var(--accent);
-                }
-
-        .search-icon {
-            position: absolute;
-            left: 9px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 13px;
-            pointer-events: none;
-        }
-
-        .lang-switch {
-            display: flex;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 2px;
-        }
-
-        .lang-btn {
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            padding: 5px 9px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-            .lang-btn:hover {
-                color: var(--text);
-            }
-
-            .lang-btn.active {
-                background: var(--accent);
-                color: #09130d;
-            }
-
-        [data-theme="light"] .lang-btn.active {
-            color: #ffffff;
-        }
-
-        .icon-btn {
-            border: 1px solid var(--border);
-            background: var(--bg);
-            color: var(--text);
-            border-radius: 8px;
-            padding: 6px 10px;
-            cursor: pointer;
-            font-size: 14px;
-            line-height: 1;
-        }
-
-            .icon-btn:hover {
-                border-color: var(--accent);
-            }
-
-        /* Layout */
-        .layout {
-            display: flex;
-            padding-top: 60px;
-            min-height: 100vh;
-        }
-
-        nav.sidebar {
-            position: fixed;
-            top: 60px;
-            bottom: 0;
-            left: 0;
-            width: var(--sidebar-w);
-            background: var(--bg-elev);
-            border-right: 1px solid var(--border);
-            padding: 16px 12px 28px;
-            overflow-y: auto;
-        }
-
-        .nav-group-label {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.9px;
-            color: var(--text-muted);
-            padding: 10px 10px 6px;
-            font-weight: 700;
-        }
-
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 10px;
-            border-radius: 7px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 13.5px;
-            margin-bottom: 2px;
-            border: 1px solid transparent;
-        }
-
-            .nav-link:hover {
-                color: var(--text);
-                background: var(--accent-soft);
-            }
-
-            .nav-link.active {
-                color: var(--accent);
-                background: var(--accent-soft);
-                border-color: rgba(61, 220, 132, 0.25);
-                font-weight: 600;
-            }
-
-            .nav-link .dot {
-                width: 6px;
-                height: 6px;
-                border-radius: 50%;
-                background: currentColor;
-                opacity: 0.7;
-                flex-shrink: 0;
-            }
-
-        main.content {
-            margin-left: var(--sidebar-w);
-            flex: 1;
-            max-width: 960px;
-            padding: 28px 36px 80px;
-        }
-
-        /* Sections */
-        .hero {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 24px 28px;
-            margin-bottom: 26px;
-            box-shadow: var(--shadow);
-        }
-
-            .hero h1 {
-                margin: 0 0 8px;
-                font-size: 28px;
-                line-height: 1.25;
-            }
-
-            .hero p {
-                margin: 0 0 14px;
-                color: var(--text-muted);
-                font-size: 15.5px;
-            }
-
-        .pill-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .pill {
-            font-size: 12px;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: var(--accent-soft);
-            color: var(--accent);
-            border: 1px solid rgba(61, 220, 132, 0.28);
-        }
-
-        section.doc-section {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 24px 28px;
-            margin-bottom: 22px;
-            scroll-margin-top: 76px;
-            box-shadow: var(--shadow);
-        }
-
-            section.doc-section.hidden-by-search {
-                display: none;
-            }
-
-            section.doc-section h2 {
-                margin: 0 0 12px;
-                font-size: 21px;
-                padding-bottom: 10px;
-                border-bottom: 1px solid var(--border);
-                display: flex;
-                align-items: center;
-                gap: 10px;
-            }
-
-            section.doc-section h3 {
-                margin: 18px 0 8px;
-                font-size: 15.5px;
-                color: var(--accent-2);
-            }
-
-        p {
-            margin: 8px 0 12px;
-        }
-
-        ul, ol {
-            margin: 6px 0 14px;
-            padding-left: 22px;
-        }
-
-        li {
-            margin-bottom: 5px;
-        }
-
-        .callout {
-            background: var(--accent-soft);
-            border-left: 3px solid var(--accent);
-            padding: 12px 15px;
-            border-radius: 0 8px 8px 0;
-            margin: 14px 0;
-            font-size: 14px;
-        }
-
-            .callout.warn {
-                background: var(--warn-soft);
-                border-left-color: var(--warn);
-            }
-
-        /* Code blocks */
-        .code-block {
-            position: relative;
-            margin: 12px 0 16px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--code-bg);
-            overflow: hidden;
-        }
-
-            .code-block pre {
-                margin: 0;
-                padding: 14px 16px;
-                overflow-x: auto;
-                font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
-                font-size: 13px;
-                line-height: 1.5;
-                color: var(--text);
-            }
-
-        .copy-btn {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            border: 1px solid var(--border);
-            background: var(--bg-elev);
-            color: var(--text-muted);
-            border-radius: 6px;
-            padding: 4px 9px;
-            font-size: 11.5px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-            .copy-btn:hover {
-                color: var(--accent);
-                border-color: var(--accent);
-            }
-
-        code.inline {
-            font-family: "Consolas", "Courier New", monospace;
-            background: var(--code-bg);
-            border: 1px solid var(--border);
-            padding: 1px 5px;
-            border-radius: 5px;
-            font-size: 13px;
-        }
-
-        /* Tables */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 12px 0 16px;
-            font-size: 13.5px;
-        }
-
-        th, td {
-            text-align: left;
-            padding: 9px 12px;
-            border: 1px solid var(--border);
-            vertical-align: top;
-        }
-
-        th {
-            background: var(--code-bg);
-            font-weight: 700;
-            color: var(--text);
-        }
-
-        td.mono {
-            font-family: "Consolas", "Courier New", monospace;
-            white-space: nowrap;
-        }
-
-        /* Screenshot slot */
-        figure.shot {
-            margin: 14px 0 6px;
-            padding: 0;
-        }
-
-            figure.shot img {
-                max-width: 100%;
-                border-radius: 10px;
-                border: 1px solid var(--border);
-                display: block;
-            }
-
-        .shot-placeholder {
-            border: 1px dashed var(--border);
-            background: var(--code-bg);
-            color: var(--text-muted);
-            border-radius: 10px;
-            padding: 18px;
-            font-size: 12.5px;
-            text-align: center;
-            font-family: "Consolas", "Courier New", monospace;
-        }
-
-        figcaption {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 6px;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 12px;
-            margin: 12px 0;
-        }
-
-        .mini-card {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 14px 16px;
-        }
-
-            .mini-card strong {
-                display: block;
-                margin-bottom: 4px;
-                color: var(--accent);
-                font-size: 14px;
-            }
-
-            .mini-card p {
-                margin: 0;
-                font-size: 13.5px;
-                color: var(--text-muted);
-            }
-
-        #empty-search {
-            display: none;
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--text-muted);
-            border: 1px dashed var(--border);
-            border-radius: 12px;
-        }
-
-        footer {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 12.5px;
-            margin-top: 28px;
-        }
-
-        @media (max-width: 860px) {
-            nav.sidebar {
-                display: none;
-            }
-
-            main.content {
-                margin-left: 0;
-                padding: 20px 16px 60px;
-            }
-
-            .brand-sub {
-                display: none;
-            }
-
-            .search-wrap {
-                width: 130px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORAO BASKET - Uputstvo</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --bg-elev: #161d26;
+    --bg-card: #1b2430;
+    --border: #2a3647;
+    --text: #e6edf3;
+    --text-muted: #9fb0c4;
+    --accent: #3ddc84;
+    --accent-soft: rgba(61, 220, 132, 0.14);
+    --accent-2: #58a6ff;
+    --warn: #f0b429;
+    --warn-soft: rgba(240, 180, 41, 0.12);
+    --code-bg: #0b0f14;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    --sidebar-w: 270px;
+  }
+
+  [data-theme="light"] {
+    --bg: #f6f8fa;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: #d8dee6;
+    --text: #1b2430;
+    --text-muted: #526071;
+    --accent: #0f8a4b;
+    --accent-soft: rgba(15, 138, 75, 0.10);
+    --accent-2: #0969da;
+    --warn: #9a6700;
+    --warn-soft: rgba(154, 103, 0, 0.08);
+    --code-bg: #eef2f6;
+    --shadow: 0 4px 18px rgba(16, 24, 40, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 15px;
+  }
+
+  /* Topbar */
+  header.topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 60px;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    z-index: 100;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .brand-badge {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #102a1d, #0f8a4b);
+    border: 1px solid var(--accent);
+    display: grid;
+    place-items: center;
+    color: #9effc3;
+    font-family: "Consolas", "Courier New", monospace;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .brand-sub {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 13px;
+    margin-left: 4px;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .search-wrap {
+    position: relative;
+    width: 220px;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 7px 10px 7px 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-icon {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 13px;
+    pointer-events: none;
+  }
+
+  .lang-switch {
+    display: flex;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .lang-btn:hover { color: var(--text); }
+  .lang-btn.active {
+    background: var(--accent);
+    color: #09130d;
+  }
+  [data-theme="light"] .lang-btn.active { color: #ffffff; }
+
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+
+  /* Layout */
+  .layout {
+    display: flex;
+    padding-top: 60px;
+    min-height: 100vh;
+  }
+  nav.sidebar {
+    position: fixed;
+    top: 60px;
+    bottom: 0;
+    left: 0;
+    width: var(--sidebar-w);
+    background: var(--bg-elev);
+    border-right: 1px solid var(--border);
+    padding: 16px 12px 28px;
+    overflow-y: auto;
+  }
+  .nav-group-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--text-muted);
+    padding: 10px 10px 6px;
+    font-weight: 700;
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    margin-bottom: 2px;
+    border: 1px solid transparent;
+  }
+  .nav-link:hover {
+    color: var(--text);
+    background: var(--accent-soft);
+  }
+  .nav-link.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: rgba(61, 220, 132, 0.25);
+    font-weight: 600;
+  }
+  .nav-link .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+
+  main.content {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    max-width: 960px;
+    padding: 28px 36px 80px;
+  }
+
+  /* Sections */
+  .hero {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow);
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    line-height: 1.25;
+  }
+  .hero p {
+    margin: 0 0 14px;
+    color: var(--text-muted);
+    font-size: 15.5px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(61, 220, 132, 0.28);
+  }
+
+  section.doc-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    scroll-margin-top: 76px;
+    box-shadow: var(--shadow);
+  }
+  section.doc-section.hidden-by-search { display: none; }
+  section.doc-section h2 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section.doc-section h3 {
+    margin: 18px 0 8px;
+    font-size: 15.5px;
+    color: var(--accent-2);
+  }
+  p { margin: 8px 0 12px; }
+  ul, ol { margin: 6px 0 14px; padding-left: 22px; }
+  li { margin-bottom: 5px; }
+
+  .callout {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 12px 15px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .callout.warn {
+    background: var(--warn-soft);
+    border-left-color: var(--warn);
+  }
+
+  /* Code blocks */
+  .code-block {
+    position: relative;
+    margin: 12px 0 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+    overflow: hidden;
+  }
+  .code-block pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .copy-btn {
+    position: absolute;
+    top: 8px; right: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  code.inline {
+    font-family: "Consolas", "Courier New", monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-size: 13px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--code-bg);
+    font-weight: 700;
+    color: var(--text);
+  }
+  td.mono {
+    font-family: "Consolas", "Courier New", monospace;
+    white-space: nowrap;
+  }
+
+  /* Screenshot slot */
+  figure.shot {
+    margin: 14px 0 6px;
+    padding: 0;
+  }
+  figure.shot img {
+    max-width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: block;
+  }
+  .shot-placeholder {
+    border: 1px dashed var(--border);
+    background: var(--code-bg);
+    color: var(--text-muted);
+    border-radius: 10px;
+    padding: 18px;
+    font-size: 12.5px;
+    text-align: center;
+    font-family: "Consolas", "Courier New", monospace;
+  }
+  figcaption {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .mini-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .mini-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--accent);
+    font-size: 14px;
+  }
+  .mini-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  #empty-search {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    margin-top: 28px;
+  }
+
+  @media (max-width: 860px) {
+    nav.sidebar { display: none; }
+    main.content { margin-left: 0; padding: 20px 16px 60px; }
+    .brand-sub { display: none; }
+    .search-wrap { width: 130px; }
+  }
+</style>
 </head>
 <body>
-    <header class="topbar">
-        <div class="brand">
-            <div class="brand-badge">OB</div>
-            <span>ORAO BASKET</span>
-            <span class="brand-sub" id="ui-subtitle">Developer Environment Manual</span>
-        </div>
-        <div class="controls">
-            <div class="search-wrap">
-                <span class="search-icon">⌕</span>
-                <input id="search-input" type="search" placeholder="Search..." aria-label="Search manual">
-            </div>
-            <div class="lang-switch" role="group" aria-label="Language">
-                <button class="lang-btn" data-lang="en">EN</button>
-                <button class="lang-btn" data-lang="sr-latn">SR (Lat)</button>
-                <button class="lang-btn" data-lang="sr-cyrl">СР (Ћир)</button>
-            </div>
-            <button class="icon-btn" id="theme-btn" title="Toggle theme">◐</button>
-        </div>
-    </header>
-
-    <div class="layout">
-        <nav class="sidebar" id="sidebar"></nav>
-        <main class="content">
-            <div id="manual-root"></div>
-            <div id="empty-search"></div>
-            <footer id="ui-footer"></footer>
-        </main>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">OB</div>
+      <span>ORAO BASKET</span>
+      <span class="brand-sub" id="ui-subtitle">Developer Environment Manual</span>
     </div>
+    <div class="controls">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="search-input" type="search" placeholder="Search..." aria-label="Search manual">
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="sr-latn">SR (Lat)</button>
+        <button class="lang-btn" data-lang="sr-cyrl">СР (Ћир)</button>
+      </div>
+      <button class="icon-btn" id="theme-btn" title="Toggle theme">◐</button>
+    </div>
+  </header>
 
-    <script>
+  <div class="layout">
+    <nav class="sidebar" id="sidebar"></nav>
+    <main class="content">
+      <div id="manual-root"></div>
+      <div id="empty-search"></div>
+      <footer id="ui-footer"></footer>
+    </main>
+  </div>
+
+<script>
 const MANUAL_DATA = {
-          en: {
-            subtitle: "Developer Environment Manual",
-            searchPlaceholder: "Search manual...",
-            copyLabel: "Copy",
-            copiedLabel: "Copied",
-            emptySearch: "No matching sections found. Clear the search box to show all topics.",
-            footer: "ORAO BASKET MANUAL",
-            navGroup1: "Getting Started",
-            navGroup2: "Workspace Tabs",
-            navGroup3: "Reference",
-            heroTitle: "ORAO BASKET — Developer Environment for ORAO",
-            heroDesc: "A modern .NET 10 open-source IDE combining a MOS 6502 Assembler & Disassembler, labeled BASIC editor, automatic monochrome Image Importer, Sprite & Font Designers, and a built-in ORAO 102/103 emulator with TAP/WAV cassette deck and memory dump tools.",
-            heroPills: ["MOS 6502", "ORAO BASIC", "Auto 1bpp Image", "16×16 Sprites", "TAP / WAV / DMP", "F1 Context Help"],
-            shotHint: "Place screenshot here:",
-            sections: [
-              {
-                id: "overview",
-                nav: "Overview & Quick Start",
-                group: 1,
-                title: "Overview & Quick Start",
-                html: `
-                  <p>Press <strong>F1</strong> anywhere inside ORAO BASKET to jump straight to the matching chapter of this manual. You can also switch languages at any time using the <strong>EN / SR (Lat) / СР (Ћир)</strong> buttons in the top bar.</p>
-                  <div class="grid-2">
-                    <div class="mini-card"><strong>1. Write or Convert</strong><p>Use the MOS 6502 Assembler, BASIC Editor, Image Importer, Sprite Designer, or Font Designer.</p></div>
-                    <div class="mini-card"><strong>2. Export</strong><p>Generate clean <code>.txt</code>, <code>.hexdump.txt</code>, <code>.basic.tap</code>, <code>.assembler.tap</code>, or <code>.wav</code> files.</p></div>
-                    <div class="mini-card"><strong>3. Test in Emulator</strong><p>Open the <strong>ORAO EMULATOR</strong> tab, insert your tape or import code directly into RAM, and run it immediately.</p></div>
-                    <div class="mini-card"><strong>4. Save Snapshots</strong><p>Use <strong>Memory (DMP)</strong> to save and reload 32K/64K memory dumps in the dedicated <code>ORAO DMP</code> folder.</p></div>
-                  </div>
-                  <h3>Project Data Folders</h3>
-                  <ul>
-                    <li><code class="inline">ORAO BASIC</code> / <code class="inline">ORAO OSNOVNI</code> / <code class="inline">ORAO TEMP</code> — numbered BASIC, unlabeled source, and backup copies created before TAP export.</li>
-                    <li><code class="inline">ORAO ASSEMBLER</code> / <code class="inline">ORAO DISASSEMBLER</code> / <code class="inline">ORAO HEXDUMP</code> — assembly source and compiled listings.</li>
-                    <li><code class="inline">ORAO TAP</code> / <code class="inline">ORAO WAV</code> / <code class="inline">ORAO DMP</code> — cassette images and memory snapshots.</li>
-                    <li><code class="inline">ORAO IMAGES</code> / <code class="inline">ORAO SPRITES</code> / <code class="inline">ORAO FONTS</code> — graphics assets.</li>
-                    <li><code class="inline">TRANSLATIONS</code> / <code class="inline">EPROM</code> / <code class="inline">EXTERNAL TOOLS</code> — UI translations, ROM images, and WAV utilities.</li>
-                  </ul>
-                `
-              },
-              {
-                id: "assembler",
-                nav: "MOS 6502 Assembler",
-                group: 2,
-                title: "MOS 6502 Assembler",
-                shot: "images/assembler.png",
-                html: `
-                  <p>The Assembler tab has three panels: <strong>Export document</strong> (left), <strong>Assembler source</strong> (middle), and <strong>Export &amp; options</strong> (right). You can export as <strong>Disassembler</strong>, <strong>Hex Dump</strong>, or a self-loading <strong>BASIC</strong> program (<code class="inline">FOR/NEXT</code> + <code class="inline">POKE</code> + <code class="inline">LNK</code>).</p>
-                  <h3>Key Symbols &amp; Directives</h3>
-                  <table>
-                    <thead><tr><th>Syntax</th><th>Meaning</th><th>Example</th></tr></thead>
-                    <tbody>
-                      <tr><td class="mono">$HH / $HHLL</td><td>Hexadecimal byte or address</td><td class="mono">LDA #$0C, JSR $E762</td></tr>
-                      <tr><td class="mono">%N</td><td>Decimal value (auto-converted to hex)</td><td class="mono">LDA #%12</td></tr>
-                      <tr><td class="mono">:LABEL:</td><td>Jump or data label (cannot be empty)</td><td class="mono">:PRINT1: ... BNE :PRINT1:</td></tr>
-                      <tr><td class="mono">"..."</td><td>Character literal or string inside data block</td><td class="mono">CMP "!" / "HELLO"</td></tr>
-                      <tr><td class="mono">; ...</td><td>Comment to end of line</td><td class="mono">; Clear screen</td></tr>
-                      <tr><td class="mono">:START ADDRESS:</td><td>Sets memory address of the following block</td><td class="mono">:START ADDRESS: $2000</td></tr>
-                      <tr><td class="mono">:START: / :END:</td><td>Marks program entry point (used by <code>LNK</code>) and end</td><td class="mono">:START: ... :END: RTS</td></tr>
-                      <tr><td class="mono">:DATA: / :END DATA:</td><td>Defines raw byte/string data blocks</td><td class="mono">:DATA1: "EAGLE" :END DATA1:</td></tr>
-                    </tbody>
-                  </table>
-                  <h3>Minimal Example (Hello Eagle)</h3>
-                  <div class="code-block"><button class="copy-btn">Copy</button><pre>:START ADDRESS: $2000
+  en: {
+    subtitle: "Developer Environment Manual",
+    searchPlaceholder: "Search manual...",
+    copyLabel: "Copy",
+    copiedLabel: "Copied",
+    emptySearch: "No matching sections found. Clear the search box to show all topics.",
+    footer: "ORAO BASKET Open Source (.NET 10) — Developer Manual for ORAO 102 / 103. Author: Perić Željko.",
+    navGroup1: "Getting Started",
+    navGroup2: "Workspace Tabs",
+    navGroup3: "Reference",
+    heroTitle: "ORAO BASKET — Developer Environment for ORAO",
+    heroDesc: "A modern .NET 10 open-source IDE combining a MOS 6502 Assembler & Disassembler, labeled BASIC editor, automatic monochrome Image Importer, Sprite & Font Designers, and a built-in ORAO 102/103 emulator with TAP/WAV cassette deck and memory dump tools.",
+    heroPills: ["MOS 6502", "ORAO BASIC", "Auto 1bpp Image", "16×16 Sprites", "TAP / WAV / DMP", "F1 Context Help"],
+    shotHint: "Place screenshot here:",
+    sections: [
+      {
+        id: "overview",
+        nav: "Overview & Quick Start",
+        group: 1,
+        title: "Overview & Quick Start",
+        html: `
+          <p>Press <strong>F1</strong> anywhere inside ORAO BASKET to jump straight to the matching chapter of this manual. You can also switch languages at any time using the <strong>EN / SR (Lat) / СР (Ћир)</strong> buttons in the top bar.</p>
+          <div class="grid-2">
+            <div class="mini-card"><strong>1. Write or Convert</strong><p>Use the MOS 6502 Assembler, BASIC Editor, Image Importer, Sprite Designer, or Font Designer.</p></div>
+            <div class="mini-card"><strong>2. Export</strong><p>Generate clean <code>.txt</code>, <code>.hexdump.txt</code>, <code>.basic.tap</code>, <code>.assembler.tap</code>, or <code>.wav</code> files.</p></div>
+            <div class="mini-card"><strong>3. Test in Emulator</strong><p>Open the <strong>ORAO EMULATOR</strong> tab, insert your tape or import code directly into RAM, and run it immediately.</p></div>
+            <div class="mini-card"><strong>4. Save Snapshots</strong><p>Use <strong>Memory (DMP)</strong> to save and reload 32K/64K memory dumps in the dedicated <code>ORAO DMP</code> folder.</p></div>
+          </div>
+          <h3>Project Data Folders</h3>
+          <ul>
+            <li><code class="inline">ORAO BASIC</code> / <code class="inline">ORAO OSNOVNI</code> / <code class="inline">ORAO TEMP</code> — numbered BASIC, unlabeled source, and backup copies created before TAP export.</li>
+            <li><code class="inline">ORAO ASSEMBLER</code> / <code class="inline">ORAO DISASSEMBLER</code> / <code class="inline">ORAO HEXDUMP</code> — assembly source and compiled listings.</li>
+            <li><code class="inline">ORAO TAP</code> / <code class="inline">ORAO WAV</code> / <code class="inline">ORAO DMP</code> — cassette images and memory snapshots.</li>
+            <li><code class="inline">ORAO IMAGES</code> / <code class="inline">ORAO SPRITES</code> / <code class="inline">ORAO FONTS</code> — graphics assets.</li>
+            <li><code class="inline">TRANSLATIONS</code> / <code class="inline">EPROM</code> / <code class="inline">EXTERNAL TOOLS</code> — UI translations, ROM images, and WAV utilities.</li>
+          </ul>
+        `
+      },
+      {
+        id: "assembler",
+        nav: "MOS 6502 Assembler",
+        group: 2,
+        title: "MOS 6502 Assembler",
+        shot: "images/assembler.png",
+        html: `
+          <p>The Assembler tab has three panels: <strong>Export document</strong> (left), <strong>Assembler source</strong> (middle), and <strong>Export &amp; options</strong> (right). You can export as <strong>Disassembler</strong>, <strong>Hex Dump</strong>, or a self-loading <strong>BASIC</strong> program (<code class="inline">FOR/NEXT</code> + <code class="inline">POKE</code> + <code class="inline">LNK</code>).</p>
+          <h3>Key Symbols &amp; Directives</h3>
+          <table>
+            <thead><tr><th>Syntax</th><th>Meaning</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">$HH / $HHLL</td><td>Hexadecimal byte or address</td><td class="mono">LDA #$0C, JSR $E762</td></tr>
+              <tr><td class="mono">%N</td><td>Decimal value (auto-converted to hex)</td><td class="mono">LDA #%12</td></tr>
+              <tr><td class="mono">:LABEL:</td><td>Jump or data label (cannot be empty)</td><td class="mono">:PRINT1: ... BNE :PRINT1:</td></tr>
+              <tr><td class="mono">"..."</td><td>Character literal or string inside data block</td><td class="mono">CMP "!" / "HELLO"</td></tr>
+              <tr><td class="mono">; ...</td><td>Comment to end of line</td><td class="mono">; Clear screen</td></tr>
+              <tr><td class="mono">:START ADDRESS:</td><td>Sets memory address of the following block</td><td class="mono">:START ADDRESS: $2000</td></tr>
+              <tr><td class="mono">:START: / :END:</td><td>Marks program entry point (used by <code>LNK</code>) and end</td><td class="mono">:START: ... :END: RTS</td></tr>
+              <tr><td class="mono">:DATA: / :END DATA:</td><td>Defines raw byte/string data blocks</td><td class="mono">:DATA1: "EAGLE" :END DATA1:</td></tr>
+            </tbody>
+          </table>
+          <h3>Minimal Example (Hello Eagle)</h3>
+          <div class="code-block"><button class="copy-btn">Copy</button><pre>:START ADDRESS: $2000
 
 :START:   LDA #%12        ; clear screen
-                  JSR $E762
-                  LDX #$00
+          JSR $E762
+          LDX #$00
 :LOOP:    LDA :DATA:,X
-                  CMP #$00
-                  BEQ :END:
-                  JSR $E762
-                  INX
-                  BNE :LOOP:
+          CMP #$00
+          BEQ :END:
+          JSR $E762
+          INX
+          BNE :LOOP:
 :END:     RTS
 
 :START ADDRESS: $1000
 :DATA:
-                  "HELLO EAGLE!"
-                  $00
+          "HELLO EAGLE!"
+          $00
 :END DATA:</pre></div>
-                  <div class="callout"><strong>Running exported code on ORAO:</strong> Load <code>.assembler.tap</code> using <code class="inline">LMEM ""</code>. Start from BASIC with <code class="inline">LNK 8192</code> (decimal for <code>$2000</code>), or exit to Monitor and type <code class="inline">U2000</code>.</div>
-                `
-              },
-              {
-                id: "basic",
-                nav: "BASIC Editor",
-                group: 2,
-                title: "BASIC Editor",
-                shot: "images/basic.png",
-                html: `
-                  <p>Write readable ORAO BASIC without line numbers using labels, then switch to the <strong>Final Document</strong> tab to automatically number lines, replace labels, check line length (ORAO limit: <strong>72 characters</strong>), and optionally compress code.</p>
-                  <h3>Sub-tabs</h3>
-                  <ul>
-                    <li><strong>Source Document</strong> — edit unlabeled BASIC with <code>:LABEL:</code> markers.</li>
-                    <li><strong>Final Document</strong> — preview numbered code, syntax-checked and ready for export.</li>
-                    <li><strong>Options</strong> — set starting line number, step, max line length, YUSCII (<code>windows-1251</code>), syntax checks, and compression (removing spaces and replacing <code>REM</code> with <code>:</code>).</li>
-                  </ul>
-                  <h3>Example</h3>
-                  <div class="code-block"><button class="copy-btn">Copy</button><pre>REM Source without line numbers
+          <div class="callout"><strong>Running exported code on ORAO:</strong> Load <code>.assembler.tap</code> using <code class="inline">LMEM ""</code>. Start from BASIC with <code class="inline">LNK 8192</code> (decimal for <code>$2000</code>), or exit to Monitor and type <code class="inline">U2000</code>.</div>
+        `
+      },
+      {
+        id: "basic",
+        nav: "BASIC Editor",
+        group: 2,
+        title: "BASIC Editor",
+        shot: "images/basic.png",
+        html: `
+          <p>Write readable ORAO BASIC without line numbers using labels, then switch to the <strong>Final Document</strong> tab to automatically number lines, replace labels, check line length (ORAO limit: <strong>72 characters</strong>), and optionally compress code.</p>
+          <h3>Sub-tabs</h3>
+          <ul>
+            <li><strong>Source Document</strong> — edit unlabeled BASIC with <code>:LABEL:</code> markers.</li>
+            <li><strong>Final Document</strong> — preview numbered code, syntax-checked and ready for export.</li>
+            <li><strong>Options</strong> — set starting line number, step, max line length, YUSCII (<code>windows-1251</code>), syntax checks, and compression (removing spaces and replacing <code>REM</code> with <code>:</code>).</li>
+          </ul>
+          <h3>Example</h3>
+          <div class="code-block"><button class="copy-btn">Copy</button><pre>REM Source without line numbers
 CLS
 I=0
 :L1: PRINT I;"."
 I=I+1
 IF I&lt;10 THEN :L1:
 END</pre></div>
-                  <div class="callout"><strong>Export to TAP workflow:</strong> Right-clicking the Final Document and selecting <em>Export to TAP</em> intentionally opens a backup dialog first in <strong>ORAO TEMP</strong> (saves <code>.osnovni.txt</code> and <code>.basic.txt</code>), then opens <strong>ORAO TAP</strong> to write the <code>.basic.tap</code> file. Program names inside the TAP header are limited to <strong>10 characters</strong>. Canceling the backup dialog skips only the backup and still proceeds to TAP creation.</div>
-                `
-              },
-              {
-                id: "image-importer",
-                nav: "Image Importer",
-                group: 2,
-                title: "Image Importer",
-                shot: "images/image-importer.png",
-                html: `
-                  <p>Converts any image into ORAO-ready object code as <strong>BASIC</strong>, <strong>Assembler</strong>, or <strong>Hex Dump</strong>.</p>
-                  <h3>Automatic Image Preparation</h3>
-                  <ul>
-                    <li>Supports <strong>PNG, JPG, JPEG, BMP, GIF, TIFF</strong>.</li>
-                    <li>Already prepared <strong>1bpp monochrome images ≤ 255×255</strong> are kept pixel-identical without modification.</li>
-                    <li>Larger or color images are automatically <strong>resized proportionally</strong> (longest side max 255 px), flattened onto a white background (for transparent PNG/GIF), and converted to true <strong>1bpp monochrome</strong> (white = bit <code>1</code>, black = bit <code>0</code>).</li>
-                  </ul>
-                  <h3>Conversion Options</h3>
-                  <ul>
-                    <li><strong>Byte array</strong> — packs 8 horizontal pixels per byte (best for rasters &amp; fonts).</li>
-                    <li><strong>Line array</strong> — stores consecutive run lengths of black/white pixels.</li>
-                    <li><strong>Bit numbering</strong> — <code>MSBo</code> for raster images/fonts; <code>LSBo</code> for sprites.</li>
-                    <li><strong>Compression</strong> — BASIC RLE pairs <code>(-count, value)</code> or Assembler RLE for <code>$00</code>/<code>$FF</code> runs.</li>
-                  </ul>
-                  <div class="callout warn"><strong>Important: Why raw Assembler/Hex Dump data shows "two side-by-side images" if loaded straight at <code>$6000</code>:</strong> ORAO video RAM is always <strong>32 bytes (256 px) per row</strong>. A 128 px wide image is only <strong>16 bytes</strong> per row. BASIC automatically skips <code>32 - W</code> bytes at the end of every row. Raw Assembler/Hex Dump exports stay tightly packed (no wasted RAM on blank columns) so your 6502 blit routine can load the image into a general RAM buffer (e.g. <code>$4000</code>) and copy <code>W</code> bytes per row to <code>$6000</code> with a <code>32 - W</code> stride.</div>
-                `
-              },
-              {
-                id: "sprite-designer",
-                nav: "Sprite Designer",
-                group: 2,
-                title: "Sprite Designer",
-                shot: "images/sprites.png",
-                html: `
-                  <p>Create fixed <strong>16×16 pixel</strong> sprites for ORAO BASIC commands <code class="inline">MOVE x,y</code> and <code class="inline">SMOVE address</code>.</p>
-                  <ul>
-                    <li>Right-click the drawing grid for tools: <strong>Point, Line, Rectangle, Filled Rectangle, Fill Area, Rubber, Inverse</strong>.</li>
-                    <li>Save/load sprite definitions (<code>ORAO SPRITES</code>) or sprite images (<code>ORAO SPRITE IMAGES</code>).</li>
-                    <li>Export as BASIC (32-byte <code>DATA</code> loader), packed Assembler data, or Hex Dump.</li>
-                  </ul>
-                  <div class="callout">As with narrower images and fonts, packed sprite bytes are designed to live in a general RAM buffer (e.g. <code>$1000</code> / <code>4096</code>), not dumped directly to <code>$6000</code>.</div>
-                `
-              },
-              {
-                id: "font-designer",
-                nav: "Font Designer",
-                group: 2,
-                title: "Font Designer",
-                shot: "images/fonts.png",
-                html: `
-                  <p>Design individual characters and assemble custom ORAO character sets to replace system fonts in memory.</p>
-                  <ul>
-                    <li>ORAO has <strong>3 character sets</strong> of <strong>32 characters</strong> each: Special Characters, Uppercase Letters, and Lowercase Letters.</li>
-                    <li>Step 1: Draw and save individual letters in the <strong>Letter Designer</strong>.</li>
-                    <li>Step 2: Load them into the <strong>Font Designer</strong>, pick the target set, and export as <strong>BASIC</strong>, <strong>Assembler</strong>, or <strong>Hex Dump</strong> (single letter or full font).</li>
-                  </ul>
-                `
-              },
-              {
-                id: "emulator",
-                nav: "ORAO Emulator & Tape",
-                group: 2,
-                title: "ORAO Emulator & Cassette Deck",
-                shot: "images/emulator.png",
-                html: `
-                  <p>The built-in emulator runs ORAO 102/103 software directly inside ORAO BASKET, with ROM selection, speed control, beeper/cassette audio, TAP/WAV cassette deck, and memory dump support.</p>
-                  <h3>Settings Menu Highlights</h3>
-                  <ul>
-                    <li><strong>Computer (ORAO) → ROM Version:</strong> Switch between <code>ORAO13.ROM</code> (16K), <code>BAS13 + CRT13</code> (ORAO 103), and <code>BAS12 + CRT12</code> (ORAO 102).</li>
-                    <li><strong>CPU Speed:</strong> 100% (1 MHz real speed), 200%, 500%, 1000% (10 MHz), or <strong>Max</strong> (currently ~16–20 MHz real / 25 MHz theoretical cap with 500k cycles per 20 ms tick).</li>
-                    <li><strong>Sound (Beeper):</strong> Controls both speaker effects and authentic cassette <strong>recording / loading audio</strong> at normal speed (1×/2×). Turbo speed mutes tape audio automatically.</li>
-                    <li><strong>Memory (DMP):</strong> Load/Save 32K or 64K memory dumps — opens the dedicated <code class="inline">ORAO DMP</code> folder by default.</li>
-                  </ul>
-                  <h3>Saving a Screen Image to Tape</h3>
-                  <p>Press the red <strong>REC</strong> button on the cassette deck, then execute:</p>
-                  <div class="code-block"><button class="copy-btn">Copy</button><pre>DMEM "SLIKA TM",24576,28671   ; Top half (128 rows: $6000-$6FFF, 4096 bytes)
+          <div class="callout"><strong>Export to TAP workflow:</strong> Right-clicking the Final Document and selecting <em>Export to TAP</em> intentionally opens a backup dialog first in <strong>ORAO TEMP</strong> (saves <code>.osnovni.txt</code> and <code>.basic.txt</code>), then opens <strong>ORAO TAP</strong> to write the <code>.basic.tap</code> file. Program names inside the TAP header are limited to <strong>10 characters</strong>. Canceling the backup dialog skips only the backup and still proceeds to TAP creation.</div>
+        `
+      },
+      {
+        id: "image-importer",
+        nav: "Image Importer",
+        group: 2,
+        title: "Image Importer",
+        shot: "images/image-importer.png",
+        html: `
+          <p>Converts any image into ORAO-ready object code as <strong>BASIC</strong>, <strong>Assembler</strong>, or <strong>Hex Dump</strong>.</p>
+          <h3>Automatic Image Preparation</h3>
+          <ul>
+            <li>Supports <strong>PNG, JPG, JPEG, BMP, GIF, TIFF</strong>.</li>
+            <li>Already prepared <strong>1bpp monochrome images ≤ 255×255</strong> are kept pixel-identical without modification.</li>
+            <li>Larger or color images are automatically <strong>resized proportionally</strong> (longest side max 255 px), flattened onto a white background (for transparent PNG/GIF), and converted to true <strong>1bpp monochrome</strong> (white = bit <code>1</code>, black = bit <code>0</code>).</li>
+          </ul>
+          <h3>Conversion Options</h3>
+          <ul>
+            <li><strong>Byte array</strong> — packs 8 horizontal pixels per byte (best for rasters &amp; fonts).</li>
+            <li><strong>Line array</strong> — stores consecutive run lengths of black/white pixels.</li>
+            <li><strong>Bit numbering</strong> — <code>MSBo</code> for raster images/fonts; <code>LSBo</code> for sprites.</li>
+            <li><strong>Compression</strong> — BASIC RLE pairs <code>(-count, value)</code> or Assembler RLE for <code>$00</code>/<code>$FF</code> runs.</li>
+          </ul>
+          <div class="callout warn"><strong>Important: Why raw Assembler/Hex Dump data shows "two side-by-side images" if loaded straight at <code>$6000</code>:</strong> ORAO video RAM is always <strong>32 bytes (256 px) per row</strong>. A 128 px wide image is only <strong>16 bytes</strong> per row. BASIC automatically skips <code>32 - W</code> bytes at the end of every row. Raw Assembler/Hex Dump exports stay tightly packed (no wasted RAM on blank columns) so your 6502 blit routine can load the image into a general RAM buffer (e.g. <code>$4000</code>) and copy <code>W</code> bytes per row to <code>$6000</code> with a <code>32 - W</code> stride.</div>
+        `
+      },
+      {
+        id: "sprite-designer",
+        nav: "Sprite Designer",
+        group: 2,
+        title: "Sprite Designer",
+        shot: "images/sprites.png",
+        html: `
+          <p>Create fixed <strong>16×16 pixel</strong> sprites for ORAO BASIC commands <code class="inline">MOVE x,y</code> and <code class="inline">SMOVE address</code>.</p>
+          <ul>
+            <li>Right-click the drawing grid for tools: <strong>Point, Line, Rectangle, Filled Rectangle, Fill Area, Rubber, Inverse</strong>.</li>
+            <li>Save/load sprite definitions (<code>ORAO SPRITES</code>) or sprite images (<code>ORAO SPRITE IMAGES</code>).</li>
+            <li>Export as BASIC (32-byte <code>DATA</code> loader), packed Assembler data, or Hex Dump.</li>
+          </ul>
+          <div class="callout">As with narrower images and fonts, packed sprite bytes are designed to live in a general RAM buffer (e.g. <code>$1000</code> / <code>4096</code>), not dumped directly to <code>$6000</code>.</div>
+        `
+      },
+      {
+        id: "font-designer",
+        nav: "Font Designer",
+        group: 2,
+        title: "Font Designer",
+        shot: "images/fonts.png",
+        html: `
+          <p>Design individual characters and assemble custom ORAO character sets to replace system fonts in memory.</p>
+          <ul>
+            <li>ORAO has <strong>3 character sets</strong> of <strong>32 characters</strong> each: Special Characters, Uppercase Letters, and Lowercase Letters.</li>
+            <li>Step 1: Draw and save individual letters in the <strong>Letter Designer</strong>.</li>
+            <li>Step 2: Load them into the <strong>Font Designer</strong>, pick the target set, and export as <strong>BASIC</strong>, <strong>Assembler</strong>, or <strong>Hex Dump</strong> (single letter or full font).</li>
+          </ul>
+        `
+      },
+      {
+        id: "emulator",
+        nav: "ORAO Emulator & Tape",
+        group: 2,
+        title: "ORAO Emulator & Cassette Deck",
+        shot: "images/emulator.png",
+        html: `
+          <p>The built-in emulator runs ORAO 102/103 software directly inside ORAO BASKET, with ROM selection, speed control, beeper/cassette audio, TAP/WAV cassette deck, and memory dump support.</p>
+          <h3>Settings Menu Highlights</h3>
+          <ul>
+            <li><strong>Computer (ORAO) → ROM Version:</strong> Switch between <code>ORAO13.ROM</code> (16K), <code>BAS13 + CRT13</code> (ORAO 103), and <code>BAS12 + CRT12</code> (ORAO 102).</li>
+            <li><strong>CPU Speed:</strong> 100% (1 MHz real speed), 200%, 500%, 1000% (10 MHz), or <strong>Max</strong> (currently ~16–20 MHz real / 25 MHz theoretical cap with 500k cycles per 20 ms tick).</li>
+            <li><strong>Sound (Beeper):</strong> Controls both speaker effects and authentic cassette <strong>recording / loading audio</strong> at normal speed (1×/2×). Turbo speed mutes tape audio automatically.</li>
+            <li><strong>Memory (DMP):</strong> Load/Save 32K or 64K memory dumps — opens the dedicated <code class="inline">ORAO DMP</code> folder by default.</li>
+          </ul>
+          <h3>Saving a Screen Image to Tape</h3>
+          <p>Press the red <strong>REC</strong> button on the cassette deck, then execute:</p>
+          <div class="code-block"><button class="copy-btn">Copy</button><pre>DMEM "SLIKA TM",24576,28671   ; Top half (128 rows: $6000-$6FFF, 4096 bytes)
 DMEM "SLIKA TM",24576,32767   ; Full screen (256 rows: $6000-$7FFF, 8192 bytes)</pre></div>
-                  <p>Load it back with <code class="inline">LMEM "SLIKA TM"</code>. When recording stops (silence returns / tape indicator turns green), click <strong>Stop</strong> to finalize the WAV or TAP file.</p>
-                `
-              },
-              {
-                id: "reference",
-                nav: "Technical Reference",
-                group: 3,
-                title: "Technical Reference",
-                html: `
-                  <h3>ORAO 102 / 103 Memory Map</h3>
-                  <table>
-                    <thead><tr><th>Hex Range</th><th>Decimal</th><th>Purpose</th></tr></thead>
-                    <tbody>
-                      <tr><td class="mono">$0400 – $5FFF</td><td class="mono">1024 – 24575</td><td>User RAM (BASIC &amp; Assembler programs / buffers)</td></tr>
-                      <tr><td class="mono">$6000 – $7FFF</td><td class="mono">24576 – 32767</td><td>Video RAM (256×256 px, 32 bytes × 256 rows = 8192 B)</td></tr>
-                      <tr><td class="mono">$87FF</td><td class="mono">34815</td><td>Cassette input port (signal on bit 6: <code>0xFF</code> / <code>0xBF</code>)</td></tr>
-                      <tr><td class="mono">$8800 – $8FFF</td><td class="mono">34816 – 36863</td><td>Speaker / Cassette output toggle</td></tr>
-                      <tr><td class="mono">$C000 – $DFFF</td><td class="mono">49152 – 57343</td><td>BASIC ROM (8 KB)</td></tr>
-                      <tr><td class="mono">$E000 – $FFFF</td><td class="mono">57344 – 65535</td><td>Monitor / CRT ROM (8 KB, GETKEY at <code>$E500</code>)</td></tr>
-                    </tbody>
-                  </table>
-                  <h3>YUSCII Character Mapping</h3>
-                  <table>
-                    <thead><tr><th>Character</th><th>Č / č</th><th>Ć / ć</th><th>Đ / đ</th><th>Š / š</th><th>Ž / ž</th><th>^</th></tr></thead>
-                    <tbody>
-                      <tr><td>YUSCII</td><td class="mono">[ / {</td><td class="mono">\\ / |</td><td class="mono">] / }</td><td class="mono">^ / ~</td><td class="mono">_ / DEL</td><td class="mono">\`</td></tr>
-                    </tbody>
-                  </table>
-                  <h3>External Tools</h3>
-                  <p>Inside <code class="inline">EXTERNAL TOOLS</code> you will find <strong>OraoWavCreator.exe</strong> and <strong>makewav.exe</strong> for converting final BASIC or Assembler Hex Dump text files into audio <code>.wav</code> files for loading on real ORAO hardware.</p>
-                `
-              }
-            ]
-          },
+          <p>Load it back with <code class="inline">LMEM "SLIKA TM"</code>. When recording stops (silence returns / tape indicator turns green), click <strong>Stop</strong> to finalize the WAV or TAP file.</p>
+        `
+      },
+      {
+        id: "reference",
+        nav: "Technical Reference",
+        group: 3,
+        title: "Technical Reference",
+        html: `
+          <h3>ORAO 102 / 103 Memory Map</h3>
+          <table>
+            <thead><tr><th>Hex Range</th><th>Decimal</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">$0400 – $5FFF</td><td class="mono">1024 – 24575</td><td>User RAM (BASIC &amp; Assembler programs / buffers)</td></tr>
+              <tr><td class="mono">$6000 – $7FFF</td><td class="mono">24576 – 32767</td><td>Video RAM (256×256 px, 32 bytes × 256 rows = 8192 B)</td></tr>
+              <tr><td class="mono">$87FF</td><td class="mono">34815</td><td>Cassette input port (signal on bit 6: <code>0xFF</code> / <code>0xBF</code>)</td></tr>
+              <tr><td class="mono">$8800 – $8FFF</td><td class="mono">34816 – 36863</td><td>Speaker / Cassette output toggle</td></tr>
+              <tr><td class="mono">$C000 – $DFFF</td><td class="mono">49152 – 57343</td><td>BASIC ROM (8 KB)</td></tr>
+              <tr><td class="mono">$E000 – $FFFF</td><td class="mono">57344 – 65535</td><td>Monitor / CRT ROM (8 KB, GETKEY at <code>$E500</code>)</td></tr>
+            </tbody>
+          </table>
+          <h3>YUSCII Character Mapping</h3>
+          <table>
+            <thead><tr><th>Character</th><th>Č / č</th><th>Ć / ć</th><th>Đ / đ</th><th>Š / š</th><th>Ž / ž</th><th>^</th></tr></thead>
+            <tbody>
+              <tr><td>YUSCII</td><td class="mono">[ / {</td><td class="mono">\\ / |</td><td class="mono">] / }</td><td class="mono">^ / ~</td><td class="mono">_ / DEL</td><td class="mono">\`</td></tr>
+            </tbody>
+          </table>
+          <h3>External Tools</h3>
+          <p>Inside <code class="inline">EXTERNAL TOOLS</code> you will find <strong>OraoWavCreator.exe</strong> and <strong>makewav.exe</strong> for converting final BASIC or Assembler Hex Dump text files into audio <code>.wav</code> files for loading on real ORAO hardware.</p>
+        `
+      }
+    ]
+  },
 
-          "sr-latn": {
-            subtitle: "Uputstvo za radno okruženje",
-            searchPlaceholder: "Pretraga uputstva...",
-            copyLabel: "Kopiraj",
-            copiedLabel: "Kopirano",
-            emptySearch: "Nema rezultata za ovu pretragu. Obriši tekst u polju za pretragu.",
-            footer: "ORAO BASKET PRIRUČNIK",
-            navGroup1: "Uvod",
-            navGroup2: "Tabovi radnog okruženja",
-            navGroup3: "Tehnička referenca",
-            heroTitle: "ORAO BASKET — Radno okruženje za ORAO developere",
-            heroDesc: "Moderno .NET 10 open-source okruženje koje objedinjuje MOS 6502 Asembler i Disasembler, BASIC editor sa labelama, automatski monohromatski uvoz slika, dizajner sprajtova i fontova, kao i ugrađeni ORAO 102/103 emulator sa TAP/WAV kasetofonom i DMP memorijom.",
-            heroPills: ["MOS 6502", "ORAO BASIC", "Auto 1bpp slika", "16×16 sprajtovi", "TAP / WAV / DMP", "F1 kontekstualna pomoć"],
-            shotHint: "Ovde ubaci screenshot:",
-            sections: [
-              {
-                id: "overview",
-                nav: "Pregled i brzi početak",
-                group: 1,
-                title: "Pregled i brzi početak",
-                html: `
-                  <p>Pritiskom na <strong>F1</strong> bilo gde u programu otvara se tačno poglavlje za trenutno aktivan tab. Jezik uputstva možeš u svakom trenutku promeniti dugmadima <strong>EN / SR (Lat) / СР (Ћир)</strong> u gornjoj traci.</p>
-                  <div class="grid-2">
-                    <div class="mini-card"><strong>1. Napiši ili konvertuj</strong><p>Koristi MOS 6502 Asembler, BASIC Editor, Uvoz slike, Dizajner sprajtova ili Dizajner fonta.</p></div>
-                    <div class="mini-card"><strong>2. Izvezi</strong><p>Generiši čiste <code>.txt</code>, <code>.hexdump.txt</code>, <code>.basic.tap</code>, <code>.assembler.tap</code> ili <code>.wav</code> fajlove.</p></div>
-                    <div class="mini-card"><strong>3. Testiraj u emulatoru</strong><p>Pređi na tab <strong>ORAO EMULATOR</strong>, ubaci kasetu ili uvezi kod direktno u RAM i odmah pokreni.</p></div>
-                    <div class="mini-card"><strong>4. Sačuvaj stanje memorije</strong><p>Opcija <strong>Memorija (DMP)</strong> podrazumevano otvara folder <code>ORAO DMP</code> za 32K/64K dump fajlove.</p></div>
-                  </div>
-                  <h3>Folderi sa podacima</h3>
-                  <ul>
-                    <li><code class="inline">ORAO BASIC</code> / <code class="inline">ORAO OSNOVNI</code> / <code class="inline">ORAO TEMP</code> — numerisani BASIC, izvorni dokument bez brojeva i rezervne kopije pre izvoza u TAP.</li>
-                    <li><code class="inline">ORAO ASSEMBLER</code> / <code class="inline">ORAO DISASSEMBLER</code> / <code class="inline">ORAO HEXDUMP</code> — asemblerski kod i izlazni listinzi.</li>
-                    <li><code class="inline">ORAO TAP</code> / <code class="inline">ORAO WAV</code> / <code class="inline">ORAO DMP</code> — kasetni fajlovi i memorijski dumpovi.</li>
-                    <li><code class="inline">ORAO IMAGES</code> / <code class="inline">ORAO SPRITES</code> / <code class="inline">ORAO FONTS</code> — grafički resursi.</li>
-                    <li><code class="inline">TRANSLATIONS</code> / <code class="inline">EPROM</code> / <code class="inline">EXTERNAL TOOLS</code> — prevodi interfejsa, ROM fajlovi i alati za WAV.</li>
-                  </ul>
-                `
-              },
-              {
-                id: "assembler",
-                nav: "MOS 6502 Asembler",
-                group: 2,
-                title: "MOS 6502 Asembler",
-                shot: "images/assembler.png",
-                html: `
-                  <p>Tab ima tri dela: <strong>izvozni dokument</strong> (levo), <strong>asemblerski izvor</strong> (sredina) i <strong>opcije izvoza</strong> (desno). Podržan je izvoz u <strong>Disasembler</strong>, <strong>Heksdamp</strong> ili samopokretajući <strong>BASIC</strong> program (<code class="inline">FOR/NEXT</code> + <code class="inline">POKE</code> + <code class="inline">LNK</code>).</p>
-                  <h3>Ključni znaci i direktive</h3>
-                  <table>
-                    <thead><tr><th>Sintaksa</th><th>Značenje</th><th>Primer</th></tr></thead>
-                    <tbody>
-                      <tr><td class="mono">$HH / $HHLL</td><td>Heksadecimalni bajt ili adresa</td><td class="mono">LDA #$0C, JSR $E762</td></tr>
-                      <tr><td class="mono">%N</td><td>Decimalna vrednost (automatski prelazi u hex)</td><td class="mono">LDA #%12</td></tr>
-                      <tr><td class="mono">:LABELA:</td><td>Labela za skok ili podatke</td><td class="mono">:PRINT1: ... BNE :PRINT1:</td></tr>
-                      <tr><td class="mono">"..."</td><td>Karakter ili niz znakova unutar bloka podataka</td><td class="mono">CMP "!" / "HELLO"</td></tr>
-                      <tr><td class="mono">; ...</td><td>Komentar do kraja linije</td><td class="mono">; Obriši ekran</td></tr>
-                      <tr><td class="mono">:START ADDRESS:</td><td>Postavlja memorijsku adresu sledećeg bloka</td><td class="mono">:START ADDRESS: $2000</td></tr>
-                      <tr><td class="mono">:START: / :END:</td><td>Početak izvršavanja (<code>LNK</code> adresa) i kraj programa</td><td class="mono">:START: ... :END: RTS</td></tr>
-                      <tr><td class="mono">:DATA: / :END DATA:</td><td>Blok sirovih bajtova ili teksta</td><td class="mono">:DATA1: "EAGLE" :END DATA1:</td></tr>
-                    </tbody>
-                  </table>
-                  <h3>Minimalni primer (Hello Eagle)</h3>
-                  <div class="code-block"><button class="copy-btn">Copy</button><pre>:START ADDRESS: $2000
+  "sr-latn": {
+    subtitle: "Uputstvo za radno okruženje",
+    searchPlaceholder: "Pretraga uputstva...",
+    copyLabel: "Kopiraj",
+    copiedLabel: "Kopirano",
+    emptySearch: "Nema rezultata za ovu pretragu. Obriši tekst u polju za pretragu.",
+    footer: "ORAO BASKET Open Source (.NET 10) — Priručnik za ORAO 102 / 103. Autor: Perić Željko.",
+    navGroup1: "Uvod",
+    navGroup2: "Tabovi radnog okruženja",
+    navGroup3: "Tehnička referenca",
+    heroTitle: "ORAO BASKET — Radno okruženje za ORAO developere",
+    heroDesc: "Moderno .NET 10 open-source okruženje koje objedinjuje MOS 6502 Asembler i Disasembler, BASIC editor sa labelama, automatski monohromatski uvoz slika, dizajner sprajtova i fontova, kao i ugrađeni ORAO 102/103 emulator sa TAP/WAV kasetofonom i DMP memorijom.",
+    heroPills: ["MOS 6502", "ORAO BASIC", "Auto 1bpp slika", "16×16 sprajtovi", "TAP / WAV / DMP", "F1 kontekstualna pomoć"],
+    shotHint: "Ovde ubaci screenshot:",
+    sections: [
+      {
+        id: "overview",
+        nav: "Pregled i brzi početak",
+        group: 1,
+        title: "Pregled i brzi početak",
+        html: `
+          <p>Pritiskom na <strong>F1</strong> bilo gde u programu otvara se tačno poglavlje za trenutno aktivan tab. Jezik uputstva možeš u svakom trenutku promeniti dugmadima <strong>EN / SR (Lat) / СР (Ћир)</strong> u gornjoj traci.</p>
+          <div class="grid-2">
+            <div class="mini-card"><strong>1. Napiši ili konvertuj</strong><p>Koristi MOS 6502 Asembler, BASIC Editor, Uvoz slike, Dizajner sprajtova ili Dizajner fonta.</p></div>
+            <div class="mini-card"><strong>2. Izvezi</strong><p>Generiši čiste <code>.txt</code>, <code>.hexdump.txt</code>, <code>.basic.tap</code>, <code>.assembler.tap</code> ili <code>.wav</code> fajlove.</p></div>
+            <div class="mini-card"><strong>3. Testiraj u emulatoru</strong><p>Pređi na tab <strong>ORAO EMULATOR</strong>, ubaci kasetu ili uvezi kod direktno u RAM i odmah pokreni.</p></div>
+            <div class="mini-card"><strong>4. Sačuvaj stanje memorije</strong><p>Opcija <strong>Memorija (DMP)</strong> podrazumevano otvara folder <code>ORAO DMP</code> za 32K/64K dump fajlove.</p></div>
+          </div>
+          <h3>Folderi sa podacima</h3>
+          <ul>
+            <li><code class="inline">ORAO BASIC</code> / <code class="inline">ORAO OSNOVNI</code> / <code class="inline">ORAO TEMP</code> — numerisani BASIC, izvorni dokument bez brojeva i rezervne kopije pre izvoza u TAP.</li>
+            <li><code class="inline">ORAO ASSEMBLER</code> / <code class="inline">ORAO DISASSEMBLER</code> / <code class="inline">ORAO HEXDUMP</code> — asemblerski kod i izlazni listinzi.</li>
+            <li><code class="inline">ORAO TAP</code> / <code class="inline">ORAO WAV</code> / <code class="inline">ORAO DMP</code> — kasetni fajlovi i memorijski dumpovi.</li>
+            <li><code class="inline">ORAO IMAGES</code> / <code class="inline">ORAO SPRITES</code> / <code class="inline">ORAO FONTS</code> — grafički resursi.</li>
+            <li><code class="inline">TRANSLATIONS</code> / <code class="inline">EPROM</code> / <code class="inline">EXTERNAL TOOLS</code> — prevodi interfejsa, ROM fajlovi i alati za WAV.</li>
+          </ul>
+        `
+      },
+      {
+        id: "assembler",
+        nav: "MOS 6502 Asembler",
+        group: 2,
+        title: "MOS 6502 Asembler",
+        shot: "images/assembler.png",
+        html: `
+          <p>Tab ima tri dela: <strong>izvozni dokument</strong> (levo), <strong>asemblerski izvor</strong> (sredina) i <strong>opcije izvoza</strong> (desno). Podržan je izvoz u <strong>Disasembler</strong>, <strong>Heksdamp</strong> ili samopokretajući <strong>BASIC</strong> program (<code class="inline">FOR/NEXT</code> + <code class="inline">POKE</code> + <code class="inline">LNK</code>).</p>
+          <h3>Ključni znaci i direktive</h3>
+          <table>
+            <thead><tr><th>Sintaksa</th><th>Značenje</th><th>Primer</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">$HH / $HHLL</td><td>Heksadecimalni bajt ili adresa</td><td class="mono">LDA #$0C, JSR $E762</td></tr>
+              <tr><td class="mono">%N</td><td>Decimalna vrednost (automatski prelazi u hex)</td><td class="mono">LDA #%12</td></tr>
+              <tr><td class="mono">:LABELA:</td><td>Labela za skok ili podatke</td><td class="mono">:PRINT1: ... BNE :PRINT1:</td></tr>
+              <tr><td class="mono">"..."</td><td>Karakter ili niz znakova unutar bloka podataka</td><td class="mono">CMP "!" / "HELLO"</td></tr>
+              <tr><td class="mono">; ...</td><td>Komentar do kraja linije</td><td class="mono">; Obriši ekran</td></tr>
+              <tr><td class="mono">:START ADDRESS:</td><td>Postavlja memorijsku adresu sledećeg bloka</td><td class="mono">:START ADDRESS: $2000</td></tr>
+              <tr><td class="mono">:START: / :END:</td><td>Početak izvršavanja (<code>LNK</code> adresa) i kraj programa</td><td class="mono">:START: ... :END: RTS</td></tr>
+              <tr><td class="mono">:DATA: / :END DATA:</td><td>Blok sirovih bajtova ili teksta</td><td class="mono">:DATA1: "EAGLE" :END DATA1:</td></tr>
+            </tbody>
+          </table>
+          <h3>Minimalni primer (Hello Eagle)</h3>
+          <div class="code-block"><button class="copy-btn">Copy</button><pre>:START ADDRESS: $2000
 
 :START:   LDA #%12        ; obriši ekran
-                  JSR $E762
-                  LDX #$00
+          JSR $E762
+          LDX #$00
 :LOOP:    LDA :DATA:,X
-                  CMP #$00
-                  BEQ :END:
-                  JSR $E762
-                  INX
-                  BNE :LOOP:
+          CMP #$00
+          BEQ :END:
+          JSR $E762
+          INX
+          BNE :LOOP:
 :END:     RTS
 
 :START ADDRESS: $1000
 :DATA:
-                  "HELLO EAGLE!"
-                  $00
+          "HELLO EAGLE!"
+          $00
 :END DATA:</pre></div>
-                  <div class="callout"><strong>Pokretanje na ORAO računaru:</strong> Učitaj <code>.assembler.tap</code> komandom <code class="inline">LMEM ""</code>. Iz BASIC-a pokreni sa <code class="inline">LNK 8192</code> (decimalno za <code>$2000</code>), ili izađi u Monitor i otkucaj <code class="inline">U2000</code>.</div>
-                `
-              },
-              {
-                id: "basic",
-                nav: "BASIC Editor",
-                group: 2,
-                title: "BASIC Editor",
-                shot: "images/basic.png",
-                html: `
-                  <p>Piši pregledan ORAO BASIC bez brojeva linija koristeći labele, a zatim pređi na podtab <strong>Finalni dokument</strong> gde se linije automatski numerišu, labele zamenjuju brojevima, proverava dužina linije (limit ORAO BASIC-a: <strong>72 karaktera</strong>) i po želji vrši kompresija.</p>
-                  <h3>Podtabovi</h3>
-                  <ul>
-                    <li><strong>Osnovni dokument</strong> — unos koda bez brojeva linija sa <code>:LABELA:</code> oznakama.</li>
-                    <li><strong>Finalni dokument</strong> — numerisan kod, proverena sintaksa, spreman za izvoz.</li>
-                    <li><strong>Opcije</strong> — prvi broj linije, korak, maks. dužina linije, YUSCII (<code>windows-1251</code>), provera sintakse i kompresija (uklanjanje razmaka i zamena <code>REM</code> sa <code>:</code>).</li>
-                  </ul>
-                  <h3>Primer</h3>
-                  <div class="code-block"><button class="copy-btn">Copy</button><pre>REM Osnovni dokument bez brojeva linija
+          <div class="callout"><strong>Pokretanje na ORAO računaru:</strong> Učitaj <code>.assembler.tap</code> komandom <code class="inline">LMEM ""</code>. Iz BASIC-a pokreni sa <code class="inline">LNK 8192</code> (decimalno za <code>$2000</code>), ili izađi u Monitor i otkucaj <code class="inline">U2000</code>.</div>
+        `
+      },
+      {
+        id: "basic",
+        nav: "BASIC Editor",
+        group: 2,
+        title: "BASIC Editor",
+        shot: "images/basic.png",
+        html: `
+          <p>Piši pregledan ORAO BASIC bez brojeva linija koristeći labele, a zatim pređi na podtab <strong>Finalni dokument</strong> gde se linije automatski numerišu, labele zamenjuju brojevima, proverava dužina linije (limit ORAO BASIC-a: <strong>72 karaktera</strong>) i po želji vrši kompresija.</p>
+          <h3>Podtabovi</h3>
+          <ul>
+            <li><strong>Osnovni dokument</strong> — unos koda bez brojeva linija sa <code>:LABELA:</code> oznakama.</li>
+            <li><strong>Finalni dokument</strong> — numerisan kod, proverena sintaksa, spreman za izvoz.</li>
+            <li><strong>Opcije</strong> — prvi broj linije, korak, maks. dužina linije, YUSCII (<code>windows-1251</code>), provera sintakse i kompresija (uklanjanje razmaka i zamena <code>REM</code> sa <code>:</code>).</li>
+          </ul>
+          <h3>Primer</h3>
+          <div class="code-block"><button class="copy-btn">Copy</button><pre>REM Osnovni dokument bez brojeva linija
 CLS
 I=0
 :L1: PRINT I;"."
 I=I+1
 IF I&lt;10 THEN :L1:
 END</pre></div>
-                  <div class="callout"><strong>Izvoz u TAP (namerni međukorak):</strong> Desni klik na Finalni dokument → <em>Izvezi u TAP</em> prvo nudi snimanje rezervnih kopija (<code>.osnovni.txt</code> i <code>.basic.txt</code>) u <strong>ORAO TEMP</strong>, a zatim otvara <strong>ORAO TAP</strong> za kreiranje <code>.basic.tap</code> fajla (naziv programa za kasetofon: max <strong>10 karaktera</strong>). Ako klikneš <em>Cancel</em> na prvom dijalogu, samo preskačeš backup i odmah ideš na kreiranje TAP fajla.</div>
-                `
-              },
-              {
-                id: "image-importer",
-                nav: "Uvoz slike",
-                group: 2,
-                title: "Uvoz slike",
-                shot: "images/image-importer.png",
-                html: `
-                  <p>Pretvara sliku u objektni kod za ORAO u formatu <strong>BASIC</strong>, <strong>Asembler</strong> ili <strong>Heksdamp</strong>.</p>
-                  <h3>Automatska priprema slike</h3>
-                  <ul>
-                    <li>Podržava <strong>PNG, JPG, JPEG, BMP, GIF, TIFF</strong>.</li>
-                    <li>Već pripremljene <strong>1bpp monohromatske slike ≤ 255×255</strong> ostaju 100% netaknute.</li>
-                    <li>Veće slike i slike u boji automatski se <strong>proporcionalno smanjuju</strong> (duža strana max 255 px), postavljaju na belu pozadinu (kod providnog PNG/GIF-a) i pretvaraju u pravi <strong>1bpp monohrom</strong> (bela = bit <code>1</code>, crna = bit <code>0</code>).</li>
-                  </ul>
-                  <h3>Opcije konverzije</h3>
-                  <ul>
-                    <li><strong>Niz bajtova</strong> — 8 piksela po bajtu (za rasterske slike i fontove).</li>
-                    <li><strong>Niz linija</strong> — niz dužina uzastopnih crnih/belih piksela.</li>
-                    <li><strong>Numeracija bitova</strong> — <code>MSBo</code> za slike i fontove; <code>LSBo</code> za sprajtove.</li>
-                    <li><strong>Kompresija</strong> — BASIC RLE parovi <code>(-broj, vrednost)</code> ili Asembler RLE za <code>$00</code>/<code>$FF</code> nizove.</li>
-                  </ul>
-                  <div class="callout warn"><strong>Važno: Zašto sirovi Asembler/Heksdamp daje „dve slike“ ako se upiše direktno na <code>$6000</code>?</strong> Video memorija ORAO-a je uvek široka <strong>32 bajta (256 px)</strong>. Slika od 128 px zauzima samo <strong>16 bajtova</strong> po redu. BASIC petlja sama preskače <code>32 - W</code> bajtova na kraju svakog reda. Sirovi Asembler i Heksdamp su namerno spakovani bez praznih bajtova (da ne troše RAM) — programer ih učitava u slobodan RAM (npr. <code>$4000</code>) i kopira u <code>$6000</code> rutinom koja vodi računa o preskoku <code>32 - W</code>.</div>
-                `
-              },
-              {
-                id: "sprite-designer",
-                nav: "Dizajner sprajtova",
-                group: 2,
-                title: "Dizajner sprajtova",
-                shot: "images/sprites.png",
-                html: `
-                  <p>Alat za crtanje fiksnih sprajtova <strong>16×16 piksela</strong> za ORAO BASIC komande <code class="inline">MOVE x,y</code> i <code class="inline">SMOVE adresa</code>.</p>
-                  <ul>
-                    <li>Desni klik na mrežu otvara alate: <strong>Tačka, Linija, Pravougaonik, Popunjeni pravougaonik, Popuni oblast, Gumica, Inverzija</strong>.</li>
-                    <li>Snimanje/učitavanje fajlova u <code>ORAO SPRITES</code> i slika u <code>ORAO SPRITE IMAGES</code>.</li>
-                    <li>Izvoz kao BASIC (32-bajtni <code>DATA</code> loader), spakovani Asembler podaci ili Heksdamp.</li>
-                  </ul>
-                `
-              },
-              {
-                id: "font-designer",
-                nav: "Dizajner fonta",
-                group: 2,
-                title: "Dizajner fonta",
-                shot: "images/fonts.png",
-                html: `
-                  <p>Dizajniraj pojedinačne znake i sklopi sopstveni ORAO font za zamenu sistemskog fonta u memoriji.</p>
-                  <ul>
-                    <li>ORAO ima <strong>3 seta znakova</strong> po <strong>32 karaktera</strong>: specijalni znaci, velika slova i mala slova.</li>
-                    <li>Korak 1: Nacrtaj i snimi pojedinačna slova u <strong>Dizajneru slova</strong>.</li>
-                    <li>Korak 2: Učitaj ih u <strong>Dizajner fonta</strong>, izaberi ciljni set i izvezi u <strong>BASIC</strong>, <strong>Asembler</strong> ili <strong>Heksdamp</strong>.</li>
-                  </ul>
-                `
-              },
-              {
-                id: "emulator",
-                nav: "ORAO Emulator i kasetofon",
-                group: 2,
-                title: "ORAO Emulator i kasetofon",
-                shot: "images/emulator.png",
-                html: `
-                  <p>Ugrađeni emulator pokreće ORAO 102/103 programe direktno unutar ORAO BASKET-a, sa izborom ROM-a, kontrolom brzine, zvukom bipera i kasetofona, TAP/WAV kasetofonom i memorijskim DMP fajlovima.</p>
-                  <h3>Opcije u podešavanjima</h3>
-                  <ul>
-                    <li><strong>Računar (ORAO) → Vrsta ROM-a:</strong> <code>ORAO13.ROM</code> (16K), <code>BAS13 + CRT13</code> (ORAO 103) i <code>BAS12 + CRT12</code> (ORAO 102).</li>
-                    <li><strong>Brzina CPU-a:</strong> 100% (1 MHz), 200%, 500%, 1000% (10 MHz) ili <strong>Maksimalno</strong> (~16–20 MHz realno / 25 MHz teorijski limit sa 500k ciklusa po 20 ms tick-u).</li>
-                    <li><strong>Zvuk (Beeper):</strong> uključuje i zvuk zvučnika i autentičan zvuk <strong>snimanja/učitavanja kasete</strong> na normalnoj brzini (1×/2×). Na Turbo brzini se zvuk automatski preskače.</li>
-                    <li><strong>Memorija (DMP):</strong> učitavanje i snimanje 32K/64K dump fajlova — podrazumevano otvara folder <code class="inline">ORAO DMP</code>.</li>
-                  </ul>
-                  <h3>Snimanje slike sa ekrana na kasetu</h3>
-                  <p>Klikni crveno dugme <strong>REC</strong> na kasetofonu, pa otkucaj:</p>
-                  <div class="code-block"><button class="copy-btn">Copy</button><pre>DMEM "SLIKA TM",24576,28671   ; Gornja polovina (128 redova: $6000-$6FFF, 4096 B)
+          <div class="callout"><strong>Izvoz u TAP (namerni međukorak):</strong> Desni klik na Finalni dokument → <em>Izvezi u TAP</em> prvo nudi snimanje rezervnih kopija (<code>.osnovni.txt</code> i <code>.basic.txt</code>) u <strong>ORAO TEMP</strong>, a zatim otvara <strong>ORAO TAP</strong> za kreiranje <code>.basic.tap</code> fajla (naziv programa za kasetofon: max <strong>10 karaktera</strong>). Ako klikneš <em>Cancel</em> na prvom dijalogu, samo preskačeš backup i odmah ideš na kreiranje TAP fajla.</div>
+        `
+      },
+      {
+        id: "image-importer",
+        nav: "Uvoz slike",
+        group: 2,
+        title: "Uvoz slike",
+        shot: "images/image-importer.png",
+        html: `
+          <p>Pretvara sliku u objektni kod za ORAO u formatu <strong>BASIC</strong>, <strong>Asembler</strong> ili <strong>Heksdamp</strong>.</p>
+          <h3>Automatska priprema slike</h3>
+          <ul>
+            <li>Podržava <strong>PNG, JPG, JPEG, BMP, GIF, TIFF</strong>.</li>
+            <li>Već pripremljene <strong>1bpp monohromatske slike ≤ 255×255</strong> ostaju 100% netaknute.</li>
+            <li>Veće slike i slike u boji automatski se <strong>proporcionalno smanjuju</strong> (duža strana max 255 px), postavljaju na belu pozadinu (kod providnog PNG/GIF-a) i pretvaraju u pravi <strong>1bpp monohrom</strong> (bela = bit <code>1</code>, crna = bit <code>0</code>).</li>
+          </ul>
+          <h3>Opcije konverzije</h3>
+          <ul>
+            <li><strong>Niz bajtova</strong> — 8 piksela po bajtu (za rasterske slike i fontove).</li>
+            <li><strong>Niz linija</strong> — niz dužina uzastopnih crnih/belih piksela.</li>
+            <li><strong>Numeracija bitova</strong> — <code>MSBo</code> za slike i fontove; <code>LSBo</code> za sprajtove.</li>
+            <li><strong>Kompresija</strong> — BASIC RLE parovi <code>(-broj, vrednost)</code> ili Asembler RLE za <code>$00</code>/<code>$FF</code> nizove.</li>
+          </ul>
+          <div class="callout warn"><strong>Važno: Zašto sirovi Asembler/Heksdamp daje „dve slike“ ako se upiše direktno na <code>$6000</code>?</strong> Video memorija ORAO-a je uvek široka <strong>32 bajta (256 px)</strong>. Slika od 128 px zauzima samo <strong>16 bajtova</strong> po redu. BASIC petlja sama preskače <code>32 - W</code> bajtova na kraju svakog reda. Sirovi Asembler i Heksdamp su namerno spakovani bez praznih bajtova (da ne troše RAM) — programer ih učitava u slobodan RAM (npr. <code>$4000</code>) i kopira u <code>$6000</code> rutinom koja vodi računa o preskoku <code>32 - W</code>.</div>
+        `
+      },
+      {
+        id: "sprite-designer",
+        nav: "Dizajner sprajtova",
+        group: 2,
+        title: "Dizajner sprajtova",
+        shot: "images/sprites.png",
+        html: `
+          <p>Alat za crtanje fiksnih sprajtova <strong>16×16 piksela</strong> za ORAO BASIC komande <code class="inline">MOVE x,y</code> i <code class="inline">SMOVE adresa</code>.</p>
+          <ul>
+            <li>Desni klik na mrežu otvara alate: <strong>Tačka, Linija, Pravougaonik, Popunjeni pravougaonik, Popuni oblast, Gumica, Inverzija</strong>.</li>
+            <li>Snimanje/učitavanje fajlova u <code>ORAO SPRITES</code> i slika u <code>ORAO SPRITE IMAGES</code>.</li>
+            <li>Izvoz kao BASIC (32-bajtni <code>DATA</code> loader), spakovani Asembler podaci ili Heksdamp.</li>
+          </ul>
+        `
+      },
+      {
+        id: "font-designer",
+        nav: "Dizajner fonta",
+        group: 2,
+        title: "Dizajner fonta",
+        shot: "images/fonts.png",
+        html: `
+          <p>Dizajniraj pojedinačne znake i sklopi sopstveni ORAO font za zamenu sistemskog fonta u memoriji.</p>
+          <ul>
+            <li>ORAO ima <strong>3 seta znakova</strong> po <strong>32 karaktera</strong>: specijalni znaci, velika slova i mala slova.</li>
+            <li>Korak 1: Nacrtaj i snimi pojedinačna slova u <strong>Dizajneru slova</strong>.</li>
+            <li>Korak 2: Učitaj ih u <strong>Dizajner fonta</strong>, izaberi ciljni set i izvezi u <strong>BASIC</strong>, <strong>Asembler</strong> ili <strong>Heksdamp</strong>.</li>
+          </ul>
+        `
+      },
+      {
+        id: "emulator",
+        nav: "ORAO Emulator i kasetofon",
+        group: 2,
+        title: "ORAO Emulator i kasetofon",
+        shot: "images/emulator.png",
+        html: `
+          <p>Ugrađeni emulator pokreće ORAO 102/103 programe direktno unutar ORAO BASKET-a, sa izborom ROM-a, kontrolom brzine, zvukom bipera i kasetofona, TAP/WAV kasetofonom i memorijskim DMP fajlovima.</p>
+          <h3>Opcije u podešavanjima</h3>
+          <ul>
+            <li><strong>Računar (ORAO) → Vrsta ROM-a:</strong> <code>ORAO13.ROM</code> (16K), <code>BAS13 + CRT13</code> (ORAO 103) i <code>BAS12 + CRT12</code> (ORAO 102).</li>
+            <li><strong>Brzina CPU-a:</strong> 100% (1 MHz), 200%, 500%, 1000% (10 MHz) ili <strong>Maksimalno</strong> (~16–20 MHz realno / 25 MHz teorijski limit sa 500k ciklusa po 20 ms tick-u).</li>
+            <li><strong>Zvuk (Beeper):</strong> uključuje i zvuk zvučnika i autentičan zvuk <strong>snimanja/učitavanja kasete</strong> na normalnoj brzini (1×/2×). Na Turbo brzini se zvuk automatski preskače.</li>
+            <li><strong>Memorija (DMP):</strong> učitavanje i snimanje 32K/64K dump fajlova — podrazumevano otvara folder <code class="inline">ORAO DMP</code>.</li>
+          </ul>
+          <h3>Snimanje slike sa ekrana na kasetu</h3>
+          <p>Klikni crveno dugme <strong>REC</strong> na kasetofonu, pa otkucaj:</p>
+          <div class="code-block"><button class="copy-btn">Copy</button><pre>DMEM "SLIKA TM",24576,28671   ; Gornja polovina (128 redova: $6000-$6FFF, 4096 B)
 DMEM "SLIKA TM",24576,32767   ; Ceo ekran (256 redova: $6000-$7FFF, 8192 B)</pre></div>
-                  <p>Vraćanje slike radi se sa <code class="inline">LMEM "SLIKA TM"</code>. Kada se snimanje završi (prestane ton / indikator pozeleni), klikni <strong>Stop</strong> da se WAV ili TAP fajl sačuva.</p>
-                `
-              },
-              {
-                id: "reference",
-                nav: "Tehnička referenca",
-                group: 3,
-                title: "Tehnička referenca",
-                html: `
-                  <h3>Memorijska mapa ORAO 102 / 103</h3>
-                  <table>
-                    <thead><tr><th>Hex opseg</th><th>Decimalno</th><th>Namena</th></tr></thead>
-                    <tbody>
-                      <tr><td class="mono">$0400 – $5FFF</td><td class="mono">1024 – 24575</td><td>Korisnički RAM (BASIC i Asembler programi / baferi)</td></tr>
-                      <tr><td class="mono">$6000 – $7FFF</td><td class="mono">24576 – 32767</td><td>Video RAM (256×256 px, 32 bajta × 256 redova = 8192 B)</td></tr>
-                      <tr><td class="mono">$87FF</td><td class="mono">34815</td><td>Ulaz kasetofona (signal je na bitu 6: <code>0xFF</code> / <code>0xBF</code>)</td></tr>
-                      <tr><td class="mono">$8800 – $8FFF</td><td class="mono">34816 – 36863</td><td>Izlaz zvučnika / kasetofona</td></tr>
-                      <tr><td class="mono">$C000 – $DFFF</td><td class="mono">49152 – 57343</td><td>BASIC ROM (8 KB)</td></tr>
-                      <tr><td class="mono">$E000 – $FFFF</td><td class="mono">57344 – 65535</td><td>Monitor / CRT ROM (8 KB, GETKEY na <code>$E500</code>)</td></tr>
-                    </tbody>
-                  </table>
-                  <h3>YUSCII zamena karaktera</h3>
-                  <table>
-                    <thead><tr><th>Slovo</th><th>Č / č</th><th>Ć / ć</th><th>Đ / đ</th><th>Š / š</th><th>Ž / ž</th><th>^</th></tr></thead>
-                    <tbody>
-                      <tr><td>YUSCII</td><td class="mono">[ / {</td><td class="mono">\\ / |</td><td class="mono">] / }</td><td class="mono">^ / ~</td><td class="mono">_ / DEL</td><td class="mono">\`</td></tr>
-                    </tbody>
-                  </table>
-                  <h3>Eksterni alati</h3>
-                  <p>U folderu <code class="inline">EXTERNAL TOOLS</code> nalaze se <strong>OraoWavCreator.exe</strong> i <strong>makewav.exe</strong> za pretvaranje finalnih BASIC ili Asembler Hex Dump tekstualnih fajlova u <code>.wav</code> fajlove za pravi ORAO računar.</p>
-                `
-              }
-            ]
-          },
+          <p>Vraćanje slike radi se sa <code class="inline">LMEM "SLIKA TM"</code>. Kada se snimanje završi (prestane ton / indikator pozeleni), klikni <strong>Stop</strong> da se WAV ili TAP fajl sačuva.</p>
+        `
+      },
+      {
+        id: "reference",
+        nav: "Tehnička referenca",
+        group: 3,
+        title: "Tehnička referenca",
+        html: `
+          <h3>Memorijska mapa ORAO 102 / 103</h3>
+          <table>
+            <thead><tr><th>Hex opseg</th><th>Decimalno</th><th>Namena</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">$0400 – $5FFF</td><td class="mono">1024 – 24575</td><td>Korisnički RAM (BASIC i Asembler programi / baferi)</td></tr>
+              <tr><td class="mono">$6000 – $7FFF</td><td class="mono">24576 – 32767</td><td>Video RAM (256×256 px, 32 bajta × 256 redova = 8192 B)</td></tr>
+              <tr><td class="mono">$87FF</td><td class="mono">34815</td><td>Ulaz kasetofona (signal je na bitu 6: <code>0xFF</code> / <code>0xBF</code>)</td></tr>
+              <tr><td class="mono">$8800 – $8FFF</td><td class="mono">34816 – 36863</td><td>Izlaz zvučnika / kasetofona</td></tr>
+              <tr><td class="mono">$C000 – $DFFF</td><td class="mono">49152 – 57343</td><td>BASIC ROM (8 KB)</td></tr>
+              <tr><td class="mono">$E000 – $FFFF</td><td class="mono">57344 – 65535</td><td>Monitor / CRT ROM (8 KB, GETKEY na <code>$E500</code>)</td></tr>
+            </tbody>
+          </table>
+          <h3>YUSCII zamena karaktera</h3>
+          <table>
+            <thead><tr><th>Slovo</th><th>Č / č</th><th>Ć / ć</th><th>Đ / đ</th><th>Š / š</th><th>Ž / ž</th><th>^</th></tr></thead>
+            <tbody>
+              <tr><td>YUSCII</td><td class="mono">[ / {</td><td class="mono">\\ / |</td><td class="mono">] / }</td><td class="mono">^ / ~</td><td class="mono">_ / DEL</td><td class="mono">\`</td></tr>
+            </tbody>
+          </table>
+          <h3>Eksterni alati</h3>
+          <p>U folderu <code class="inline">EXTERNAL TOOLS</code> nalaze se <strong>OraoWavCreator.exe</strong> i <strong>makewav.exe</strong> za pretvaranje finalnih BASIC ili Asembler Hex Dump tekstualnih fajlova u <code>.wav</code> fajlove za pravi ORAO računar.</p>
+        `
+      }
+    ]
+  },
 
-          "sr-cyrl": {
-            subtitle: "Упутство за радно окружење",
-            searchPlaceholder: "Претрага упутства...",
-            copyLabel: "Копирај",
-            copiedLabel: "Копирано",
-            emptySearch: "Нема резултата за ову претрагу. Обриши текст у пољу за претрагу.",
-              footer: "ORAO BASKET ПРИРУЧНИК",
-            navGroup1: "Увод",
-            navGroup2: "Табови радног окружења",
-            navGroup3: "Техничка референца",
-            heroTitle: "ORAO BASKET — Радно окружење за ORAO девелопере",
-            heroDesc: "Модерно .NET 10 open-source окружење које обједињује MOS 6502 Асемблер и Дисасемблер, BASIC едитор са лабелама, аутоматски монохроматски увоз слика, дизајнер спрајтова и фонтова, као и уграђени ORAO 102/103 емулатор са TAP/WAV касетофоном и DMP меморијом.",
-            heroPills: ["MOS 6502", "ORAO BASIC", "Ауто 1bpp слика", "16×16 спрајтови", "TAP / WAV / DMP", "F1 контекстуална помоћ"],
-            shotHint: "Овде убаци снимак екрана:",
-            sections: [
-              {
-                id: "overview",
-                nav: "Преглед и брзи почетак",
-                group: 1,
-                title: "Преглед и брзи почетак",
-                html: `
-                  <p>Притиском на <strong>F1</strong> било где у програму отвара се тачно поглавље за тренутно активан таб. Језик упутства можеш у сваком тренутку променити дугмадима <strong>EN / SR (Lat) / СР (Ћир)</strong> у горњој траци.</p>
-                  <div class="grid-2">
-                    <div class="mini-card"><strong>1. Напиши или конвертуј</strong><p>Користи MOS 6502 Асемблер, BASIC Едитор, Увоз слике, Дизајнер спрајтова или Дизајнер фонта.</p></div>
-                    <div class="mini-card"><strong>2. Извези</strong><p>Генериши чисте <code>.txt</code>, <code>.hexdump.txt</code>, <code>.basic.tap</code>, <code>.assembler.tap</code> или <code>.wav</code> фајлове.</p></div>
-                    <div class="mini-card"><strong>3. Тестирај у емулатору</strong><p>Пређи на таб <strong>ORAO ЕМУЛАТОР</strong>, убаци касету или увези код директно у RAM и одмах покрени.</p></div>
-                    <div class="mini-card"><strong>4. Сачувај стање меморије</strong><p>Опција <strong>Меморија (DMP)</strong> подразумевано отвара фолдер <code>ORAO DMP</code> за 32K/64K dump фајлове.</p></div>
-                  </div>
-                  <h3>Фолдери са подацима</h3>
-                  <ul>
-                    <li><code class="inline">ORAO BASIC</code> / <code class="inline">ORAO OSNOVNI</code> / <code class="inline">ORAO TEMP</code> — нумерисани BASIC, изворни документ без бројева и резервне копије пре извоза у TAP.</li>
-                    <li><code class="inline">ORAO ASSEMBLER</code> / <code class="inline">ORAO DISASSEMBLER</code> / <code class="inline">ORAO HEXDUMP</code> — асемблерски код и излазни листинзи.</li>
-                    <li><code class="inline">ORAO TAP</code> / <code class="inline">ORAO WAV</code> / <code class="inline">ORAO DMP</code> — касетни фајлови и меморијски дампови.</li>
-                    <li><code class="inline">ORAO IMAGES</code> / <code class="inline">ORAO SPRITES</code> / <code class="inline">ORAO FONTS</code> — графички ресурси.</li>
-                    <li><code class="inline">TRANSLATIONS</code> / <code class="inline">EPROM</code> / <code class="inline">EXTERNAL TOOLS</code> — преводи интерфејса, ROM фајлови и алати за WAV.</li>
-                  </ul>
-                `
-              },
-              {
-                id: "assembler",
-                nav: "MOS 6502 Асемблер",
-                group: 2,
-                title: "MOS 6502 Асемблер",
-                shot: "images/assembler.png",
-                html: `
-                  <p>Таб има три дела: <strong>извозни документ</strong> (лево), <strong>асемблерски извор</strong> (средина) и <strong>опције извоза</strong> (десно). Подржан је извоз у <strong>Дисасемблер</strong>, <strong>Хексдамп</strong> или самопокретајући <strong>BASIC</strong> програм (<code class="inline">FOR/NEXT</code> + <code class="inline">POKE</code> + <code class="inline">LNK</code>).</p>
-                  <h3>Кључни знаци и директиве</h3>
-                  <table>
-                    <thead><tr><th>Синтакса</th><th>Значење</th><th>Пример</th></tr></thead>
-                    <tbody>
-                      <tr><td class="mono">$HH / $HHLL</td><td>Хексадецимални бајт или адреса</td><td class="mono">LDA #$0C, JSR $E762</td></tr>
-                      <tr><td class="mono">%N</td><td>Децимална вредност (аутоматски прелази у hex)</td><td class="mono">LDA #%12</td></tr>
-                      <tr><td class="mono">:ЛАБЕЛА:</td><td>Лабела за скок или податке</td><td class="mono">:PRINT1: ... BNE :PRINT1:</td></tr>
-                      <tr><td class="mono">"..."</td><td>Карактер или низ знакова унутар блока података</td><td class="mono">CMP "!" / "HELLO"</td></tr>
-                      <tr><td class="mono">; ...</td><td>Коментар до краја линије</td><td class="mono">; Обриши екран</td></tr>
-                      <tr><td class="mono">:START ADDRESS:</td><td>Поставља меморијску адресу следећег блока</td><td class="mono">:START ADDRESS: $2000</td></tr>
-                      <tr><td class="mono">:START: / :END:</td><td>Почетак извршавања (<code>LNK</code> адреса) и крај програма</td><td class="mono">:START: ... :END: RTS</td></tr>
-                      <tr><td class="mono">:DATA: / :END DATA:</td><td>Блок сирових бајтова или текста</td><td class="mono">:DATA1: "EAGLE" :END DATA1:</td></tr>
-                    </tbody>
-                  </table>
-                  <h3>Минимални пример (Hello Eagle)</h3>
-                  <div class="code-block"><button class="copy-btn">Копирај</button><pre>:START ADDRESS: $2000
+  "sr-cyrl": {
+    subtitle: "Упутство за радно окружење",
+    searchPlaceholder: "Претрага упутства...",
+    copyLabel: "Копирај",
+    copiedLabel: "Копирано",
+    emptySearch: "Нема резултата за ову претрагу. Обриши текст у пољу за претрагу.",
+    footer: "ORAO BASKET Open Source (.NET 10) — Приручник за ORAO 102 / 103. Аутор: Перић Жељко.",
+    navGroup1: "Увод",
+    navGroup2: "Табови радног окружења",
+    navGroup3: "Техничка референца",
+    heroTitle: "ORAO BASKET — Радно окружење за ORAO девелопере",
+    heroDesc: "Модерно .NET 10 open-source окружење које обједињује MOS 6502 Асемблер и Дисасемблер, BASIC едитор са лабелама, аутоматски монохроматски увоз слика, дизајнер спрајтова и фонтова, као и уграђени ORAO 102/103 емулатор са TAP/WAV касетофоном и DMP меморијом.",
+    heroPills: ["MOS 6502", "ORAO BASIC", "Ауто 1bpp слика", "16×16 спрајтови", "TAP / WAV / DMP", "F1 контекстуална помоћ"],
+    shotHint: "Овде убаци снимак екрана:",
+    sections: [
+      {
+        id: "overview",
+        nav: "Преглед и брзи почетак",
+        group: 1,
+        title: "Преглед и брзи почетак",
+        html: `
+          <p>Притиском на <strong>F1</strong> било где у програму отвара се тачно поглавље за тренутно активан таб. Језик упутства можеш у сваком тренутку променити дугмадима <strong>EN / SR (Lat) / СР (Ћир)</strong> у горњој траци.</p>
+          <div class="grid-2">
+            <div class="mini-card"><strong>1. Напиши или конвертуј</strong><p>Користи MOS 6502 Асемблер, BASIC Едитор, Увоз слике, Дизајнер спрајтова или Дизајнер фонта.</p></div>
+            <div class="mini-card"><strong>2. Извези</strong><p>Генериши чисте <code>.txt</code>, <code>.hexdump.txt</code>, <code>.basic.tap</code>, <code>.assembler.tap</code> или <code>.wav</code> фајлове.</p></div>
+            <div class="mini-card"><strong>3. Тестирај у емулатору</strong><p>Пређи на таб <strong>ORAO ЕМУЛАТОР</strong>, убаци касету или увези код директно у RAM и одмах покрени.</p></div>
+            <div class="mini-card"><strong>4. Сачувај стање меморије</strong><p>Опција <strong>Меморија (DMP)</strong> подразумевано отвара фолдер <code>ORAO DMP</code> за 32K/64K dump фајлове.</p></div>
+          </div>
+          <h3>Фолдери са подацима</h3>
+          <ul>
+            <li><code class="inline">ORAO BASIC</code> / <code class="inline">ORAO OSNOVNI</code> / <code class="inline">ORAO TEMP</code> — нумерисани BASIC, изворни документ без бројева и резервне копије пре извоза у TAP.</li>
+            <li><code class="inline">ORAO ASSEMBLER</code> / <code class="inline">ORAO DISASSEMBLER</code> / <code class="inline">ORAO HEXDUMP</code> — асемблерски код и излазни листинзи.</li>
+            <li><code class="inline">ORAO TAP</code> / <code class="inline">ORAO WAV</code> / <code class="inline">ORAO DMP</code> — касетни фајлови и меморијски дампови.</li>
+            <li><code class="inline">ORAO IMAGES</code> / <code class="inline">ORAO SPRITES</code> / <code class="inline">ORAO FONTS</code> — графички ресурси.</li>
+            <li><code class="inline">TRANSLATIONS</code> / <code class="inline">EPROM</code> / <code class="inline">EXTERNAL TOOLS</code> — преводи интерфејса, ROM фајлови и алати за WAV.</li>
+          </ul>
+        `
+      },
+      {
+        id: "assembler",
+        nav: "MOS 6502 Асемблер",
+        group: 2,
+        title: "MOS 6502 Асемблер",
+        shot: "images/assembler.png",
+        html: `
+          <p>Таб има три дела: <strong>извозни документ</strong> (лево), <strong>асемблерски извор</strong> (средина) и <strong>опције извоза</strong> (десно). Подржан је извоз у <strong>Дисасемблер</strong>, <strong>Хексдамп</strong> или самопокретајући <strong>BASIC</strong> програм (<code class="inline">FOR/NEXT</code> + <code class="inline">POKE</code> + <code class="inline">LNK</code>).</p>
+          <h3>Кључни знаци и директиве</h3>
+          <table>
+            <thead><tr><th>Синтакса</th><th>Значење</th><th>Пример</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">$HH / $HHLL</td><td>Хексадецимални бајт или адреса</td><td class="mono">LDA #$0C, JSR $E762</td></tr>
+              <tr><td class="mono">%N</td><td>Децимална вредност (аутоматски прелази у hex)</td><td class="mono">LDA #%12</td></tr>
+              <tr><td class="mono">:ЛАБЕЛА:</td><td>Лабела за скок или податке</td><td class="mono">:PRINT1: ... BNE :PRINT1:</td></tr>
+              <tr><td class="mono">"..."</td><td>Карактер или низ знакова унутар блока података</td><td class="mono">CMP "!" / "HELLO"</td></tr>
+              <tr><td class="mono">; ...</td><td>Коментар до краја линије</td><td class="mono">; Обриши екран</td></tr>
+              <tr><td class="mono">:START ADDRESS:</td><td>Поставља меморијску адресу следећег блока</td><td class="mono">:START ADDRESS: $2000</td></tr>
+              <tr><td class="mono">:START: / :END:</td><td>Почетак извршавања (<code>LNK</code> адреса) и крај програма</td><td class="mono">:START: ... :END: RTS</td></tr>
+              <tr><td class="mono">:DATA: / :END DATA:</td><td>Блок сирових бајтова или текста</td><td class="mono">:DATA1: "EAGLE" :END DATA1:</td></tr>
+            </tbody>
+          </table>
+          <h3>Минимални пример (Hello Eagle)</h3>
+          <div class="code-block"><button class="copy-btn">Копирај</button><pre>:START ADDRESS: $2000
 
 :START:   LDA #%12        ; обриши екран
-                  JSR $E762
-                  LDX #$00
+          JSR $E762
+          LDX #$00
 :LOOP:    LDA :DATA:,X
-                  CMP #$00
-                  BEQ :END:
-                  JSR $E762
-                  INX
-                  BNE :LOOP:
+          CMP #$00
+          BEQ :END:
+          JSR $E762
+          INX
+          BNE :LOOP:
 :END:     RTS
 
 :START ADDRESS: $1000
 :DATA:
-                  "HELLO EAGLE!"
-                  $00
+          "HELLO EAGLE!"
+          $00
 :END DATA:</pre></div>
-                  <div class="callout"><strong>Покретање на ORAO рачунару:</strong> Учитај <code>.assembler.tap</code> командом <code class="inline">LMEM ""</code>. Из BASIC-а покрени са <code class="inline">LNK 8192</code> (децимално за <code>$2000</code>), или изађи у Монитор и откуцај <code class="inline">U2000</code>.</div>
-                `
-              },
-              {
-                id: "basic",
-                nav: "BASIC Едитор",
-                group: 2,
-                title: "BASIC Едитор",
-                shot: "images/basic.png",
-                html: `
-                  <p>Пиши прегледан ORAO BASIC без бројева линија користећи лабеле, а затим пређи на подтаб <strong>Финални документ</strong> где се линије аутоматски нумеришу, лабеле замењују бројевима, проверава дужина линије (лимит ORAO BASIC-а: <strong>72 карактера</strong>) и по жељи врши компресија.</p>
-                  <h3>Подтабови</h3>
-                  <ul>
-                    <li><strong>Основни документ</strong> — унос кода без бројева линија са <code>:ЛАБЕЛА:</code> ознакама.</li>
-                    <li><strong>Финални документ</strong> — нумерисан код, проверена синтакса, спреман за извоз.</li>
-                    <li><strong>Опције</strong> — први број линије, корак, макс. дужина линије, YUSCII (<code>windows-1251</code>), провера синтаксе и компресија (уклањање размака и замена <code>REM</code> са <code>:</code>).</li>
-                  </ul>
-                  <h3>Пример</h3>
-                  <div class="code-block"><button class="copy-btn">Копирај</button><pre>REM Основни документ без бројева линија
+          <div class="callout"><strong>Покретање на ORAO рачунару:</strong> Учитај <code>.assembler.tap</code> командом <code class="inline">LMEM ""</code>. Из BASIC-а покрени са <code class="inline">LNK 8192</code> (децимално за <code>$2000</code>), или изађи у Монитор и откуцај <code class="inline">U2000</code>.</div>
+        `
+      },
+      {
+        id: "basic",
+        nav: "BASIC Едитор",
+        group: 2,
+        title: "BASIC Едитор",
+        shot: "images/basic.png",
+        html: `
+          <p>Пиши прегледан ORAO BASIC без бројева линија користећи лабеле, а затим пређи на подтаб <strong>Финални документ</strong> где се линије аутоматски нумеришу, лабеле замењују бројевима, проверава дужина линије (лимит ORAO BASIC-а: <strong>72 карактера</strong>) и по жељи врши компресија.</p>
+          <h3>Подтабови</h3>
+          <ul>
+            <li><strong>Основни документ</strong> — унос кода без бројева линија са <code>:ЛАБЕЛА:</code> ознакама.</li>
+            <li><strong>Финални документ</strong> — нумерисан код, проверена синтакса, спреман за извоз.</li>
+            <li><strong>Опције</strong> — први број линије, корак, макс. дужина линије, YUSCII (<code>windows-1251</code>), провера синтаксе и компресија (уклањање размака и замена <code>REM</code> са <code>:</code>).</li>
+          </ul>
+          <h3>Пример</h3>
+          <div class="code-block"><button class="copy-btn">Копирај</button><pre>REM Основни документ без бројева линија
 CLS
 I=0
 :L1: PRINT I;"."
 I=I+1
 IF I&lt;10 THEN :L1:
 END</pre></div>
-                  <div class="callout"><strong>Извоз у TAP (намерни међукорак):</strong> Десни клик на Финални документ → <em>Извези у TAP</em> прво нуди снимање резервних копија (<code>.osnovni.txt</code> и <code>.basic.txt</code>) у <strong>ORAO TEMP</strong>, а затим отвара <strong>ORAO TAP</strong> за креирање <code>.basic.tap</code> фајла (назив програма за касетофон: макс. <strong>10 карактера</strong>). Ако кликнеш <em>Cancel</em> на првом дијалогу, само прескачеш резервну копију и одмах идеш на креирање TAP фајла.</div>
-                `
-              },
-              {
-                id: "image-importer",
-                nav: "Увоз слике",
-                group: 2,
-                title: "Увоз слике",
-                shot: "images/image-importer.png",
-                html: `
-                  <p>Претвара слику у објектни код за ORAO у формату <strong>BASIC</strong>, <strong>Асемблер</strong> или <strong>Хексдамп</strong>.</p>
-                  <h3>Аутоматска припрема слике</h3>
-                  <ul>
-                    <li>Подржава <strong>PNG, JPG, JPEG, BMP, GIF, TIFF</strong>.</li>
-                    <li>Већ припремљене <strong>1bpp монохроматске слике ≤ 255×255</strong> остају 100% нетакнуте.</li>
-                    <li>Веће слике и слике у боји аутоматски се <strong>пропорционално смањују</strong> (дужа страна макс. 255 px), постављају на белу позадину (код провидног PNG/GIF-а) и претварају у прави <strong>1bpp монохром</strong> (бела = бит <code>1</code>, црна = бит <code>0</code>).</li>
-                  </ul>
-                  <h3>Опције конверзије</h3>
-                  <ul>
-                    <li><strong>Низ бајтова</strong> — 8 пиксела по бајту (за растерске слике и фонтове).</li>
-                    <li><strong>Низ линија</strong> — низ дужина узастопних црних/белих пиксела.</li>
-                    <li><strong>Нумерација битова</strong> — <code>MSBo</code> за слике и фонтове; <code>LSBo</code> за спрајтове.</li>
-                    <li><strong>Компресија</strong> — BASIC RLE парови <code>(-број, вредност)</code> или Асемблер RLE за <code>$00</code>/<code>$FF</code> низове.</li>
-                  </ul>
-                  <div class="callout warn"><strong>Важно: Зашто сирови Асемблер/Хексдамп даје „две слике“ ако се упише директно на <code>$6000</code>?</strong> Видео меморија ORAO-а је увек широка <strong>32 бајта (256 px)</strong>. Слика од 128 px заузима само <strong>16 бајтова</strong> по реду. BASIC петља сама прескаче <code>32 - W</code> бајтова на крају сваког реда. Сирови Асемблер и Хексдамп су намерно спаковани без празних бајтова (да не троше RAM) — програмер их учитава у слободан RAM (нпр. <code>$4000</code>) и копира у <code>$6000</code> рутином која води рачуна о прескоку <code>32 - W</code>.</div>
-                `
-              },
-              {
-                id: "sprite-designer",
-                nav: "Дизајнер спрајтова",
-                group: 2,
-                title: "Дизајнер спрајтова",
-                shot: "images/sprites.png",
-                html: `
-                  <p>Алат за цртање фиксних спрајтова <strong>16×16 пиксела</strong> за ORAO BASIC команде <code class="inline">MOVE x,y</code> и <code class="inline">SMOVE адреса</code>.</p>
-                  <ul>
-                    <li>Десни клик на мрежу отвара алате: <strong>Тачка, Линија, Правоугаоник, Попуњени правоугаоник, Попуни област, Гумица, Инверзија</strong>.</li>
-                    <li>Снимање/учитавање фајлова у <code>ORAO SPRITES</code> и слика у <code>ORAO SPRITE IMAGES</code>.</li>
-                    <li>Извоз као BASIC (32-бајтни <code>DATA</code> loader), спаковани Асемблер подаци или Хексдамп.</li>
-                  </ul>
-                `
-              },
-              {
-                id: "font-designer",
-                nav: "Дизајнер фонта",
-                group: 2,
-                title: "Дизајнер фонта",
-                shot: "images/fonts.png",
-                html: `
-                  <p>Дизајнирај појединачне знаке и склопи сопствени ORAO фонт за замену системског фонта у меморији.</p>
-                  <ul>
-                    <li>ORAO има <strong>3 сета знакова</strong> по <strong>32 карактера</strong>: специјални знаци, велика слова и мала слова.</li>
-                    <li>Корак 1: Нацртај и сними појединачна слова у <strong>Дизајнеру слова</strong>.</li>
-                    <li>Корак 2: Учитај их у <strong>Дизајнер фонта</strong>, изабери циљни сет и извези у <strong>BASIC</strong>, <strong>Асемблер</strong> или <strong>Хексдамп</strong>.</li>
-                  </ul>
-                `
-              },
-              {
-                id: "emulator",
-                nav: "ORAO Емулатор и касетофон",
-                group: 2,
-                title: "ORAO Емулатор и касетофон",
-                shot: "images/emulator.png",
-                html: `
-                  <p>Уграђени емулатор покреће ORAO 102/103 програме директно унутар ORAO BASKET-а, са избором ROM-а, контролом брзине, звуком бипера и касетофона, TAP/WAV касетофоном и меморијским DMP фајловима.</p>
-                  <h3>Опције у подешавањима</h3>
-                  <ul>
-                    <li><strong>Рачунар (ORAO) → Врста ROM-а:</strong> <code>ORAO13.ROM</code> (16K), <code>BAS13 + CRT13</code> (ORAO 103) и <code>BAS12 + CRT12</code> (ORAO 102).</li>
-                    <li><strong>Брзина CPU-а:</strong> 100% (1 MHz), 200%, 500%, 1000% (10 MHz) или <strong>Максимално</strong> (~16–20 MHz реално / 25 MHz теоријски лимит са 500k циклуса по 20 ms tick-у).</li>
-                    <li><strong>Звук (Beeper):</strong> укључује и звук звучника и аутентичан звук <strong>снимања/учитавања касете</strong> на нормалној брзини (1×/2×). На Турбо брзини се звук аутоматски прескаче.</li>
-                    <li><strong>Меморија (DMP):</strong> учитавање и снимање 32K/64K dump фајлова — подразумевано отвара фолдер <code class="inline">ORAO DMP</code>.</li>
-                  </ul>
-                  <h3>Снимање слике са екрана на касету</h3>
-                  <p>Кликни црвено дугме <strong>REC</strong> на касетофону, па откуцај:</p>
-                  <div class="code-block"><button class="copy-btn">Копирај</button><pre>DMEM "SLIKA TM",24576,4096   ; Горња половина (128 редова: $6000-$6FFF, 4096 B)
-DMEM "SLIKA TM",24576,8192   ; Цео екран (256 редова: $6000-$7FFF, 8192 B)</pre></div>
-                  <p>Враћање слике ради се са <code class="inline">LMEM "SLIKA TM"</code>. Када се снимање заврши (престане тон / индикатор позелени), кликни <strong>Stop</strong> да се WAV или TAP фајл сачува.</p>
-                `
-              },
-              {
-                id: "reference",
-                nav: "Техничка референца",
-                group: 3,
-                title: "Техничка референца",
-                html: `
-                  <h3>Меморијска мапа ORAO 102 / 103</h3>
-                  <table>
-                    <thead><tr><th>Hex опсег</th><th>Децимално</th><th>Намена</th></tr></thead>
-                    <tbody>
-                      <tr><td class="mono">$0400 – $5FFF</td><td class="mono">1024 – 24575</td><td>Кориснички RAM (BASIC и Асемблер програми / бафери)</td></tr>
-                      <tr><td class="mono">$6000 – $7FFF</td><td class="mono">24576 – 32767</td><td>Видео RAM (256×256 px, 32 бајта × 256 редова = 8192 B)</td></tr>
-                      <tr><td class="mono">$87FF</td><td class="mono">34815</td><td>Улаз касетофона (сигнал је на биту 6: <code>0xFF</code> / <code>0xBF</code>)</td></tr>
-                      <tr><td class="mono">$8800 – $8FFF</td><td class="mono">34816 – 36863</td><td>Излаз звучника / касетофона</td></tr>
-                      <tr><td class="mono">$C000 – $DFFF</td><td class="mono">49152 – 57343</td><td>BASIC ROM (8 KB)</td></tr>
-                      <tr><td class="mono">$E000 – $FFFF</td><td class="mono">57344 – 65535</td><td>Монитор / CRT ROM (8 KB, GETKEY на <code>$E500</code>)</td></tr>
-                    </tbody>
-                  </table>
-                  <h3>YUSCII замена карактера</h3>
-                  <table>
-                    <thead><tr><th>Слово</th><th>Č / č</th><th>Ć / ć</th><th>Đ / đ</th><th>Š / š</th><th>Ž / ž</th><th>^</th></tr></thead>
-                    <tbody>
-                      <tr><td>YUSCII</td><td class="mono">[ / {</td><td class="mono">\\ / |</td><td class="mono">] / }</td><td class="mono">^ / ~</td><td class="mono">_ / DEL</td><td class="mono">\`</td></tr>
-                    </tbody>
-                  </table>
-                  <h3>Екстерни алати</h3>
-                  <p>У фолдеру <code class="inline">EXTERNAL TOOLS</code> налазе се <strong>OraoWavCreator.exe</strong> и <strong>makewav.exe</strong> за претварање финалних BASIC или Асемблер Hex Dump текстуалних фајлова у <code>.wav</code> фајлове за прави ORAO рачунар.</p>
-                `
-              }
-            ]
-          }
+          <div class="callout"><strong>Извоз у TAP (намерни међукорак):</strong> Десни клик на Финални документ → <em>Извези у TAP</em> прво нуди снимање резервних копија (<code>.osnovni.txt</code> и <code>.basic.txt</code>) у <strong>ORAO TEMP</strong>, а затим отвара <strong>ORAO TAP</strong> за креирање <code>.basic.tap</code> фајла (назив програма за касетофон: макс. <strong>10 карактера</strong>). Ако кликнеш <em>Cancel</em> на првом дијалогу, само прескачеш резервну копију и одмах идеш на креирање TAP фајла.</div>
+        `
+      },
+      {
+        id: "image-importer",
+        nav: "Увоз слике",
+        group: 2,
+        title: "Увоз слике",
+        shot: "images/image-importer.png",
+        html: `
+          <p>Претвара слику у објектни код за ORAO у формату <strong>BASIC</strong>, <strong>Асемблер</strong> или <strong>Хексдамп</strong>.</p>
+          <h3>Аутоматска припрема слике</h3>
+          <ul>
+            <li>Подржава <strong>PNG, JPG, JPEG, BMP, GIF, TIFF</strong>.</li>
+            <li>Већ припремљене <strong>1bpp монохроматске слике ≤ 255×255</strong> остају 100% нетакнуте.</li>
+            <li>Веће слике и слике у боји аутоматски се <strong>пропорционално смањују</strong> (дужа страна макс. 255 px), постављају на белу позадину (код провидног PNG/GIF-а) и претварају у прави <strong>1bpp монохром</strong> (бела = бит <code>1</code>, црна = бит <code>0</code>).</li>
+          </ul>
+          <h3>Опције конверзије</h3>
+          <ul>
+            <li><strong>Низ бајтова</strong> — 8 пиксела по бајту (за растерске слике и фонтове).</li>
+            <li><strong>Низ линија</strong> — низ дужина узастопних црних/белих пиксела.</li>
+            <li><strong>Нумерација битова</strong> — <code>MSBo</code> за слике и фонтове; <code>LSBo</code> за спрајтове.</li>
+            <li><strong>Компресија</strong> — BASIC RLE парови <code>(-број, вредност)</code> или Асемблер RLE за <code>$00</code>/<code>$FF</code> низове.</li>
+          </ul>
+          <div class="callout warn"><strong>Важно: Зашто сирови Асемблер/Хексдамп даје „две слике“ ако се упише директно на <code>$6000</code>?</strong> Видео меморија ORAO-а је увек широка <strong>32 бајта (256 px)</strong>. Слика од 128 px заузима само <strong>16 бајтова</strong> по реду. BASIC петља сама прескаче <code>32 - W</code> бајтова на крају сваког реда. Сирови Асемблер и Хексдамп су намерно спаковани без празних бајтова (да не троше RAM) — програмер их учитава у слободан RAM (нпр. <code>$4000</code>) и копира у <code>$6000</code> рутином која води рачуна о прескоку <code>32 - W</code>.</div>
+        `
+      },
+      {
+        id: "sprite-designer",
+        nav: "Дизајнер спрајтова",
+        group: 2,
+        title: "Дизајнер спрајтова",
+        shot: "images/sprites.png",
+        html: `
+          <p>Алат за цртање фиксних спрајтова <strong>16×16 пиксела</strong> за ORAO BASIC команде <code class="inline">MOVE x,y</code> и <code class="inline">SMOVE адреса</code>.</p>
+          <ul>
+            <li>Десни клик на мрежу отвара алате: <strong>Тачка, Линија, Правоугаоник, Попуњени правоугаоник, Попуни област, Гумица, Инверзија</strong>.</li>
+            <li>Снимање/учитавање фајлова у <code>ORAO SPRITES</code> и слика у <code>ORAO SPRITE IMAGES</code>.</li>
+            <li>Извоз као BASIC (32-бајтни <code>DATA</code> loader), спаковани Асемблер подаци или Хексдамп.</li>
+          </ul>
+        `
+      },
+      {
+        id: "font-designer",
+        nav: "Дизајнер фонта",
+        group: 2,
+        title: "Дизајнер фонта",
+        shot: "images/fonts.png",
+        html: `
+          <p>Дизајнирај појединачне знаке и склопи сопствени ORAO фонт за замену системског фонта у меморији.</p>
+          <ul>
+            <li>ORAO има <strong>3 сета знакова</strong> по <strong>32 карактера</strong>: специјални знаци, велика слова и мала слова.</li>
+            <li>Корак 1: Нацртај и сними појединачна слова у <strong>Дизајнеру слова</strong>.</li>
+            <li>Корак 2: Учитај их у <strong>Дизајнер фонта</strong>, изабери циљни сет и извези у <strong>BASIC</strong>, <strong>Асемблер</strong> или <strong>Хексдамп</strong>.</li>
+          </ul>
+        `
+      },
+      {
+        id: "emulator",
+        nav: "ORAO Емулатор и касетофон",
+        group: 2,
+        title: "ORAO Емулатор и касетофон",
+        shot: "images/emulator.png",
+        html: `
+          <p>Уграђени емулатор покреће ORAO 102/103 програме директно унутар ORAO BASKET-а, са избором ROM-а, контролом брзине, звуком бипера и касетофона, TAP/WAV касетофоном и меморијским DMP фајловима.</p>
+          <h3>Опције у подешавањима</h3>
+          <ul>
+            <li><strong>Рачунар (ORAO) → Врста ROM-а:</strong> <code>ORAO13.ROM</code> (16K), <code>BAS13 + CRT13</code> (ORAO 103) и <code>BAS12 + CRT12</code> (ORAO 102).</li>
+            <li><strong>Брзина CPU-а:</strong> 100% (1 MHz), 200%, 500%, 1000% (10 MHz) или <strong>Максимално</strong> (~16–20 MHz реално / 25 MHz теоријски лимит са 500k циклуса по 20 ms tick-у).</li>
+            <li><strong>Звук (Beeper):</strong> укључује и звук звучника и аутентичан звук <strong>снимања/учитавања касете</strong> на нормалној брзини (1×/2×). На Турбо брзини се звук аутоматски прескаче.</li>
+            <li><strong>Меморија (DMP):</strong> учитавање и снимање 32K/64K dump фајлова — подразумевано отвара фолдер <code class="inline">ORAO DMP</code>.</li>
+          </ul>
+          <h3>Снимање слике са екрана на касету</h3>
+          <p>Кликни црвено дугме <strong>REC</strong> на касетофону, па откуцај:</p>
+          <div class="code-block"><button class="copy-btn">Копирај</button><pre>DMEM "SLIKA TM",24576,28671   ; Горња половина (128 редова: $6000-$6FFF, 4096 B)
+DMEM "SLIKA TM",24576,32767   ; Цео екран (256 редова: $6000-$7FFF, 8192 B)</pre></div>
+          <p>Враћање слике ради се са <code class="inline">LMEM "SLIKA TM"</code>. Када се снимање заврши (престане тон / индикатор позелени), кликни <strong>Stop</strong> да се WAV или TAP фајл сачува.</p>
+        `
+      },
+      {
+        id: "reference",
+        nav: "Техничка референца",
+        group: 3,
+        title: "Техничка референца",
+        html: `
+          <h3>Меморијска мапа ORAO 102 / 103</h3>
+          <table>
+            <thead><tr><th>Hex опсег</th><th>Децимално</th><th>Намена</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">$0400 – $5FFF</td><td class="mono">1024 – 24575</td><td>Кориснички RAM (BASIC и Асемблер програми / бафери)</td></tr>
+              <tr><td class="mono">$6000 – $7FFF</td><td class="mono">24576 – 32767</td><td>Видео RAM (256×256 px, 32 бајта × 256 редова = 8192 B)</td></tr>
+              <tr><td class="mono">$87FF</td><td class="mono">34815</td><td>Улаз касетофона (сигнал је на биту 6: <code>0xFF</code> / <code>0xBF</code>)</td></tr>
+              <tr><td class="mono">$8800 – $8FFF</td><td class="mono">34816 – 36863</td><td>Излаз звучника / касетофона</td></tr>
+              <tr><td class="mono">$C000 – $DFFF</td><td class="mono">49152 – 57343</td><td>BASIC ROM (8 KB)</td></tr>
+              <tr><td class="mono">$E000 – $FFFF</td><td class="mono">57344 – 65535</td><td>Монитор / CRT ROM (8 KB, GETKEY на <code>$E500</code>)</td></tr>
+            </tbody>
+          </table>
+          <h3>YUSCII замена карактера</h3>
+          <table>
+            <thead><tr><th>Слово</th><th>Č / č</th><th>Ć / ć</th><th>Đ / đ</th><th>Š / š</th><th>Ž / ž</th><th>^</th></tr></thead>
+            <tbody>
+              <tr><td>YUSCII</td><td class="mono">[ / {</td><td class="mono">\\ / |</td><td class="mono">] / }</td><td class="mono">^ / ~</td><td class="mono">_ / DEL</td><td class="mono">\`</td></tr>
+            </tbody>
+          </table>
+          <h3>Екстерни алати</h3>
+          <p>У фолдеру <code class="inline">EXTERNAL TOOLS</code> налазе се <strong>OraoWavCreator.exe</strong> и <strong>makewav.exe</strong> за претварање финалних BASIC или Асемблер Hex Dump текстуалних фајлова у <code>.wav</code> фајлове за прави ORAO рачунар.</p>
+        `
+      }
+    ]
+  }
 };
 
 function detectInitialLangAndSection() {
-          const params = new URLSearchParams(window.location.search);
-          let lang = params.get("lang");
-          let hash = (window.location.hash || "").replace(/^#/, "");
+  const params = new URLSearchParams(window.location.search);
+  let lang = params.get("lang");
+  let hash = (window.location.hash || "").replace(/^#/, "");
 
-          // Support #sr-latn/emulator format (handy for local file:/// URLs)
-          if (hash.includes("/")) {
-            const parts = hash.split("/");
-            if (MANUAL_DATA[parts[0]]) {
-              lang = parts[0];
-              hash = parts[1] || "";
-            }
-          }
+  // Support #sr-latn/emulator format (handy for local file:/// URLs)
+  if (hash.includes("/")) {
+    const parts = hash.split("/");
+    if (MANUAL_DATA[parts[0]]) {
+      lang = parts[0];
+      hash = parts[1] || "";
+    }
+  }
 
-          if (!lang || !MANUAL_DATA[lang]) {
-            lang = localStorage.getItem("orao_manual_lang") || "sr-latn";
-          }
-          if (!MANUAL_DATA[lang]) lang = "en";
-          return { lang, section: hash };
+  if (!lang || !MANUAL_DATA[lang]) {
+    lang = localStorage.getItem("orao_manual_lang") || "sr-latn";
+  }
+  if (!MANUAL_DATA[lang]) lang = "en";
+  return { lang, section: hash };
 }
 
 let currentLang = "sr-latn";
 
 function renderManual(lang, targetSection) {
-          currentLang = MANUAL_DATA[lang] ? lang : "en";
-          localStorage.setItem("orao_manual_lang", currentLang);
-          document.documentElement.lang = currentLang;
+  currentLang = MANUAL_DATA[lang] ? lang : "en";
+  localStorage.setItem("orao_manual_lang", currentLang);
+  document.documentElement.lang = currentLang;
 
-          const d = MANUAL_DATA[currentLang];
-          document.getElementById("ui-subtitle").textContent = d.subtitle;
-          document.getElementById("search-input").placeholder = d.searchPlaceholder;
-          document.getElementById("empty-search").textContent = d.emptySearch;
-          document.getElementById("ui-footer").textContent = d.footer;
+  const d = MANUAL_DATA[currentLang];
+  document.getElementById("ui-subtitle").textContent = d.subtitle;
+  document.getElementById("search-input").placeholder = d.searchPlaceholder;
+  document.getElementById("empty-search").textContent = d.emptySearch;
+  document.getElementById("ui-footer").textContent = d.footer;
 
-          document.querySelectorAll(".lang-btn").forEach(btn => {
-            btn.classList.toggle("active", btn.dataset.lang === currentLang);
-          });
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === currentLang);
+  });
 
-          // Build sidebar
-          const groups = [
-            { id: 1, label: d.navGroup1 },
-            { id: 2, label: d.navGroup2 },
-            { id: 3, label: d.navGroup3 }
-          ];
-          const sidebar = document.getElementById("sidebar");
-          sidebar.innerHTML = groups.map(g => {
-            const items = d.sections.filter(s => s.group === g.id);
-            return `<div class="nav-group-label">${g.label}</div>` +
-              items.map(s => `<a class="nav-link" href="#${s.id}" data-target="${s.id}"><span class="dot"></span>${s.nav}</a>`).join("");
-          }).join("");
+  // Build sidebar
+  const groups = [
+    { id: 1, label: d.navGroup1 },
+    { id: 2, label: d.navGroup2 },
+    { id: 3, label: d.navGroup3 }
+  ];
+  const sidebar = document.getElementById("sidebar");
+  sidebar.innerHTML = groups.map(g => {
+    const items = d.sections.filter(s => s.group === g.id);
+    return `<div class="nav-group-label">${g.label}</div>` +
+      items.map(s => `<a class="nav-link" href="#${s.id}" data-target="${s.id}"><span class="dot"></span>${s.nav}</a>`).join("");
+  }).join("");
 
-          // Build main content
-          const root = document.getElementById("manual-root");
-          const pillsHtml = d.heroPills.map(p => `<span class="pill">${p}</span>`).join("");
-          const heroHtml = `
-            <div class="hero" id="top">
-              <h1>${d.heroTitle}</h1>
-              <p>${d.heroDesc}</p>
-              <div class="pill-row">${pillsHtml}</div>
-            </div>`;
+  // Build main content
+  const root = document.getElementById("manual-root");
+  const pillsHtml = d.heroPills.map(p => `<span class="pill">${p}</span>`).join("");
+  const heroHtml = `
+    <div class="hero" id="top">
+      <h1>${d.heroTitle}</h1>
+      <p>${d.heroDesc}</p>
+      <div class="pill-row">${pillsHtml}</div>
+    </div>`;
 
-          const sectionsHtml = d.sections.map(s => {
-            const shotHtml = s.shot ? `
-              <figure class="shot">
-                <img src="${s.shot}" alt="${s.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-                <div class="shot-placeholder" style="display:none;">${d.shotHint} ${s.shot}</div>
-              </figure>` : "";
-            return `<section class="doc-section" id="${s.id}"><h2>${s.title}</h2>${s.html}${shotHtml}</section>`;
-          }).join("");
+  const sectionsHtml = d.sections.map(s => {
+    const shotHtml = s.shot ? `
+      <figure class="shot">
+        <img src="${s.shot}" alt="${s.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <div class="shot-placeholder" style="display:none;">${d.shotHint} ${s.shot}</div>
+      </figure>` : "";
+    return `<section class="doc-section" id="${s.id}"><h2>${s.title}</h2>${s.html}${shotHtml}</section>`;
+  }).join("");
 
-          root.innerHTML = heroHtml + sectionsHtml;
+  root.innerHTML = heroHtml + sectionsHtml;
 
-          // Bind copy buttons
-          root.querySelectorAll(".copy-btn").forEach(btn => {
-            btn.textContent = d.copyLabel;
-            btn.addEventListener("click", () => {
-              const code = btn.nextElementSibling.textContent;
-              navigator.clipboard?.writeText(code).then(() => {
-                btn.textContent = d.copiedLabel;
-                setTimeout(() => { btn.textContent = d.copyLabel; }, 1200);
-              }).catch(() => {});
-            });
-          });
+  // Bind copy buttons
+  root.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.textContent = d.copyLabel;
+    btn.addEventListener("click", () => {
+      const code = btn.nextElementSibling.textContent;
+      navigator.clipboard?.writeText(code).then(() => {
+        btn.textContent = d.copiedLabel;
+        setTimeout(() => { btn.textContent = d.copyLabel; }, 1200);
+      }).catch(() => {});
+    });
+  });
 
-          // Re-apply search filter if active
-          applySearch();
+  // Re-apply search filter if active
+  applySearch();
 
-          // Scroll to section if specified
-          if (targetSection) {
-            const el = document.getElementById(targetSection);
-            if (el) setTimeout(() => el.scrollIntoView({ behavior: "instant" }), 10);
-          }
-          updateActiveNav();
+  // Scroll to section if specified
+  if (targetSection) {
+    const el = document.getElementById(targetSection);
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: "instant" }), 10);
+  }
+  updateActiveNav();
 }
 
 function applySearch() {
-          const q = document.getElementById("search-input").value.trim().toLowerCase();
-          const sections = document.querySelectorAll("section.doc-section");
-          let visible = 0;
-          sections.forEach(sec => {
-            const match = !q || sec.textContent.toLowerCase().includes(q);
-            sec.classList.toggle("hidden-by-search", !match);
-            if (match) visible++;
-          });
-          document.getElementById("empty-search").style.display = visible === 0 ? "block" : "none";
+  const q = document.getElementById("search-input").value.trim().toLowerCase();
+  const sections = document.querySelectorAll("section.doc-section");
+  let visible = 0;
+  sections.forEach(sec => {
+    const match = !q || sec.textContent.toLowerCase().includes(q);
+    sec.classList.toggle("hidden-by-search", !match);
+    if (match) visible++;
+  });
+  document.getElementById("empty-search").style.display = visible === 0 ? "block" : "none";
 }
 
 function updateActiveNav() {
-          const links = document.querySelectorAll(".nav-link");
-          const scrollY = window.scrollY + 120;
-          let activeId = "overview";
-          document.querySelectorAll("section.doc-section").forEach(sec => {
-            if (!sec.classList.contains("hidden-by-search") && sec.offsetTop <= scrollY) {
-              activeId = sec.id;
-            }
-          });
-          links.forEach(l => l.classList.toggle("active", l.dataset.target === activeId));
+  const links = document.querySelectorAll(".nav-link");
+  const scrollY = window.scrollY + 120;
+  let activeId = "overview";
+  document.querySelectorAll("section.doc-section").forEach(sec => {
+    if (!sec.classList.contains("hidden-by-search") && sec.offsetTop <= scrollY) {
+      activeId = sec.id;
+    }
+  });
+  links.forEach(l => l.classList.toggle("active", l.dataset.target === activeId));
 }
 
 // Theme toggle
 const savedTheme = localStorage.getItem("orao_manual_theme") || "dark";
 if (savedTheme === "light") document.documentElement.setAttribute("data-theme", "light");
 document.getElementById("theme-btn").addEventListener("click", () => {
-          const isLight = document.documentElement.getAttribute("data-theme") === "light";
-          if (isLight) {
-            document.documentElement.removeAttribute("data-theme");
-            localStorage.setItem("orao_manual_theme", "dark");
-          } else {
-            document.documentElement.setAttribute("data-theme", "light");
-            localStorage.setItem("orao_manual_theme", "light");
-          }
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  if (isLight) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem("orao_manual_theme", "dark");
+  } else {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem("orao_manual_theme", "light");
+  }
 });
 
 // Language switch buttons
 document.querySelectorAll(".lang-btn").forEach(btn => {
-          btn.addEventListener("click", () => renderManual(btn.dataset.lang, ""));
+  btn.addEventListener("click", () => renderManual(btn.dataset.lang, ""));
 });
 
 document.getElementById("search-input").addEventListener("input", applySearch);
@@ -1342,6 +1254,6 @@ window.addEventListener("scroll", updateActiveNav, { passive: true });
 // Init
 const init = detectInitialLangAndSection();
 renderManual(init.lang, init.section);
-    </script>
+</script>
 </body>
 </html>

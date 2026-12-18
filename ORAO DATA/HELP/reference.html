@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="sr" data-active-lang="sr-latn" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORAO BASKET - Uputstvo | Referenca i FAQ</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menuToggle" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">OB</span>
+        <span>ORAO BASKET - Uputstvo</span>
+      </a>
+    </div>
+    <div class="topbar-controls">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-set-lang="sr-latn">SR Lat</button>
+        <button type="button" class="lang-btn" data-set-lang="sr-cyrl">СР Ћир</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" title="Theme">☀️</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="search-wrap">
+      <input type="search" id="searchInput" class="search-input" placeholder="Pretraži uputstvo..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <div class="nav-group-label"><span data-lang="sr-latn">Uvod i računar ORAO</span><span data-lang="sr-cyrl">Увод и рачунар ORAO</span><span data-lang="en">Introduction & ORAO</span></div>
+<a class="nav-link" href="index.html"><span class="nav-num">01</span><span data-lang="sr-latn">Početna i brzi uvod</span><span data-lang="sr-cyrl">Почетна и брзи увод</span><span data-lang="en">Home & Quick Start</span></a>
+<a class="nav-link" href="orao-computer.html"><span class="nav-num">02</span><span data-lang="sr-latn">O računaru ORAO</span><span data-lang="sr-cyrl">О рачунару ORAO</span><span data-lang="en">About the ORAO Computer</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Alati u ORAO BASKET-u</span><span data-lang="sr-cyrl">Алати у ORAO BASKET-у</span><span data-lang="en">ORAO BASKET Workspace</span></div>
+<a class="nav-link" href="assembler.html"><span class="nav-num">03</span><span data-lang="sr-latn">MOS 6502 Asembler</span><span data-lang="sr-cyrl">MOS 6502 Асемблер</span><span data-lang="en">MOS 6502 Assembler</span></a>
+<a class="nav-link" href="basic.html"><span class="nav-num">04</span><span data-lang="sr-latn">BASIC Editor</span><span data-lang="sr-cyrl">BASIC Едитор</span><span data-lang="en">BASIC Editor</span></a>
+<a class="nav-link" href="image-importer.html"><span class="nav-num">05</span><span data-lang="sr-latn">Uvoz slike</span><span data-lang="sr-cyrl">Увоз слике</span><span data-lang="en">Image Importer</span></a>
+<a class="nav-link" href="sprites.html"><span class="nav-num">06</span><span data-lang="sr-latn">Dizajner sprajtova</span><span data-lang="sr-cyrl">Дизајнер спрајтова</span><span data-lang="en">Sprite Designer</span></a>
+<a class="nav-link" href="fonts.html"><span class="nav-num">07</span><span data-lang="sr-latn">Dizajner fonta</span><span data-lang="sr-cyrl">Дизајнер фонта</span><span data-lang="en">Font Designer</span></a>
+<a class="nav-link" href="emulator.html"><span class="nav-num">08</span><span data-lang="sr-latn">Ugrađeni ORAO Emulator</span><span data-lang="sr-cyrl">Уграђени ORAO Емулатор</span><span data-lang="en">Built-in ORAO Emulator</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Dodatni programi i referenca</span><span data-lang="sr-cyrl">Додатни програми и референца</span><span data-lang="en">Extra Tools & Reference</span></div>
+<a class="nav-link" href="standalone-emulators.html"><span class="nav-num">09</span><span data-lang="sr-latn">Samostalni emulatori</span><span data-lang="sr-cyrl">Самостални емулатори</span><span data-lang="en">Standalone Emulators</span></a>
+<a class="nav-link" href="external-tools.html"><span class="nav-num">10</span><span data-lang="sr-latn">OraoWavCreator i alati</span><span data-lang="sr-cyrl">OraoWavCreator и алати</span><span data-lang="en">OraoWavCreator & Tools</span></a>
+<a class="nav-link active" href="reference.html"><span class="nav-num">11</span><span data-lang="sr-latn">Referenca i FAQ</span><span data-lang="sr-cyrl">Референца и FAQ</span><span data-lang="en">Reference & FAQ</span></a>
+  </aside>
+
+  <main class="main">
+    <section data-lang="sr-latn">
+      
+<h1 class="page-title">Referenca, memorijska mapa i FAQ</h1>
+<p class="page-subtitle">Najvažnije memorijske adrese računara ORAO 102/103, tačna YUSCII tabela zamene iz izvornog koda i odgovori na česta pitanja.</p>
+
+<h2>Memorijska mapa ORAO 102 / 103</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Hex opseg</th><th>Decimalno</th><th>Namena</th></tr></thead>
+  <tbody>
+    <tr><td><code>$0000–$03FF</code></td><td>0 – 1023</td><td>Nulta stranica, stek i sistemske promenljive (ne prepisivati!).</td></tr>
+    <tr><td><code>$0400–$5FFF</code></td><td>1024 – 24575</td><td>Slobodan <strong>korisnički RAM</strong> za BASIC i mašinski kod.</td></tr>
+    <tr><td><code>$6000–$7FFF</code></td><td>24576 – 32767</td><td><strong>Video RAM</strong> (8 KB = 256×256 piksela, 32 bajta po redu).</td></tr>
+    <tr><td><code>$C000–$FFFF</code></td><td>49152 – 65535</td><td><strong>ROM</strong> (16 KB: BASIC, Monitor i sistemske rutine).</td></tr>
+    <tr><td><code>$E762</code></td><td>59234</td><td>Poznata ROM rutina za ispis znaka iz akumulatora A na ekran (<code>OUTCH</code>).</td></tr>
+  </tbody>
+</table></div>
+
+<h2>YUSCII tabela zamene (ORAO BASKET)</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Naš znak</th><th>YUSCII zamena</th><th>Naš znak</th><th>YUSCII zamena</th></tr></thead>
+  <tbody>
+    <tr><td><code>Č</code> / <code>č</code></td><td><code>[</code> / <code>{</code></td><td><code>Š</code> / <code>š</code></td><td><code>^</code> / <code>~</code></td></tr>
+    <tr><td><code>Ć</code> / <code>ć</code></td><td><code>\</code> / <code>|</code></td><td><code>Ž</code> / <code>ž</code></td><td><code>_</code> / <code>0x7F</code> (DEL)</td></tr>
+    <tr><td><code>Đ</code> / <code>đ</code></td><td><code>]</code> / <code>}</code></td><td><code>^</code></td><td><code>`</code></td></tr>
+  </tbody>
+</table></div>
+
+<h2>Česta pitanja (FAQ)</h2>
+<h3>Zašto F1 otvara ovo uputstvo na određenom jeziku i tabu?</h3>
+<p>ORAO BASKET čita trenutno izabrani jezik i aktivni tab i otvara <code>HELP/ORAO BASKET - Uputstvo</code> (ili ovu stranicu) sa hash parametrom oblika <code>#sr-latn/assembler</code>, <code>#sr-cyrl/basic</code> ili <code>#en/emulator</code>.</p>
+<h3>Koja je DMEM komanda za snimanje ekrana sa ORAO računara?</h3>
+<p>Za gornju polovinu ekrana (128 redova, 4096 B): <code>DMEM "SLIKA TM",24576,28671</code>. Za ceo ekran (8192 B): <code>DMEM "SLIKA TM",24576,32767</code>.</p>
+<h3>Zašto mi se pri uvozu slike užoj od 256 px prikazuju dve slike jedna pored druge?</h3>
+<p>Video RAM uvek ima širinu 32 bajta po redu. Sirovi spakovani podaci uži od 32 bajta zahtevaju preskok <code>32 − W</code> bajtova na kraju svakog reda (vidi poglavlje <a href="image-importer.html">Uvoz slike</a>).</p>
+
+    </section>
+    <section data-lang="sr-cyrl">
+      
+<h1 class="page-title">Референца, меморијска мапа и FAQ</h1>
+<div class="table-wrap"><table>
+  <thead><tr><th>Hex опсег</th><th>Децимално</th><th>Намена</th></tr></thead>
+  <tbody>
+    <tr><td><code>$0000–$03FF</code></td><td>0 – 1023</td><td>Системске променљиве и стек.</td></tr>
+    <tr><td><code>$0400–$5FFF</code></td><td>1024 – 24575</td><td>Кориснички RAM.</td></tr>
+    <tr><td><code>$6000–$7FFF</code></td><td>24576 – 32767</td><td>Video RAM (8 KB, 256×256).</td></tr>
+    <tr><td><code>$C000–$FFFF</code></td><td>49152 – 65535</td><td>ROM (16 KB).</td></tr>
+    <tr><td><code>$E762</code></td><td>59234</td><td>ROM рутина за испис знака (<code>OUTCH</code>).</td></tr>
+  </tbody>
+</table></div>
+<h2>YUSCII табела</h2>
+<p><code>Č/č → [ / {</code> · <code>Ć/ć → \ / |</code> · <code>Đ/đ → ] / }</code> · <code>Š/š → ^ / ~</code> · <code>Ž/ž → _ / 0x7F</code> · <code>^ → `</code></p>
+
+    </section>
+    <section data-lang="en">
+      
+<h1 class="page-title">Reference, Memory Map &amp; FAQ</h1>
+<div class="table-wrap"><table>
+  <thead><tr><th>Hex range</th><th>Decimal</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><code>$0000–$03FF</code></td><td>0 – 1023</td><td>Zero page, stack, and system variables (do not overwrite).</td></tr>
+    <tr><td><code>$0400–$5FFF</code></td><td>1024 – 24575</td><td>Free <strong>user RAM</strong> for BASIC and machine code.</td></tr>
+    <tr><td><code>$6000–$7FFF</code></td><td>24576 – 32767</td><td><strong>Video RAM</strong> (8 KB = 256×256, 32 bytes/row).</td></tr>
+    <tr><td><code>$C000–$FFFF</code></td><td>49152 – 65535</td><td><strong>ROM</strong> (16 KB: BASIC, Monitor, system routines).</td></tr>
+    <tr><td><code>$E762</code></td><td>59234</td><td>ROM routine to print the character in accumulator A (<code>OUTCH</code>).</td></tr>
+  </tbody>
+</table></div>
+<h2>YUSCII Character Mapping</h2>
+<p><code>Č/č → [ / {</code> · <code>Ć/ć → \ / |</code> · <code>Đ/đ → ] / }</code> · <code>Š/š → ^ / ~</code> · <code>Ž/ž → _ / 0x7F</code> · <code>^ → `</code></p>
+<h2>FAQ</h2>
+<ul>
+  <li><strong>DMEM screen dump:</strong> half screen = <code>DMEM "SLIKA TM",24576,28671</code>; full screen = <code>DMEM "SLIKA TM",24576,32767</code>.</li>
+  <li><strong>Two side-by-side images on $6000:</strong> see the <code>32 − W</code> stride explanation in <a href="image-importer.html">Image Importer</a>.</li>
+</ul>
+
+    </section>
+    <nav class="pager"><a class="prev" href="external-tools.html"><small><span data-lang="sr-latn">← Prethodna strana</span><span data-lang="sr-cyrl">← Претходна страна</span><span data-lang="en">← Previous page</span></small><strong><span data-lang="sr-latn">OraoWavCreator i alati</span><span data-lang="sr-cyrl">OraoWavCreator и алати</span><span data-lang="en">OraoWavCreator & Tools</span></strong></a><div></div></nav>
+    <footer class="doc-footer">
+      <span data-lang="sr-latn">ORAO BASKET - Uputstvo • Autor projekta: Željko Perić (Smederevo) • Offline HTML priručnik</span>
+      <span data-lang="sr-cyrl">ORAO BASKET - Упутство • Аутор пројекта: Жељко Перић (Смедерево) • Офлајн HTML приручник</span>
+      <span data-lang="en">ORAO BASKET - Manual • Author: Željko Perić (Smederevo) • Offline HTML documentation</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

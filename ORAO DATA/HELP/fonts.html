@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="sr" data-active-lang="sr-latn" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORAO BASKET - Uputstvo | Dizajner fonta</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menuToggle" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">OB</span>
+        <span>ORAO BASKET - Uputstvo</span>
+      </a>
+    </div>
+    <div class="topbar-controls">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-set-lang="sr-latn">SR Lat</button>
+        <button type="button" class="lang-btn" data-set-lang="sr-cyrl">СР Ћир</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" title="Theme">☀️</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="search-wrap">
+      <input type="search" id="searchInput" class="search-input" placeholder="Pretraži uputstvo..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <div class="nav-group-label"><span data-lang="sr-latn">Uvod i računar ORAO</span><span data-lang="sr-cyrl">Увод и рачунар ORAO</span><span data-lang="en">Introduction & ORAO</span></div>
+<a class="nav-link" href="index.html"><span class="nav-num">01</span><span data-lang="sr-latn">Početna i brzi uvod</span><span data-lang="sr-cyrl">Почетна и брзи увод</span><span data-lang="en">Home & Quick Start</span></a>
+<a class="nav-link" href="orao-computer.html"><span class="nav-num">02</span><span data-lang="sr-latn">O računaru ORAO</span><span data-lang="sr-cyrl">О рачунару ORAO</span><span data-lang="en">About the ORAO Computer</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Alati u ORAO BASKET-u</span><span data-lang="sr-cyrl">Алати у ORAO BASKET-у</span><span data-lang="en">ORAO BASKET Workspace</span></div>
+<a class="nav-link" href="assembler.html"><span class="nav-num">03</span><span data-lang="sr-latn">MOS 6502 Asembler</span><span data-lang="sr-cyrl">MOS 6502 Асемблер</span><span data-lang="en">MOS 6502 Assembler</span></a>
+<a class="nav-link" href="basic.html"><span class="nav-num">04</span><span data-lang="sr-latn">BASIC Editor</span><span data-lang="sr-cyrl">BASIC Едитор</span><span data-lang="en">BASIC Editor</span></a>
+<a class="nav-link" href="image-importer.html"><span class="nav-num">05</span><span data-lang="sr-latn">Uvoz slike</span><span data-lang="sr-cyrl">Увоз слике</span><span data-lang="en">Image Importer</span></a>
+<a class="nav-link" href="sprites.html"><span class="nav-num">06</span><span data-lang="sr-latn">Dizajner sprajtova</span><span data-lang="sr-cyrl">Дизајнер спрајтова</span><span data-lang="en">Sprite Designer</span></a>
+<a class="nav-link active" href="fonts.html"><span class="nav-num">07</span><span data-lang="sr-latn">Dizajner fonta</span><span data-lang="sr-cyrl">Дизајнер фонта</span><span data-lang="en">Font Designer</span></a>
+<a class="nav-link" href="emulator.html"><span class="nav-num">08</span><span data-lang="sr-latn">Ugrađeni ORAO Emulator</span><span data-lang="sr-cyrl">Уграђени ORAO Емулатор</span><span data-lang="en">Built-in ORAO Emulator</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Dodatni programi i referenca</span><span data-lang="sr-cyrl">Додатни програми и референца</span><span data-lang="en">Extra Tools & Reference</span></div>
+<a class="nav-link" href="standalone-emulators.html"><span class="nav-num">09</span><span data-lang="sr-latn">Samostalni emulatori</span><span data-lang="sr-cyrl">Самостални емулатори</span><span data-lang="en">Standalone Emulators</span></a>
+<a class="nav-link" href="external-tools.html"><span class="nav-num">10</span><span data-lang="sr-latn">OraoWavCreator i alati</span><span data-lang="sr-cyrl">OraoWavCreator и алати</span><span data-lang="en">OraoWavCreator & Tools</span></a>
+<a class="nav-link" href="reference.html"><span class="nav-num">11</span><span data-lang="sr-latn">Referenca i FAQ</span><span data-lang="sr-cyrl">Референца и FAQ</span><span data-lang="en">Reference & FAQ</span></a>
+  </aside>
+
+  <main class="main">
+    <section data-lang="sr-latn">
+      
+<h1 class="page-title">Dizajner fonta</h1>
+<p class="page-subtitle">ORAO podržava <strong>3 seta karaktera</strong> po <strong>32 znaka</strong> (velika slova, mala slova i specijalni znaci). Kreirajte pojedinačna slova i sklopite kompletan korisnički font.</p>
+<figure class="shot"><img src="SCREENSHOTS/FONT%20DESIGNER%20TAB%201.png" alt="FONT DESIGNER TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Glavni izgled taba FONT DESIGNER.</span><span data-lang="sr-cyrl">Главни изглед таба FONT DESIGNER.</span><span data-lang="en">Main view of the FONT DESIGNER tab.</span></figcaption></figure>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/LETTER%20DESIGNER%20WITH%20PREVIEW.png" alt="LETTER DESIGNER WITH PREVIEW.png" loading="lazy"><figcaption><span data-lang="sr-latn">Dizajner pojedinačnog slova sa prikazom u stvarnoj veličini.</span><span data-lang="sr-cyrl">Дизајнер појединачног слова.</span><span data-lang="en">Single-letter designer with live preview.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/FONT%20DESIGNER%20OPTIONS.png" alt="FONT DESIGNER OPTIONS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Izbor seta karaktera (Upper case / Lower case / Special char) i opcije.</span><span data-lang="sr-cyrl">Избор сета карактера.</span><span data-lang="en">Character set selector and font options.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/FONT%20DESIGNER%20EXPORT%20OPTIONS.png" alt="FONT DESIGNER EXPORT OPTIONS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Opcije izvoza celog fonta (BASIC, Assembler, Hexdump).</span><span data-lang="sr-cyrl">Опције извоза фонта.</span><span data-lang="en">Font export options.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/FONT%20DESIGNER%20TAB%201%20-%20FONT%20CONTEXT%20MENU.png" alt="FONT DESIGNER TAB 1 - FONT CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Desni klik u dizajneru fonta: učitavanje slova iz foldera i rad sa font setom.</span><span data-lang="sr-cyrl">Десни клик у дизајнеру фонта.</span><span data-lang="en">Font designer context menu.</span></figcaption></figure>
+</div>
+<h2>Korak po korak: Moj prvi font</h2>
+<ol class="steps">
+  <li><strong>Korak 1 — nacrtajte slova:</strong> u delu <em>Letter Designer</em> nacrtajte željeno slovo i snimite ga u poseban folder (<code>ORAO LETTERS</code>).</li>
+  <li><strong>Korak 2 — učitajte u set:</strong> desnim klikom u <em>Font Designer</em> učitajte slova u izabrani set (velika, mala ili specijalni znaci).</li>
+  <li><strong>Korak 3 — izvezite i testirajte:</strong> izaberite <code>BASIC</code>, kliknite <strong>Update</strong>, zatim desnim klikom učitajte direktno u emulator ili snimite <code>.tap</code>.</li>
+</ol>
+
+    </section>
+    <section data-lang="sr-cyrl">
+      
+<h1 class="page-title">Дизајнер фонта</h1>
+<p class="page-subtitle">ORAO подржава <strong>3 сета карактера</strong> по <strong>32 знака</strong> (велика, мала слова и специјални знаци).</p>
+<figure class="shot"><img src="SCREENSHOTS/FONT%20DESIGNER%20TAB%201.png" alt="FONT DESIGNER TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Главни изглед таба FONT DESIGNER.</span><span data-lang="sr-cyrl">Главни изглед таба FONT DESIGNER.</span><span data-lang="en">Font Designer main view.</span></figcaption></figure>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/LETTER%20DESIGNER%20WITH%20PREVIEW.png" alt="LETTER DESIGNER WITH PREVIEW.png" loading="lazy"><figcaption><span data-lang="sr-latn">Дизајнер слова.</span><span data-lang="sr-cyrl">Дизајнер слова.</span><span data-lang="en">Letter designer.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/FONT%20DESIGNER%20OPTIONS.png" alt="FONT DESIGNER OPTIONS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Опције фонта.</span><span data-lang="sr-cyrl">Опције фонта.</span><span data-lang="en">Font options.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/FONT%20DESIGNER%20EXPORT%20OPTIONS.png" alt="FONT DESIGNER EXPORT OPTIONS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Опције извоза.</span><span data-lang="sr-cyrl">Опције извоза.</span><span data-lang="en">Export options.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/FONT%20DESIGNER%20TAB%201%20-%20FONT%20CONTEXT%20MENU.png" alt="FONT DESIGNER TAB 1 - FONT CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Контекстни мени фонта.</span><span data-lang="sr-cyrl">Контекстни мени фонта.</span><span data-lang="en">Font context menu.</span></figcaption></figure>
+</div>
+<h2>Корак по корак</h2>
+<ol class="steps">
+  <li>Нацртајте слова у <em>Letter Designer</em> и снимите их у <code>ORAO LETTERS</code>.</li>
+  <li>Десним кликом у <em>Font Designer</em> учитајте слова у жељени сет.</li>
+  <li>Изаберите <code>BASIC</code>, кликните <strong>Update</strong> и покрените у емулатору.</li>
+</ol>
+
+    </section>
+    <section data-lang="en">
+      
+<h1 class="page-title">Font Designer</h1>
+<p class="page-subtitle">ORAO uses <strong>3 character sets</strong> of <strong>32 glyphs each</strong> (upper case, lower case, and special characters). Design custom glyphs and export an entire font.</p>
+<figure class="shot"><img src="SCREENSHOTS/FONT%20DESIGNER%20TAB%201.png" alt="FONT DESIGNER TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Main view of FONT DESIGNER.</span><span data-lang="sr-cyrl">Главни изглед.</span><span data-lang="en">Main view of the FONT DESIGNER tab.</span></figcaption></figure>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/LETTER%20DESIGNER%20WITH%20PREVIEW.png" alt="LETTER DESIGNER WITH PREVIEW.png" loading="lazy"><figcaption><span data-lang="sr-latn">Letter designer.</span><span data-lang="sr-cyrl">Дизајнер слова.</span><span data-lang="en">Single-glyph designer with preview.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/FONT%20DESIGNER%20OPTIONS.png" alt="FONT DESIGNER OPTIONS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Font options.</span><span data-lang="sr-cyrl">Опције фонта.</span><span data-lang="en">Character set selector.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/FONT%20DESIGNER%20EXPORT%20OPTIONS.png" alt="FONT DESIGNER EXPORT OPTIONS.png" loading="lazy"><figcaption><span data-lang="sr-latn">Export options.</span><span data-lang="sr-cyrl">Опције извоза.</span><span data-lang="en">Font export options.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/FONT%20DESIGNER%20TAB%201%20-%20FONT%20CONTEXT%20MENU.png" alt="FONT DESIGNER TAB 1 - FONT CONTEXT MENU.png" loading="lazy"><figcaption><span data-lang="sr-latn">Font menu.</span><span data-lang="sr-cyrl">Контекстни мени.</span><span data-lang="en">Font designer context menu.</span></figcaption></figure>
+</div>
+<h2>Step-by-Step: Your First Custom Font</h2>
+<ol class="steps">
+  <li>Draw each glyph in <em>Letter Designer</em> and save it to a folder inside <code>ORAO LETTERS</code>.</li>
+  <li>Right-click inside <em>Font Designer</em> to load glyphs into the selected character set.</li>
+  <li>Select <code>BASIC</code>, click <strong>Update</strong>, then run straight in the emulator or export to <code>.tap</code>.</li>
+</ol>
+
+    </section>
+    <nav class="pager"><a class="prev" href="sprites.html"><small><span data-lang="sr-latn">← Prethodna strana</span><span data-lang="sr-cyrl">← Претходна страна</span><span data-lang="en">← Previous page</span></small><strong><span data-lang="sr-latn">Dizajner sprajtova</span><span data-lang="sr-cyrl">Дизајнер спрајтова</span><span data-lang="en">Sprite Designer</span></strong></a><a class="next" href="emulator.html"><small><span data-lang="sr-latn">Sledeća strana →</span><span data-lang="sr-cyrl">Следећа страна →</span><span data-lang="en">Next page →</span></small><strong><span data-lang="sr-latn">Ugrađeni ORAO Emulator</span><span data-lang="sr-cyrl">Уграђени ORAO Емулатор</span><span data-lang="en">Built-in ORAO Emulator</span></strong></a></nav>
+    <footer class="doc-footer">
+      <span data-lang="sr-latn">ORAO BASKET - Uputstvo • Autor projekta: Željko Perić (Smederevo) • Offline HTML priručnik</span>
+      <span data-lang="sr-cyrl">ORAO BASKET - Упутство • Аутор пројекта: Жељко Перић (Смедерево) • Офлајн HTML приручник</span>
+      <span data-lang="en">ORAO BASKET - Manual • Author: Željko Perić (Smederevo) • Offline HTML documentation</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

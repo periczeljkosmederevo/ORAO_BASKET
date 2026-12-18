@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="sr" data-active-lang="sr-latn" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORAO BASKET - Uputstvo | Uvoz slike</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menuToggle" aria-label="Menu">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">OB</span>
+        <span>ORAO BASKET - Uputstvo</span>
+      </a>
+    </div>
+    <div class="topbar-controls">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-set-lang="sr-latn">SR Lat</button>
+        <button type="button" class="lang-btn" data-set-lang="sr-cyrl">СР Ћир</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" title="Theme">☀️</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="search-wrap">
+      <input type="search" id="searchInput" class="search-input" placeholder="Pretraži uputstvo..." autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <div class="nav-group-label"><span data-lang="sr-latn">Uvod i računar ORAO</span><span data-lang="sr-cyrl">Увод и рачунар ORAO</span><span data-lang="en">Introduction & ORAO</span></div>
+<a class="nav-link" href="index.html"><span class="nav-num">01</span><span data-lang="sr-latn">Početna i brzi uvod</span><span data-lang="sr-cyrl">Почетна и брзи увод</span><span data-lang="en">Home & Quick Start</span></a>
+<a class="nav-link" href="orao-computer.html"><span class="nav-num">02</span><span data-lang="sr-latn">O računaru ORAO</span><span data-lang="sr-cyrl">О рачунару ORAO</span><span data-lang="en">About the ORAO Computer</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Alati u ORAO BASKET-u</span><span data-lang="sr-cyrl">Алати у ORAO BASKET-у</span><span data-lang="en">ORAO BASKET Workspace</span></div>
+<a class="nav-link" href="assembler.html"><span class="nav-num">03</span><span data-lang="sr-latn">MOS 6502 Asembler</span><span data-lang="sr-cyrl">MOS 6502 Асемблер</span><span data-lang="en">MOS 6502 Assembler</span></a>
+<a class="nav-link" href="basic.html"><span class="nav-num">04</span><span data-lang="sr-latn">BASIC Editor</span><span data-lang="sr-cyrl">BASIC Едитор</span><span data-lang="en">BASIC Editor</span></a>
+<a class="nav-link active" href="image-importer.html"><span class="nav-num">05</span><span data-lang="sr-latn">Uvoz slike</span><span data-lang="sr-cyrl">Увоз слике</span><span data-lang="en">Image Importer</span></a>
+<a class="nav-link" href="sprites.html"><span class="nav-num">06</span><span data-lang="sr-latn">Dizajner sprajtova</span><span data-lang="sr-cyrl">Дизајнер спрајтова</span><span data-lang="en">Sprite Designer</span></a>
+<a class="nav-link" href="fonts.html"><span class="nav-num">07</span><span data-lang="sr-latn">Dizajner fonta</span><span data-lang="sr-cyrl">Дизајнер фонта</span><span data-lang="en">Font Designer</span></a>
+<a class="nav-link" href="emulator.html"><span class="nav-num">08</span><span data-lang="sr-latn">Ugrađeni ORAO Emulator</span><span data-lang="sr-cyrl">Уграђени ORAO Емулатор</span><span data-lang="en">Built-in ORAO Emulator</span></a>
+<div class="nav-group-label"><span data-lang="sr-latn">Dodatni programi i referenca</span><span data-lang="sr-cyrl">Додатни програми и референца</span><span data-lang="en">Extra Tools & Reference</span></div>
+<a class="nav-link" href="standalone-emulators.html"><span class="nav-num">09</span><span data-lang="sr-latn">Samostalni emulatori</span><span data-lang="sr-cyrl">Самостални емулатори</span><span data-lang="en">Standalone Emulators</span></a>
+<a class="nav-link" href="external-tools.html"><span class="nav-num">10</span><span data-lang="sr-latn">OraoWavCreator i alati</span><span data-lang="sr-cyrl">OraoWavCreator и алати</span><span data-lang="en">OraoWavCreator & Tools</span></a>
+<a class="nav-link" href="reference.html"><span class="nav-num">11</span><span data-lang="sr-latn">Referenca i FAQ</span><span data-lang="sr-cyrl">Референца и FAQ</span><span data-lang="en">Reference & FAQ</span></a>
+  </aside>
+
+  <main class="main">
+    <section data-lang="sr-latn">
+      
+<h1 class="page-title">Uvoz slike (Image Importer)</h1>
+<p class="page-subtitle">Pretvorite bilo koju sliku (BMP, PNG, JPG…) u ORAO monohromatski format (do 255×255 piksela, 1bpp) i izvezite je kao BASIC program, Asembler kod ili Hexdump.</p>
+
+<figure class="shot"><img src="SCREENSHOTS/IMAGE%20IMPORTER%20TAB%201.png" alt="IMAGE IMPORTER TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Glavni izgled taba IMAGE IMPORTER: levo je izvozni kod, u sredini učitana slika i metode konverzije, desno format izvoza i opcije.</span><span data-lang="sr-cyrl">Главни изглед таба IMAGE IMPORTER.</span><span data-lang="en">Main view of the IMAGE IMPORTER tab.</span></figcaption></figure>
+
+<h2>Automatska priprema slike</h2>
+<p>Novija verzija ORAO BASKET-a više ne odbija slike u boji ili slike veće od 255×255! Funkcija <code>PrepareOraoMonochromeBitmap</code> automatski radi:</p>
+<ul>
+  <li>proporcionalno smanjuje sliku tako da stane u <strong>255 × 255</strong> piksela,</li>
+  <li>providnu PNG pozadinu poravnava na belu,</li>
+  <li>pretvara sliku u pravi <strong>1bpp monohrom</strong> koristeći prag i <strong>Floyd–Steinberg dithering</strong> (tačkasto senčenje za bolji izgled fotografija).</li>
+</ul>
+
+<h2>Objašnjenje svih opcija na ekranu</h2>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/LOAD%20IMAGE%20BUTTON.png" alt="LOAD IMAGE BUTTON.png" loading="lazy"><figcaption><span data-lang="sr-latn">Dugme Load Image — otvara izbor slike sa računara.</span><span data-lang="sr-cyrl">Дугме Load Image.</span><span data-lang="en">Load Image button to pick any image file.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/CONVERSION%20METHOD.png" alt="CONVERSION METHOD.png" loading="lazy"><figcaption><span data-lang="sr-latn">Conversion method: Byte array (niz bajtova po 8 piksela) ili Line array (niz dužina uzastopnih crnih/belih linija).</span><span data-lang="sr-cyrl">Метода конверзије: Byte array или Line array.</span><span data-lang="en">Conversion method: Byte array (8 pixels/byte) or Line array (run-length lines).</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/BIT%20NUMBERING.png" alt="BIT NUMBERING.png" loading="lazy"><figcaption><span data-lang="sr-latn">Bit numbering: MSBo (za rasterske slike i fontove) ili LSBo (za sprajtove).</span><span data-lang="sr-cyrl">Нумерисање битова: MSBo / LSBo.</span><span data-lang="en">Bit ordering: MSBo for raster images/fonts, LSBo for sprites.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/COMPRESSION%20METHOD.png" alt="COMPRESSION METHOD.png" loading="lazy"><figcaption><span data-lang="sr-latn">Compression method: BASIC kompresija (-broj, vrednost) ili Asembler kompresija (vrednost, broj ponavljanja za $00/$FF).</span><span data-lang="sr-cyrl">Метода компресије.</span><span data-lang="en">Compression: BASIC RLE (-count, value) or Assembler RLE for $00/$FF.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/IMAGE%20BACKGROUND.png" alt="IMAGE BACKGROUND.png" loading="lazy"><figcaption><span data-lang="sr-latn">Image background: birate da li je pozadina crna ili bela (utiče na inverziju crtanja).</span><span data-lang="sr-cyrl">Позадина слике: црна или бела.</span><span data-lang="en">Image background color selection (black or white).</span></figcaption></figure>
+</div>
+
+<div class="callout warn"><div class="callout-title">Važno za sirove podatke na $6000 (preskok 32 − W)</div>ORAO ekran je širok <strong>256 piksela = 32 bajta po redu</strong> (adrese <code>$6000–$7FFF</code>). Kada izvezete sirovi Hexdump ili Asembler podatke za sliku užu od 256 piksela (npr. širine 128 px = 16 bajtova), podaci su spakovani bez praznih margina. Ako ih učitate direktno na <code>$6000</code> bez preskoka od <strong>32 − W bajtova</strong> po redu, na ekranu ćete videti dve slike jednu pored druge. Za prikaz uže slike napišite kratku petlju koja kopira <code>W</code> bajtova pa preskače <code>32 − W</code> bajtova u Video RAM-u.</div>
+
+<h2>Korak po korak: Moja prva slika na ORAO ekranu</h2>
+<ol class="steps">
+  <li><strong>Otvorite tab <code>IMAGE IMPORTER</code></strong> i kliknite <strong>Load Image</strong>. Izaberite sliku (PNG, JPG ili BMP).</li>
+  <li><strong>Izaberite način konverzije:</strong> za najlakši prikaz izaberite <code>Byte array</code>, <code>MSBo</code>, pozadinu (crna/bela) i po želji uključite kompresiju.</li>
+  <li><strong>Desno izaberite format <code>BASIC</code></strong> i kliknite <strong>Update</strong> (ažuriraj izvozni dokument).</li>
+  <li><strong>Pokrenite u emulatoru:</strong> desni klik na levi prozor → <em>Učitaj i pokreni u emulatoru</em> (ili izvezite <code>.tap</code> pa kucajte <code>LOAD""</code> i <code>RUN</code>).</li>
+</ol>
+
+    </section>
+    <section data-lang="sr-cyrl">
+      
+<h1 class="page-title">Увоз слике (Image Importer)</h1>
+<p class="page-subtitle">Претворите било коју слику у ORAO монохроматски формат (до 255×255, 1bpp) и извезите је као BASIC, Асемблер или Hexdump.</p>
+<figure class="shot"><img src="SCREENSHOTS/IMAGE%20IMPORTER%20TAB%201.png" alt="IMAGE IMPORTER TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Главни изглед таба IMAGE IMPORTER.</span><span data-lang="sr-cyrl">Главни изглед таба IMAGE IMPORTER.</span><span data-lang="en">Image Importer main view.</span></figcaption></figure>
+<p>ORAO BASKET аутоматски смањује слику на <strong>255×255</strong>, поравнава провидну PNG позадину и претвара је у <strong>1bpp монохром</strong> уз Floyd–Steinberg дитеринг.</p>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/LOAD%20IMAGE%20BUTTON.png" alt="LOAD IMAGE BUTTON.png" loading="lazy"><figcaption><span data-lang="sr-latn">Учитавање слике.</span><span data-lang="sr-cyrl">Учитавање слике.</span><span data-lang="en">Load Image.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/CONVERSION%20METHOD.png" alt="CONVERSION METHOD.png" loading="lazy"><figcaption><span data-lang="sr-latn">Метода конверзије (Byte / Line array).</span><span data-lang="sr-cyrl">Метода конверзије (Byte / Line array).</span><span data-lang="en">Conversion method.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/BIT%20NUMBERING.png" alt="BIT NUMBERING.png" loading="lazy"><figcaption><span data-lang="sr-latn">Нумерисање битова (MSBo / LSBo).</span><span data-lang="sr-cyrl">Нумерисање битова (MSBo / LSBo).</span><span data-lang="en">Bit numbering.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/COMPRESSION%20METHOD.png" alt="COMPRESSION METHOD.png" loading="lazy"><figcaption><span data-lang="sr-latn">Компресија.</span><span data-lang="sr-cyrl">Компресија.</span><span data-lang="en">Compression.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/IMAGE%20BACKGROUND.png" alt="IMAGE BACKGROUND.png" loading="lazy"><figcaption><span data-lang="sr-latn">Позадина слике.</span><span data-lang="sr-cyrl">Позадина слике.</span><span data-lang="en">Background.</span></figcaption></figure>
+</div>
+<div class="callout warn"><div class="callout-title">Правило 32 − W за $6000</div>ORAO видео меморија има ширину од <strong>32 бајта по реду</strong> (256 px). Ако је слика ужа од 256 px, сирови подаци на <code>$6000</code> захтевају прескок од <strong>32 − W</strong> бајтова по реду.</div>
+<h2>Корак по корак</h2>
+<ol class="steps">
+  <li>Кликните <strong>Load Image</strong> и изаберите PNG, JPG или BMP слику.</li>
+  <li>Подесите <code>Byte array</code>, <code>MSBo</code>, позадину и компресију.</li>
+  <li>Изаберите <code>BASIC</code> и кликните <strong>Update</strong>.</li>
+  <li>Десни клик на леви прозор → <em>Учитај и покрени у емулатору</em>.</li>
+</ol>
+
+    </section>
+    <section data-lang="en">
+      
+<h1 class="page-title">Image Importer</h1>
+<p class="page-subtitle">Convert any image (BMP, PNG, JPG…) into ORAO 1bpp monochrome format (up to 255×255) and export as BASIC, Assembler, or Hexdump.</p>
+<figure class="shot"><img src="SCREENSHOTS/IMAGE%20IMPORTER%20TAB%201.png" alt="IMAGE IMPORTER TAB 1.png" loading="lazy"><figcaption><span data-lang="sr-latn">Main view of IMAGE IMPORTER.</span><span data-lang="sr-cyrl">Главни изглед.</span><span data-lang="en">Main view of the IMAGE IMPORTER tab.</span></figcaption></figure>
+<p>ORAO BASKET automatically scales oversized images to fit <strong>255×255</strong>, flattens transparent PNG backgrounds onto white, and converts to <strong>1bpp monochrome</strong> using <strong>Floyd–Steinberg dithering</strong>.</p>
+<div class="shot-grid">
+  <figure class="shot"><img src="SCREENSHOTS/LOAD%20IMAGE%20BUTTON.png" alt="LOAD IMAGE BUTTON.png" loading="lazy"><figcaption><span data-lang="sr-latn">Load Image.</span><span data-lang="sr-cyrl">Load Image.</span><span data-lang="en">Load Image button.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/CONVERSION%20METHOD.png" alt="CONVERSION METHOD.png" loading="lazy"><figcaption><span data-lang="sr-latn">Conversion method.</span><span data-lang="sr-cyrl">Метода конверзије.</span><span data-lang="en">Byte array (8 pixels/byte) or Line array (run-length lines).</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/BIT%20NUMBERING.png" alt="BIT NUMBERING.png" loading="lazy"><figcaption><span data-lang="sr-latn">Bit numbering.</span><span data-lang="sr-cyrl">Нумерисање битова.</span><span data-lang="en">MSBo for raster images/fonts, LSBo for sprites.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/COMPRESSION%20METHOD.png" alt="COMPRESSION METHOD.png" loading="lazy"><figcaption><span data-lang="sr-latn">Compression.</span><span data-lang="sr-cyrl">Компресија.</span><span data-lang="en">BASIC RLE (-count, value) or Assembler RLE for $00/$FF.</span></figcaption></figure>
+  <figure class="shot"><img src="SCREENSHOTS/IMAGE%20BACKGROUND.png" alt="IMAGE BACKGROUND.png" loading="lazy"><figcaption><span data-lang="sr-latn">Background.</span><span data-lang="sr-cyrl">Позадина.</span><span data-lang="en">Black or white background selection.</span></figcaption></figure>
+</div>
+<div class="callout warn"><div class="callout-title">The 32 − W stride rule on $6000</div>ORAO Video RAM is <strong>32 bytes wide per row</strong> (256 px). Raw packed exports narrower than 256 px must skip <strong>32 − W bytes</strong> per row when copied to <code>$6000</code>, otherwise rows wrap side-by-side.</div>
+<h2>Step-by-Step: Your First Image on ORAO</h2>
+<ol class="steps">
+  <li>Click <strong>Load Image</strong> and pick any PNG, JPG, or BMP file.</li>
+  <li>Select <code>Byte array</code>, <code>MSBo</code>, background color, and optional compression.</li>
+  <li>Select <code>BASIC</code> on the right and click <strong>Update</strong>.</li>
+  <li>Right-click the left export panel → <em>Load &amp; Run in Emulator</em> (or export to <code>.tap</code> and run <code>LOAD""</code> + <code>RUN</code>).</li>
+</ol>
+
+    </section>
+    <nav class="pager"><a class="prev" href="basic.html"><small><span data-lang="sr-latn">← Prethodna strana</span><span data-lang="sr-cyrl">← Претходна страна</span><span data-lang="en">← Previous page</span></small><strong><span data-lang="sr-latn">BASIC Editor</span><span data-lang="sr-cyrl">BASIC Едитор</span><span data-lang="en">BASIC Editor</span></strong></a><a class="next" href="sprites.html"><small><span data-lang="sr-latn">Sledeća strana →</span><span data-lang="sr-cyrl">Следећа страна →</span><span data-lang="en">Next page →</span></small><strong><span data-lang="sr-latn">Dizajner sprajtova</span><span data-lang="sr-cyrl">Дизајнер спрајтова</span><span data-lang="en">Sprite Designer</span></strong></a></nav>
+    <footer class="doc-footer">
+      <span data-lang="sr-latn">ORAO BASKET - Uputstvo • Autor projekta: Željko Perić (Smederevo) • Offline HTML priručnik</span>
+      <span data-lang="sr-cyrl">ORAO BASKET - Упутство • Аутор пројекта: Жељко Перић (Смедерево) • Офлајн HTML приручник</span>
+      <span data-lang="en">ORAO BASKET - Manual • Author: Željko Perić (Smederevo) • Offline HTML documentation</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
