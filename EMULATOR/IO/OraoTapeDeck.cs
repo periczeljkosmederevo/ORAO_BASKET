@@ -6,7 +6,7 @@ public sealed class OraoTapeDeck
 {
     private const int Bit0HalfPeriodCycles = 180; // 360 ciklusa perioda -> X ~ 32 (< 51)
     private const int Bit1HalfPeriodCycles = 500; // 1000 ciklusa perioda -> X ~ 90 (>> 51)
-    private const long MaxReadGapCycles = 64;
+    private const long MaxReadGapCycles = 200_000;
     private const long MaxWavReadGapCycles = 200_000; // 50 ms: pokriva ispis "LOADING..." između blokova
 
     private byte[] _tapeBytes = [];
@@ -853,7 +853,7 @@ public sealed class OraoTapeDeck
 
     public bool IsActivelyReading(long cpuCycles)
     {
-        return IsPlaying && _lastReadCycle >= 0 && (cpuCycles - _lastReadCycle) < 20_000;
+        return IsPlaying && _lastReadCycle >= 0 && (cpuCycles - _lastReadCycle) < 250_000;
     }
 
     public bool IsActivelyWriting(long cpuCycles)
