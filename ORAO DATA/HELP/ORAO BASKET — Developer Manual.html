@@ -1072,8 +1072,8 @@ END</pre></div>
           </ul>
           <h3>Снимање слике са екрана на касету</h3>
           <p>Кликни црвено дугме <strong>REC</strong> на касетофону, па откуцај:</p>
-          <div class="code-block"><button class="copy-btn">Копирај</button><pre>DMEM "SLIKA TM",24576,28671   ; Горња половина (128 редова: $6000-$6FFF, 4096 B)
-DMEM "SLIKA TM",24576,32767   ; Цео екран (256 редова: $6000-$7FFF, 8192 B)</pre></div>
+          <div class="code-block"><button class="copy-btn">Копирај</button><pre>DMEM "SLIKA TM",24576,4096   ; Горња половина (128 редова: $6000-$6FFF, 4096 B)
+DMEM "SLIKA TM",24576,8192   ; Цео екран (256 редова: $6000-$7FFF, 8192 B)</pre></div>
           <p>Враћање слике ради се са <code class="inline">LMEM "SLIKA TM"</code>. Када се снимање заврши (престане тон / индикатор позелени), кликни <strong>Stop</strong> да се WAV или TAP фајл сачува.</p>
         `
       },
