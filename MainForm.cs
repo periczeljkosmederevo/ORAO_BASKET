@@ -9264,6 +9264,7 @@ namespace ORAO_BASKET
             return errors;
         }
 
+
         private void MainForm_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode != Keys.F1)
@@ -9280,15 +9281,37 @@ namespace ORAO_BASKET
                 _ => "intro"
             };
 
-            string helpPath = Path.Combine(AppContext.BaseDirectory, "HELP", "ORAO BASKET — User Manual.html");
+            string helpPath = Path.Combine(AppContext.BaseDirectory,
+                                           "HELP",
+                                           "ORAO BASKET — User Manual.html");
+
             if (!File.Exists(helpPath))
                 return;
 
-            string url = new Uri(helpPath).AbsoluteUri + $"#{section}";
-            string redirect = Path.Combine(Path.GetTempPath(), "orao_help.html");
-            File.WriteAllText(redirect, $"<meta http-equiv=\"refresh\" content=\"0;url={url}\">");
+            string rawLang = LOCALIZATION_HELPER.CurrentLanguage ?? "en";
 
-            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(redirect) { UseShellExecute = true });
+            string lang = rawLang.ToLowerInvariant() switch
+            {
+                "sr" => "sr-Latn",
+                "sr-cyrl" => "sr-Cyrl",
+                _ => rawLang.ToLowerInvariant()
+            };
+
+            string url = $"{new Uri(helpPath).AbsoluteUri}?lang={lang}#{section}";
+
+            string redirect = Path.Combine(Path.GetTempPath(),
+                                           "orao_help.html");
+
+            File.WriteAllText(
+                redirect,
+                $"<meta http-equiv=\"refresh\" content=\"0;url={url}\">");
+
+            System.Diagnostics.Process.Start(
+                new System.Diagnostics.ProcessStartInfo(redirect)
+                {
+                    UseShellExecute = true
+                });
+
             e.Handled = true;
             e.SuppressKeyPress = true;
         }
