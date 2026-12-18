@@ -1379,14 +1379,16 @@
   window.registerManualLanguage = function(code, pack) {
     if (!code || !pack || !pack.strings) return;
     const norm = normalizeLang(code);
+    const pmeta = (pack.meta && typeof pack.meta === 'object') ? pack.meta : {};
+    const packName = pack.name || pmeta.name || pack.label || pmeta.label;
     I18N_DATA[norm] = pack.strings;
     I18N_DATA.meta[norm] = {
-      title: pack.title || I18N_DATA.meta.en.title,
-      pageWord: pack.pageWord || 'Page',
+      title: pack.title || pmeta.title || I18N_DATA.meta.en.title,
+      pageWord: pack.pageWord || pmeta.pageWord || 'Page',
       htmlLang: norm,
-      dir: pack.dir || (RTL_LANGS.has(norm.split('-')[0].toLowerCase()) ? 'rtl' : 'ltr')
+      dir: pack.dir || pmeta.dir || (RTL_LANGS.has(norm.split('-')[0].toLowerCase()) ? 'rtl' : 'ltr')
     };
-    ensureSelectOption(norm, pack.name || norm);
+    ensureSelectOption(norm, packName || '');
     if (pendingLang === norm) {
       pendingLang = null;
       renderLanguage(norm);
