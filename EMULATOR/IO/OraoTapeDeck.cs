@@ -67,9 +67,11 @@ public sealed class OraoTapeDeck
         }
     }
     public double TotalSeconds => _isWav && _wavSampleRate > 0 ? _wavSamples.Length / (double)_wavSampleRate : 0.0;
+
     public double PositionSeconds => _isWav && _wavSampleRate > 0
         ? (IsRecording ? _recordHeadIndex : _wavSampleIndex) / (double)_wavSampleRate
         : Math.Max(0, _byteIndex - _startOffset) * 0.0054;
+
     public int Counter
     {
         get
@@ -78,7 +80,9 @@ public sealed class OraoTapeDeck
             return ((raw - _counterZeroOffset) % 1000 + 1000) % 1000;
         }
     }
+
     public string TapeName { get; private set; } = string.Empty;
+
     public string LoadedFilePath { get; private set; } = string.Empty;
 
     public int ProgressPercent
