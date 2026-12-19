@@ -522,6 +522,9 @@ public sealed class OraoTapeDeck
             _phaseCycles -= halfPeriod;
             _phaseHigh = !_phaseHigh;
 
+            if (IsPlayingAudio)
+                _tapAudioEvents.Add((cpuCycles - _phaseCycles, _phaseHigh));
+
             if (!_phaseHigh)
             {
                 _bitIndex++;
@@ -777,6 +780,22 @@ public sealed class OraoTapeDeck
         }
 
         return wav;
+    }
+
+    public void ConsumeTapAudioEvents(List<(long Cycle, bool Level)> dest, out bool startLevel)
+    {
+        startLevel = _lastTapAudioLevel;
+        dest.Clear();
+        if (_tapAudioEvents.Count > 0)
+        {
+            dest.AddRange(_tapAudioEvents);
+            _lastTapAudioLevel = _tapAudioEvents[^1].Level;
+            _tapAudioEvents.Clear();
+        }
+        else
+        {
+            _lastTapAudioLevel = _phaseHigh;
+        }
     }
 
     public void ConsumeTapAudioEvents(List<(long Cycle, bool Level)> dest, out bool startLevel)
