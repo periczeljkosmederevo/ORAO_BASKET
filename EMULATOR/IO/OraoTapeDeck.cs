@@ -7,7 +7,10 @@ public sealed class OraoTapeDeck
     private const int Bit0HalfPeriodCycles = 180; // 360 ciklusa perioda -> X ~ 32 (< 51)
     private const int Bit1HalfPeriodCycles = 500; // 1000 ciklusa perioda -> X ~ 90 (>> 51)
     private const long MaxReadGapCycles = 200_000;
-    private const long MaxWavReadGapCycles = 200_000; // 200_000 ms: pokriva ispis "LOADING..." između blokova
+    private const long MaxWavReadGapCycles = 200_000; // 200 ms: pokriva ispis "LOADING..." između blokova
+    private const long AudioPauseThresholdCycles = 20_000; // 20 ms: odmah utišava pauzu između blokova
+    private const long MaxBlockProcessingPauseCycles = 4_000_000; // 4 s: pokriva BASIC tokenizaciju
+    private const float AudioRampStep = 1f / 96f; // ~2.2 ms fade-in/out (uklanja "tup" klikove)
 
     private byte[] _tapeBytes = [];
     private int _startOffset;
@@ -16,6 +19,9 @@ public sealed class OraoTapeDeck
     private long _phaseCycles;
     private long _lastReadCycle = -1;
     private bool _phaseHigh;
+    private bool _inBlockProcessingPause;
+    private float _audioGain;
+
     private bool _isMsbBitstream;
 
     // WAV režim (direktna reprodukcija audio uzoraka na $87FF)
@@ -26,7 +32,7 @@ public sealed class OraoTapeDeck
     private long _wavElapsedCycles;
     private bool _wavLevelHigh;
 
-    // Snimanje sa $8800 (SAVE / DMEM) u realnom vremenu / overwrite-in-place i trocifreni brojač (0000-9999)
+    // Snimanje sa $8800 (SAVE / DMEM) u realnom vremenu / overwrite-in-place i četvorocifreni brojač (0000-9999)
     private readonly List<float> _recBuffer = [];
     private readonly List<long> _tapRecToggleCycles = [];
     private long _lastWriteCycle = -1;
@@ -305,6 +311,8 @@ public sealed class OraoTapeDeck
         _tapRecToggleCycles.Clear();
         TapeName = string.Empty;
         LoadedFilePath = string.Empty;
+        _inBlockProcessingPause = false;
+        _audioGain = 0f;
     }
 
     public void StartRecording()
@@ -428,6 +436,8 @@ public sealed class OraoTapeDeck
         _audioTapBit = _bitIndex;
         _audioTapPhase = _phaseCycles;
         _audioTapHigh = _phaseHigh;
+        _inBlockProcessingPause = false;
+        _audioGain = 0f;
     }
 
     public void TogglePause()
@@ -472,6 +482,8 @@ public sealed class OraoTapeDeck
         _audioTapBit = _bitIndex;
         _audioTapPhase = _phaseCycles;
         _audioTapHigh = _phaseHigh;
+        _inBlockProcessingPause = false;
+        _audioGain = 0f;
     }
 
     public void AdvanceFreeRun(double elapsedSeconds, long cpuCycles)
@@ -818,10 +830,22 @@ public sealed class OraoTapeDeck
         {
             Array.Clear(dest, 0, Math.Max(0, sampleCount));
             _audioWavCursor = _wavSampleIndex;
+            _audioGain = 0f;
             return;
         }
 
-        // Re-sinhronizacija samo ako kursor odluta više od 150 ms (npr. posle pauze/premota)
+        if (_inBlockProcessingPause)
+        {
+            // Meko utišavanje bez "tup" udara i zaključavanje kursora na kraju bloka
+            for (int i = 0; i < sampleCount; i++)
+            {
+                _audioGain = Math.Max(0f, _audioGain - AudioRampStep);
+                dest[i] = 0f;
+            }
+            _audioWavCursor = _wavSampleIndex;
+            return;
+        }
+
         double maxDrift = _wavSampleRate * 0.15;
         if (Math.Abs(_audioWavCursor - _wavSampleIndex) > maxDrift)
             _audioWavCursor = _wavSampleIndex;
@@ -835,13 +859,15 @@ public sealed class OraoTapeDeck
             if (idx >= len)
             {
                 dest[i] = 0f;
+                _audioGain = Math.Max(0f, _audioGain - AudioRampStep);
                 continue;
             }
 
+            _audioGain = Math.Min(1f, _audioGain + AudioRampStep);
             double frac = _audioWavCursor - idx;
             float s0 = _wavSamples[idx];
             float s1 = (idx + 1 < len) ? _wavSamples[idx + 1] : s0;
-            dest[i] = (float)(s0 + (s1 - s0) * frac);
+            dest[i] = (float)(s0 + (s1 - s0) * frac) * _audioGain;
 
             _audioWavCursor += step;
         }
@@ -852,11 +878,25 @@ public sealed class OraoTapeDeck
         if (_isWav || !IsPlayingAudio || _tapeBytes.Length == 0 || sampleCount <= 0)
         {
             Array.Clear(dest, 0, Math.Max(0, sampleCount));
+            _audioGain = 0f;
             return;
         }
 
-        // Ako kursor previše odluta od stvarne pozicije na traci, poravnaj ga
-        if (Math.Abs(_audioTapByte - _byteIndex) > 40)
+        if (_inBlockProcessingPause)
+        {
+            for (int i = 0; i < sampleCount; i++)
+            {
+                _audioGain = Math.Max(0f, _audioGain - AudioRampStep);
+                dest[i] = 0f;
+            }
+            _audioTapByte = _byteIndex;
+            _audioTapBit = _bitIndex;
+            _audioTapPhase = _phaseCycles;
+            _audioTapHigh = _phaseHigh;
+            return;
+        }
+
+        if (Math.Abs(_audioTapByte - _byteIndex) > 200)
         {
             _audioTapByte = _byteIndex;
             _audioTapBit = _bitIndex;
@@ -872,34 +912,50 @@ public sealed class OraoTapeDeck
             if (_audioTapByte >= len)
             {
                 dest[i] = 0f;
+                _audioGain = Math.Max(0f, _audioGain - AudioRampStep);
                 continue;
             }
 
-            _audioTapPhase += cyclesPerSample;
-            while (_audioTapByte < len)
+            _audioGain = Math.Min(1f, _audioGain + AudioRampStep);
+            double remaining = cyclesPerSample;
+            double highCycles = 0.0;
+
+            while (remaining > 0.0 && _audioTapByte < len)
             {
                 int bitShift = _isMsbBitstream ? (7 - _audioTapBit) : _audioTapBit;
                 bool bitIsOne = ((_tapeBytes[_audioTapByte] >> bitShift) & 1) != 0;
                 int halfPeriod = bitIsOne ? Bit1HalfPeriodCycles : Bit0HalfPeriodCycles;
+                double untilFlip = halfPeriod - _audioTapPhase;
 
-                if (_audioTapPhase < halfPeriod)
-                    break;
-
-                _audioTapPhase -= halfPeriod;
-                _audioTapHigh = !_audioTapHigh;
-
-                if (!_audioTapHigh)
+                if (remaining < untilFlip)
                 {
-                    _audioTapBit++;
-                    if (_audioTapBit >= 8)
+                    if (_audioTapHigh)
+                        highCycles += remaining;
+                    _audioTapPhase += remaining;
+                    remaining = 0.0;
+                }
+                else
+                {
+                    if (_audioTapHigh)
+                        highCycles += untilFlip;
+                    remaining -= untilFlip;
+                    _audioTapPhase = 0.0;
+                    _audioTapHigh = !_audioTapHigh;
+
+                    if (!_audioTapHigh)
                     {
-                        _audioTapBit = 0;
-                        _audioTapByte++;
+                        _audioTapBit++;
+                        if (_audioTapBit >= 8)
+                        {
+                            _audioTapBit = 0;
+                            _audioTapByte++;
+                        }
                     }
                 }
             }
 
-            dest[i] = _audioTapHigh ? 0.6f : -0.6f;
+            double duty = (highCycles / cyclesPerSample) * 2.0 - 1.0;
+            dest[i] = (float)(duty * 0.6) * _audioGain;
         }
     }
 
@@ -924,6 +980,8 @@ public sealed class OraoTapeDeck
         _audioTapBit = 0;
         _audioTapPhase = 0;
         _audioTapHigh = false;
+        _inBlockProcessingPause = false;
+        _audioGain = 0f;
     }
 
     public byte ReadPort(long cpuCycles)
@@ -1022,7 +1080,7 @@ public sealed class OraoTapeDeck
 
     public bool IsActivelyReading(long cpuCycles)
     {
-        return IsPlaying && _lastReadCycle >= 0 && (cpuCycles - _lastReadCycle) < 250_000;
+        return IsPlaying && _lastReadCycle >= 0 && (cpuCycles - _lastReadCycle) < MaxBlockProcessingPauseCycles;
     }
 
     public bool IsActivelyWriting(long cpuCycles)
@@ -1032,11 +1090,17 @@ public sealed class OraoTapeDeck
 
     public void CheckAutoStop(long cpuCycles)
     {
-        if (IsPlaying && _lastReadCycle >= 0 && ProgressPercent >= 100 && (cpuCycles - _lastReadCycle) > 250_000)
+        long sinceRead = cpuCycles - _lastReadCycle;
+        _inBlockProcessingPause = IsPlaying
+            && _lastReadCycle >= 0
+            && sinceRead > AudioPauseThresholdCycles
+            && sinceRead < MaxBlockProcessingPauseCycles;
+
+        if (IsPlaying && _lastReadCycle >= 0 && ProgressPercent >= 100 && sinceRead > 250_000)
         {
+            _inBlockProcessingPause = false;
             Stop();
         }
-
     }
 
     private static bool IsV154TapeFormat(byte[] data)
