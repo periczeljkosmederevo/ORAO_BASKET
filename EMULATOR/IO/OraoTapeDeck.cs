@@ -9,7 +9,7 @@ public sealed class OraoTapeDeck
     private const long MaxReadGapCycles = 200_000;
     private const long MaxWavReadGapCycles = 200_000; // 200 ms: pokriva ispis "LOADING..." između blokova
     private const long AudioPauseThresholdCycles = 20_000; // 20 ms: odmah utišava pauzu između blokova
-    private const long MaxBlockProcessingPauseCycles = 4_000_000; // 4 s: pokriva BASIC tokenizaciju
+    private const long MaxBlockProcessingPauseCycles = 10_000_000; // 10 s: pokriva BASIC tokenizaciju
     private const float AudioRampStep = 1f / 96f; // ~2.2 ms fade-in/out (uklanja "tup" klikove)
 
     private byte[] _tapeBytes = [];
