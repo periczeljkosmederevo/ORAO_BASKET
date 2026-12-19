@@ -77,9 +77,10 @@ public sealed class OraoTapeDeck
         get
         {
             int raw = (int)Math.Floor(PositionSeconds * 2.0);
-            return ((raw - _counterZeroOffset) % 1000 + 1000) % 1000;
+            return ((raw - _counterZeroOffset) % 10000 + 10000) % 10000;
         }
     }
+
 
     public string TapeName { get; private set; } = string.Empty;
 
