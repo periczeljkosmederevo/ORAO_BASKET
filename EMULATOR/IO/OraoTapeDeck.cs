@@ -26,7 +26,7 @@ public sealed class OraoTapeDeck
     private long _wavElapsedCycles;
     private bool _wavLevelHigh;
 
-    // Snimanje sa $8800 (SAVE / DMEM) u realnom vremenu / overwrite-in-place i trocifreni brojač (000-999)
+    // Snimanje sa $8800 (SAVE / DMEM) u realnom vremenu / overwrite-in-place i trocifreni brojač (0000-9999)
     private readonly List<float> _recBuffer = [];
     private readonly List<long> _tapRecToggleCycles = [];
     private long _lastWriteCycle = -1;

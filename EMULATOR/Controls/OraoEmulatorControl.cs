@@ -335,18 +335,19 @@ public sealed class OraoEmulatorControl : UserControl
 
         _lblTapeCounter = new Label
         {
-            Size = new Size(44, 24),
+            Size = new Size(54, 24),
             Margin = new Padding(6, 3, 6, 0),
             BackColor = Color.FromArgb(18, 22, 18),
             ForeColor = Color.FromArgb(110, 240, 120),
             BorderStyle = BorderStyle.FixedSingle,
             Font = new Font("Consolas", 10f, FontStyle.Bold),
             TextAlign = ContentAlignment.MiddleCenter,
-            Text = "000",
+            Text = "0000",
             Cursor = Cursors.Hand
         };
         _lblTapeCounter.Click += (_, _) => { _machine.Tape.ResetCounter(); UpdateTapeMenuState(); FocusScreen(); };
-        _tapeToolTip.SetToolTip(_lblTapeCounter, "Brojač trake (klikni za reset na 000)");
+        _tapeToolTip.SetToolTip(_lblTapeCounter, "Brojač trake (klikni za reset na 0000)");
+
 
         _tapeProgressBar = new DoubleBufferedPanel
         {
@@ -1357,7 +1358,7 @@ public sealed class OraoEmulatorControl : UserControl
         StyleTapeButton(_btnTapeStepFwd);
         StyleTapeButton(_btnTapeRecord, recording ? Color.FromArgb(170, 32, 32) : null, recording ? Color.White : Color.FromArgb(235, 75, 75));
 
-        _lblTapeCounter.Text = $"{_machine.Tape.Counter:000}";
+        _lblTapeCounter.Text = $"{_machine.Tape.Counter:0000}";
         _lblTapeCounter.ForeColor = (loaded || recording) ? Color.FromArgb(110, 240, 120) : Color.FromArgb(75, 110, 80);
 
         if (recording)
