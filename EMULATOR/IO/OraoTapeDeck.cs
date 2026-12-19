@@ -68,9 +68,18 @@ public sealed class OraoTapeDeck
     }
     public double TotalSeconds => _isWav && _wavSampleRate > 0 ? _wavSamples.Length / (double)_wavSampleRate : 0.0;
 
-    public double PositionSeconds => _isWav && _wavSampleRate > 0
-        ? (IsRecording ? _recordHeadIndex : _wavSampleIndex) / (double)_wavSampleRate
-        : Math.Max(0, _byteIndex - _startOffset) * 0.0054;
+    public double PositionSeconds
+    {
+        get
+        {
+            if (_isWav && _wavSampleRate > 0)
+                return (IsRecording ? _recordHeadIndex : _wavSampleIndex) / (double)_wavSampleRate;
+
+            double baseSeconds = Math.Max(0, _byteIndex - _startOffset) * 0.0054;
+            return IsRecording ? baseSeconds + RecordedSeconds : baseSeconds;
+        }
+    }
+
 
     public int Counter
     {
