@@ -22,7 +22,7 @@ public sealed record OraoTapProgram(
     IReadOnlyList<OraoTapSegment> Segments,
     ushort? AutoStartAddress);
 
-public static class OraoTapLoader
+public static class OraoTapeLoader
 {
     private static readonly byte[] BasicBlockMarker = [0x7F, 0x1B, 0x1B, 0x1B, 0x1B, (byte)'B'];
     private static readonly byte[] ObjectBlockMarker = [0x7F, 0x1B, 0x1B, 0x1B, 0x1B, (byte)'O'];
