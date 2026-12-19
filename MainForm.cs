@@ -9160,8 +9160,8 @@ namespace ORAO_BASKET
 
             using var dlg = new SaveFileDialog
             {
-                InitialDirectory = Directory.Exists(Path.Combine(Directory.GetCurrentDirectory(), "ORAO TAP"))
-                    ? Path.Combine(Directory.GetCurrentDirectory(), "ORAO TAP")
+                InitialDirectory = Directory.Exists(Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV"))
+                    ? Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV")
                     : Directory.GetCurrentDirectory(),
                 FileName = "PROGRAM",
                 DefaultExt = defaultExt,
