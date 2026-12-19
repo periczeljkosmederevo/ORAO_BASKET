@@ -798,22 +798,6 @@ public sealed class OraoTapeDeck
         }
     }
 
-    public void ConsumeTapAudioEvents(List<(long Cycle, bool Level)> dest, out bool startLevel)
-    {
-        startLevel = _lastTapAudioLevel;
-        dest.Clear();
-        if (_tapAudioEvents.Count > 0)
-        {
-            dest.AddRange(_tapAudioEvents);
-            _lastTapAudioLevel = _tapAudioEvents[^1].Level;
-            _tapAudioEvents.Clear();
-        }
-        else
-        {
-            _lastTapAudioLevel = _phaseHigh;
-        }
-    }
-
     public void FillWavAudioSamples(float[] dest, int sampleCount)
     {
         if (!_isWav || !IsPlayingAudio || _wavSamples.Length == 0 || sampleCount <= 0)
