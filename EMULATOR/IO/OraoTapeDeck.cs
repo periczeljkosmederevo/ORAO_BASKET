@@ -7,7 +7,7 @@ public sealed class OraoTapeDeck
     private const int Bit0HalfPeriodCycles = 180; // 360 ciklusa perioda -> X ~ 32 (< 51)
     private const int Bit1HalfPeriodCycles = 500; // 1000 ciklusa perioda -> X ~ 90 (>> 51)
     private const long MaxReadGapCycles = 200_000;
-    private const long MaxWavReadGapCycles = 200_000; // 50 ms: pokriva ispis "LOADING..." između blokova
+    private const long MaxWavReadGapCycles = 200_000; // 200_000 ms: pokriva ispis "LOADING..." između blokova
 
     private byte[] _tapeBytes = [];
     private int _startOffset;
@@ -445,7 +445,6 @@ public sealed class OraoTapeDeck
             {
                 int silenceSamples = Math.Max(1, (int)Math.Round(elapsedSeconds * _wavSampleRate));
                 WriteSamplesAtRecordHead(silenceSamples, 0f);
-                _wavSamples = _recBuffer.ToArray();
                 _wavSampleIndex = _recordHeadIndex;
                 _wavElapsedCycles = (long)(_wavSampleIndex * 1_000_000.0 / _wavSampleRate);
             }
