@@ -119,6 +119,15 @@ public sealed class OraoAudio : IDisposable
         else if (playTapeTap)
         {
             tape!.ConsumeTapAudioEvents(_tapeTapEvents, out tapeLevel);
+            int tapCount = _tapeTapEvents.Count;
+            if (tapCount > 0 && _tapeTapEvents[^1].Cycle <= frameStartCycle)
+            {
+                long shift = frameStartCycle - _tapeTapEvents[0].Cycle;
+                for (int k = 0; k < tapCount; k++)
+                {
+                    _tapeTapEvents[k] = (_tapeTapEvents[k].Cycle + shift, _tapeTapEvents[k].Level);
+                }
+            }
         }
 
         for (int i = 0; i < sampleCount; i++)
