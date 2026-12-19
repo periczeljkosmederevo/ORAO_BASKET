@@ -4,8 +4,8 @@ namespace ORAO_BASKET.EMULATOR.IO;
 
 public sealed class OraoTapeDeck
 {
-    private const int Bit0HalfPeriodCycles = 204; // 408 ciklusa perioda -> ~2451 Hz
-    private const int Bit1HalfPeriodCycles = 408; // 816 ciklusa perioda -> ~1225 Hz
+    private const int Bit0HalfPeriodCycles = 181; // 362 ciklusa perioda -> ~2762 Hz (poklapa se sa 8 uz. na 44.1 kHz)
+    private const int Bit1HalfPeriodCycles = 363; // 726 ciklusa perioda -> ~1377 Hz (poklapa se sa 16 uz. na 44.1 kHz)
     private const long MaxReadGapCycles = 200_000;
     private const long MaxWavReadGapCycles = 200_000; // 200 ms: pokriva ispis "LOADING..." između blokova
     private const long AudioPauseThresholdCycles = 20_000; // 20 ms: odmah utišava pauzu između blokova
