@@ -142,6 +142,8 @@ namespace ORAO_BASKET.CORE.AUDIO
             if (tapBytes.IsEmpty)
                 throw new ArgumentException(LOCALIZATION_HELPER.GetString("wav.err.tap_bytes_empty"), nameof(tapBytes));
 
+            bool isLargeProgram = tapBytes.Length > 10_240; // > 10 KB
+
             int streamStart = DetectTapeStreamStart(tapBytes);
             ReadOnlySpan<byte> stream = tapBytes.Slice(streamStart);
 
@@ -172,8 +174,8 @@ namespace ORAO_BASKET.CORE.AUDIO
                     {
                         // Nakon svakog 256-bajtnog zaglavlja/bloka ('B' ili 'O') sledi pauza i pojačan 0xFF lider
                         // pre sledećeg bloka (uključujući 0x7F bl bh blok objektnog koda)
-                        WriteSilence(pcmStream, InterBlockSilenceSamples);
-                        WriteRepeatedByte(pcmStream, 0xFF, InitialExtraLeaderBytes);
+                        WriteSilence(pcmStream, isLargeProgram ? InterBlockSilenceSamples * 2 : InterBlockSilenceSamples);
+                        WriteRepeatedByte(pcmStream, 0xFF, isLargeProgram ? InitialExtraLeaderBytes * 2 : InitialExtraLeaderBytes);
                     }
                 }
             }
