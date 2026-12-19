@@ -147,7 +147,7 @@ public sealed class OraoTapeDeck
         }
         else
         {
-            bool isV134 = data.Length > 360 && data[0] == (byte)'h' && data[1] == 0x01 && data[2] == 0x00;
+            bool isV134 = data.Length >= 360 && data[0] == (byte)'h' && data[1] == 0x01 && data[2] == 0x00;
             _isMsbBitstream = !isV134 && IsV154TapeFormat(data);
             _startOffset = isV134
                 ? DetectTapeStreamStart(data)
