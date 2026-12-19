@@ -1,4 +1,5 @@
 ﻿using System.Runtime.InteropServices;
+using ORAO_BASKET.EMULATOR.IO;
 
 namespace ORAO_BASKET.EMULATOR.Emulation;
 
@@ -10,6 +11,8 @@ public sealed class OraoAudio : IDisposable
     private const int BufferCount = 8;
     private const int MaxSamplesPerFrame = 2048;
     private const double Amplitude = 7000.0;
+    private const double TapeAmplitude = 9000.0;
+
 
     private const int WaveMapper = -1;
     private const int WaveFormatPcm = 1;
@@ -20,6 +23,9 @@ public sealed class OraoAudio : IDisposable
 
     private readonly List<(long Cycle, bool Level)> _toggleEvents = new(256);
     private readonly WaveSlot[] _slots = new WaveSlot[BufferCount];
+
+    private readonly float[] _tapeWavBuffer = new float[MaxSamplesPerFrame];
+    private readonly List<(long Cycle, bool Level)> _tapeTapEvents = new(128);
 
     private IntPtr _hWaveOut;
     private bool _initialized;
@@ -68,9 +74,16 @@ public sealed class OraoAudio : IDisposable
     }
 
 
-    public void RenderFrame(long frameStartCycle, long frameEndCycle, double speedScale = 1.0)
+    public void RenderFrame(long frameStartCycle,
+                            long frameEndCycle,
+                            double speedScale = 1.0,
+                            OraoTapeDeck? tape = null,
+                            bool allowBeeper = true)
     {
-        if (!_initialized || !Enabled || frameEndCycle <= frameStartCycle)
+        bool doBeeper = Enabled && allowBeeper;
+        bool playTape = tape is not null && tape.IsPlayingAudio;
+
+        if (!_initialized || (!doBeeper && !playTape) || frameEndCycle <= frameStartCycle)
         {
             _toggleEvents.Clear();
             _renderLevel = _speakerLevel;
@@ -93,6 +106,20 @@ public sealed class OraoAudio : IDisposable
 
         int eventIndex = 0;
         int eventCount = _toggleEvents.Count;
+
+        bool playTapeWav = playTape && tape!.IsWavTape;
+        bool playTapeTap = playTape && !tape!.IsWavTape;
+        int tapeEvIdx = 0;
+        bool tapeLevel = false;
+
+        if (playTapeWav)
+        {
+            tape!.FillWavAudioSamples(_tapeWavBuffer, sampleCount);
+        }
+        else if (playTapeTap)
+        {
+            tape!.ConsumeTapAudioEvents(_tapeTapEvents, out tapeLevel);
+        }
 
         for (int i = 0; i < sampleCount; i++)
         {
@@ -122,15 +149,35 @@ public sealed class OraoAudio : IDisposable
                 highCycles += winEnd - cursor;
             }
 
-            double duty = (highCycles / cyclesPerSample) * 2.0 - 1.0; // [-1.0, +1.0]
-            double x = duty * Amplitude;
+            double beeperSample = 0.0;
+            if (doBeeper)
+            {
+                double duty = (highCycles / cyclesPerSample) * 2.0 - 1.0; // [-1.0, +1.0]
+                double x = duty * Amplitude;
 
-            // Jednostavan DC-blocker (high-pass) filter da membrana ne krcka kad zvuk stane
-            double y = x - _prevX + 0.995 * _prevY;
-            _prevX = x;
-            _prevY = y;
+                // Jednostavan DC-blocker (high-pass) filter da membrana ne krcka kad zvuk stane
+                double y = x - _prevX + 0.995 * _prevY;
+                _prevX = x;
+                _prevY = y;
+                beeperSample = y;
+            }
 
-            int pcm = (int)Math.Clamp(y, short.MinValue, short.MaxValue);
+            double tapeSample = 0.0;
+            if (playTapeWav)
+            {
+                tapeSample = _tapeWavBuffer[i] * TapeAmplitude;
+            }
+            else if (playTapeTap)
+            {
+                while (tapeEvIdx < _tapeTapEvents.Count && _tapeTapEvents[tapeEvIdx].Cycle < winEnd)
+                {
+                    tapeLevel = _tapeTapEvents[tapeEvIdx].Level;
+                    tapeEvIdx++;
+                }
+                tapeSample = (tapeLevel ? 1.0 : -1.0) * (TapeAmplitude * 0.45);
+            }
+
+            int pcm = (int)Math.Clamp(beeperSample + tapeSample, short.MinValue, short.MaxValue);
             slot.Samples[i] = (short)pcm;
         }
 

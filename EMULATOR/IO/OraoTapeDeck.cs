@@ -41,6 +41,12 @@ public sealed class OraoTapeDeck
     public bool IsPlaying { get; private set; }
     public bool IsPaused { get; private set; }
     public bool IsRecording { get; private set; }
+    public bool TapeSpeakerEnabled { get; set; } = true;
+    public bool IsPlayingAudio => IsPlaying && !IsPaused && !IsRecording && TapeSpeakerEnabled;
+    private double _audioWavCursor;
+    private readonly List<(long Cycle, bool Level)> _tapAudioEvents = new(128);
+    private bool _lastTapAudioLevel;
+
     public bool HasTapeData => _isWav ? _wavSamples.Length > 0 : _tapeBytes.Length > 0;
     public double RecordedSeconds
     {
@@ -394,6 +400,10 @@ public sealed class OraoTapeDeck
         _lastReadCycle = -1;
         IsPaused = false;
         IsPlaying = true;
+
+        _audioWavCursor = _wavSampleIndex;
+        _tapAudioEvents.Clear();
+        _lastTapAudioLevel = _phaseHigh;
     }
 
     public void TogglePause()
@@ -429,6 +439,10 @@ public sealed class OraoTapeDeck
         IsPlaying = false;
         IsPaused = false;
         _lastReadCycle = -1;
+
+        _audioWavCursor = _wavSampleIndex;
+        _tapAudioEvents.Clear();
+        _lastTapAudioLevel = _phaseHigh;
     }
 
     public void AdvanceFreeRun(double elapsedSeconds, long cpuCycles)
@@ -492,6 +506,9 @@ public sealed class OraoTapeDeck
 
             _phaseCycles -= halfPeriod;
             _phaseHigh = !_phaseHigh;
+
+            if (IsPlayingAudio)
+                _tapAudioEvents.Add((cpuCycles - _phaseCycles, _phaseHigh));
 
             if (!_phaseHigh)
             {
@@ -750,6 +767,58 @@ public sealed class OraoTapeDeck
         return wav;
     }
 
+    public void ConsumeTapAudioEvents(List<(long Cycle, bool Level)> dest, out bool startLevel)
+    {
+        startLevel = _lastTapAudioLevel;
+        dest.Clear();
+        if (_tapAudioEvents.Count > 0)
+        {
+            dest.AddRange(_tapAudioEvents);
+            _lastTapAudioLevel = _tapAudioEvents[^1].Level;
+            _tapAudioEvents.Clear();
+        }
+        else
+        {
+            _lastTapAudioLevel = _phaseHigh;
+        }
+    }
+
+    public void FillWavAudioSamples(float[] dest, int sampleCount)
+    {
+        if (!_isWav || !IsPlayingAudio || _wavSamples.Length == 0 || sampleCount <= 0)
+        {
+            Array.Clear(dest, 0, Math.Max(0, sampleCount));
+            _audioWavCursor = _wavSampleIndex;
+            return;
+        }
+
+        // Re-sinhronizacija samo ako kursor odluta više od 150 ms (npr. posle pauze/premota)
+        double maxDrift = _wavSampleRate * 0.15;
+        if (Math.Abs(_audioWavCursor - _wavSampleIndex) > maxDrift)
+            _audioWavCursor = _wavSampleIndex;
+
+        double step = _wavSampleRate / 44100.0;
+        int len = _wavSamples.Length;
+
+        for (int i = 0; i < sampleCount; i++)
+        {
+            int idx = (int)_audioWavCursor;
+            if (idx >= len)
+            {
+                dest[i] = 0f;
+                continue;
+            }
+
+            double frac = _audioWavCursor - idx;
+            float s0 = _wavSamples[idx];
+            float s1 = (idx + 1 < len) ? _wavSamples[idx + 1] : s0;
+            dest[i] = (float)(s0 + (s1 - s0) * frac);
+
+            _audioWavCursor += step;
+        }
+    }
+
+
     public void Rewind()
     {
         IsPlaying = false;
@@ -762,6 +831,10 @@ public sealed class OraoTapeDeck
         _wavElapsedCycles = 0;
         _wavLevelHigh = false;
         _lastReadCycle = -1;
+
+        _audioWavCursor = 0;
+        _tapAudioEvents.Clear();
+        _lastTapAudioLevel = false;
     }
 
     public byte ReadPort(long cpuCycles)
@@ -797,6 +870,9 @@ public sealed class OraoTapeDeck
 
                 _phaseCycles -= halfPeriod;
                 _phaseHigh = !_phaseHigh;
+
+                if (IsPlayingAudio)
+                    _tapAudioEvents.Add((cpuCycles, _phaseHigh));
 
                 if (!_phaseHigh)
                 {
