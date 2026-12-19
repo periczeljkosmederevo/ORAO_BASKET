@@ -32,6 +32,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <None Update="ORAO DATA\HELP\SCREENSHOTS\Empty file.txt" TargetPath="%(RecursiveDir)%(Filename)%(Extension)">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
 	  <None Update="ORAO DATA\UPUTSTVO\Uputstvo.odt">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </None>
