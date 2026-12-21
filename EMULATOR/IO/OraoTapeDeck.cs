@@ -662,42 +662,71 @@ public sealed class OraoTapeDeck
         var decodedSegments = new List<byte[]>(segmentsBits.Count);
         foreach (var bits in segmentsBits)
         {
-            int idx = 0;
-            int ones = 0;
-            while (idx < bits.Count && bits[idx] == 1)
+            int pos = 0;
+            while (pos < bits.Count)
             {
-                ones++;
-                idx++;
-            }
-
-            if (ones >= 8 && idx < bits.Count && bits[idx] == 0)
-            {
-                if (idx + 9 <= bits.Count && ReadLsbByte(bits, idx + 1) == 0x7F)
-                    idx += 1;
-                else if (idx >= 7 && ReadLsbByte(bits, idx - 7) == 0x7F)
-                    idx -= 7;
-                else
-                    idx += 1;
-            }
-            else
-            {
-                idx = 0;
-            }
-
-            var segBytes = new List<byte>(Math.Max(16, (bits.Count - idx) / 8));
-            while (idx + 8 <= bits.Count)
-            {
-                int val = 0;
-                for (int k = 0; k < 8; k++)
+                int idx = pos;
+                int ones = 0;
+                while (idx < bits.Count && bits[idx] == 1)
                 {
-                    val |= bits[idx + k] << k;
+                    ones++;
+                    idx++;
                 }
-                segBytes.Add((byte)val);
-                idx += 8;
-            }
 
-            if (segBytes.Count > 0)
-                decodedSegments.Add(segBytes.ToArray());
+                if (ones >= 7 && idx < bits.Count && bits[idx] == 0)
+                {
+                    if (idx + 9 <= bits.Count && ReadLsbByte(bits, idx + 1) == 0x7F)
+                        idx += 1;
+                    else
+                        idx -= 7;
+                }
+                else
+                {
+                    idx = pos;
+                }
+
+                if (idx + 8 > bits.Count)
+                    break;
+
+                bool isHeaderBlock =
+                    idx + 6 * 8 <= bits.Count &&
+                    ReadLsbByte(bits, idx) == 0x7F &&
+                    ReadLsbByte(bits, idx + 8) == 0x1B &&
+                    ReadLsbByte(bits, idx + 16) == 0x1B &&
+                    ReadLsbByte(bits, idx + 24) == 0x1B &&
+                    ReadLsbByte(bits, idx + 32) == 0x1B &&
+                    (ReadLsbByte(bits, idx + 40) == (byte)'B' || ReadLsbByte(bits, idx + 40) == (byte)'O');
+
+                var segBytes = new List<byte>(Math.Max(16, (bits.Count - idx) / 8));
+                int maxBytes = isHeaderBlock ? 256 : int.MaxValue;
+                while (idx + 8 <= bits.Count && segBytes.Count < maxBytes)
+                {
+                    segBytes.Add(ReadLsbByte(bits, idx));
+                    idx += 8;
+                }
+
+                if (segBytes.Count > 0)
+                    decodedSegments.Add(segBytes.ToArray());
+
+                if (!isHeaderBlock)
+                    break;
+
+                // Preskoči eventualnu dopunu iza 256-bajtnog zaglavlja i pronađi sledeći 0xFF pilot
+                int nextPos = idx;
+                while (nextPos < bits.Count)
+                {
+                    int run = 0;
+                    while (nextPos + run < bits.Count && bits[nextPos + run] == 1)
+                        run++;
+
+                    if (run >= 64)
+                        break;
+
+                    nextPos += run > 0 ? run : 1;
+                }
+
+                pos = nextPos;
+            }
         }
 
         byte progType = (byte)'B';
