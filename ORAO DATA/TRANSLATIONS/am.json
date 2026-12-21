@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "አማርኛ",
   "common.language": "ቋንቋ",
   "common.close": "ዝጋ",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"ስም\" — ለማንበብ የካሴት ፋይል ይከፍታል።",
   "ed.ref.bas.closew": "CLOSEW — ለመጻፍ የተከፈተውን የካሴት ፋይል ይዘጋል።",
   "ed.ref.bas.closeg": "CLOSEG — ለማንበብ የተከፈተውን የካሴት ፋይል ይዘጋል።",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — ወደ ክፍት የካሴት ፋይል ውሂብ ይጽፋል።"
+  "ed.ref.bas.write": "WRITE var1, var2, ... — ወደ ክፍት የካሴት ፋይል ውሂብ ይጽፋል።",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 ዓምዶች)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 ዓምዶች)",
+  "emu.printer.title": "ORAO BASKET — ምናባዊ አታሚ",
+  "emu.printer.state.online": "መስመር ላይ",
+  "emu.printer.state.offline": "ከመስመር ውጭ",
+  "emu.printer.tip.power": "ኃይል አብራ / አጥፋ",
+  "emu.printer.tip.open": "የአታሚ መስኮት ክፈት",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "ራስ-አንቀሳቅስ",
+  "emu.printer.btn.formfeed": "ቀጣይ ገጽ",
+  "emu.printer.btn.copy": "ቅዳ",
+  "emu.printer.btn.save": ".TXT አስቀምጥ",
+  "emu.printer.btn.print": "አትም",
+  "emu.printer.btn.clear": "አጽዳ",
+  "emu.printer.tip.yuascii": "የYU-ASCII ቁምፊ ካርታ ቀይር (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "በራስ-ሰር ወደ አዲሱ የታተመ መስመር ሂድ",
+  "emu.printer.tip.formfeed": "ወረቀቱን ወደ ቀጣዩ ገጽ አሳልፍ (Form Feed)",
+  "emu.printer.tip.copy": "የታተመውን ጽሑፍ ወደ ክሊፕቦርድ ቅዳ",
+  "emu.printer.tip.save": "ውጤቱን እንደ .TXT ፋይል አስቀምጥ",
+  "emu.printer.tip.print": "በWindows አታሚ አትም",
+  "emu.printer.tip.clear": "ምናባዊ የወረቀት ጥቅል አጽዳ",
+  "emu.printer.status.col": "ዓምድ",
+  "emu.printer.status.lines": "መስመሮች",
+  "emu.printer.status.pages": "ገጾች",
+  "emu.printer.status.bytes": "ባይቶች",
+  "emu.printer.dlg.filter": "የጽሑፍ ፋይሎች (*.txt)|*.txt|ሁሉም ፋይሎች (*.*)|*.*"
 }

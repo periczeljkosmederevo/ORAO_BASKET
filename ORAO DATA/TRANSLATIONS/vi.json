@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "Tiếng Việt",
   "common.language": "Ngôn ngữ",
   "common.close": "Đóng",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — Mở một tệp băng cassette để đọc.",
   "ed.ref.bas.closew": "CLOSEW — Đóng tệp băng cassette đã mở để ghi.",
   "ed.ref.bas.closeg": "CLOSEG — Đóng tệp băng cassette đã mở để đọc.",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — Ghi dữ liệu vào tệp băng cassette đang mở."
+  "ed.ref.bas.write": "WRITE var1, var2, ... — Ghi dữ liệu vào tệp băng cassette đang mở.",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 cột)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 cột)",
+  "emu.printer.title": "ORAO BASKET — Máy in ảo",
+  "emu.printer.state.online": "TRỰC TUYẾN",
+  "emu.printer.state.offline": "NGOẠI TUYẾN",
+  "emu.printer.tip.power": "Bật / Tắt nguồn",
+  "emu.printer.tip.open": "Mở cửa sổ máy in",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "Tự cuộn",
+  "emu.printer.btn.formfeed": "Qua trang",
+  "emu.printer.btn.copy": "Sao chép",
+  "emu.printer.btn.save": "Lưu .TXT",
+  "emu.printer.btn.print": "In",
+  "emu.printer.btn.clear": "Xóa",
+  "emu.printer.tip.yuascii": "Bật/tắt ánh xạ ký tự YU-ASCII (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "Tự động cuộn đến dòng mới nhất vừa in",
+  "emu.printer.tip.formfeed": "Đẩy giấy sang trang tiếp theo (Form Feed)",
+  "emu.printer.tip.copy": "Sao chép văn bản đã in vào bộ nhớ tạm",
+  "emu.printer.tip.save": "Lưu kết quả dưới dạng tệp .TXT",
+  "emu.printer.tip.print": "In ra máy in Windows",
+  "emu.printer.tip.clear": "Xóa cuộn giấy ảo",
+  "emu.printer.status.col": "Cột",
+  "emu.printer.status.lines": "Dòng",
+  "emu.printer.status.pages": "Trang",
+  "emu.printer.status.bytes": "Byte",
+  "emu.printer.dlg.filter": "Tệp văn bản (*.txt)|*.txt|Tất cả tệp (*.*)|*.*"
 }

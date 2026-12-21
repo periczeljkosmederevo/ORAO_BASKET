@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "বাংলা",
   "common.language": "ভাষা",
   "common.close": "বন্ধ করুন",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — পড়ার জন্য একটি ক্যাসেট ফাইল খোলে।",
   "ed.ref.bas.closew": "CLOSEW — লেখার জন্য খোলা ক্যাসেট ফাইল বন্ধ করে।",
   "ed.ref.bas.closeg": "CLOSEG — পড়ার জন্য খোলা ক্যাসেট ফাইল বন্ধ করে।",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — খোলা ক্যাসেট ফাইলে ডেটা লেখে।"
+  "ed.ref.bas.write": "WRITE var1, var2, ... — খোলা ক্যাসেট ফাইলে ডেটা লেখে।",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 কলাম)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 কলাম)",
+  "emu.printer.title": "ORAO BASKET — ভার্চুয়াল প্রিন্টার",
+  "emu.printer.state.online": "অনলাইন",
+  "emu.printer.state.offline": "অফলাইন",
+  "emu.printer.tip.power": "পাওয়ার চালু / বন্ধ",
+  "emu.printer.tip.open": "প্রিন্টার উইন্ডো খুলুন",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "অটো-স্ক্রল",
+  "emu.printer.btn.formfeed": "ফর্ম ফিড",
+  "emu.printer.btn.copy": "কপি",
+  "emu.printer.btn.save": ".TXT সংরক্ষণ",
+  "emu.printer.btn.print": "প্রিন্ট",
+  "emu.printer.btn.clear": "পরিষ্কার",
+  "emu.printer.tip.yuascii": "YU-ASCII অক্ষর ম্যাপিং চালু/বন্ধ করুন (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "স্বয়ংক্রিয়ভাবে সর্বশেষ মুদ্রিত লাইনে স্ক্রল করুন",
+  "emu.printer.tip.formfeed": "কাগজ পরবর্তী পৃষ্ঠায় এগিয়ে নিন (Form Feed)",
+  "emu.printer.tip.copy": "মুদ্রিত লেখা ক্লিপবোর্ডে কপি করুন",
+  "emu.printer.tip.save": "আউটপুট .TXT ফাইল হিসেবে সংরক্ষণ করুন",
+  "emu.printer.tip.print": "Windows প্রিন্টারে প্রিন্ট করুন",
+  "emu.printer.tip.clear": "ভার্চুয়াল কাগজের রোল পরিষ্কার করুন",
+  "emu.printer.status.col": "কলাম",
+  "emu.printer.status.lines": "লাইন",
+  "emu.printer.status.pages": "পৃষ্ঠা",
+  "emu.printer.status.bytes": "বাইট",
+  "emu.printer.dlg.filter": "টেক্সট ফাইল (*.txt)|*.txt|সব ফাইল (*.*)|*.*"
 }

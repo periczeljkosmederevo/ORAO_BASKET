@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "ไทย",
   "common.language": "ภาษา",
   "common.close": "ปิด",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — เปิดไฟล์เทปคาสเซ็ตเพื่ออ่าน",
   "ed.ref.bas.closew": "CLOSEW — ปิดไฟล์เทปคาสเซ็ตที่เปิดไว้เพื่อเขียน",
   "ed.ref.bas.closeg": "CLOSEG — ปิดไฟล์เทปคาสเซ็ตที่เปิดไว้เพื่ออ่าน",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — เขียนข้อมูลลงในไฟล์เทปคาสเซ็ตที่เปิดอยู่"
+  "ed.ref.bas.write": "WRITE var1, var2, ... — เขียนข้อมูลลงในไฟล์เทปคาสเซ็ตที่เปิดอยู่",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 คอลัมน์)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 คอลัมน์)",
+  "emu.printer.title": "ORAO BASKET — เครื่องพิมพ์เสมือน",
+  "emu.printer.state.online": "ออนไลน์",
+  "emu.printer.state.offline": "ออฟไลน์",
+  "emu.printer.tip.power": "เปิด / ปิดเครื่อง",
+  "emu.printer.tip.open": "เปิดหน้าต่างเครื่องพิมพ์",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "เลื่อนอัตโนมัติ",
+  "emu.printer.btn.formfeed": "ป้อนหน้า",
+  "emu.printer.btn.copy": "คัดลอก",
+  "emu.printer.btn.save": "บันทึก .TXT",
+  "emu.printer.btn.print": "พิมพ์",
+  "emu.printer.btn.clear": "ล้าง",
+  "emu.printer.tip.yuascii": "สลับการแมปอักขระ YU-ASCII (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "เลื่อนไปยังบรรทัดล่าสุดที่พิมพ์โดยอัตโนมัติ",
+  "emu.printer.tip.formfeed": "เลื่อนกระดาษไปยังหน้าถัดไป (Form Feed)",
+  "emu.printer.tip.copy": "คัดลอกข้อความที่พิมพ์ไปยังคลิปบอร์ด",
+  "emu.printer.tip.save": "บันทึกผลลัพธ์เป็นไฟล์ .TXT",
+  "emu.printer.tip.print": "พิมพ์ออกทางเครื่องพิมพ์ Windows",
+  "emu.printer.tip.clear": "ล้างม้วนกระดาษเสมือน",
+  "emu.printer.status.col": "คอล.",
+  "emu.printer.status.lines": "บรรทัด",
+  "emu.printer.status.pages": "หน้า",
+  "emu.printer.status.bytes": "ไบต์",
+  "emu.printer.dlg.filter": "ไฟล์ข้อความ (*.txt)|*.txt|ไฟล์ทั้งหมด (*.*)|*.*"
 }

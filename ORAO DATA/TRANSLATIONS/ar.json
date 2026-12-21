@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "العربية",
   "common.language": "اللغة",
   "common.close": "إغلاق",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — يفتح ملف كاسيت للقراءة.",
   "ed.ref.bas.closew": "CLOSEW — يغلق ملف الكاسيت المفتوح للكتابة.",
   "ed.ref.bas.closeg": "CLOSEG — يغلق ملف الكاسيت المفتوح للقراءة.",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — يكتب البيانات إلى ملف الكاسيت المفتوح."
+  "ed.ref.bas.write": "WRITE var1, var2, ... — يكتب البيانات إلى ملف الكاسيت المفتوح.",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 عمودًا)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 عمودًا)",
+  "emu.printer.title": "ORAO BASKET — طابعة افتراضية",
+  "emu.printer.state.online": "متصل",
+  "emu.printer.state.offline": "غير متصل",
+  "emu.printer.tip.power": "تشغيل / إيقاف",
+  "emu.printer.tip.open": "فتح نافذة الطابعة",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "تمرير تلقائي",
+  "emu.printer.btn.formfeed": "تغذية صفحة",
+  "emu.printer.btn.copy": "نسخ",
+  "emu.printer.btn.save": "حفظ .TXT",
+  "emu.printer.btn.print": "طباعة",
+  "emu.printer.btn.clear": "مسح",
+  "emu.printer.tip.yuascii": "تبديل ترميز الأحرف YU-ASCII (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "التمرير تلقائيًا إلى أحدث سطر مطبوع",
+  "emu.printer.tip.formfeed": "تقديم الورق إلى الصفحة التالية (Form Feed)",
+  "emu.printer.tip.copy": "نسخ النص المطبوع إلى الحافظة",
+  "emu.printer.tip.save": "حفظ المخرجات كملف .TXT",
+  "emu.printer.tip.print": "الطباعة على طابعة Windows",
+  "emu.printer.tip.clear": "مسح لفة الورق الافتراضية",
+  "emu.printer.status.col": "عمود",
+  "emu.printer.status.lines": "أسطر",
+  "emu.printer.status.pages": "صفحات",
+  "emu.printer.status.bytes": "بايت",
+  "emu.printer.dlg.filter": "ملفات نصية (*.txt)|*.txt|جميع الملفات (*.*)|*.*"
 }

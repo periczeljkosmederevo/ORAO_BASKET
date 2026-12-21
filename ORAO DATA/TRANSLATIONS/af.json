@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "Afrikaans",
   "common.language": "Taal",
   "common.close": "Sluit",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"naam\" — Maak 'n kassetlêer oop vir lees.",
   "ed.ref.bas.closew": "CLOSEW — Sluit die kassetlêer wat vir skryf oopgemaak is.",
   "ed.ref.bas.closeg": "CLOSEG — Sluit die kassetlêer wat vir lees oopgemaak is.",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — Skryf data na 'n oop kassetlêer."
+  "ed.ref.bas.write": "WRITE var1, var2, ... — Skryf data na 'n oop kassetlêer.",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 kolomme)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 kolomme)",
+  "emu.printer.title": "ORAO BASKET — Virtuele drukker",
+  "emu.printer.state.online": "AANLYN",
+  "emu.printer.state.offline": "AFLYN",
+  "emu.printer.tip.power": "Krag AAN / AF",
+  "emu.printer.tip.open": "Maak drukkervenster oop",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "Outo-rol",
+  "emu.printer.btn.formfeed": "Volgende bladsy",
+  "emu.printer.btn.copy": "Kopieer",
+  "emu.printer.btn.save": "Stoor .TXT",
+  "emu.printer.btn.print": "Druk",
+  "emu.printer.btn.clear": "Maak skoon",
+  "emu.printer.tip.yuascii": "Wissel YU-ASCII-karakterkartering (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "Rol outomaties na die nuutste gedrukte reël",
+  "emu.printer.tip.formfeed": "Skuif papier na die volgende bladsy (Form Feed)",
+  "emu.printer.tip.copy": "Kopieer gedrukte teks na knipbord",
+  "emu.printer.tip.save": "Stoor afvoer as 'n .TXT-lêer",
+  "emu.printer.tip.print": "Druk op 'n Windows-drukker",
+  "emu.printer.tip.clear": "Maak die virtuele papierrol skoon",
+  "emu.printer.status.col": "Kol",
+  "emu.printer.status.lines": "Reëls",
+  "emu.printer.status.pages": "Bladsye",
+  "emu.printer.status.bytes": "Grepe",
+  "emu.printer.dlg.filter": "Tekslêers (*.txt)|*.txt|Alle lêers (*.*)|*.*"
 }

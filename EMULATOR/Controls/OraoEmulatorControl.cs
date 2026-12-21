@@ -793,6 +793,8 @@ public sealed class OraoEmulatorControl : UserControl
         _miShowTapeDeck.Text = LOCALIZATION_HELPER.GetString("emu.menu.comp.tape");
         _miShowDiskDeck.Text = LOCALIZATION_HELPER.GetString("emu.menu.comp.disk");
         _miShowPrinterDeck.Text = LOCALIZATION_HELPER.GetString("emu.menu.comp.printer");
+        _miPrinterP40.Text = LOCALIZATION_HELPER.GetString("emu.menu.comp.printer.p40", "PEL P-40 (40 kolona)");
+        _miPrinterP80.Text = LOCALIZATION_HELPER.GetString("emu.menu.comp.printer.p80", "PEL P-80 (80 kolona)");
 
         _miMonitorRoot.Text = LOCALIZATION_HELPER.GetString("emu.menu.monitor");
         _miZoomRoot.Text = LOCALIZATION_HELPER.GetString("emu.menu.zoom");

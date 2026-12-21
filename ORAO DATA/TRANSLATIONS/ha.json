@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "Hausa",
   "common.language": "Harshe",
   "common.close": "Rufe",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"suna\" — Yana buɗe fayil ɗin kaset don karantawa.",
   "ed.ref.bas.closew": "CLOSEW — Yana rufe fayil ɗin kaset da aka buɗe don rubutawa.",
   "ed.ref.bas.closeg": "CLOSEG — Yana rufe fayil ɗin kaset da aka buɗe don karantawa.",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — Yana rubuta bayanai zuwa buɗaɗɗen fayil ɗin kaset."
+  "ed.ref.bas.write": "WRITE var1, var2, ... — Yana rubuta bayanai zuwa buɗaɗɗen fayil ɗin kaset.",
+  "emu.menu.comp.printer.p40": "PEL P-40 (ginshiƙai 40)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (ginshiƙai 80)",
+  "emu.printer.title": "ORAO BASKET — Firinta ta kama-da-wane",
+  "emu.printer.state.online": "AKAN LAYI",
+  "emu.printer.state.offline": "BA AKAN LAYI",
+  "emu.printer.tip.power": "Kunna / Kashe",
+  "emu.printer.tip.open": "Buɗe tagar firinta",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "Gungura da kanta",
+  "emu.printer.btn.formfeed": "Shafi na gaba",
+  "emu.printer.btn.copy": "Kwafi",
+  "emu.printer.btn.save": "Ajiye .TXT",
+  "emu.printer.btn.print": "Buga",
+  "emu.printer.btn.clear": "Share",
+  "emu.printer.tip.yuascii": "Canza taswirar haruffa YU-ASCII (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "Gungura da kanta zuwa sabon layin da aka buga",
+  "emu.printer.tip.formfeed": "Matsar da takarda zuwa shafi na gaba (Form Feed)",
+  "emu.printer.tip.copy": "Kwafi rubutun da aka buga zuwa clipboard",
+  "emu.printer.tip.save": "Ajiye sakamako a matsayin fayil .TXT",
+  "emu.printer.tip.print": "Buga akan firintar Windows",
+  "emu.printer.tip.clear": "Share takardar kama-da-wane",
+  "emu.printer.status.col": "Gin.",
+  "emu.printer.status.lines": "Layuka",
+  "emu.printer.status.pages": "Shafuka",
+  "emu.printer.status.bytes": "Baitoci",
+  "emu.printer.dlg.filter": "Fayilolin rubutu (*.txt)|*.txt|Duk fayiloli (*.*)|*.*"
 }

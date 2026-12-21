@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "اردو",
   "common.language": "زبان",
   "common.close": "بند کریں",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — پڑھنے کے لیے ایک کیسٹ فائل کھولتا ہے۔",
   "ed.ref.bas.closew": "CLOSEW — لکھنے کے لیے کھولی گئی کیسٹ فائل بند کرتا ہے۔",
   "ed.ref.bas.closeg": "CLOSEG — پڑھنے کے لیے کھولی گئی کیسٹ فائل بند کرتا ہے۔",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — کھلی ہوئی کیسٹ فائل میں ڈیٹا لکھتا ہے۔"
+  "ed.ref.bas.write": "WRITE var1, var2, ... — کھلی ہوئی کیسٹ فائل میں ڈیٹا لکھتا ہے۔",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 کالم)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 کالم)",
+  "emu.printer.title": "ORAO BASKET — ورچوئل پرنٹر",
+  "emu.printer.state.online": "آن لائن",
+  "emu.printer.state.offline": "آف لائن",
+  "emu.printer.tip.power": "آن / آف کریں",
+  "emu.printer.tip.open": "پرنٹر ونڈو کھولیں",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "آٹو اسکرول",
+  "emu.printer.btn.formfeed": "نیا صفحہ",
+  "emu.printer.btn.copy": "کاپی",
+  "emu.printer.btn.save": ".TXT محفوظ",
+  "emu.printer.btn.print": "پرنٹ",
+  "emu.printer.btn.clear": "صاف کریں",
+  "emu.printer.tip.yuascii": "YU-ASCII کریکٹر میپنگ آن/آف کریں (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "خودکار طور پر تازہ ترین پرنٹ شدہ سطر پر جائیں",
+  "emu.printer.tip.formfeed": "کاغذ کو اگلے صفحے پر بڑھائیں (Form Feed)",
+  "emu.printer.tip.copy": "پرنٹ شدہ متن کلپ بورڈ پر کاپی کریں",
+  "emu.printer.tip.save": "آؤٹ پٹ کو .TXT فائل کے طور پر محفوظ کریں",
+  "emu.printer.tip.print": "Windows پرنٹر پر پرنٹ کریں",
+  "emu.printer.tip.clear": "ورچوئل کاغذ کا رول صاف کریں",
+  "emu.printer.status.col": "کالم",
+  "emu.printer.status.lines": "سطریں",
+  "emu.printer.status.pages": "صفحات",
+  "emu.printer.status.bytes": "بائٹس",
+  "emu.printer.dlg.filter": "ٹیکسٹ فائلیں (*.txt)|*.txt|تمام فائلیں (*.*)|*.*"
 }

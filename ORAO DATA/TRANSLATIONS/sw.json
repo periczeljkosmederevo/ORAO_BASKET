@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "Kiswahili",
   "common.language": "Lugha",
   "common.close": "Funga",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"jina\" — Hufungua faili ya kaseti kwa kusoma.",
   "ed.ref.bas.closew": "CLOSEW — Hufunga faili ya kaseti iliyofunguliwa kwa kuandika.",
   "ed.ref.bas.closeg": "CLOSEG — Hufunga faili ya kaseti iliyofunguliwa kwa kusoma.",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — Huandika data kwenye faili ya kaseti iliyo wazi."
+  "ed.ref.bas.write": "WRITE var1, var2, ... — Huandika data kwenye faili ya kaseti iliyo wazi.",
+  "emu.menu.comp.printer.p40": "PEL P-40 (safu 40)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (safu 80)",
+  "emu.printer.title": "ORAO BASKET — Kichapishi Pepe",
+  "emu.printer.state.online": "MTANDAONI",
+  "emu.printer.state.offline": "NJE YA MTANDAO",
+  "emu.printer.tip.power": "Washa / Zima",
+  "emu.printer.tip.open": "Fungua dirisha la kichapishi",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "Sogeza Otematiki",
+  "emu.printer.btn.formfeed": "Ukurasa Mpya",
+  "emu.printer.btn.copy": "Nakili",
+  "emu.printer.btn.save": "Hifadhi .TXT",
+  "emu.printer.btn.print": "Chapisha",
+  "emu.printer.btn.clear": "Futa",
+  "emu.printer.tip.yuascii": "Badili ramani ya herufi za YU-ASCII (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "Sogeza kiotomatiki hadi mstari mpya zaidi",
+  "emu.printer.tip.formfeed": "Sogeza karatasi hadi ukurasa unaofuata (Form Feed)",
+  "emu.printer.tip.copy": "Nakili maandishi yaliyochapishwa kwenye ubao wa kunakili",
+  "emu.printer.tip.save": "Hifadhi matokeo kama faili ya .TXT",
+  "emu.printer.tip.print": "Chapisha kwenye kichapishi cha Windows",
+  "emu.printer.tip.clear": "Futa roll ya karatasi pepe",
+  "emu.printer.status.col": "Safu",
+  "emu.printer.status.lines": "Mistari",
+  "emu.printer.status.pages": "Kurasa",
+  "emu.printer.status.bytes": "Baiti",
+  "emu.printer.dlg.filter": "Faili za maandishi (*.txt)|*.txt|Faili zote (*.*)|*.*"
 }

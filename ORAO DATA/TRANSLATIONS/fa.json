@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "فارسی",
   "common.language": "زبان",
   "common.close": "بستن",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — یک فایل کاست را برای خواندن باز می‌کند.",
   "ed.ref.bas.closew": "CLOSEW — فایل کاست بازشده برای نوشتن را می‌بندد.",
   "ed.ref.bas.closeg": "CLOSEG — فایل کاست بازشده برای خواندن را می‌بندد.",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — داده‌ها را در فایل کاست بازشده می‌نویسد."
+  "ed.ref.bas.write": "WRITE var1, var2, ... — داده‌ها را در فایل کاست بازشده می‌نویسد.",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 ستون)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 ستون)",
+  "emu.printer.title": "ORAO BASKET — چاپگر مجازی",
+  "emu.printer.state.online": "آنلاین",
+  "emu.printer.state.offline": "آفلاین",
+  "emu.printer.tip.power": "روشن / خاموش",
+  "emu.printer.tip.open": "باز کردن پنجره چاپگر",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "اسکرول خودکار",
+  "emu.printer.btn.formfeed": "صفحه بعد",
+  "emu.printer.btn.copy": "کپی",
+  "emu.printer.btn.save": "ذخیره .TXT",
+  "emu.printer.btn.print": "چاپ",
+  "emu.printer.btn.clear": "پاک کردن",
+  "emu.printer.tip.yuascii": "تغییر نگاشت نویسه‌های YU-ASCII (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "اسکرول خودکار به آخرین خط چاپ‌شده",
+  "emu.printer.tip.formfeed": "پیش بردن کاغذ به صفحه بعد (Form Feed)",
+  "emu.printer.tip.copy": "کپی متن چاپ‌شده در کلیپ‌بورد",
+  "emu.printer.tip.save": "ذخیره خروجی به عنوان فایل .TXT",
+  "emu.printer.tip.print": "چاپ روی چاپگر Windows",
+  "emu.printer.tip.clear": "پاک کردن رول کاغذ مجازی",
+  "emu.printer.status.col": "ستون",
+  "emu.printer.status.lines": "خطوط",
+  "emu.printer.status.pages": "صفحات",
+  "emu.printer.status.bytes": "بایت",
+  "emu.printer.dlg.filter": "فایل‌های متنی (*.txt)|*.txt|همه فایل‌ها (*.*)|*.*"
 }

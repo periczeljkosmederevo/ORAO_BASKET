@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "Bahasa Melayu",
   "common.language": "Bahasa",
   "common.close": "Tutup",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — Membuka fail kaset untuk membaca.",
   "ed.ref.bas.closew": "CLOSEW — Menutup fail kaset yang dibuka untuk menulis.",
   "ed.ref.bas.closeg": "CLOSEG — Menutup fail kaset yang dibuka untuk membaca.",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — Menulis data ke fail kaset yang dibuka."
+  "ed.ref.bas.write": "WRITE var1, var2, ... — Menulis data ke fail kaset yang dibuka.",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 lajur)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 lajur)",
+  "emu.printer.title": "ORAO BASKET — Pencetak Maya",
+  "emu.printer.state.online": "DALAM TALIAN",
+  "emu.printer.state.offline": "LUAR TALIAN",
+  "emu.printer.tip.power": "Kuasa ON / OFF",
+  "emu.printer.tip.open": "Buka tetingkap pencetak",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "Tatal Auto",
+  "emu.printer.btn.formfeed": "Halaman Baharu",
+  "emu.printer.btn.copy": "Salin",
+  "emu.printer.btn.save": "Simpan .TXT",
+  "emu.printer.btn.print": "Cetak",
+  "emu.printer.btn.clear": "Kosongkan",
+  "emu.printer.tip.yuascii": "Togol pemetaan aksara YU-ASCII (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "Tatal secara automatik ke baris cetakan terbaharu",
+  "emu.printer.tip.formfeed": "Majukan kertas ke halaman seterusnya (Form Feed)",
+  "emu.printer.tip.copy": "Salin teks bercetak ke papan keratan",
+  "emu.printer.tip.save": "Simpan output sebagai fail .TXT",
+  "emu.printer.tip.print": "Cetak pada pencetak Windows",
+  "emu.printer.tip.clear": "Kosongkan gulungan kertas maya",
+  "emu.printer.status.col": "Lajur",
+  "emu.printer.status.lines": "Baris",
+  "emu.printer.status.pages": "Halaman",
+  "emu.printer.status.bytes": "Bait",
+  "emu.printer.dlg.filter": "Fail teks (*.txt)|*.txt|Semua fail (*.*)|*.*"
 }

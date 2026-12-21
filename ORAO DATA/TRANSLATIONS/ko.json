@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "한국어",
   "common.language": "언어",
   "common.close": "닫기",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — 읽기용으로 카세트 파일 열기.",
   "ed.ref.bas.closew": "CLOSEW — 쓰기용으로 연 카세트 파일 닫기.",
   "ed.ref.bas.closeg": "CLOSEG — 읽기용으로 연 카세트 파일 닫기.",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — 열린 카세트 파일에 데이터 쓰기."
+  "ed.ref.bas.write": "WRITE var1, var2, ... — 열린 카세트 파일에 데이터 쓰기.",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40열)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80열)",
+  "emu.printer.title": "ORAO BASKET — 가상 프린터",
+  "emu.printer.state.online": "온라인",
+  "emu.printer.state.offline": "오프라인",
+  "emu.printer.tip.power": "전원 ON / OFF",
+  "emu.printer.tip.open": "프린터 창 열기",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "자동 스크롤",
+  "emu.printer.btn.formfeed": "용지 넘김",
+  "emu.printer.btn.copy": "복사",
+  "emu.printer.btn.save": ".TXT 저장",
+  "emu.printer.btn.print": "인쇄",
+  "emu.printer.btn.clear": "지우기",
+  "emu.printer.tip.yuascii": "YU-ASCII 문자 매핑 전환 (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "가장 최근에 인쇄된 줄로 자동 스크롤",
+  "emu.printer.tip.formfeed": "다음 페이지로 용지 넘기기 (Form Feed)",
+  "emu.printer.tip.copy": "인쇄된 텍스트를 클립보드에 복사",
+  "emu.printer.tip.save": "출력을 .TXT 파일로 저장",
+  "emu.printer.tip.print": "Windows 프린터로 인쇄",
+  "emu.printer.tip.clear": "가상 용지 롤 지우기",
+  "emu.printer.status.col": "열",
+  "emu.printer.status.lines": "줄",
+  "emu.printer.status.pages": "페이지",
+  "emu.printer.status.bytes": "바이트",
+  "emu.printer.dlg.filter": "텍스트 파일 (*.txt)|*.txt|모든 파일 (*.*)|*.*"
 }

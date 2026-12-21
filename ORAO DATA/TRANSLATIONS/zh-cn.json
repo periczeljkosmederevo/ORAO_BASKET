@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "简体中文",
   "common.language": "语言",
   "common.close": "关闭",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — 打开磁带文件以进行读取。",
   "ed.ref.bas.closew": "CLOSEW — 关闭为写入而打开的磁带文件。",
   "ed.ref.bas.closeg": "CLOSEG — 关闭为读取而打开的磁带文件。",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — 将数据写入已打开的磁带文件。"
+  "ed.ref.bas.write": "WRITE var1, var2, ... — 将数据写入已打开的磁带文件。",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40列)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80列)",
+  "emu.printer.title": "ORAO BASKET — 虚拟打印机",
+  "emu.printer.state.online": "在线",
+  "emu.printer.state.offline": "离线",
+  "emu.printer.tip.power": "电源 开 / 关",
+  "emu.printer.tip.open": "打开打印机窗口",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "自动滚动",
+  "emu.printer.btn.formfeed": "换页",
+  "emu.printer.btn.copy": "复制",
+  "emu.printer.btn.save": "保存 .TXT",
+  "emu.printer.btn.print": "打印",
+  "emu.printer.btn.clear": "清除",
+  "emu.printer.tip.yuascii": "切换 YU-ASCII 字符映射 (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "自动滚动到最新打印行",
+  "emu.printer.tip.formfeed": "走纸到下一页 (Form Feed)",
+  "emu.printer.tip.copy": "将打印文本复制到剪贴板",
+  "emu.printer.tip.save": "将输出保存为 .TXT 文件",
+  "emu.printer.tip.print": "打印到 Windows 打印机",
+  "emu.printer.tip.clear": "清除虚拟纸卷",
+  "emu.printer.status.col": "列",
+  "emu.printer.status.lines": "行",
+  "emu.printer.status.pages": "页",
+  "emu.printer.status.bytes": "字节",
+  "emu.printer.dlg.filter": "文本文件 (*.txt)|*.txt|所有文件 (*.*)|*.*"
 }

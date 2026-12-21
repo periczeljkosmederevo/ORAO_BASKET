@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "हिन्दी",
   "common.language": "भाषा",
   "common.close": "बंद करें",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — पढ़ने के लिए एक कैसेट फ़ाइल खोलता है।",
   "ed.ref.bas.closew": "CLOSEW — लिखने के लिए खोली गई कैसेट फ़ाइल को बंद करता है।",
   "ed.ref.bas.closeg": "CLOSEG — पढ़ने के लिए खोली गई कैसेट फ़ाइल को बंद करता है।",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — खुली हुई कैसेट फ़ाइल में डेटा लिखता है।"
+  "ed.ref.bas.write": "WRITE var1, var2, ... — खुली हुई कैसेट फ़ाइल में डेटा लिखता है।",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 कॉलम)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 कॉलम)",
+  "emu.printer.title": "ORAO BASKET — वर्चुअल प्रिंटर",
+  "emu.printer.state.online": "ऑनलाइन",
+  "emu.printer.state.offline": "ऑफ़लाइन",
+  "emu.printer.tip.power": "पावर चालू / बंद",
+  "emu.printer.tip.open": "प्रिंटर विंडो खोलें",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "ऑटो-स्क्रॉल",
+  "emu.printer.btn.formfeed": "फ़ॉर्म फ़ीड",
+  "emu.printer.btn.copy": "कॉपी",
+  "emu.printer.btn.save": ".TXT सहेजें",
+  "emu.printer.btn.print": "प्रिंट",
+  "emu.printer.btn.clear": "साफ़ करें",
+  "emu.printer.tip.yuascii": "YU-ASCII कैरेक्टर मैपिंग टॉगल करें (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "नवीनतम मुद्रित पंक्ति पर स्वतः स्क्रॉल करें",
+  "emu.printer.tip.formfeed": "कागज़ को अगले पृष्ठ पर आगे बढ़ाएं (Form Feed)",
+  "emu.printer.tip.copy": "मुद्रित पाठ को क्लिपबोर्ड पर कॉपी करें",
+  "emu.printer.tip.save": "आउटपुट को .TXT फ़ाइल के रूप में सहेजें",
+  "emu.printer.tip.print": "Windows प्रिंटर पर प्रिंट करें",
+  "emu.printer.tip.clear": "वर्चुअल पेपर रोल साफ़ करें",
+  "emu.printer.status.col": "कॉलम",
+  "emu.printer.status.lines": "पंक्तियाँ",
+  "emu.printer.status.pages": "पृष्ठ",
+  "emu.printer.status.bytes": "बाइट्स",
+  "emu.printer.dlg.filter": "टेक्स्ट फ़ाइलें (*.txt)|*.txt|सभी फ़ाइलें (*.*)|*.*"
 }

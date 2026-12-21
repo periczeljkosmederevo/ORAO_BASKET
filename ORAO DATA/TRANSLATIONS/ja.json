@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "日本語",
   "common.language": "言語",
   "common.close": "閉じる",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — 読み込み用にカセットファイルを開く。",
   "ed.ref.bas.closew": "CLOSEW — 書き込み用に開いたカセットファイルを閉じる。",
   "ed.ref.bas.closeg": "CLOSEG — 読み込み用に開いたカセットファイルを閉じる。",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — 開いているカセットファイルにデータを書き込む。"
+  "ed.ref.bas.write": "WRITE var1, var2, ... — 開いているカセットファイルにデータを書き込む。",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40桁)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80桁)",
+  "emu.printer.title": "ORAO BASKET — 仮想プリンター",
+  "emu.printer.state.online": "オンライン",
+  "emu.printer.state.offline": "オフライン",
+  "emu.printer.tip.power": "電源 ON / OFF",
+  "emu.printer.tip.open": "プリンターウィンドウを開く",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "自動スクロール",
+  "emu.printer.btn.formfeed": "改ページ",
+  "emu.printer.btn.copy": "コピー",
+  "emu.printer.btn.save": ".TXT保存",
+  "emu.printer.btn.print": "印刷",
+  "emu.printer.btn.clear": "クリア",
+  "emu.printer.tip.yuascii": "YU-ASCII文字マッピングを切り替え (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "最新の印刷行へ自動的にスクロール",
+  "emu.printer.tip.formfeed": "次のページへ用紙を送る (Form Feed)",
+  "emu.printer.tip.copy": "印刷テキストをクリップボードにコピー",
+  "emu.printer.tip.save": "出力を .TXT ファイルとして保存",
+  "emu.printer.tip.print": "Windows プリンターで印刷",
+  "emu.printer.tip.clear": "仮想ロール紙をクリア",
+  "emu.printer.status.col": "桁",
+  "emu.printer.status.lines": "行",
+  "emu.printer.status.pages": "ページ",
+  "emu.printer.status.bytes": "バイト",
+  "emu.printer.dlg.filter": "テキストファイル (*.txt)|*.txt|すべてのファイル (*.*)|*.*"
 }

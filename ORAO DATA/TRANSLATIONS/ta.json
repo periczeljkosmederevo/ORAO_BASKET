@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "தமிழ்",
   "common.language": "மொழி",
   "common.close": "மூடு",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — படிப்பதற்காக ஒரு கேசட் கோப்பைத் திறக்கும்.",
   "ed.ref.bas.closew": "CLOSEW — எழுதுவதற்காகத் திறக்கப்பட்ட கேசட் கோப்பை மூடும்.",
   "ed.ref.bas.closeg": "CLOSEG — படிப்பதற்காகத் திறக்கப்பட்ட கேசட் கோப்பை மூடும்.",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — திறந்த கேசட் கோப்பில் தரவை எழுதும்."
+  "ed.ref.bas.write": "WRITE var1, var2, ... — திறந்த கேசட் கோப்பில் தரவை எழுதும்.",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 நெடுவரிசைகள்)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 நெடுவரிசைகள்)",
+  "emu.printer.title": "ORAO BASKET — மெய்நிகர் அச்சுப்பொறி",
+  "emu.printer.state.online": "ஆன்லைன்",
+  "emu.printer.state.offline": "ஆஃப்லைன்",
+  "emu.printer.tip.power": "இயக்கு / நிறுத்து",
+  "emu.printer.tip.open": "அச்சுப்பொறி சாளரத்தைத் திற",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "தானியங்கி உருட்டல்",
+  "emu.printer.btn.formfeed": "படிவ ஊட்டம்",
+  "emu.printer.btn.copy": "நகலெடு",
+  "emu.printer.btn.save": ".TXT சேமி",
+  "emu.printer.btn.print": "அச்சிடு",
+  "emu.printer.btn.clear": "அழி",
+  "emu.printer.tip.yuascii": "YU-ASCII எழுத்துப் பொருத்தத்தை மாற்று (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "புதிய அச்சிடப்பட்ட வரிக்கு தானாக உருட்டவும்",
+  "emu.printer.tip.formfeed": "காகிதத்தை அடுத்த பக்கத்திற்கு நகர்த்தவும்",
+  "emu.printer.tip.copy": "அச்சிடப்பட்ட உரையை கிளிப்போர்டுக்கு நகலெடுக்கவும்",
+  "emu.printer.tip.save": "வெளியீட்டை .TXT கோப்பாகச் சேமிக்கவும்",
+  "emu.printer.tip.print": "Windows அச்சுப்பொறியில் அச்சிடவும்",
+  "emu.printer.tip.clear": "மெய்நிகர் காகிதச் சுருளை அழிக்கவும்",
+  "emu.printer.status.col": "நெ.வ.",
+  "emu.printer.status.lines": "வரிகள்",
+  "emu.printer.status.pages": "பக்கங்கள்",
+  "emu.printer.status.bytes": "பைட்டுகள்",
+  "emu.printer.dlg.filter": "உரைக் கோப்புகள் (*.txt)|*.txt|அனைத்துக் கோப்புகள் (*.*)|*.*"
 }

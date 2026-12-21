@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "Tagalog",
   "common.language": "Wika",
   "common.close": "Isara",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — Nagbubukas ng cassette file para sa pagbabasa.",
   "ed.ref.bas.closew": "CLOSEW — Isinasara ang cassette file na binuksan para sa pagsusulat.",
   "ed.ref.bas.closeg": "CLOSEG — Isinasara ang cassette file na binuksan para sa pagbabasa.",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — Nagsusulat ng data sa nakabukas na cassette file."
+  "ed.ref.bas.write": "WRITE var1, var2, ... — Nagsusulat ng data sa nakabukas na cassette file.",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 kolum)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 kolum)",
+  "emu.printer.title": "ORAO BASKET — Virtual Printer",
+  "emu.printer.state.online": "ONLINE",
+  "emu.printer.state.offline": "OFFLINE",
+  "emu.printer.tip.power": "Power ON / OFF",
+  "emu.printer.tip.open": "Buksan ang window ng printer",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "Auto-Scroll",
+  "emu.printer.btn.formfeed": "Susunod na Pahina",
+  "emu.printer.btn.copy": "Kopyahin",
+  "emu.printer.btn.save": "I-save .TXT",
+  "emu.printer.btn.print": "I-print",
+  "emu.printer.btn.clear": "Burahin",
+  "emu.printer.tip.yuascii": "I-toggle ang YU-ASCII character mapping (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "Awtomatikong mag-scroll sa pinakabagong linya",
+  "emu.printer.tip.formfeed": "Iusad ang papel sa susunod na pahina (Form Feed)",
+  "emu.printer.tip.copy": "Kopyahin ang naka-print na teksto sa clipboard",
+  "emu.printer.tip.save": "I-save ang output bilang .TXT file",
+  "emu.printer.tip.print": "I-print sa isang Windows printer",
+  "emu.printer.tip.clear": "Linisin ang virtual na papel",
+  "emu.printer.status.col": "Kol",
+  "emu.printer.status.lines": "Linya",
+  "emu.printer.status.pages": "Pahina",
+  "emu.printer.status.bytes": "Bytes",
+  "emu.printer.dlg.filter": "Text files (*.txt)|*.txt|All files (*.*)|*.*"
 }

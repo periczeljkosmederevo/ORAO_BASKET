@@ -156,6 +156,15 @@ namespace ORAO_BASKET.EMULATOR.Controls
             _btnSave.Text = LOCALIZATION_HELPER.GetString("emu.printer.btn.save", "Save .TXT");
             _btnPrint.Text = LOCALIZATION_HELPER.GetString("emu.printer.btn.print", "Print");
             _btnClear.Text = LOCALIZATION_HELPER.GetString("emu.printer.btn.clear", "Clear");
+
+            _btnYuAscii.ToolTipText = LOCALIZATION_HELPER.GetString("emu.printer.tip.yuascii", "Toggle YU-ASCII character mapping (Š Đ Č Ć Ž)");
+            _btnAutoScroll.ToolTipText = LOCALIZATION_HELPER.GetString("emu.printer.tip.autoscroll", "Automatically scroll to the newest printed line");
+            _btnFeed.ToolTipText = LOCALIZATION_HELPER.GetString("emu.printer.tip.formfeed", "Advance paper to the next page (Form Feed)");
+            _btnCopy.ToolTipText = LOCALIZATION_HELPER.GetString("emu.printer.tip.copy", "Copy printed text to clipboard");
+            _btnSave.ToolTipText = LOCALIZATION_HELPER.GetString("emu.printer.tip.save", "Save printed output as a .TXT file");
+            _btnPrint.ToolTipText = LOCALIZATION_HELPER.GetString("emu.printer.tip.print", "Print output to a Windows printer");
+            _btnClear.ToolTipText = LOCALIZATION_HELPER.GetString("emu.printer.tip.clear", "Clear the virtual paper roll");
+
             UpdateStatus();
         }
 

@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "Bahasa Indonesia",
   "common.language": "Bahasa",
   "common.close": "Tutup",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — Membuka file kaset untuk membaca.",
   "ed.ref.bas.closew": "CLOSEW — Menutup file kaset yang dibuka untuk menulis.",
   "ed.ref.bas.closeg": "CLOSEG — Menutup file kaset yang dibuka untuk membaca.",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — Menulis data ke file kaset yang terbuka."
+  "ed.ref.bas.write": "WRITE var1, var2, ... — Menulis data ke file kaset yang terbuka.",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 kolom)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 kolom)",
+  "emu.printer.title": "ORAO BASKET — Printer Virtual",
+  "emu.printer.state.online": "ONLINE",
+  "emu.printer.state.offline": "OFFLINE",
+  "emu.printer.tip.power": "Daya ON / OFF",
+  "emu.printer.tip.open": "Buka jendela printer",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "Gulir Otomatis",
+  "emu.printer.btn.formfeed": "Ganti Halaman",
+  "emu.printer.btn.copy": "Salin",
+  "emu.printer.btn.save": "Simpan .TXT",
+  "emu.printer.btn.print": "Cetak",
+  "emu.printer.btn.clear": "Bersihkan",
+  "emu.printer.tip.yuascii": "Alihkan pemetaan karakter YU-ASCII (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "Gulir otomatis ke baris cetak terbaru",
+  "emu.printer.tip.formfeed": "Majukan kertas ke halaman berikutnya (Form Feed)",
+  "emu.printer.tip.copy": "Salin teks tercetak ke papan klip",
+  "emu.printer.tip.save": "Simpan keluaran sebagai file .TXT",
+  "emu.printer.tip.print": "Cetak ke printer Windows",
+  "emu.printer.tip.clear": "Bersihkan gulungan kertas virtual",
+  "emu.printer.status.col": "Kol",
+  "emu.printer.status.lines": "Baris",
+  "emu.printer.status.pages": "Halaman",
+  "emu.printer.status.bytes": "Byte",
+  "emu.printer.dlg.filter": "File teks (*.txt)|*.txt|Semua file (*.*)|*.*"
 }

@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "Yorùbá",
   "common.language": "Èdè",
   "common.close": "Pa dé",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"orúkọ\" — Ṣí fáìlì kásẹ́ẹ̀tì fún kíkà.",
   "ed.ref.bas.closew": "CLOSEW — Pa fáìlì kásẹ́ẹ̀tì tí a ṣí fún kíkọ dé.",
   "ed.ref.bas.closeg": "CLOSEG — Pa fáìlì kásẹ́ẹ̀tì tí a ṣí fún kíkà dé.",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — Kọ dátà sí fáìlì kásẹ́ẹ̀tì tí ó ṣí sílẹ̀."
+  "ed.ref.bas.write": "WRITE var1, var2, ... — Kọ dátà sí fáìlì kásẹ́ẹ̀tì tí ó ṣí sílẹ̀.",
+  "emu.menu.comp.printer.p40": "PEL P-40 (ọ̀wọ̀n 40)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (ọ̀wọ̀n 80)",
+  "emu.printer.title": "ORAO BASKET — Ẹ̀rọ ìtẹ̀wé aláfojúrí",
+  "emu.printer.state.online": "LÓRÍ ÍŃTÁNẸ́Ẹ̀TÌ",
+  "emu.printer.state.offline": "LÉYÌN ÍŃTÁNẸ́Ẹ̀TÌ",
+  "emu.printer.tip.power": "Tan / Pa",
+  "emu.printer.tip.open": "Ṣí fèrèsé ẹ̀rọ ìtẹ̀wé",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "Yí aládàáṣiṣẹ",
+  "emu.printer.btn.formfeed": "Ojú-ewé tó kàn",
+  "emu.printer.btn.copy": "Ṣe àdàkọ",
+  "emu.printer.btn.save": "Fipamọ́ .TXT",
+  "emu.printer.btn.print": "Tẹ̀jáde",
+  "emu.printer.btn.clear": "Paárẹ́",
+  "emu.printer.tip.yuascii": "Yí àwòrán lẹ́tà YU-ASCII padà (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "Yí lọ sí ìlà tí a ṣẹ̀ṣẹ̀ tẹ̀ láìfọwọ́ṣe",
+  "emu.printer.tip.formfeed": "Tì ìwé sí ojú-ewé tó kàn (Form Feed)",
+  "emu.printer.tip.copy": "Ṣe àdàkọ ọ̀rọ̀ tí a tẹ̀ sí clipboard",
+  "emu.printer.tip.save": "Fipamọ́ àbájáde gẹ́gẹ́ bí fáìlì .TXT",
+  "emu.printer.tip.print": "Tẹ̀jáde sórí ẹ̀rọ ìtẹ̀wé Windows",
+  "emu.printer.tip.clear": "Pa ìwé aláfojúrí rẹ́",
+  "emu.printer.status.col": "Ọ̀wọ̀n",
+  "emu.printer.status.lines": "Ìlà",
+  "emu.printer.status.pages": "Ojú-ewé",
+  "emu.printer.status.bytes": "Báìtì",
+  "emu.printer.dlg.filter": "Àwọn fáìlì ọ̀rọ̀ (*.txt)|*.txt|Gbogbo fáìlì (*.*)|*.*"
 }

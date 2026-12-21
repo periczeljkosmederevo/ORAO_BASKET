@@ -1,4 +1,4 @@
-{
+﻿{
   "_languageName": "עברית",
   "common.language": "שפה",
   "common.close": "סגור",
@@ -555,5 +555,31 @@
   "ed.ref.bas.openg": "OPENG \"name\" — פותח קובץ קלטת לקריאה.",
   "ed.ref.bas.closew": "CLOSEW — סוגר את קובץ הקלטת שנפתח לכתיבה.",
   "ed.ref.bas.closeg": "CLOSEG — סוגר את קובץ הקלטת שנפתח לקריאה.",
-  "ed.ref.bas.write": "WRITE var1, var2, ... — כותב נתונים לקובץ הקלטת הפתוח."
+  "ed.ref.bas.write": "WRITE var1, var2, ... — כותב נתונים לקובץ הקלטת הפתוח.",
+  "emu.menu.comp.printer.p40": "PEL P-40 (40 עמודות)",
+  "emu.menu.comp.printer.p80": "PEL P-80 (80 עמודות)",
+  "emu.printer.title": "ORAO BASKET — מדפסת וירטואלית",
+  "emu.printer.state.online": "מקוון",
+  "emu.printer.state.offline": "לא מקוון",
+  "emu.printer.tip.power": "הפעלה / כיבוי",
+  "emu.printer.tip.open": "פתח חלון מדפסת",
+  "emu.printer.btn.yuascii": "YU-ASCII",
+  "emu.printer.btn.autoscroll": "גלילה אוטומטית",
+  "emu.printer.btn.formfeed": "מעבר עמוד",
+  "emu.printer.btn.copy": "העתק",
+  "emu.printer.btn.save": "שמור .TXT",
+  "emu.printer.btn.print": "הדפס",
+  "emu.printer.btn.clear": "נקה",
+  "emu.printer.tip.yuascii": "החלף מיפוי תווים YU-ASCII (Š Đ Č Ć Ž)",
+  "emu.printer.tip.autoscroll": "גלול אוטומטית לשורה המודפסת האחרונה",
+  "emu.printer.tip.formfeed": "קדם נייר לעמוד הבא (Form Feed)",
+  "emu.printer.tip.copy": "העתק טקסט מודפס ללוח",
+  "emu.printer.tip.save": "שמור פלט כקובץ .TXT",
+  "emu.printer.tip.print": "הדפס במדפסת Windows",
+  "emu.printer.tip.clear": "נקה את גליל הנייר הווירטואלי",
+  "emu.printer.status.col": "עמ'",
+  "emu.printer.status.lines": "שורות",
+  "emu.printer.status.pages": "עמודים",
+  "emu.printer.status.bytes": "בתים",
+  "emu.printer.dlg.filter": "קבצי טקסט (*.txt)|*.txt|כל הקבצים (*.*)|*.*"
 }
