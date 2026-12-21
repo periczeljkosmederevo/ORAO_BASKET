@@ -25,6 +25,8 @@ public sealed class OraoMachine : IDisposable
 
     private Func<Keys, bool> _isKeyDown = _ => false;
     private bool _inGetKey;
+    private ushort _currentOpcodePc;
+    private bool _isCrt12;
     private byte _getKeyEntrySp;
     private bool _suppressKeysUntilReleaseOrRepeat;
     private long _nextKeyRepeatAllowedMs;
@@ -241,11 +243,12 @@ public sealed class OraoMachine : IDisposable
             }
 
             var mem = MemoryMap.RawArray;
-            bool isCrt12 = mem[0xE76A] == 0x4C && mem[0xE76B] == 0xE9 && mem[0xE76C] == 0xEE;
-            if (isCrt12)
-                Printer.TryInterceptOrao12(Cpu.Pc, Cpu.A, mem[0x0210]);
+            _currentOpcodePc = Cpu.Pc;
+            _isCrt12 = mem[0xE76A] == 0x4C && mem[0xE76B] == 0xE9 && mem[0xE76C] == 0xEE;
+            if (_isCrt12)
+                Printer.TryInterceptOrao12(_currentOpcodePc, Cpu.A, mem[0x0210]);
             else
-                Printer.TryInterceptOrao13(Cpu.Pc, Cpu.A, mem[0x0210]);
+                Printer.TryInterceptOrao13(_currentOpcodePc, Cpu.A, mem[0x0210]);
 
             Cpu.Step();
 
@@ -289,7 +292,11 @@ public sealed class OraoMachine : IDisposable
         if (addr == 0x8000)
         {
             byte val = MemoryMap.Read(addr);
-            return Printer.IsReadyForHandshake ? (byte)(val | 0x80) : MemoryMap.Read(addr);
+            bool isPrinterHandshake = (_isCrt12 && _currentOpcodePc == 0xEEEE)
+                                      || (!_isCrt12 && _currentOpcodePc == 0xE75B);
+            if (isPrinterHandshake)
+                return Printer.IsReadyForHandshake ? (byte)(val | 0x80) : (byte)(val & 0x7F);
+            return val;
         }
 
         return MemoryMap.Read(addr);
