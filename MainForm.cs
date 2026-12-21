@@ -9267,7 +9267,7 @@ namespace ORAO_BASKET
 
         private void MainForm_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode != Keys.F1)
+            if (e.KeyCode != Keys.F10)
                 return;
 
             string section = GLAVNI_TAB.SelectedIndex switch
