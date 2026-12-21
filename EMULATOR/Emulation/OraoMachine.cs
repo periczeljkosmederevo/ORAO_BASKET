@@ -240,7 +240,12 @@ public sealed class OraoMachine : IDisposable
                 }
             }
 
-            Printer.TryInterceptOrao13(Cpu.Pc, Cpu.A, MemoryMap.RawArray[0x0210]);
+            var mem = MemoryMap.RawArray;
+            bool isCrt12 = mem[0xE76A] == 0x4C && mem[0xE76B] == 0xE9 && mem[0xE76C] == 0xEE;
+            if (isCrt12)
+                Printer.TryInterceptOrao12(Cpu.Pc, Cpu.A, mem[0x0210]);
+            else
+                Printer.TryInterceptOrao13(Cpu.Pc, Cpu.A, mem[0x0210]);
 
             Cpu.Step();
 

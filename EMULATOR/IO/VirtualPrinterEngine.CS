@@ -190,7 +190,7 @@ namespace ORAO_BASKET.EMULATOR.IO
 
         /// <summary>
         /// Ready/CTS bit for ORAO 103 address $8000 (bit 7 = 1 means printer is ready).
-        /// Checked by CRT13.ROM at $E75B (BIT $8000 / BPL $E75B).
+        /// Checked by CRT13.ROM at $E75B and CRT12.ROM at $EEEE (BIT $8000 / BPL).
         /// </summary>
         public bool IsReadyForHandshake => IsConnected && IsPoweredOn && IsOnline;
 
@@ -204,6 +204,23 @@ namespace ORAO_BASKET.EMULATOR.IO
                 return false;
 
             if (pc == 0xE759 && (ram0210 & 0x80) != 0)
+            {
+                WriteByte((byte)(registerA & 0x7F));
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Call from CPU step loop BEFORE executing opcode at PC.
+        /// For CRT12.ROM (ORAO 102): intercepts $EEE9 (PHA) when printer is enabled via CTRL+B/CTRL+R/F2 (RAM $0210 bit 7 == 1).
+        /// </summary>
+        public bool TryInterceptOrao12(ushort pc, byte registerA, byte ram0210)
+        {
+            if (!IsReadyForHandshake)
+                return false;
+
+            if (pc == 0xEEE9 && (ram0210 & 0x80) != 0)
             {
                 WriteByte((byte)(registerA & 0x7F));
                 return true;
