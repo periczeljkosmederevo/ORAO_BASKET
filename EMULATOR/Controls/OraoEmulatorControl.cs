@@ -54,6 +54,9 @@ public sealed class OraoEmulatorControl : UserControl
     private readonly ToolStripMenuItem _miShowTapeDeck;
     private readonly ToolStripMenuItem _miShowDiskDeck;
     private readonly ToolStripMenuItem _miShowPrinterDeck;
+    private readonly ToolStripMenuItem _miPrinterP40;
+    private readonly ToolStripMenuItem _miPrinterP80;
+
     private readonly ToolStripMenuItem _miMonitorRoot;
     private readonly ToolStripMenuItem _miZoomRoot;
     private readonly ToolStripMenuItem _miColorRoot;
@@ -92,6 +95,9 @@ public sealed class OraoEmulatorControl : UserControl
     private readonly Label _lblDiskStatus;
     private readonly Label _lblPrinterTitle;
     private readonly Label _lblPrinterStatus;
+    private VirtualPrinterForm? _printerForm;
+    private readonly NonSelectableButton _btnPrinterPower;
+    private readonly NonSelectableButton _btnOpenPrinter;
     private readonly Panel _cassetteVisual;
     private readonly NonSelectableButton _btnTapeEject;
     private readonly NonSelectableButton _btnTapeRewind;
@@ -152,7 +158,10 @@ public sealed class OraoEmulatorControl : UserControl
         _miComponentsRoot = new ToolStripMenuItem();
         _miShowTapeDeck = new ToolStripMenuItem("Kasetofon (TAP / WAV)", null, (_, _) => ToggleComponentPanel(_miShowTapeDeck, _tapeDeckPanel)) { Checked = true };
         _miShowDiskDeck = new ToolStripMenuItem("Disketna jedinica (Flopi)", null, (_, _) => ToggleComponentPanel(_miShowDiskDeck, _diskDeckPanel)) { Checked = false };
-        _miShowPrinterDeck = new ToolStripMenuItem("Štampač", null, (_, _) => ToggleComponentPanel(_miShowPrinterDeck, _printerDeckPanel)) { Checked = false };
+        _miShowPrinterDeck = new ToolStripMenuItem("Štampač");
+        _miPrinterP40 = new ToolStripMenuItem("PEL P-40 (40 kolona)", null, (_, _) => TogglePrinterModel(PrinterModel.P40));
+        _miPrinterP80 = new ToolStripMenuItem("PEL P-80 (80 kolona)", null, (_, _) => TogglePrinterModel(PrinterModel.P80));
+        _miShowPrinterDeck.DropDownItems.AddRange([_miPrinterP40, _miPrinterP80]);
         _miComponentsRoot.DropDownItems.AddRange([_miShowTapeDeck, _miShowDiskDeck, _miShowPrinterDeck]);
 
         // Sekcija 2: Monitor (Ekran i boja)
@@ -396,8 +405,118 @@ public sealed class OraoEmulatorControl : UserControl
         _diskDeckPanel.Visible = false;
         _topPanel.Controls.Add(_diskDeckPanel);
 
-        (_printerDeckPanel, _lblPrinterTitle, _lblPrinterStatus) = CreatePlaceholderPeripheralPanel();
-        _printerDeckPanel.Visible = false;
+        _printerDeckPanel = new FlowLayoutPanel
+        {
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            MinimumSize = new Size(0, 28),
+            MaximumSize = new Size(0, 28),
+            WrapContents = false,
+            FlowDirection = FlowDirection.LeftToRight,
+            BackColor = Color.FromArgb(20, 20, 24),
+            BorderStyle = BorderStyle.FixedSingle,
+            Margin = new Padding(0, 0, 10, 2),
+            Padding = new Padding(6, 2, 3, 2),
+            Visible = false
+        };
+
+        _lblPrinterTitle = new Label { Visible = false };
+        _lblPrinterStatus = new Label
+        {
+            AutoSize = true,
+            ForeColor = Color.FromArgb(220, 110, 110),
+            BackColor = Color.Transparent,
+            Margin = new Padding(0, 3, 6, 0)
+        };
+
+        _btnPrinterPower = new NonSelectableButton
+        {
+            Text = string.Empty,
+            AutoSize = false,
+            Size = new Size(34, 22),
+            FlatStyle = FlatStyle.Flat,
+            BackColor = Color.FromArgb(145, 38, 38),
+            ForeColor = Color.White,
+            Padding = Padding.Empty,
+            Margin = new Padding(0, 0, 4, 0)
+        };
+        _btnPrinterPower.FlatAppearance.BorderSize = 1;
+        _btnPrinterPower.FlatAppearance.BorderColor = Color.FromArgb(95, 25, 25);
+        _btnPrinterPower.Paint += (_, e) =>
+        {
+            var g = e.Graphics;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            float cx = _btnPrinterPower.ClientSize.Width / 2f;
+            float cy = _btnPrinterPower.ClientSize.Height / 2f + 0.5f;
+            using var pen = new Pen(Color.White, 1.8f)
+            {
+                StartCap = System.Drawing.Drawing2D.LineCap.Round,
+                EndCap = System.Drawing.Drawing2D.LineCap.Round
+            };
+            g.DrawArc(pen, cx - 5.5f, cy - 5.5f, 11f, 11f, -55f, 290f);
+            g.DrawLine(pen, cx, cy - 7f, cx, cy - 1f);
+        };
+        _btnPrinterPower.Click += (_, _) =>
+        {
+            _machine.Printer.IsPoweredOn = !_machine.Printer.IsPoweredOn;
+            FocusScreen();
+        };
+
+        _btnOpenPrinter = new NonSelectableButton
+        {
+            Text = string.Empty,
+            AutoSize = false,
+            Size = new Size(34, 22),
+            FlatStyle = FlatStyle.Flat,
+            BackColor = Color.FromArgb(32, 34, 40),
+            ForeColor = Color.White,
+            Padding = Padding.Empty,
+            Margin = new Padding(0, 0, 0, 0)
+        };
+        _btnOpenPrinter.FlatAppearance.BorderSize = 1;
+        _btnOpenPrinter.FlatAppearance.BorderColor = Color.FromArgb(72, 76, 86);
+        _btnOpenPrinter.Paint += (_, e) =>
+        {
+            var g = e.Graphics;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            int w = _btnOpenPrinter.ClientSize.Width;
+            int h = _btnOpenPrinter.ClientSize.Height;
+            int x = (w - 18) / 2;
+            int y = (h - 16) / 2;
+
+            using var linePen = new Pen(Color.FromArgb(225, 228, 235), 1.3f);
+            using var paperBrush = new SolidBrush(Color.FromArgb(235, 238, 242));
+            using var bodyBrush = new SolidBrush(Color.FromArgb(70, 74, 84));
+
+            // Paper top
+            g.FillRectangle(paperBrush, x + 4, y, 10, 5);
+            g.DrawRectangle(linePen, x + 4, y, 10, 5);
+
+            // Printer body
+            g.FillRectangle(bodyBrush, x, y + 4, 18, 8);
+            g.DrawRectangle(linePen, x, y + 4, 18, 8);
+
+            // Status LED dot on printer body
+            Color ledColor = !_machine.Printer.IsPoweredOn
+                ? Color.FromArgb(110, 110, 120)
+                : (_machine.Printer.IsOnline ? Color.FromArgb(70, 225, 105) : Color.FromArgb(240, 185, 70));
+            using (var ledBrush = new SolidBrush(ledColor))
+                g.FillEllipse(ledBrush, x + 13, y + 6.5f, 3f, 3f);
+
+            // Paper tray bottom
+            g.FillRectangle(paperBrush, x + 3, y + 10, 12, 6);
+            g.DrawRectangle(linePen, x + 3, y + 10, 12, 6);
+            using var textPen = new Pen(Color.FromArgb(80, 84, 92), 1f);
+            g.DrawLine(textPen, x + 5, y + 12, x + 13, y + 12);
+            g.DrawLine(textPen, x + 5, y + 14, x + 11, y + 14);
+        };
+        _btnOpenPrinter.Click += (_, _) =>
+        {
+            OpenVirtualPrinter();
+            FocusScreen();
+        };
+
+        _printerDeckPanel.Controls.AddRange([_lblPrinterStatus, _btnPrinterPower, _btnOpenPrinter]);
         _topPanel.Controls.Add(_printerDeckPanel);
 
         _screenHost = new Panel
@@ -422,12 +541,76 @@ public sealed class OraoEmulatorControl : UserControl
         SetScreenColor(Color.White);
         SetCpuSpeed(1.0);
         LoadInitialEpromFiles();
+        _machine.Printer.StateChanged += UpdatePrinterBarUi;
         ApplyLocalization();
         LOCALIZATION_HELPER.LanguageChanged += OnLanguageChanged;
 
         _tickTimer = new System.Windows.Forms.Timer { Interval = 20 };
         _tickTimer.Tick += OnTimerTick;
         _tickTimer.Start();
+    }
+
+    private void TogglePrinterModel(PrinterModel model)
+    {
+        bool disconnect = _machine.Printer.IsConnected && _machine.Printer.Model == model;
+        if (disconnect)
+        {
+            if (_printerForm != null && !_printerForm.IsDisposed && _printerForm.Visible)
+                _printerForm.Close();
+
+            _machine.Printer.IsConnected = false;
+            _printerDeckPanel.Visible = false;
+            _miShowPrinterDeck.Checked = false;
+            _miPrinterP40.Checked = false;
+            _miPrinterP80.Checked = false;
+            return;
+        }
+
+        bool wasConnected = _machine.Printer.IsConnected;
+        _machine.Printer.Model = model;
+        _machine.Printer.IsConnected = true;
+        if (!wasConnected)
+            _machine.Printer.IsPoweredOn = false;
+
+        _printerDeckPanel.Visible = true;
+        _miShowPrinterDeck.Checked = true;
+        _miPrinterP40.Checked = model == PrinterModel.P40;
+        _miPrinterP80.Checked = model == PrinterModel.P80;
+        UpdatePrinterBarUi();
+    }
+
+    private void UpdatePrinterBarUi()
+    {
+        if (IsDisposed)
+            return;
+        if (InvokeRequired)
+        {
+            BeginInvoke(new Action(UpdatePrinterBarUi));
+            return;
+        }
+
+        string modelName = _machine.Printer.Model == PrinterModel.P80 ? "PEL P-80" : "PEL P-40";
+        bool poweredOn = _machine.Printer.IsPoweredOn;
+        bool effectivelyOnline = poweredOn && _machine.Printer.IsOnline;
+        string state = effectivelyOnline
+            ? LOCALIZATION_HELPER.GetString("emu.printer.state.online", "ONLINE")
+            : LOCALIZATION_HELPER.GetString("emu.printer.state.offline", "OFFLINE");
+
+        _lblPrinterStatus.Text = $"{modelName} {state}";
+        _lblPrinterStatus.ForeColor = !poweredOn
+            ? Color.FromArgb(220, 110, 110)
+            : (effectivelyOnline ? Color.FromArgb(130, 210, 145) : Color.FromArgb(230, 180, 95));
+
+        _btnPrinterPower.BackColor = poweredOn
+            ? Color.FromArgb(38, 128, 58)
+            : Color.FromArgb(145, 38, 38);
+        _btnPrinterPower.FlatAppearance.BorderColor = poweredOn
+            ? Color.FromArgb(25, 90, 40)
+            : Color.FromArgb(95, 25, 25);
+        _btnPrinterPower.Invalidate();
+        _btnOpenPrinter.Invalidate();
+        _tapeToolTip.SetToolTip(_btnPrinterPower, LOCALIZATION_HELPER.GetString("emu.printer.tip.power", "Power ON / OFF"));
+        _tapeToolTip.SetToolTip(_btnOpenPrinter, LOCALIZATION_HELPER.GetString("emu.printer.tip.open", "Open printer window"));
     }
 
     public void FocusScreen() => _screenControl.Focus();
@@ -668,8 +851,9 @@ public sealed class OraoEmulatorControl : UserControl
 
         _lblDiskTitle.Text = LOCALIZATION_HELPER.GetString("emu.periph.disk");
         _lblDiskStatus.Text = LOCALIZATION_HELPER.GetString("emu.periph.coming_soon");
-        _lblPrinterTitle.Text = LOCALIZATION_HELPER.GetString("emu.periph.printer");
-        _lblPrinterStatus.Text = LOCALIZATION_HELPER.GetString("emu.periph.coming_soon");
+
+        _lblPrinterTitle.Text = LOCALIZATION_HELPER.GetString("emu.periph.printer", "Štampač");
+        UpdatePrinterBarUi();
 
         _tapeToolTip.SetToolTip(_cassetteVisual, LOCALIZATION_HELPER.GetString("emu.tape.tip.cassette"));
         _tapeToolTip.SetToolTip(_btnTapeRewind, LOCALIZATION_HELPER.GetString("emu.tape.tip.rewind"));
@@ -747,6 +931,20 @@ public sealed class OraoEmulatorControl : UserControl
         panel.Controls.Add(statusLabel);
 
         return (panel, titleLabel, statusLabel);
+    }
+
+    public void OpenVirtualPrinter()
+    {
+        if (_printerForm == null || _printerForm.IsDisposed)
+            _printerForm = new VirtualPrinterForm(_machine.Printer);
+
+        if (!_printerForm.Visible)
+            _printerForm.Show(FindForm());
+
+        if (_printerForm.WindowState == FormWindowState.Minimized)
+            _printerForm.WindowState = FormWindowState.Normal;
+
+        _printerForm.BringToFront();
     }
 
     private void LayoutScreen()
@@ -1477,6 +1675,7 @@ public sealed class OraoEmulatorControl : UserControl
         if (disposing)
         {
             LOCALIZATION_HELPER.LanguageChanged -= OnLanguageChanged;
+            _machine.Printer.StateChanged -= UpdatePrinterBarUi;
             _tickTimer.Stop();
             _tickTimer.Dispose();
             _machine.Tape.Stop();

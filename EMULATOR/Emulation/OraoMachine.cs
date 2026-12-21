@@ -1,6 +1,7 @@
 ﻿using ORAO_BASKET.EMULATOR.IO;
 using System.Runtime.CompilerServices;
 
+
 namespace ORAO_BASKET.EMULATOR.Emulation;
 
 public sealed class OraoMachine : IDisposable
@@ -16,6 +17,8 @@ public sealed class OraoMachine : IDisposable
     public Cpu6502 Cpu { get; }
     public OraoAudio Audio { get; } = new();
     public OraoTapeDeck Tape { get; } = new();
+    public VirtualPrinterEngine Printer { get; } = new();
+
 
     private readonly Queue<byte> _autoTypeBytes = new();
     private bool _autoTypeKickPending;
@@ -237,6 +240,8 @@ public sealed class OraoMachine : IDisposable
                 }
             }
 
+            Printer.TryInterceptOrao13(Cpu.Pc, Cpu.A, MemoryMap.RawArray[0x0210]);
+
             Cpu.Step();
 
             if (_inGetKey && Cpu.Sp == (byte)((_getKeyEntrySp + 2) & 0xFF))
@@ -274,6 +279,12 @@ public sealed class OraoMachine : IDisposable
         {
             Audio.ToggleSpeaker(Cpu.Cycles);
             Tape.RecordPortToggle(Cpu.Cycles);
+        }
+
+        if (addr == 0x8000)
+        {
+            byte val = MemoryMap.Read(addr);
+            return Printer.IsReadyForHandshake ? (byte)(val | 0x80) : (byte)(val & 0x7F);
         }
 
         return MemoryMap.Read(addr);
