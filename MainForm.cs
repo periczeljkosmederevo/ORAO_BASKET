@@ -2911,7 +2911,7 @@ namespace ORAO_BASKET
 
             int l = kopija.Length;
 
-            int m = (int)Maksimalno_Karaktera.Value;
+            int m = (int)Maksimalno_Karaktera_Osnovni_Dokument.Value;
 
             for (int i = 0; i < l; i++)
             {
@@ -3401,11 +3401,11 @@ namespace ORAO_BASKET
                 {
                     Current_Line_Length += 8;
 
-                    if (Current_Line_Length > (int)Maksimalno_Karaktera.Value)
+                    if (Current_Line_Length > (int)Maksimalno_Karaktera_Osnovni_Dokument.Value)
                         e.Handled = true;
                 }
                 else if (
-                    Current_Line_Length == (int)Maksimalno_Karaktera.Value &&
+                    Current_Line_Length == (int)Maksimalno_Karaktera_Osnovni_Dokument.Value &&
                     e.KeyChar != (char)Keys.Back &&
                     e.KeyChar != (char)Keys.Enter &&
                     e.KeyChar != (char)Keys.Return
@@ -3440,11 +3440,11 @@ namespace ORAO_BASKET
                 {
                     Current_Line_Length += 8;
 
-                    if (Current_Line_Length > (int)Maksimalno_Karaktera.Value)
+                    if (Current_Line_Length > (int)Maksimalno_Karaktera_Osnovni_Dokument.Value)
                         e.Handled = true;
                 }
                 else if (
-                    Current_Line_Length == (int)Maksimalno_Karaktera.Value &&
+                    Current_Line_Length == (int)Maksimalno_Karaktera_Osnovni_Dokument.Value &&
                     e.KeyChar != (char)Keys.Back &&
                     e.KeyChar != (char)Keys.Enter &&
                     e.KeyChar != (char)Keys.Return

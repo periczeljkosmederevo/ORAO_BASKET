@@ -198,8 +198,12 @@ namespace ORAO_BASKET
             groupBox3 = new GroupBox();
             BASIC_YUSCII_CODE_TABLE_CHECKBOX = new CheckBox();
             groupBox2 = new GroupBox();
+            label21 = new Label();
+            Maksimalno_Karaktera_Finalni_Dokument = new NumericUpDown();
+            Finalni_Dokument_Maksimalno_Karaktera_U_Liniji = new CheckBox();
+            Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji = new CheckBox();
             label5 = new Label();
-            Maksimalno_Karaktera = new NumericUpDown();
+            Maksimalno_Karaktera_Osnovni_Dokument = new NumericUpDown();
             groupBox1 = new GroupBox();
             Numeriši_Linije = new CheckBox();
             label3 = new Label();
@@ -365,7 +369,8 @@ namespace ORAO_BASKET
             groupBox4.SuspendLayout();
             groupBox3.SuspendLayout();
             groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)Maksimalno_Karaktera).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Maksimalno_Karaktera_Finalni_Dokument).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Maksimalno_Karaktera_Osnovni_Dokument).BeginInit();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Korak).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Broj_Prve_Linije).BeginInit();
@@ -1410,37 +1415,87 @@ namespace ORAO_BASKET
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(label21);
+            groupBox2.Controls.Add(Maksimalno_Karaktera_Finalni_Dokument);
+            groupBox2.Controls.Add(Finalni_Dokument_Maksimalno_Karaktera_U_Liniji);
+            groupBox2.Controls.Add(Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji);
             groupBox2.Controls.Add(label5);
-            groupBox2.Controls.Add(Maksimalno_Karaktera);
+            groupBox2.Controls.Add(Maksimalno_Karaktera_Osnovni_Dokument);
             groupBox2.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
             groupBox2.Location = new Point(498, 129);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(482, 108);
+            groupBox2.Size = new Size(482, 361);
             groupBox2.TabIndex = 5;
             groupBox2.TabStop = false;
             groupBox2.Text = "Provera dužine linija";
             // 
+            // label21
+            // 
+            label21.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label21.Location = new Point(57, 214);
+            label21.Name = "label21";
+            label21.Size = new Size(419, 26);
+            label21.TabIndex = 12;
+            label21.Text = "Maksimalno karaktera";
+            label21.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // Maksimalno_Karaktera_Finalni_Dokument
+            // 
+            Maksimalno_Karaktera_Finalni_Dokument.BorderStyle = BorderStyle.FixedSingle;
+            Maksimalno_Karaktera_Finalni_Dokument.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Maksimalno_Karaktera_Finalni_Dokument.Location = new Point(57, 246);
+            Maksimalno_Karaktera_Finalni_Dokument.Maximum = new decimal(new int[] { 72, 0, 0, 0 });
+            Maksimalno_Karaktera_Finalni_Dokument.Name = "Maksimalno_Karaktera_Finalni_Dokument";
+            Maksimalno_Karaktera_Finalni_Dokument.Size = new Size(129, 26);
+            Maksimalno_Karaktera_Finalni_Dokument.TabIndex = 11;
+            Maksimalno_Karaktera_Finalni_Dokument.TextAlign = HorizontalAlignment.Right;
+            Maksimalno_Karaktera_Finalni_Dokument.Value = new decimal(new int[] { 72, 0, 0, 0 });
+            // 
+            // Finalni_Dokument_Maksimalno_Karaktera_U_Liniji
+            // 
+            Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.Checked = true;
+            Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.CheckState = CheckState.Checked;
+            Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.Font = new Font("Courier New", 12F);
+            Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.Location = new Point(41, 181);
+            Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.Name = "Finalni_Dokument_Maksimalno_Karaktera_U_Liniji";
+            Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.Size = new Size(436, 30);
+            Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.TabIndex = 10;
+            Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.Text = "Finalni dokument";
+            Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.UseVisualStyleBackColor = true;
+            // 
+            // Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji
+            // 
+            Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.Checked = true;
+            Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.CheckState = CheckState.Checked;
+            Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.Font = new Font("Courier New", 12F);
+            Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.Location = new Point(41, 64);
+            Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.Name = "Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji";
+            Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.Size = new Size(436, 30);
+            Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.TabIndex = 9;
+            Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.Text = "Osnovni dokument";
+            Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.UseVisualStyleBackColor = true;
+            // 
             // label5
             // 
             label5.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label5.Location = new Point(57, 32);
+            label5.Location = new Point(57, 97);
             label5.Name = "label5";
             label5.Size = new Size(419, 26);
             label5.TabIndex = 1;
             label5.Text = "Maksimalno karaktera";
             label5.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // Maksimalno_Karaktera
+            // Maksimalno_Karaktera_Osnovni_Dokument
             // 
-            Maksimalno_Karaktera.BorderStyle = BorderStyle.FixedSingle;
-            Maksimalno_Karaktera.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            Maksimalno_Karaktera.Location = new Point(57, 64);
-            Maksimalno_Karaktera.Maximum = new decimal(new int[] { 72, 0, 0, 0 });
-            Maksimalno_Karaktera.Name = "Maksimalno_Karaktera";
-            Maksimalno_Karaktera.Size = new Size(129, 26);
-            Maksimalno_Karaktera.TabIndex = 0;
-            Maksimalno_Karaktera.TextAlign = HorizontalAlignment.Right;
-            Maksimalno_Karaktera.Value = new decimal(new int[] { 72, 0, 0, 0 });
+            Maksimalno_Karaktera_Osnovni_Dokument.BorderStyle = BorderStyle.FixedSingle;
+            Maksimalno_Karaktera_Osnovni_Dokument.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            Maksimalno_Karaktera_Osnovni_Dokument.Location = new Point(57, 129);
+            Maksimalno_Karaktera_Osnovni_Dokument.Maximum = new decimal(new int[] { 72, 0, 0, 0 });
+            Maksimalno_Karaktera_Osnovni_Dokument.Name = "Maksimalno_Karaktera_Osnovni_Dokument";
+            Maksimalno_Karaktera_Osnovni_Dokument.Size = new Size(129, 26);
+            Maksimalno_Karaktera_Osnovni_Dokument.TabIndex = 0;
+            Maksimalno_Karaktera_Osnovni_Dokument.TextAlign = HorizontalAlignment.Right;
+            Maksimalno_Karaktera_Osnovni_Dokument.Value = new decimal(new int[] { 72, 0, 0, 0 });
             // 
             // groupBox1
             // 
@@ -2875,7 +2930,8 @@ namespace ORAO_BASKET
             groupBox4.ResumeLayout(false);
             groupBox3.ResumeLayout(false);
             groupBox2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)Maksimalno_Karaktera).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Maksimalno_Karaktera_Finalni_Dokument).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Maksimalno_Karaktera_Osnovni_Dokument).EndInit();
             groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)Korak).EndInit();
             ((System.ComponentModel.ISupportInitialize)Broj_Prve_Linije).EndInit();
@@ -3094,7 +3150,7 @@ namespace ORAO_BASKET
         private System.Windows.Forms.ToolStripMenuItem Izvezi_U_TAP_Dokument_Opcija;
         private System.Windows.Forms.ContextMenuStrip BASIC_MENI;
         private System.Windows.Forms.OpenFileDialog Učitaj_Dokument_Dijalog;
-        private System.Windows.Forms.NumericUpDown Maksimalno_Karaktera;
+        private System.Windows.Forms.NumericUpDown Maksimalno_Karaktera_Osnovni_Dokument;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.NumericUpDown Korak;
@@ -3156,5 +3212,9 @@ namespace ORAO_BASKET
         private ToolStripSeparator toolStripSeparator20;
         private ToolStripMenuItem UPLOAD_FONT_TO_EMULATOR;
         private ToolStripSeparator toolStripSeparator21;
+        private CheckBox Finalni_Dokument_Maksimalno_Karaktera_U_Liniji;
+        private CheckBox Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji;
+        private Label label21;
+        private NumericUpDown Maksimalno_Karaktera_Finalni_Dokument;
     }
 }
