@@ -2403,7 +2403,7 @@ namespace ORAO_BASKET
                     Replace( "Š", "^" ).
                     Replace( "š", "~" ).
                     Replace( "Ž", "_" ).
-                    Replace( "ž", "\u007f" );
+                    Replace( "ž", "\u007f" );
 
                 File.WriteAllText(SAVE_DIALOG.FileName, Text, YUSCII);
             }
