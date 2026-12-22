@@ -2942,29 +2942,6 @@ namespace ORAO_BASKET
         //    za potrebe ORAO BASIC tekst procesora.
         // 2. FinalniDokument – strogo numerisani ORAO BASIC ROM 13 kod.
         //
-        bool Proveri_Sintaksu_Izvornog_Dokumenta()
-        {
-            BasicParseResult result = Basic_Parser.ParseProgram(
-        Izvorni_Program.Text,
-        BasicParseMode.OsnovniDokument);
-
-            if (!result.IsValid)
-            {
-                int line = Math.Min(result.ErrorLine, Math.Max(0, Izvorni_Program.Lines.Length - 1));
-                int f = Izvorni_Program.GetFirstCharIndexFromLine(line);
-                Izvorni_Program.Select(f + result.ErrorColumn, 1);
-
-                MessageBox.Show(
-                    LOCALIZATION_HELPER.GetString("mf.msg.bas_syntax_err", result.ErrorLine + 1, result.ErrorMessage),
-                    LOCALIZATION_HELPER.GetString("mf.caption.syntax_error"),
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-
-                return false;
-            }
-
-            return true;
-        }
         bool Proveri_Sintaksu_Numerisanog_Dokumenta()
         {
             Refresh();
@@ -3145,11 +3122,15 @@ namespace ORAO_BASKET
             if (!Numeriši_Linije.Checked)
             {
                 MessageBox.Show(
-                    LOCALIZATION_HELPER.GetString("mf.msg.basic_lines_wav_req"),
+                    LOCALIZATION_HELPER.GetString("mf.msg.basic_lines_tap_req"),
                     LOCALIZATION_HELPER.GetString("mf.caption.error"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+                return;
             }
+
+            if (!Numeriši_Osnovni_Dokument() || string.IsNullOrWhiteSpace(Numerisani_Program.Text))
+                return;
 
             if (BASIC_YUSCII_CODE_TABLE_CHECKBOX.Checked)
             {
