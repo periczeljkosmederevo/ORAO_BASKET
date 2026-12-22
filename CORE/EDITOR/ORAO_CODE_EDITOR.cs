@@ -67,6 +67,7 @@ namespace ORAO_BASKET.CORE.EDITOR
         private const int WM_SETREDRAW = 0x000B;
         private const int EM_GETSCROLLPOS = 0x04DD;
         private const int EM_SETSCROLLPOS = 0x04DE;
+        private const int SoftTabWidth = 4;
 
         private sealed class LineNumberGutter : Control
         {
@@ -907,7 +908,8 @@ namespace ORAO_BASKET.CORE.EDITOR
                 return true;
 
             ForceCommitSnapshot();
-            string plain = Clipboard.GetText(TextDataFormat.UnicodeText);
+            string plain = Clipboard.GetText(TextDataFormat.UnicodeText)
+                .Replace("\t", new string(' ', SoftTabWidth));
             _editor.SelectedText = plain;
             ApplyFullDocumentFormattingAndValidation();
             return true;
@@ -1046,6 +1048,21 @@ namespace ORAO_BASKET.CORE.EDITOR
                     e.SuppressKeyPress = true;
                     return;
                 }
+            }
+
+            if (e.KeyCode == Keys.Tab && !e.Control && !e.Alt && !e.Shift && !_editor.ReadOnly)
+            {
+                int selStart = _editor.SelectionStart;
+                int lineIndex = _editor.GetLineFromCharIndex(selStart);
+                int lineStart = _editor.GetFirstCharIndexFromLine(lineIndex);
+                int col = Math.Max(0, selStart - lineStart);
+                int spacesCount = SoftTabWidth - (col % SoftTabWidth);
+                ForceCommitSnapshot();
+                _editor.SelectedText = new string(' ', spacesCount);
+                _lastEditTimestamp = DateTime.MinValue;
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+                return;
             }
 
             if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space || e.KeyCode == Keys.Delete || e.KeyCode == Keys.Back)
