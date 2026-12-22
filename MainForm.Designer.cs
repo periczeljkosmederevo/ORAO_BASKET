@@ -1494,7 +1494,7 @@ namespace ORAO_BASKET
             Maksimalno_Karaktera_Osnovni_Dokument.Size = new Size(129, 26);
             Maksimalno_Karaktera_Osnovni_Dokument.TabIndex = 0;
             Maksimalno_Karaktera_Osnovni_Dokument.TextAlign = HorizontalAlignment.Right;
-            Maksimalno_Karaktera_Osnovni_Dokument.Value = new decimal(new int[] { 72, 0, 0, 0 });
+            Maksimalno_Karaktera_Osnovni_Dokument.Value = new decimal(new int[] { 100, 0, 0, 0 });
             // 
             // groupBox1
             // 
