@@ -662,7 +662,7 @@ namespace ORAO_BASKET
                         Replace("Š", "^").
                         Replace("š", "~").
                         Replace("Ž", "_").
-                        Replace("ž", "");
+                        Replace("ž", "\u007f");
                 }
 
                 DASM[n] = Check.Code_Syntax(l);
@@ -2546,7 +2546,7 @@ namespace ORAO_BASKET
                             Replace("Š", "^").
                             Replace("š", "~").
                             Replace("Ž", "_").
-                            Replace("ž", "");
+                            Replace("ž", "\u007f");
 
                         if (Assembler_Program_Name.Length < 11)
                         {
@@ -2669,7 +2669,7 @@ namespace ORAO_BASKET
                             Replace("Š", "^").
                             Replace("š", "~").
                             Replace("Ž", "_").
-                            Replace("ž", "");
+                            Replace("ž", "\u007f");
 
                         if (Basic_Program_Name.Length < 11)
                         {
@@ -3105,7 +3105,7 @@ namespace ORAO_BASKET
                         Replace("Š", "^").
                         Replace("š", "~").
                         Replace("Ž", "_").
-                        Replace("ž", "");
+                        Replace("ž", "\u007f");
 
                     File.WriteAllLines(Putanja_Dokumenta, Kopija_Dokumenta_YUSCII.Lines, YUSCII);
                     Kopija_Dokumenta_YUSCII.Dispose();
@@ -3152,7 +3152,7 @@ namespace ORAO_BASKET
                     Replace("Š", "^").
                     Replace("š", "~").
                     Replace("Ž", "_").
-                    Replace("ž", "");
+                    Replace("ž", "\u007f");
 
                 //
                 // Snimi osnovni i finalni basic dokument
@@ -3229,7 +3229,7 @@ namespace ORAO_BASKET
                             Replace("Š", "^").
                             Replace("š", "~").
                             Replace("Ž", "_").
-                            Replace("ž", "");
+                            Replace("ž", "\u007f");
 
                         if (Naziv_Programa.Length < 11)
                         {
@@ -3622,7 +3622,7 @@ namespace ORAO_BASKET
                             Replace("Š", "^").
                             Replace("š", "~").
                             Replace("Ž", "_").
-                            Replace("ž", "");
+                            Replace("ž", "\u007f");
 
                         if (Basic_Program_Name.Length < 11)
                         {
@@ -3732,7 +3732,7 @@ namespace ORAO_BASKET
                         Replace("Š", "^").
                         Replace("š", "~").
                         Replace("Ž", "_").
-                        Replace("ž", "");
+                        Replace("ž", "\u007f");
 
                     if (Assembler_Program_Name.Length < 11)
                     {
@@ -3839,7 +3839,7 @@ namespace ORAO_BASKET
                         Replace("Š", "^").
                         Replace("š", "~").
                         Replace("Ž", "_").
-                        Replace("ž", "");
+                        Replace("ž", "\u007f");
 
                     if (Assembler_Program_Name.Length < 11)
                     {
@@ -5953,7 +5953,7 @@ namespace ORAO_BASKET
                             Replace("Š", "^").
                             Replace("š", "~").
                             Replace("Ž", "_").
-                            Replace("ž", "");
+                            Replace("ž", "\u007f");
 
                         if (Basic_Program_Name.Length < 11)
                         {
@@ -6063,7 +6063,7 @@ namespace ORAO_BASKET
                         Replace("Š", "^").
                         Replace("š", "~").
                         Replace("Ž", "_").
-                        Replace("ž", "");
+                        Replace("ž", "\u007f");
 
                     if (Assembler_Program_Name.Length < 11)
                     {
@@ -6170,7 +6170,7 @@ namespace ORAO_BASKET
                         Replace("Š", "^").
                         Replace("š", "~").
                         Replace("Ž", "_").
-                        Replace("ž", "");
+                        Replace("ž", "\u007f");
 
                     if (Assembler_Program_Name.Length < 11)
                     {
@@ -7955,7 +7955,7 @@ namespace ORAO_BASKET
                             Replace("Š", "^").
                             Replace("š", "~").
                             Replace("Ž", "_").
-                            Replace("ž", "");
+                            Replace("ž", "\u007f");
 
                         if (Basic_Program_Name.Length < 11)
                         {
@@ -8065,7 +8065,7 @@ namespace ORAO_BASKET
                         Replace("Š", "^").
                         Replace("š", "~").
                         Replace("Ž", "_").
-                        Replace("ž", "");
+                        Replace("ž", "\u007f");
 
                     if (Assembler_Program_Name.Length < 11)
                     {
@@ -8172,7 +8172,7 @@ namespace ORAO_BASKET
                         Replace("Š", "^").
                         Replace("š", "~").
                         Replace("Ž", "_").
-                        Replace("ž", "");
+                        Replace("ž", "\u007f");
 
                     if (Assembler_Program_Name.Length < 11)
                     {
