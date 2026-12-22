@@ -181,14 +181,10 @@ namespace ORAO_BASKET
             tabPage2 = new TabPage();
             BASIC_TAB = new TabControl();
             tabPage3 = new TabPage();
-            Provera_Sintakse_Brojač_1 = new ProgressBar();
-            Labela_Provera_Sintakse_1 = new Label();
             Izvorni_Program = new OraoCodeEditor();
             tabPage4 = new TabPage();
             Numerisani_Program = new OraoCodeEditor();
             tabPage5 = new TabPage();
-            Provera_Sintakse_Brojač = new ProgressBar();
-            Labela_Provera_Sintakse = new Label();
             groupBox6 = new GroupBox();
             Ukloni_REM_Komentare = new CheckBox();
             Ukloni_Space_Karaktere = new CheckBox();
@@ -752,7 +748,7 @@ namespace ORAO_BASKET
             tabPage6.Location = new Point(4, 4);
             tabPage6.Name = "tabPage6";
             tabPage6.Padding = new Padding(3);
-            tabPage6.Size = new Size(1000, 695);
+            tabPage6.Size = new Size(1000, 701);
             tabPage6.TabIndex = 2;
             tabPage6.Text = "IMAGE IMPORTER";
             // 
@@ -1189,8 +1185,6 @@ namespace ORAO_BASKET
             // 
             // tabPage3
             // 
-            tabPage3.Controls.Add(Provera_Sintakse_Brojač_1);
-            tabPage3.Controls.Add(Labela_Provera_Sintakse_1);
             tabPage3.Controls.Add(Izvorni_Program);
             tabPage3.Location = new Point(4, 30);
             tabPage3.Name = "tabPage3";
@@ -1199,31 +1193,6 @@ namespace ORAO_BASKET
             tabPage3.TabIndex = 1;
             tabPage3.Text = " Pregled osnovnog dokumenta ";
             tabPage3.UseVisualStyleBackColor = true;
-            // 
-            // Provera_Sintakse_Brojač_1
-            // 
-            Provera_Sintakse_Brojač_1.Anchor = AnchorStyles.None;
-            Provera_Sintakse_Brojač_1.Location = new Point(323, 321);
-            Provera_Sintakse_Brojač_1.Name = "Provera_Sintakse_Brojač_1";
-            Provera_Sintakse_Brojač_1.Size = new Size(339, 23);
-            Provera_Sintakse_Brojač_1.Step = 1;
-            Provera_Sintakse_Brojač_1.Style = ProgressBarStyle.Continuous;
-            Provera_Sintakse_Brojač_1.TabIndex = 11;
-            Provera_Sintakse_Brojač_1.Visible = false;
-            // 
-            // Labela_Provera_Sintakse_1
-            // 
-            Labela_Provera_Sintakse_1.Anchor = AnchorStyles.None;
-            Labela_Provera_Sintakse_1.BackColor = Color.White;
-            Labela_Provera_Sintakse_1.BorderStyle = BorderStyle.FixedSingle;
-            Labela_Provera_Sintakse_1.Cursor = Cursors.WaitCursor;
-            Labela_Provera_Sintakse_1.Location = new Point(309, 296);
-            Labela_Provera_Sintakse_1.Name = "Labela_Provera_Sintakse_1";
-            Labela_Provera_Sintakse_1.Size = new Size(368, 62);
-            Labela_Provera_Sintakse_1.TabIndex = 12;
-            Labela_Provera_Sintakse_1.Text = "Provera Sintakse";
-            Labela_Provera_Sintakse_1.TextAlign = ContentAlignment.TopCenter;
-            Labela_Provera_Sintakse_1.Visible = false;
             // 
             // Izvorni_Program
             // 
@@ -1280,45 +1249,18 @@ namespace ORAO_BASKET
             // 
             // tabPage5
             // 
-            tabPage5.Controls.Add(Provera_Sintakse_Brojač);
-            tabPage5.Controls.Add(Labela_Provera_Sintakse);
             tabPage5.Controls.Add(groupBox6);
             tabPage5.Controls.Add(groupBox4);
             tabPage5.Controls.Add(groupBox3);
             tabPage5.Controls.Add(groupBox2);
             tabPage5.Controls.Add(groupBox1);
-            tabPage5.Location = new Point(4, 24);
+            tabPage5.Location = new Point(4, 30);
             tabPage5.Name = "tabPage5";
             tabPage5.Padding = new Padding(3);
-            tabPage5.Size = new Size(986, 661);
+            tabPage5.Size = new Size(986, 655);
             tabPage5.TabIndex = 3;
             tabPage5.Text = " Opcije ";
             tabPage5.UseVisualStyleBackColor = true;
-            // 
-            // Provera_Sintakse_Brojač
-            // 
-            Provera_Sintakse_Brojač.Anchor = AnchorStyles.None;
-            Provera_Sintakse_Brojač.Location = new Point(323, 324);
-            Provera_Sintakse_Brojač.Name = "Provera_Sintakse_Brojač";
-            Provera_Sintakse_Brojač.Size = new Size(339, 23);
-            Provera_Sintakse_Brojač.Step = 1;
-            Provera_Sintakse_Brojač.Style = ProgressBarStyle.Continuous;
-            Provera_Sintakse_Brojač.TabIndex = 9;
-            Provera_Sintakse_Brojač.Visible = false;
-            // 
-            // Labela_Provera_Sintakse
-            // 
-            Labela_Provera_Sintakse.Anchor = AnchorStyles.None;
-            Labela_Provera_Sintakse.BackColor = Color.White;
-            Labela_Provera_Sintakse.BorderStyle = BorderStyle.FixedSingle;
-            Labela_Provera_Sintakse.Cursor = Cursors.WaitCursor;
-            Labela_Provera_Sintakse.Location = new Point(309, 299);
-            Labela_Provera_Sintakse.Name = "Labela_Provera_Sintakse";
-            Labela_Provera_Sintakse.Size = new Size(368, 62);
-            Labela_Provera_Sintakse.TabIndex = 10;
-            Labela_Provera_Sintakse.Text = "Provera Sintakse";
-            Labela_Provera_Sintakse.TextAlign = ContentAlignment.TopCenter;
-            Labela_Provera_Sintakse.Visible = false;
             // 
             // groupBox6
             // 
@@ -1838,7 +1780,7 @@ namespace ORAO_BASKET
             tabPage7.Location = new Point(4, 4);
             tabPage7.Name = "tabPage7";
             tabPage7.Padding = new Padding(3);
-            tabPage7.Size = new Size(1000, 695);
+            tabPage7.Size = new Size(1000, 701);
             tabPage7.TabIndex = 3;
             tabPage7.Text = "SPRITE DESIGNER";
             // 
@@ -2265,7 +2207,7 @@ namespace ORAO_BASKET
             tabPage8.Location = new Point(4, 4);
             tabPage8.Name = "tabPage8";
             tabPage8.Padding = new Padding(3);
-            tabPage8.Size = new Size(1000, 695);
+            tabPage8.Size = new Size(1000, 701);
             tabPage8.TabIndex = 4;
             tabPage8.Text = "FONT DESIGNER";
             // 
@@ -2881,7 +2823,7 @@ namespace ORAO_BASKET
             tabPage9.Location = new Point(4, 4);
             tabPage9.Name = "tabPage9";
             tabPage9.Padding = new Padding(3);
-            tabPage9.Size = new Size(1000, 695);
+            tabPage9.Size = new Size(1000, 701);
             tabPage9.TabIndex = 5;
             tabPage9.Text = " ORAO EMULATOR ";
             tabPage9.UseVisualStyleBackColor = true;
@@ -3085,11 +3027,7 @@ namespace ORAO_BASKET
         private System.Windows.Forms.GroupBox SPRITE_GROUP_BOX;
         private System.Windows.Forms.TabPage tabPage8;
         private System.Windows.Forms.TabPage tabPage7;
-        private System.Windows.Forms.Label Labela_Provera_Sintakse_1;
-        private System.Windows.Forms.ProgressBar Provera_Sintakse_Brojač_1;
         private System.Windows.Forms.CheckBox Numeriši_Linije;
-        private System.Windows.Forms.Label Labela_Provera_Sintakse;
-        private System.Windows.Forms.ProgressBar Provera_Sintakse_Brojač;
         private System.Windows.Forms.CheckBox Proveri_Sintaksu_Osnovnog_Dokumenta;
         private System.Windows.Forms.CheckBox Proveri_Sintaksu_Finalnog_Dokumenta;
         private System.Windows.Forms.GroupBox groupBox4;
