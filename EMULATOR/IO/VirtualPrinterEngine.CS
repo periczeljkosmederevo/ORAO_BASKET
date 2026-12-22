@@ -78,11 +78,12 @@ namespace ORAO_BASKET.EMULATOR.IO
     /// Supports authentic PEL P-80 control/ESC codes including Double Height (ESC [), Double Width+Height (ESC \),
     /// Double Height/Width OFF (ESC 3), Emphasized/Bold (ESC E/F), and Double-Strike (ESC G/H).
     /// </summary>
-    public sealed class VirtualPrinterEngine
+    public sealed class VirtualPrinterEngine : IDisposable
     {
         private readonly object _sync = new object();
         private readonly List<PrinterLine> _lines = new List<PrinterLine> { new PrinterLine() };
         private readonly List<byte> _rawBytes = new List<byte>();
+        private readonly PrinterSoundPlayer _sound = new PrinterSoundPlayer();
 
         private PrinterModel _model = PrinterModel.P80;
         private bool _yuAsciiEnabled = true;
@@ -113,6 +114,16 @@ namespace ORAO_BASKET.EMULATOR.IO
 
         public event Action? OutputChanged;
         public event Action? StateChanged;
+
+        /// <summary>
+        /// Enables or disables procedural dot-matrix sound effects played via the PC audio output
+        /// (completely independent of the ORAO beeper).
+        /// </summary>
+        public bool SoundEnabled
+        {
+            get => _sound.Enabled;
+            set => _sound.Enabled = value;
+        }
 
         public PrinterModel Model
         {
@@ -490,6 +501,8 @@ namespace ORAO_BASKET.EMULATOR.IO
                         line.Cells.Add(new PrinterCell(' ', false, false, false, false, _condensed, isSpacer: true));
                 }
                 _col += widthUnits;
+                if (ch != ' ')
+                    _sound.PlayCharTick();
             }
         }
 
@@ -499,6 +512,7 @@ namespace ORAO_BASKET.EMULATOR.IO
             _col = 0;
             _lineOnPage++;
             _lines.Add(new PrinterLine());
+            _sound.PlayCarriageReturn();
 
             if (_lineOnPage >= _linesPerPage)
             {
@@ -513,6 +527,7 @@ namespace ORAO_BASKET.EMULATOR.IO
             _pageCount++;
             _lines.Add(new PrinterLine { IsPageBreak = true });
             _lines.Add(new PrinterLine());
+            _sound.PlayFormFeed();
         }
 
         public void FormFeed()
@@ -579,5 +594,10 @@ namespace ORAO_BASKET.EMULATOR.IO
             '\u007F' => 'ž',
             _ => c
         };
+
+        public void Dispose()
+        {
+            _sound.Dispose();
+        }
     }
 }
