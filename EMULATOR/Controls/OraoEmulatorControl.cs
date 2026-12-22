@@ -512,7 +512,7 @@ public sealed class OraoEmulatorControl : UserControl
         };
         _btnOpenPrinter.Click += (_, _) =>
         {
-            OpenVirtualPrinter();
+            ToggleVirtualPrinter();
             FocusScreen();
         };
 
@@ -947,6 +947,17 @@ public sealed class OraoEmulatorControl : UserControl
             _printerForm.WindowState = FormWindowState.Normal;
 
         _printerForm.BringToFront();
+    }
+
+    public void ToggleVirtualPrinter()
+    {
+        if (_printerForm != null && !_printerForm.IsDisposed && _printerForm.Visible && _printerForm.WindowState != FormWindowState.Minimized)
+        {
+            _printerForm.WindowState = FormWindowState.Minimized;
+            return;
+        }
+
+        OpenVirtualPrinter();
     }
 
     private void LayoutScreen()

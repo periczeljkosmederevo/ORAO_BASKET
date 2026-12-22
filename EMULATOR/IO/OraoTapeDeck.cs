@@ -20,6 +20,7 @@ public sealed class OraoTapeDeck
     private long _lastReadCycle = -1;
     private bool _phaseHigh;
     private bool _inBlockProcessingPause;
+    private bool _releasedFromBlockPause;
     private float _audioGain;
 
     private bool _isMsbBitstream;
@@ -312,6 +313,7 @@ public sealed class OraoTapeDeck
         TapeName = string.Empty;
         LoadedFilePath = string.Empty;
         _inBlockProcessingPause = false;
+        _releasedFromBlockPause = false;
         _audioGain = 0f;
     }
 
@@ -437,6 +439,7 @@ public sealed class OraoTapeDeck
         _audioTapPhase = _phaseCycles;
         _audioTapHigh = _phaseHigh;
         _inBlockProcessingPause = false;
+        _releasedFromBlockPause = false;
         _audioGain = 0f;
     }
 
@@ -483,6 +486,7 @@ public sealed class OraoTapeDeck
         _audioTapPhase = _phaseCycles;
         _audioTapHigh = _phaseHigh;
         _inBlockProcessingPause = false;
+        _releasedFromBlockPause = false;
         _audioGain = 0f;
     }
 
@@ -1010,6 +1014,7 @@ public sealed class OraoTapeDeck
         _audioTapPhase = 0;
         _audioTapHigh = false;
         _inBlockProcessingPause = false;
+        _releasedFromBlockPause = false;
         _audioGain = 0f;
     }
 
@@ -1075,6 +1080,8 @@ public sealed class OraoTapeDeck
         if (!IsPlaying || _wavSampleIndex >= _wavSamples.Length)
             return 0xFF;
 
+        _releasedFromBlockPause = false;
+
         if (_lastReadCycle < 0)
         {
             _lastReadCycle = cpuCycles;
@@ -1107,9 +1114,54 @@ public sealed class OraoTapeDeck
         return _wavLevelHigh ? (byte)0xFF : (byte)0xBF;
     }
 
+    private bool HasWavSilenceGapAhead(double minGapSeconds = 0.25, double lookaheadSeconds = 0.50)
+    {
+        if (!_isWav || _wavSamples.Length == 0 || _wavSampleRate <= 0)
+            return false;
+
+        int start = Math.Clamp(_wavSampleIndex, 0, _wavSamples.Length);
+        int end = Math.Min(_wavSamples.Length, start + (int)(_wavSampleRate * lookaheadSeconds));
+        int requiredSilentSamples = Math.Max(1, (int)(_wavSampleRate * minGapSeconds));
+        const float silenceThreshold = 0.03f;
+
+        int consecutiveSilent = 0;
+        for (int i = start; i < end; i++)
+        {
+            if (Math.Abs(_wavSamples[i]) < silenceThreshold)
+            {
+                consecutiveSilent++;
+                if (consecutiveSilent >= requiredSilentSamples)
+                    return true;
+            }
+            else
+            {
+                consecutiveSilent = 0;
+            }
+        }
+
+        // Ako smo na samom kraju WAV trake (manje od 250 ms preostalo) i sve je tišina
+        return end >= _wavSamples.Length && consecutiveSilent == (end - start);
+    }
+
     public bool IsActivelyReading(long cpuCycles)
     {
-        return IsPlaying && _lastReadCycle >= 0 && (cpuCycles - _lastReadCycle) < MaxBlockProcessingPauseCycles;
+        if (!IsPlaying || _lastReadCycle < 0 || _releasedFromBlockPause)
+            return false;
+
+        long sinceRead = cpuCycles - _lastReadCycle;
+        if (sinceRead >= MaxBlockProcessingPauseCycles)
+            return false;
+
+        // Kad CPU prestane da čita i ispred glave je prava pauza (>= 250 ms tišine u sledećih 500 ms),
+        // zaključaj oslobađanje (_releasedFromBlockPause = true) da se traka NE bi ponovo zamrzla
+        // kad naredni rekord (npr. t1) uđe u prozor pregleda unapred.
+        if (_isWav && sinceRead > AudioPauseThresholdCycles && HasWavSilenceGapAhead())
+        {
+            _releasedFromBlockPause = true;
+            return false;
+        }
+
+        return true;
     }
 
     public bool IsActivelyWriting(long cpuCycles)
@@ -1120,14 +1172,23 @@ public sealed class OraoTapeDeck
     public void CheckAutoStop(long cpuCycles)
     {
         long sinceRead = cpuCycles - _lastReadCycle;
+
+        if (IsPlaying && _lastReadCycle >= 0 && !_releasedFromBlockPause && _isWav
+            && sinceRead > AudioPauseThresholdCycles && HasWavSilenceGapAhead())
+        {
+            _releasedFromBlockPause = true;
+        }
+
         _inBlockProcessingPause = IsPlaying
             && _lastReadCycle >= 0
+            && !_releasedFromBlockPause
             && sinceRead > AudioPauseThresholdCycles
             && sinceRead < MaxBlockProcessingPauseCycles;
 
         if (IsPlaying && _lastReadCycle >= 0 && ProgressPercent >= 100 && sinceRead > 250_000)
         {
             _inBlockProcessingPause = false;
+            _releasedFromBlockPause = false;
             Stop();
         }
     }
