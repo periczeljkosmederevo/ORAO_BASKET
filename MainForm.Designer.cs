@@ -1168,7 +1168,7 @@ namespace ORAO_BASKET
             tabPage2.Location = new Point(4, 4);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1000, 701);
+            tabPage2.Size = new Size(1000, 695);
             tabPage2.TabIndex = 1;
             tabPage2.Text = " BASIC ";
             // 
@@ -1182,7 +1182,7 @@ namespace ORAO_BASKET
             BASIC_TAB.Location = new Point(3, 3);
             BASIC_TAB.Name = "BASIC_TAB";
             BASIC_TAB.SelectedIndex = 0;
-            BASIC_TAB.Size = new Size(994, 695);
+            BASIC_TAB.Size = new Size(994, 689);
             BASIC_TAB.TabIndex = 1;
             BASIC_TAB.SelectedIndexChanged += BASIC_TABSelectedIndexChanged;
             BASIC_TAB.Selecting += BASIC_TABSelecting;
@@ -1195,7 +1195,7 @@ namespace ORAO_BASKET
             tabPage3.Location = new Point(4, 30);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3);
-            tabPage3.Size = new Size(986, 661);
+            tabPage3.Size = new Size(986, 655);
             tabPage3.TabIndex = 1;
             tabPage3.Text = " Pregled osnovnog dokumenta ";
             tabPage3.UseVisualStyleBackColor = true;
@@ -1203,7 +1203,7 @@ namespace ORAO_BASKET
             // Provera_Sintakse_Brojač_1
             // 
             Provera_Sintakse_Brojač_1.Anchor = AnchorStyles.None;
-            Provera_Sintakse_Brojač_1.Location = new Point(323, 324);
+            Provera_Sintakse_Brojač_1.Location = new Point(323, 321);
             Provera_Sintakse_Brojač_1.Name = "Provera_Sintakse_Brojač_1";
             Provera_Sintakse_Brojač_1.Size = new Size(339, 23);
             Provera_Sintakse_Brojač_1.Step = 1;
@@ -1217,7 +1217,7 @@ namespace ORAO_BASKET
             Labela_Provera_Sintakse_1.BackColor = Color.White;
             Labela_Provera_Sintakse_1.BorderStyle = BorderStyle.FixedSingle;
             Labela_Provera_Sintakse_1.Cursor = Cursors.WaitCursor;
-            Labela_Provera_Sintakse_1.Location = new Point(309, 299);
+            Labela_Provera_Sintakse_1.Location = new Point(309, 296);
             Labela_Provera_Sintakse_1.Name = "Labela_Provera_Sintakse_1";
             Labela_Provera_Sintakse_1.Size = new Size(368, 62);
             Labela_Provera_Sintakse_1.TabIndex = 12;
@@ -1240,7 +1240,7 @@ namespace ORAO_BASKET
             Izvorni_Program.Name = "Izvorni_Program";
             Izvorni_Program.ParseMode = BasicParseMode.OsnovniDokument;
             Izvorni_Program.ScrollBars = ScrollBars.Vertical;
-            Izvorni_Program.Size = new Size(980, 655);
+            Izvorni_Program.Size = new Size(980, 649);
             Izvorni_Program.TabIndex = 0;
             Izvorni_Program.Text = "        REM  Osnovni dokument\r\n        CLS\r\n        I=0\r\n:L1:    PRINT I;\".\"\r\n        I=I+1\r\n        IF I<10 THEN :L1:\r\n        END";
             Izvorni_Program.KeyDown += Osnovni_DokumentKeyDown;
@@ -1252,7 +1252,7 @@ namespace ORAO_BASKET
             tabPage4.Location = new Point(4, 24);
             tabPage4.Name = "tabPage4";
             tabPage4.Padding = new Padding(3);
-            tabPage4.Size = new Size(986, 667);
+            tabPage4.Size = new Size(986, 661);
             tabPage4.TabIndex = 2;
             tabPage4.Text = " Pregled finalnog dokumenta ";
             tabPage4.UseVisualStyleBackColor = true;
@@ -1272,7 +1272,7 @@ namespace ORAO_BASKET
             Numerisani_Program.Name = "Numerisani_Program";
             Numerisani_Program.ParseMode = BasicParseMode.FinalniDokument;
             Numerisani_Program.ScrollBars = ScrollBars.Vertical;
-            Numerisani_Program.Size = new Size(980, 661);
+            Numerisani_Program.Size = new Size(980, 655);
             Numerisani_Program.TabIndex = 1;
             Numerisani_Program.Text = "10 REM  Obrađeni dokument\r\n20 CLS\r\n30 I=0\r\n40 PRINT I;\".\"\r\n50 I=I+1\r\n60 IF I=10 THEN 40\r\n70 END";
             Numerisani_Program.KeyDown += Numerisani_ProgramKeyDown;
@@ -1290,7 +1290,7 @@ namespace ORAO_BASKET
             tabPage5.Location = new Point(4, 24);
             tabPage5.Name = "tabPage5";
             tabPage5.Padding = new Padding(3);
-            tabPage5.Size = new Size(986, 667);
+            tabPage5.Size = new Size(986, 661);
             tabPage5.TabIndex = 3;
             tabPage5.Text = " Opcije ";
             tabPage5.UseVisualStyleBackColor = true;
@@ -1298,7 +1298,7 @@ namespace ORAO_BASKET
             // Provera_Sintakse_Brojač
             // 
             Provera_Sintakse_Brojač.Anchor = AnchorStyles.None;
-            Provera_Sintakse_Brojač.Location = new Point(531, 555);
+            Provera_Sintakse_Brojač.Location = new Point(323, 324);
             Provera_Sintakse_Brojač.Name = "Provera_Sintakse_Brojač";
             Provera_Sintakse_Brojač.Size = new Size(339, 23);
             Provera_Sintakse_Brojač.Step = 1;
@@ -1312,7 +1312,7 @@ namespace ORAO_BASKET
             Labela_Provera_Sintakse.BackColor = Color.White;
             Labela_Provera_Sintakse.BorderStyle = BorderStyle.FixedSingle;
             Labela_Provera_Sintakse.Cursor = Cursors.WaitCursor;
-            Labela_Provera_Sintakse.Location = new Point(517, 530);
+            Labela_Provera_Sintakse.Location = new Point(309, 299);
             Labela_Provera_Sintakse.Name = "Labela_Provera_Sintakse";
             Labela_Provera_Sintakse.Size = new Size(368, 62);
             Labela_Provera_Sintakse.TabIndex = 10;
