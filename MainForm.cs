@@ -2967,49 +2967,67 @@ namespace ORAO_BASKET
         }
         bool Proveri_Sintaksu_Numerisanog_Dokumenta()
         {
-            //
-            //
-            //
             Provera_Sintakse_Brojač.Minimum = 0;
-            Provera_Sintakse_Brojač.Maximum = Numerisani_Program.Lines.Length + 1;
+            Provera_Sintakse_Brojač.Maximum = 100;
             Provera_Sintakse_Brojač.Value = 0;
 
             Provera_Sintakse_Brojač_1.Minimum = 0;
-            Provera_Sintakse_Brojač_1.Maximum = Numerisani_Program.Lines.Length + 1;
+            Provera_Sintakse_Brojač_1.Maximum = 100;
             Provera_Sintakse_Brojač_1.Value = 0;
 
             Labela_Provera_Sintakse.Visible = true;
             Provera_Sintakse_Brojač.Visible = true;
-
             Labela_Provera_Sintakse.BringToFront();
             Provera_Sintakse_Brojač.BringToFront();
 
             Labela_Provera_Sintakse_1.Visible = true;
             Provera_Sintakse_Brojač_1.Visible = true;
-
             Labela_Provera_Sintakse_1.BringToFront();
             Provera_Sintakse_Brojač_1.BringToFront();
 
             Refresh();
 
-            //
-            //
-            //
-
             bool OK = true;
 
-            //
-            //
-            //
             int maxLineLength = Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.Checked
                 ? (int)Maksimalno_Karaktera_Finalni_Dokument.Value
                 : 0;
+
             BasicParseResult result = Basic_Parser.ParseProgram(Numerisani_Program.Text,
                                                                 BasicParseMode.FinalniDokument,
                                                                 maxLineLength);
 
-            Provera_Sintakse_Brojač.Value = Provera_Sintakse_Brojač.Maximum;
-            Provera_Sintakse_Brojač_1.Value = Provera_Sintakse_Brojač_1.Maximum;
+            // Glatko popunjavanje trake tokom 1.5 sekunde
+            const int trajanjeMs = 1500;
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            int lastPct = -1;
+
+            while (sw.ElapsedMilliseconds < trajanjeMs)
+            {
+                int pct = (int)Math.Min(100, sw.ElapsedMilliseconds * 100 / trajanjeMs);
+                if (pct != lastPct)
+                {
+                    lastPct = pct;
+                    if (pct < 100)
+                    {
+                        Provera_Sintakse_Brojač.Value = pct + 1;
+                        Provera_Sintakse_Brojač_1.Value = pct + 1;
+                    }
+                    Provera_Sintakse_Brojač.Value = pct;
+                    Provera_Sintakse_Brojač_1.Value = pct;
+
+                    Provera_Sintakse_Brojač.Update();
+                    Provera_Sintakse_Brojač_1.Update();
+                }
+
+                System.Threading.Thread.Sleep(20);
+            }
+
+            Provera_Sintakse_Brojač.Value = 100;
+            Provera_Sintakse_Brojač_1.Value = 100;
+            Provera_Sintakse_Brojač.Update();
+            Provera_Sintakse_Brojač_1.Update();
+
 
             if (!result.IsValid)
             {
@@ -3029,12 +3047,8 @@ namespace ORAO_BASKET
                 OK = false;
             }
 
-            //
-            //
-            //
             Labela_Provera_Sintakse.Visible = false;
             Provera_Sintakse_Brojač.Visible = false;
-
             Labela_Provera_Sintakse_1.Visible = false;
             Provera_Sintakse_Brojač_1.Visible = false;
 
