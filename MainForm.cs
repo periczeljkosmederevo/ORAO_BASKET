@@ -3142,6 +3142,15 @@ namespace ORAO_BASKET
         #region-   Conversion methods   -
         void Izvezi_U_TAP_Dokument_OpcijaClick(object sender, EventArgs e)
         {
+            if (!Numeriši_Linije.Checked)
+            {
+                MessageBox.Show(
+                    LOCALIZATION_HELPER.GetString("mf.msg.basic_lines_wav_req"),
+                    LOCALIZATION_HELPER.GetString("mf.caption.error"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+
             if (BASIC_YUSCII_CODE_TABLE_CHECKBOX.Checked)
             {
                 Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
@@ -8981,8 +8990,17 @@ namespace ORAO_BASKET
                 return;
             }
 
-            Numeriši_Osnovni_Dokument();
-            if (string.IsNullOrWhiteSpace(Numerisani_Program.Text))
+            if (!Numeriši_Linije.Checked)
+            {
+                MessageBox.Show(
+                    LOCALIZATION_HELPER.GetString("mf.msg.basic_lines_wav_req"),
+                    LOCALIZATION_HELPER.GetString("mf.caption.error"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+
+            if (!Numeriši_Osnovni_Dokument() || string.IsNullOrWhiteSpace(Numerisani_Program.Text))
                 return;
 
             SaveBasicTextAsWav(Numerisani_Program.Text, "Izaberi BASIC WAV dokument", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
