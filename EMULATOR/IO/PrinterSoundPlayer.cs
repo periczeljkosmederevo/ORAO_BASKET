@@ -185,7 +185,7 @@ namespace ORAO_BASKET.EMULATOR.IO
             var rng = new Random(1986);
 
             // Fast, high-pitched 9-pin solenoid buzz
-            const double pinRateHz = 980.0;
+            const double pinRateHz = 1150.0;
             double phase = 0.0;
 
             for (int i = 0; i < samples; i++)
