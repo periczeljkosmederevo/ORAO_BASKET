@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Text;
 
 namespace ORAO_BASKET.EMULATOR.IO
 {
@@ -18,8 +16,20 @@ namespace ORAO_BASKET.EMULATOR.IO
         public readonly bool Italic;
         public readonly bool DoubleWidth;
         public readonly bool Condensed;
+        public readonly bool DoubleHeight;
+        public readonly bool DoubleStrike;
+        public readonly bool IsSpacer;
 
-        public PrinterCell(char ch, bool bold, bool underline, bool italic, bool doubleWidth, bool condensed)
+        public PrinterCell(
+            char ch,
+            bool bold,
+            bool underline,
+            bool italic,
+            bool doubleWidth,
+            bool condensed,
+            bool doubleHeight = false,
+            bool doubleStrike = false,
+            bool isSpacer = false)
         {
             Character = ch;
             Bold = bold;
@@ -27,6 +37,9 @@ namespace ORAO_BASKET.EMULATOR.IO
             Italic = italic;
             DoubleWidth = doubleWidth;
             Condensed = condensed;
+            DoubleHeight = doubleHeight;
+            DoubleStrike = doubleStrike;
+            IsSpacer = isSpacer;
         }
     }
 
@@ -35,12 +48,35 @@ namespace ORAO_BASKET.EMULATOR.IO
         public List<PrinterCell> Cells { get; } = new List<PrinterCell>();
         public Dictionary<int, List<PrinterCell>> Overstrikes { get; } = new Dictionary<int, List<PrinterCell>>();
         public bool IsPageBreak { get; set; }
+
+        public bool HasDoubleHeight
+        {
+            get
+            {
+                for (int i = 0; i < Cells.Count; i++)
+                {
+                    if (Cells[i].DoubleHeight)
+                        return true;
+                }
+                foreach (var list in Overstrikes.Values)
+                {
+                    for (int i = 0; i < list.Count; i++)
+                    {
+                        if (list[i].DoubleHeight)
+                            return true;
+                    }
+                }
+                return false;
+            }
+        }
     }
 
     /// <summary>
     /// Full dot-matrix virtual printer emulation for PEL P-40 / P-80 connected to ORAO 102/103 RS-232.
     /// Hooks CRT13.ROM at PC=$E759 (before TXA overwrites A) when PTR 1 is active (bit 7 of RAM $0210 is set).
     /// Models physical cable connection (IsConnected), power switch (IsPoweredOn), and panel ON LINE toggle (IsOnline).
+    /// Supports authentic PEL P-80 control/ESC codes including Double Height (ESC [), Double Width+Height (ESC \),
+    /// Double Height/Width OFF (ESC 3), Emphasized/Bold (ESC E/F), and Double-Strike (ESC G/H).
     /// </summary>
     public sealed class VirtualPrinterEngine
     {
@@ -62,11 +98,13 @@ namespace ORAO_BASKET.EMULATOR.IO
         private int _lineOnPage;
         private int _pageCount = 1;
 
-        // ESC/P style state
+        // PEL P-80 / ESC style state
         private bool _bold;
         private bool _underline;
         private bool _italic;
         private bool _doubleWidth;
+        private bool _doubleHeight;
+        private bool _doubleStrike;
         private bool _condensed;
 
         // Simple ESC sequence parser
@@ -236,6 +274,8 @@ namespace ORAO_BASKET.EMULATOR.IO
                 _underline = false;
                 _italic = false;
                 _doubleWidth = false;
+                _doubleHeight = false;
+                _doubleStrike = false;
                 _condensed = false;
                 _escState = EscState.None;
                 _lastWasCr = false;
@@ -283,30 +323,49 @@ namespace ORAO_BASKET.EMULATOR.IO
                     _escState = EscState.None;
                     switch ((char)b)
                     {
-                        case '@':
+                        case '@': // Reset printer style
                             _bold = false;
                             _underline = false;
                             _italic = false;
                             _doubleWidth = false;
+                            _doubleHeight = false;
+                            _doubleStrike = false;
                             _condensed = false;
                             _col = 0;
                             break;
-                        case 'E':
+                        case 'E': // Emphasized (bold) ON
                             _bold = true;
                             break;
-                        case 'F':
+                        case 'F': // Emphasized (bold) OFF
                             _bold = false;
                             break;
-                        case '4':
+                        case 'G': // Double-strike (phase-shifted) ON (PEL P-80)
+                            _doubleStrike = true;
+                            break;
+                        case 'H': // Double-strike (phase-shifted) OFF (PEL P-80)
+                            _doubleStrike = false;
+                            break;
+                        case '[': // Double height ON (PEL P-80: ESC [ / CHR$(27);CHR$(91))
+                            _doubleHeight = true;
+                            break;
+                        case '\\': // Double width + double height ON (PEL P-80: ESC \ / CHR$(27);CHR$(92))
+                            _doubleWidth = true;
+                            _doubleHeight = true;
+                            break;
+                        case '3': // Double height / width+height OFF (PEL P-80: ESC 3 / CHR$(27);CHR$(51))
+                            _doubleWidth = false;
+                            _doubleHeight = false;
+                            break;
+                        case '4': // Italic ON
                             _italic = true;
                             break;
-                        case '5':
+                        case '5': // Italic OFF
                             _italic = false;
                             break;
-                        case '-':
+                        case '-': // Underline ON/OFF
                             _escState = EscState.EscDash;
                             break;
-                        case 'W':
+                        case 'W': // Double width ON/OFF (ESC/P)
                             _escState = EscState.EscW;
                             break;
                     }
@@ -369,7 +428,7 @@ namespace ORAO_BASKET.EMULATOR.IO
                     _condensed = false;
                     return false;
 
-                case 0x0E: // SO (Double-width on for current line)
+                case 0x0E: // SO (Double-width on until DC4 / ESC 3 / ESC @)
                     _doubleWidth = true;
                     return false;
 
@@ -412,7 +471,7 @@ namespace ORAO_BASKET.EMULATOR.IO
             if (_col + widthUnits <= maxCols)
             {
                 var line = _lines[^1];
-                var cell = new PrinterCell(ch, _bold, _underline, _italic, _doubleWidth, _condensed);
+                var cell = new PrinterCell(ch, _bold, _underline, _italic, _doubleWidth, _condensed, _doubleHeight, _doubleStrike);
                 if (_col < line.Cells.Count)
                 {
                     if (!line.Overstrikes.TryGetValue(_col, out var list))
@@ -427,6 +486,8 @@ namespace ORAO_BASKET.EMULATOR.IO
                     while (line.Cells.Count < _col)
                         line.Cells.Add(new PrinterCell(' ', false, false, false, false, _condensed));
                     line.Cells.Add(cell);
+                    if (_doubleWidth)
+                        line.Cells.Add(new PrinterCell(' ', false, false, false, false, _condensed, isSpacer: true));
                 }
                 _col += widthUnits;
             }
@@ -434,7 +495,7 @@ namespace ORAO_BASKET.EMULATOR.IO
 
         private void AdvanceLine()
         {
-            _doubleWidth = false;
+            // Authentic PEL P-80: CHR$(14) double-width persists across CR/LF until CHR$(20), ESC 3, or ESC @.
             _col = 0;
             _lineOnPage++;
             _lines.Add(new PrinterLine());
@@ -447,7 +508,6 @@ namespace ORAO_BASKET.EMULATOR.IO
 
         private void InsertPageBreak()
         {
-            _doubleWidth = false;
             _col = 0;
             _lineOnPage = 0;
             _pageCount++;
@@ -494,7 +554,10 @@ namespace ORAO_BASKET.EMULATOR.IO
                         continue;
                     }
                     foreach (var cell in line.Cells)
-                        sb.Append(cell.Character);
+                    {
+                        if (!cell.IsSpacer)
+                            sb.Append(cell.Character);
+                    }
                     sb.AppendLine();
                 }
                 return sb.ToString();

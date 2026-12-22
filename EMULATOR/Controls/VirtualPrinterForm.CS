@@ -1,12 +1,8 @@
 ﻿using ORAO_BASKET.EMULATOR.IO;
 using ORAO_BASKET.HELPERS;
-using System;
-using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Printing;
-using System.IO;
 using System.Text;
-using System.Windows.Forms;
 
 namespace ORAO_BASKET.EMULATOR.Controls
 {
@@ -238,14 +234,15 @@ namespace ORAO_BASKET.EMULATOR.Controls
             doc.PrintPage += (_, e) =>
             {
                 using var baseFont = new Font("Courier New", 9.5f);
-                float lineHeight = baseFont.GetHeight(e.Graphics!) + 2f;
+                float baseLineHeight = baseFont.GetHeight(e.Graphics!) + 2f;
                 float y = e.MarginBounds.Top;
 
                 while (_printLineIndex < lines.Count)
                 {
-                    var line = lines[_printLineIndex++];
+                    var line = lines[_printLineIndex];
                     if (line.IsPageBreak)
                     {
+                        _printLineIndex++;
                         if (_printLineIndex < lines.Count)
                         {
                             e.HasMorePages = true;
@@ -254,10 +251,18 @@ namespace ORAO_BASKET.EMULATOR.Controls
                         break;
                     }
 
+                    float lineHeight = line.HasDoubleHeight ? baseLineHeight * 2f : baseLineHeight;
+                    if (y + lineHeight > e.MarginBounds.Bottom && y > e.MarginBounds.Top)
+                    {
+                        e.HasMorePages = true;
+                        return;
+                    }
+
+                    _printLineIndex++;
                     DrawLineCells(e.Graphics!, line, e.MarginBounds.Left, y, baseFont);
                     y += lineHeight;
 
-                    if (y + lineHeight > e.MarginBounds.Bottom && _printLineIndex < lines.Count)
+                    if (y + baseLineHeight > e.MarginBounds.Bottom && _printLineIndex < lines.Count)
                     {
                         e.HasMorePages = true;
                         return;
@@ -292,7 +297,11 @@ namespace ORAO_BASKET.EMULATOR.Controls
             for (int i = 0; i < line.Cells.Count; i++)
             {
                 var cell = line.Cells[i];
-                float step = cell.Condensed ? charWidth * 0.62f : (cell.DoubleWidth ? charWidth * 2f : charWidth);
+                if (cell.IsSpacer)
+                    continue;
+                float step = cell.Condensed ? charWidth * 0.62f : charWidth;
+                if (cell.DoubleWidth)
+                    step *= 2f;
 
                 DrawSingleCell(g, cell, x, y, baseFont);
                 if (line.Overstrikes.TryGetValue(i, out var overstrikes))
@@ -317,17 +326,26 @@ namespace ORAO_BASKET.EMULATOR.Controls
 
             float size = cell.Condensed ? baseFont.Size * 0.72f : baseFont.Size;
             using var font = new Font(baseFont.FontFamily, size, style);
-            if (cell.DoubleWidth)
+            string ch = cell.Character.ToString();
+
+            float scaleX = cell.DoubleWidth ? 2.0f : 1.0f;
+            float scaleY = cell.DoubleHeight ? 2.0f : 1.0f;
+
+            if (scaleX != 1.0f || scaleY != 1.0f)
             {
                 var state = g.Save();
                 g.TranslateTransform(x, y);
-                g.ScaleTransform(2.0f, 1.0f);
-                g.DrawString(cell.Character.ToString(), font, Brushes.Black, 0, 0, StringFormat.GenericTypographic);
+                g.ScaleTransform(scaleX, scaleY);
+                g.DrawString(ch, font, Brushes.Black, 0, 0, StringFormat.GenericTypographic);
+                if (cell.DoubleStrike)
+                    g.DrawString(ch, font, Brushes.Black, 0, 0.85f, StringFormat.GenericTypographic);
                 g.Restore(state);
             }
             else
             {
-                g.DrawString(cell.Character.ToString(), font, Brushes.Black, x, y, StringFormat.GenericTypographic);
+                g.DrawString(ch, font, Brushes.Black, x, y, StringFormat.GenericTypographic);
+                if (cell.DoubleStrike)
+                    g.DrawString(ch, font, Brushes.Black, x, y + 0.85f, StringFormat.GenericTypographic);
             }
         }
 
@@ -355,11 +373,28 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 Invalidate();
             }
 
+            private static float ComputeTotalHeight(System.Collections.Generic.List<PrinterLine> lines)
+            {
+                float h = 0f;
+                for (int i = 0; i < lines.Count; i++)
+                    h += lines[i].HasDoubleHeight ? LineHeight * 2f : LineHeight;
+                return h;
+            }
+
+            private float MeasureCharWidth(Graphics g)
+            {
+                float w = g.MeasureString("M", _font, PointF.Empty, StringFormat.GenericTypographic).Width;
+                return w < 4f ? 7.5f : w;
+            }
+
             public void RefreshPaper(bool autoScroll)
             {
                 var lines = _engine.GetSnapshotLines();
-                int paperWidth = TractorMargin * 2 + SidePadding * 2 + (int)((int)_engine.Model * 8.6f);
-                int paperHeight = Math.Max(400, (lines.Count + 3) * (int)LineHeight);
+                float charWidth;
+                using (var g = CreateGraphics())
+                    charWidth = MeasureCharWidth(g);
+                int paperWidth = TractorMargin * 2 + SidePadding * 2 + (int)Math.Ceiling((int)_engine.Model * charWidth) + 8;
+                int paperHeight = Math.Max(400, (int)Math.Ceiling(ComputeTotalHeight(lines) + LineHeight * 3f));
                 AutoScrollMinSize = new Size(paperWidth, paperHeight);
 
                 if (autoScroll)
@@ -376,8 +411,9 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 g.TranslateTransform(AutoScrollPosition.X, AutoScrollPosition.Y);
 
                 var lines = _engine.GetSnapshotLines();
-                int paperWidth = TractorMargin * 2 + SidePadding * 2 + (int)((int)_engine.Model * 8.6f);
-                int paperHeight = Math.Max(ClientSize.Height - 16, (lines.Count + 3) * (int)LineHeight);
+                float charWidth = MeasureCharWidth(g);
+                int paperWidth = TractorMargin * 2 + SidePadding * 2 + (int)Math.Ceiling((int)_engine.Model * charWidth) + 8;
+                int paperHeight = Math.Max(ClientSize.Height - 16, (int)Math.Ceiling(ComputeTotalHeight(lines) + LineHeight * 3f));
                 int left = Math.Max(12, (Math.Max(ClientSize.Width, paperWidth) - paperWidth) / 2);
 
                 var sheet = new Rectangle(left, 12, paperWidth, paperHeight);
@@ -399,25 +435,31 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 using var greenBar = new SolidBrush(Color.FromArgb(228, 242, 228));
                 using var pageBreakPen = new Pen(Color.Gray) { DashStyle = DashStyle.DashDot };
 
+                float y = 24f;
                 for (int i = 0; i < lines.Count; i++)
                 {
-                    float y = 24 + i * LineHeight;
-                    if (y > -AutoScrollPosition.Y + ClientSize.Height + LineHeight)
-                        break;
-                    if (y + LineHeight < -AutoScrollPosition.Y - LineHeight)
-                        continue;
-
                     var line = lines[i];
-                    if (line.IsPageBreak)
+                    float rowH = line.HasDoubleHeight ? LineHeight * 2f : LineHeight;
+
+                    if (y > -AutoScrollPosition.Y + ClientSize.Height + rowH)
+                        break;
+
+                    if (y + rowH >= -AutoScrollPosition.Y - rowH)
                     {
-                        g.DrawLine(pageBreakPen, left + TractorMargin, y + LineHeight / 2f, left + paperWidth - TractorMargin, y + LineHeight / 2f);
-                        continue;
+                        if (line.IsPageBreak)
+                        {
+                            g.DrawLine(pageBreakPen, left + TractorMargin, y + rowH / 2f, left + paperWidth - TractorMargin, y + rowH / 2f);
+                        }
+                        else
+                        {
+                            if ((i / 3) % 2 == 1)
+                                g.FillRectangle(greenBar, left + TractorMargin + 1, y, paperWidth - TractorMargin * 2 - 2, rowH);
+
+                            DrawLineCells(g, line, textX, y + 1, _font);
+                        }
                     }
 
-                    if ((i / 3) % 2 == 1)
-                        g.FillRectangle(greenBar, left + TractorMargin + 1, y, paperWidth - TractorMargin * 2 - 2, LineHeight);
-
-                    DrawLineCells(g, line, textX, y + 1, _font);
+                    y += rowH;
                 }
             }
 
