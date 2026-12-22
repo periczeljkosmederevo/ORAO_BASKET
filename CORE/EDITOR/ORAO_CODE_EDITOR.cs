@@ -1570,7 +1570,7 @@ namespace ORAO_BASKET.CORE.EDITOR
                 }
                 else if (_treatLongLineAsWarning && effectiveMaxLen > 0 && lines[i].Length > effectiveMaxLen)
                 {
-                    _lineWarnings[i] = $"Linija je predugačka ({lines[i].Length}/{effectiveMaxLen} karaktera).";
+                    _lineWarnings[i] = LOCALIZATION_HELPER.Format("ed.err.line_too_long", lines[i].Length, effectiveMaxLen);
                 }
             }
 
@@ -1956,7 +1956,7 @@ namespace ORAO_BASKET.CORE.EDITOR
             }
             else if (_lineWarnings.TryGetValue(line, out string? warnMsg))
             {
-                _gutterToolTip.SetToolTip(_gutter, $"Linija {line + 1}: {warnMsg}");
+                _gutterToolTip.SetToolTip(_gutter, LOCALIZATION_HELPER.Format("ed.tip.gutter_line_warn", line + 1, warnMsg));
             }
             else
             {
@@ -2000,15 +2000,15 @@ namespace ORAO_BASKET.CORE.EDITOR
             else if (_lineWarnings.TryGetValue(currentLine, out string? currentWarn))
             {
                 _statusLabel.ForeColor = Color.FromArgb(161, 98, 7);
-                _statusLabel.Text = $"Lin {currentLine + 1}/{lineCount}, Kol {column}  |  Upozorenje: {currentWarn}";
-                _gutterToolTip.SetToolTip(_statusLabel, $"Linija {currentLine + 1}: {currentWarn}");
+                _statusLabel.Text = LOCALIZATION_HELPER.Format("ed.status.warn_one", currentLine + 1, lineCount, column);
+                _gutterToolTip.SetToolTip(_statusLabel, LOCALIZATION_HELPER.Format("ed.tip.gutter_line_warn", currentLine + 1, currentWarn));
             }
             else if (_lineWarnings.Count > 0)
             {
                 int firstWarnLine = _lineWarnings.Keys.Min();
                 _statusLabel.ForeColor = Color.FromArgb(161, 98, 7);
-                _statusLabel.Text = $"Lin {currentLine + 1}/{lineCount}, Kol {column}  |  Upozorenja: {_lineWarnings.Count} (prvo na lin. {firstWarnLine + 1})";
-                _gutterToolTip.SetToolTip(_statusLabel, $"Linija {firstWarnLine + 1}: {_lineWarnings[firstWarnLine]}");
+                _statusLabel.Text = LOCALIZATION_HELPER.Format("ed.status.warn_first", currentLine + 1, lineCount, column, _lineWarnings.Count, firstWarnLine + 1);
+                _gutterToolTip.SetToolTip(_statusLabel, LOCALIZATION_HELPER.Format("ed.tip.gutter_line_warn", firstWarnLine + 1, _lineWarnings[firstWarnLine]));
             }
             else if (IsValidationActive)
             {
@@ -2071,7 +2071,7 @@ namespace ORAO_BASKET.CORE.EDITOR
 
                 _lastHelpLine = lineIndex;
                 _lastHelpToken = warnKey;
-                _codeToolTip.Show($"Linija {lineIndex + 1}: {lineWarning}", _editor, e.X + 14, e.Y + 20, 12000);
+                _codeToolTip.Show(LOCALIZATION_HELPER.Format("ed.tip.code_warn", lineIndex + 1, lineWarning), _editor, e.X + 14, e.Y + 20, 12000);
                 return;
             }
 
@@ -2461,7 +2461,36 @@ namespace ORAO_BASKET.CORE.EDITOR
             ["OPENG"] = "ed.ref.bas.openg",
             ["CLOSEW"] = "ed.ref.bas.closew",
             ["CLOSEG"] = "ed.ref.bas.closeg",
-            ["WRITE"] = "ed.ref.bas.write"
+            ["WRITE"] = "ed.ref.bas.write",
+            ["AND"] = "ed.ref.bas.and",
+            ["ATEOF"] = "ed.ref.bas.ateof",
+            ["CLEAR"] = "ed.ref.bas.clear",
+            ["COMM"] = "ed.ref.bas.comm",
+            ["CONT"] = "ed.ref.bas.cont",
+            ["DDT"] = "ed.ref.bas.ddt",
+            ["DEF"] = "ed.ref.bas.def",
+            ["DISK"] = "ed.ref.bas.disk",
+            ["DOS"] = "ed.ref.bas.dos",
+            ["DOSI"] = "ed.ref.bas.dosi",
+            ["DOT"] = "ed.ref.bas.dot",
+            ["EXIT"] = "ed.ref.bas.exit",
+            ["FN"] = "ed.ref.bas.fn",
+            ["GO"] = "ed.ref.bas.go",
+            ["LIST"] = "ed.ref.bas.list",
+            ["LNK"] = "ed.ref.bas.lnk",
+            ["LOAD"] = "ed.ref.bas.load",
+            ["NEW"] = "ed.ref.bas.new",
+            ["NOT"] = "ed.ref.bas.not",
+            ["ON"] = "ed.ref.bas.on",
+            ["OR"] = "ed.ref.bas.or",
+            ["PTR"] = "ed.ref.bas.ptr",
+            ["RUN"] = "ed.ref.bas.run",
+            ["SAVE"] = "ed.ref.bas.save",
+            ["STEP"] = "ed.ref.bas.step",
+            ["TAPE"] = "ed.ref.bas.tape",
+            ["THEN"] = "ed.ref.bas.then",
+            ["TO"] = "ed.ref.bas.to",
+            ["WAIT"] = "ed.ref.bas.wait"
 
         };
 

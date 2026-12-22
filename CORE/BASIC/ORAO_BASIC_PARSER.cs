@@ -211,7 +211,7 @@ namespace ORAO_BASKET.CORE.BASIC
                         return BasicParseResult.Fail(
                             i,
                             maxLineLength,
-                            $"Linija je predugačka ({line.Length}/{maxLineLength} karaktera).");
+                            LOCALIZATION_HELPER.Format("ed.err.line_too_long", line.Length, maxLineLength));
                     }
                 }
             }
