@@ -1287,10 +1287,10 @@ namespace ORAO_BASKET
             tabPage5.Controls.Add(groupBox3);
             tabPage5.Controls.Add(groupBox2);
             tabPage5.Controls.Add(groupBox1);
-            tabPage5.Location = new Point(4, 24);
+            tabPage5.Location = new Point(4, 30);
             tabPage5.Name = "tabPage5";
             tabPage5.Padding = new Padding(3);
-            tabPage5.Size = new Size(986, 661);
+            tabPage5.Size = new Size(986, 655);
             tabPage5.TabIndex = 3;
             tabPage5.Text = " Opcije ";
             tabPage5.UseVisualStyleBackColor = true;
@@ -1298,7 +1298,7 @@ namespace ORAO_BASKET
             // Provera_Sintakse_Brojač
             // 
             Provera_Sintakse_Brojač.Anchor = AnchorStyles.None;
-            Provera_Sintakse_Brojač.Location = new Point(323, 324);
+            Provera_Sintakse_Brojač.Location = new Point(323, 321);
             Provera_Sintakse_Brojač.Name = "Provera_Sintakse_Brojač";
             Provera_Sintakse_Brojač.Size = new Size(339, 23);
             Provera_Sintakse_Brojač.Step = 1;
@@ -1312,7 +1312,7 @@ namespace ORAO_BASKET
             Labela_Provera_Sintakse.BackColor = Color.White;
             Labela_Provera_Sintakse.BorderStyle = BorderStyle.FixedSingle;
             Labela_Provera_Sintakse.Cursor = Cursors.WaitCursor;
-            Labela_Provera_Sintakse.Location = new Point(309, 299);
+            Labela_Provera_Sintakse.Location = new Point(309, 296);
             Labela_Provera_Sintakse.Name = "Labela_Provera_Sintakse";
             Labela_Provera_Sintakse.Size = new Size(368, 62);
             Labela_Provera_Sintakse.TabIndex = 10;
@@ -1490,7 +1490,6 @@ namespace ORAO_BASKET
             Maksimalno_Karaktera_Osnovni_Dokument.BorderStyle = BorderStyle.FixedSingle;
             Maksimalno_Karaktera_Osnovni_Dokument.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             Maksimalno_Karaktera_Osnovni_Dokument.Location = new Point(57, 129);
-            Maksimalno_Karaktera_Osnovni_Dokument.Maximum = new decimal(new int[] { 72, 0, 0, 0 });
             Maksimalno_Karaktera_Osnovni_Dokument.Name = "Maksimalno_Karaktera_Osnovni_Dokument";
             Maksimalno_Karaktera_Osnovni_Dokument.Size = new Size(129, 26);
             Maksimalno_Karaktera_Osnovni_Dokument.TabIndex = 0;

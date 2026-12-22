@@ -79,7 +79,10 @@ namespace ORAO_BASKET
             groupBox3.Text = LOCALIZATION_HELPER.GetString("mf.bas.codepage_group");
             BASIC_YUSCII_CODE_TABLE_CHECKBOX.Text = LOCALIZATION_HELPER.GetString("mf.bas.yuscii");
             groupBox2.Text = LOCALIZATION_HELPER.GetString("mf.bas.line_len_group");
+            Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.Text = LOCALIZATION_HELPER.GetString("mf.bas.source_doc");
             label5.Text = LOCALIZATION_HELPER.GetString("mf.bas.max_chars");
+            Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.Text = LOCALIZATION_HELPER.GetString("mf.bas.final_doc");
+            label21.Text = LOCALIZATION_HELPER.GetString("mf.bas.max_chars");
             groupBox1.Text = LOCALIZATION_HELPER.GetString("mf.bas.numbering_group");
             Numeriši_Linije.Text = LOCALIZATION_HELPER.GetString("mf.bas.renumber");
             label3.Text = LOCALIZATION_HELPER.GetString("mf.opt.first_line");

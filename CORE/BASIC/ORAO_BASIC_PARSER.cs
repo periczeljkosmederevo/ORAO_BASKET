@@ -184,21 +184,37 @@ namespace ORAO_BASKET.CORE.BASIC
         private readonly Dictionary<string, int> _definedLabels = new(StringComparer.Ordinal);
         private readonly List<(string Name, int Line, int Column)> _referencedLabels = new();
 
-        public BasicParseResult ParseProgram(string text, BasicParseMode mode)
+        public BasicParseResult ParseProgram(string text, BasicParseMode mode, int maxLineLength = 0)
         {
-            return ParseInternal(text, mode, checkWholeDocumentSemantics: true);
+            return ParseInternal(text, mode, checkWholeDocumentSemantics: true, maxLineLength: maxLineLength);
         }
 
-        public BasicParseResult ParseSingleLine(string lineText, BasicParseMode mode)
+        public BasicParseResult ParseSingleLine(string lineText, BasicParseMode mode, int maxLineLength = 0)
         {
-            return ParseInternal(lineText, mode, checkWholeDocumentSemantics: false);
+            return ParseInternal(lineText, mode, checkWholeDocumentSemantics: false, maxLineLength: maxLineLength);
         }
 
-        private BasicParseResult ParseInternal(string text, BasicParseMode mode, bool checkWholeDocumentSemantics)
+        private BasicParseResult ParseInternal(string text, BasicParseMode mode, bool checkWholeDocumentSemantics, int maxLineLength = 0)
         {
             _mode = mode;
             _definedLabels.Clear();
             _referencedLabels.Clear();
+
+            if (mode == BasicParseMode.FinalniDokument && maxLineLength > 0 && !string.IsNullOrEmpty(text))
+            {
+                string[] rawLines = text.Split('\n');
+                for (int i = 0; i < rawLines.Length; i++)
+                {
+                    string line = rawLines[i].TrimEnd('\r');
+                    if (line.Length > maxLineLength)
+                    {
+                        return BasicParseResult.Fail(
+                            i,
+                            maxLineLength,
+                            $"Linija je predugačka ({line.Length}/{maxLineLength} karaktera).");
+                    }
+                }
+            }
 
             try
             {

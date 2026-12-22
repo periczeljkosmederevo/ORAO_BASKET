@@ -148,6 +148,7 @@ namespace ORAO_BASKET.CORE.EDITOR
         private static readonly Color ColorHexValue = Color.FromArgb(0, 128, 160);
         private static readonly Color ColorAddressing = Color.FromArgb(184, 92, 0);
         private static readonly Color ColorErrorLineBg = Color.FromArgb(255, 224, 224);
+        private static readonly Color ColorWarningLineBg = Color.FromArgb(255, 246, 214);
 
         private const int MaxUndoSteps = 250;
         private static readonly TimeSpan TypingGroupWindow = TimeSpan.FromMilliseconds(550);
@@ -165,6 +166,10 @@ namespace ORAO_BASKET.CORE.EDITOR
         private readonly List<EditorSnapshot> _undoStack = new();
         private readonly List<EditorSnapshot> _redoStack = new();
         private readonly Dictionary<int, string> _lineErrors = new();
+        private readonly Dictionary<int, string> _lineWarnings = new();
+        private bool _enableLineLengthCheck;
+        private int _maxLineLength = 72;
+        private bool _treatLongLineAsWarning;
 
         private EditorSnapshot _lastCommittedSnapshot = new(string.Empty, 0, 0);
         private DateTime _lastEditTimestamp = DateTime.MinValue;
@@ -520,6 +525,7 @@ namespace ORAO_BASKET.CORE.EDITOR
                 if (!value)
                 {
                     _lineErrors.Clear();
+                    _lineWarnings.Clear();
                     ApplyFullDocumentFormattingAndValidation();
                     UpdateStatusBar();
                 }
@@ -527,6 +533,49 @@ namespace ORAO_BASKET.CORE.EDITOR
                 {
                     RunLiveSyntaxCheck();
                 }
+            }
+        }
+
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool EnableLineLengthCheck
+        {
+            get => _enableLineLengthCheck;
+            set
+            {
+                if (_enableLineLengthCheck == value)
+                    return;
+                _enableLineLengthCheck = value;
+                RunLiveSyntaxCheck();
+            }
+        }
+
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public int MaxLineLength
+        {
+            get => _maxLineLength;
+            set
+            {
+                int clamped = Math.Max(0, value);
+                if (_maxLineLength == clamped)
+                    return;
+                _maxLineLength = clamped;
+                RunLiveSyntaxCheck();
+            }
+        }
+
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool TreatLongLineAsWarning
+        {
+            get => _treatLongLineAsWarning;
+            set
+            {
+                if (_treatLongLineAsWarning == value)
+                    return;
+                _treatLongLineAsWarning = value;
+                RunLiveSyntaxCheck();
             }
         }
 
@@ -1144,6 +1193,7 @@ namespace ORAO_BASKET.CORE.EDITOR
                 AppendRtfColor(sb, ColorHexValue);     // \cf7
                 AppendRtfColor(sb, ColorAddressing);   // \cf8
                 AppendRtfColor(sb, ColorErrorLineBg);  // \cf9 / \highlight9
+                AppendRtfColor(sb, ColorWarningLineBg); // \cf10 / \highlight10
                 sb.Append(@"}\viewkind4\uc1\pard\plain\f0\fs");
                 sb.Append(halfPoints);
                 sb.Append(' ');
@@ -1156,9 +1206,14 @@ namespace ORAO_BASKET.CORE.EDITOR
                     }
 
                     bool hasError = _lineErrors.ContainsKey(lineIdx);
+                    bool hasWarning = !hasError && _lineWarnings.ContainsKey(lineIdx);
                     if (hasError)
                     {
                         sb.Append(@"\highlight9 ");
+                    }
+                    else if (hasWarning)
+                    {
+                        sb.Append(@"\highlight10 ");
                     }
 
                     string lineText = lines[lineIdx];
@@ -1174,7 +1229,7 @@ namespace ORAO_BASKET.CORE.EDITOR
                         }
                     }
 
-                    if (hasError)
+                    if (hasError || hasWarning)
                     {
                         sb.Append(@"\highlight0 ");
                     }
@@ -1436,6 +1491,7 @@ namespace ORAO_BASKET.CORE.EDITOR
         private void RunLiveSyntaxCheck()
         {
             var previousErrors = new Dictionary<int, string>(_lineErrors);
+            var previousWarnings = new Dictionary<int, string>(_lineWarnings);
 
             if (IsValidationActive)
             {
@@ -1444,9 +1500,10 @@ namespace ORAO_BASKET.CORE.EDITOR
             else
             {
                 _lineErrors.Clear();
+                _lineWarnings.Clear();
             }
 
-            if (DictionariesEqual(previousErrors, _lineErrors))
+            if (DictionariesEqual(previousErrors, _lineErrors) && DictionariesEqual(previousWarnings, _lineWarnings))
             {
                 UpdateStatusBar();
                 return;
@@ -1454,6 +1511,10 @@ namespace ORAO_BASKET.CORE.EDITOR
 
             var affected = new HashSet<int>(previousErrors.Keys);
             foreach (int key in _lineErrors.Keys)
+                affected.Add(key);
+            foreach (int key in previousWarnings.Keys)
+                affected.Add(key);
+            foreach (int key in _lineWarnings.Keys)
                 affected.Add(key);
 
             if (affected.Count > 0)
@@ -1470,6 +1531,7 @@ namespace ORAO_BASKET.CORE.EDITOR
         private void CollectSyntaxErrors()
         {
             _lineErrors.Clear();
+            _lineWarnings.Clear();
 
             if (_syntaxValidator != null)
             {
@@ -1493,19 +1555,26 @@ namespace ORAO_BASKET.CORE.EDITOR
             if (lines.Length == 0)
                 return;
 
+            int effectiveMaxLen = (_enableLineLengthCheck && _maxLineLength > 0) ? _maxLineLength : 0;
+            int parserMaxLen = _treatLongLineAsWarning ? 0 : effectiveMaxLen;
+
             for (int i = 0; i < lines.Length; i++)
             {
                 if (string.IsNullOrWhiteSpace(lines[i]))
                     continue;
 
-                BasicParseResult lineResult = _syntaxParser.ParseSingleLine(lines[i], mode);
+                BasicParseResult lineResult = _syntaxParser.ParseSingleLine(lines[i], mode, parserMaxLen);
                 if (!lineResult.IsValid)
                 {
                     _lineErrors[i] = lineResult.ErrorMessage;
                 }
+                else if (_treatLongLineAsWarning && effectiveMaxLen > 0 && lines[i].Length > effectiveMaxLen)
+                {
+                    _lineWarnings[i] = $"Linija je predugačka ({lines[i].Length}/{effectiveMaxLen} karaktera).";
+                }
             }
 
-            BasicParseResult programResult = _syntaxParser.ParseProgram(_editor.Text, mode);
+            BasicParseResult programResult = _syntaxParser.ParseProgram(_editor.Text, mode, parserMaxLen);
             if (!programResult.IsValid && !_lineErrors.ContainsKey(programResult.ErrorLine))
             {
                 _lineErrors[programResult.ErrorLine] = programResult.ErrorMessage;
@@ -1564,7 +1633,9 @@ namespace ORAO_BASKET.CORE.EDITOR
                     if (lineLen == 0)
                         continue;
 
-                    Color lineBg = _lineErrors.ContainsKey(lineIdx) ? ColorErrorLineBg : _editor.BackColor;
+                    Color lineBg = _lineErrors.ContainsKey(lineIdx)
+                        ? ColorErrorLineBg
+                        : (_lineWarnings.ContainsKey(lineIdx) ? ColorWarningLineBg : _editor.BackColor);
 
                     _editor.Select(lineStart, lineLen);
                     _editor.SelectionColor = ColorDefault;
@@ -1813,6 +1884,7 @@ namespace ORAO_BASKET.CORE.EDITOR
 
             using var activeBgBrush = new SolidBrush(Color.FromArgb(35, 82, 168));
             using var errorBgBrush = new SolidBrush(Color.FromArgb(196, 43, 43));
+            using var warningBgBrush = new SolidBrush(Color.FromArgb(217, 155, 0));
             using var borderPen = new Pen(Color.FromArgb(14, 38, 88));
             using var activeFont = new Font(_editor.Font, FontStyle.Bold);
 
@@ -1829,18 +1901,23 @@ namespace ORAO_BASKET.CORE.EDITOR
                     break;
 
                 bool hasError = _lineErrors.ContainsKey(line);
+                bool hasWarning = !hasError && _lineWarnings.ContainsKey(line);
                 bool isCurrent = line == currentLine;
 
                 if (hasError)
                 {
                     g.FillRectangle(errorBgBrush, 0, pos.Y, _gutter.Width - 1, lineHeight);
                 }
+                else if (hasWarning)
+                {
+                    g.FillRectangle(warningBgBrush, 0, pos.Y, _gutter.Width - 1, lineHeight);
+                }
                 else if (isCurrent)
                 {
                     g.FillRectangle(activeBgBrush, 0, pos.Y, _gutter.Width - 1, lineHeight);
                 }
 
-                Color textColor = hasError
+                Color textColor = (hasError || hasWarning)
                     ? Color.White
                     : (isCurrent ? Color.FromArgb(255, 232, 140) : _gutter.ForeColor);
 
@@ -1876,6 +1953,10 @@ namespace ORAO_BASKET.CORE.EDITOR
             if (_lineErrors.TryGetValue(line, out string? errorMsg))
             {
                 _gutterToolTip.SetToolTip(_gutter, LOCALIZATION_HELPER.Format("ed.tip.gutter_line_err", line + 1, errorMsg));
+            }
+            else if (_lineWarnings.TryGetValue(line, out string? warnMsg))
+            {
+                _gutterToolTip.SetToolTip(_gutter, $"Linija {line + 1}: {warnMsg}");
             }
             else
             {
@@ -1915,6 +1996,19 @@ namespace ORAO_BASKET.CORE.EDITOR
                 _statusLabel.Text =
                     LOCALIZATION_HELPER.Format("ed.status.err_first", currentLine + 1, lineCount, column, _lineErrors.Count, firstErrLine + 1);
                 _gutterToolTip.SetToolTip(_statusLabel, LOCALIZATION_HELPER.Format("ed.tip.gutter_line_err", firstErrLine + 1, _lineErrors[firstErrLine]));
+            }
+            else if (_lineWarnings.TryGetValue(currentLine, out string? currentWarn))
+            {
+                _statusLabel.ForeColor = Color.FromArgb(161, 98, 7);
+                _statusLabel.Text = $"Lin {currentLine + 1}/{lineCount}, Kol {column}  |  Upozorenje: {currentWarn}";
+                _gutterToolTip.SetToolTip(_statusLabel, $"Linija {currentLine + 1}: {currentWarn}");
+            }
+            else if (_lineWarnings.Count > 0)
+            {
+                int firstWarnLine = _lineWarnings.Keys.Min();
+                _statusLabel.ForeColor = Color.FromArgb(161, 98, 7);
+                _statusLabel.Text = $"Lin {currentLine + 1}/{lineCount}, Kol {column}  |  Upozorenja: {_lineWarnings.Count} (prvo na lin. {firstWarnLine + 1})";
+                _gutterToolTip.SetToolTip(_statusLabel, $"Linija {firstWarnLine + 1}: {_lineWarnings[firstWarnLine]}");
             }
             else if (IsValidationActive)
             {
@@ -1966,6 +2060,18 @@ namespace ORAO_BASKET.CORE.EDITOR
                 _lastHelpLine = lineIndex;
                 _lastHelpToken = errKey;
                 _codeToolTip.Show(LOCALIZATION_HELPER.Format("ed.tip.code_err", lineIndex + 1, lineError), _editor, e.X + 14, e.Y + 20, 12000);
+                return;
+            }
+
+            if (_lineWarnings.TryGetValue(lineIndex, out string? lineWarning))
+            {
+                const string warnKey = "__LINE_WARNING__";
+                if (lineIndex == _lastHelpLine && _lastHelpToken == warnKey)
+                    return;
+
+                _lastHelpLine = lineIndex;
+                _lastHelpToken = warnKey;
+                _codeToolTip.Show($"Linija {lineIndex + 1}: {lineWarning}", _editor, e.X + 14, e.Y + 20, 12000);
                 return;
             }
 

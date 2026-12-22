@@ -423,7 +423,36 @@ namespace ORAO_BASKET
             Numerisani_Program.EnableLiveSyntaxCheck = Proveri_Sintaksu_Finalnog_Dokumenta.Checked;
 
             Izvorni_Program.ParseMode = BasicParseMode.OsnovniDokument;
+            Izvorni_Program.TreatLongLineAsWarning = true;
+            Izvorni_Program.EnableLineLengthCheck = Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.Checked;
+            Izvorni_Program.MaxLineLength = (int)Maksimalno_Karaktera_Osnovni_Dokument.Value;
+
             Numerisani_Program.ParseMode = BasicParseMode.FinalniDokument;
+            Numerisani_Program.TreatLongLineAsWarning = false;
+            Numerisani_Program.EnableLineLengthCheck = Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.Checked;
+            Numerisani_Program.MaxLineLength = (int)Maksimalno_Karaktera_Finalni_Dokument.Value;
+
+            Maksimalno_Karaktera_Osnovni_Dokument.Enabled = Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.Checked;
+            Maksimalno_Karaktera_Finalni_Dokument.Enabled = Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.Checked;
+
+            Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.CheckedChanged += (_, _) =>
+            {
+                Maksimalno_Karaktera_Osnovni_Dokument.Enabled = Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.Checked;
+                Izvorni_Program.EnableLineLengthCheck = Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji.Checked;
+            };
+            Maksimalno_Karaktera_Osnovni_Dokument.ValueChanged += (_, _) =>
+            {
+                Izvorni_Program.MaxLineLength = (int)Maksimalno_Karaktera_Osnovni_Dokument.Value;
+            };
+            Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.CheckedChanged += (_, _) =>
+            {
+                Maksimalno_Karaktera_Finalni_Dokument.Enabled = Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.Checked;
+                Numerisani_Program.EnableLineLengthCheck = Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.Checked;
+            };
+            Maksimalno_Karaktera_Finalni_Dokument.ValueChanged += (_, _) =>
+            {
+                Numerisani_Program.MaxLineLength = (int)Maksimalno_Karaktera_Finalni_Dokument.Value;
+            };
 
             ASSEMBLER_IMPORT_DOCUMENT.ConfigureOraoAssembler(ValidateOraoAssemblerSyntax);
             ConfigureExportCodeEditor(IMAGE_EXPORT_DOCUMENT, IMAGE_ASSEMBLER_BUTTON.Checked, IMAGE_BASIC_BUTTON.Checked);
@@ -2902,43 +2931,6 @@ namespace ORAO_BASKET
         }
         #endregion
 
-        #region-   Check line length   -
-        bool Proveri_Dužinu_Reda()
-        {
-            bool OK = true;
-
-            string[] kopija = Numerisani_Program.Lines;
-
-            int l = kopija.Length;
-
-            int m = (int)Maksimalno_Karaktera_Osnovni_Dokument.Value;
-
-            for (int i = 0; i < l; i++)
-            {
-                if (kopija[i].Length > m)
-                {
-                    kopija[i] = kopija[i].Insert(0, "...DUŽINA...");
-
-                    OK = !OK;
-
-                    break;
-                }
-            }
-
-            if (!OK)
-            {
-                MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.bas_line_too_long", m),
-                                LOCALIZATION_HELPER.GetString("mf.caption.line_too_long"),
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Error);
-            }
-
-            Numerisani_Program.Lines = kopija;
-
-            return OK;
-        }
-        #endregion
-
         #region-   Syntax check   -
         //
         // Sintaksna provera se zasniva na gramatičkim pravilima za
@@ -3009,8 +3001,12 @@ namespace ORAO_BASKET
             //
             //
             //
+            int maxLineLength = Finalni_Dokument_Maksimalno_Karaktera_U_Liniji.Checked
+                ? (int)Maksimalno_Karaktera_Finalni_Dokument.Value
+                : 0;
             BasicParseResult result = Basic_Parser.ParseProgram(Numerisani_Program.Text,
-                                                                BasicParseMode.FinalniDokument);
+                                                                BasicParseMode.FinalniDokument,
+                                                                maxLineLength);
 
             Provera_Sintakse_Brojač.Value = Provera_Sintakse_Brojač.Maximum;
             Provera_Sintakse_Brojač_1.Value = Provera_Sintakse_Brojač_1.Maximum;
@@ -3389,31 +3385,7 @@ namespace ORAO_BASKET
 
         void Osnovni_DokumentKeyPress(object sender, KeyPressEventArgs e)
         {
-            if (Izvorni_Program.Text != "")
-            {
-                int First_Char_Index = Izvorni_Program.GetFirstCharIndexOfCurrentLine();
-                int Current_Line_Index = Izvorni_Program.GetLineFromCharIndex(First_Char_Index);
-
-                int Current_Line_Length =
-                    (Izvorni_Program.Lines[Current_Line_Index].Replace("\t", "        ")).Length;
-
-                if (e.KeyChar == (char)Keys.Tab)
-                {
-                    Current_Line_Length += 8;
-
-                    if (Current_Line_Length > (int)Maksimalno_Karaktera_Osnovni_Dokument.Value)
-                        e.Handled = true;
-                }
-                else if (
-                    Current_Line_Length == (int)Maksimalno_Karaktera_Osnovni_Dokument.Value &&
-                    e.KeyChar != (char)Keys.Back &&
-                    e.KeyChar != (char)Keys.Enter &&
-                    e.KeyChar != (char)Keys.Return
-                )
-                {
-                    e.Handled = true;
-                }
-            }
+            // Provera dužine linije se sada radi kroz živu proveru sintakse u OraoCodeEditor.
         }
         #endregion
 
@@ -3428,31 +3400,7 @@ namespace ORAO_BASKET
 
         void Numerisani_ProgramKeyPress(object sender, KeyPressEventArgs e)
         {
-            if (Numerisani_Program.Text != "")
-            {
-                int First_Char_Index = Numerisani_Program.GetFirstCharIndexOfCurrentLine();
-                int Current_Line_Index = Numerisani_Program.GetLineFromCharIndex(First_Char_Index);
-
-                int Current_Line_Length =
-                    (Numerisani_Program.Lines[Current_Line_Index].Replace("\t", "        ")).Length;
-
-                if (e.KeyChar == (char)Keys.Tab)
-                {
-                    Current_Line_Length += 8;
-
-                    if (Current_Line_Length > (int)Maksimalno_Karaktera_Osnovni_Dokument.Value)
-                        e.Handled = true;
-                }
-                else if (
-                    Current_Line_Length == (int)Maksimalno_Karaktera_Osnovni_Dokument.Value &&
-                    e.KeyChar != (char)Keys.Back &&
-                    e.KeyChar != (char)Keys.Enter &&
-                    e.KeyChar != (char)Keys.Return
-                )
-                {
-                    e.Handled = true;
-                }
-            }
+            // Provera dužine linije se sada radi kroz proveru sintakse.
         }
         #endregion
 
@@ -3492,7 +3440,7 @@ namespace ORAO_BASKET
                                                 MessageBoxButtons.OK,
                                                 MessageBoxIcon.Information);
                         }
-                        OK = Proveri_Dužinu_Reda();
+                        // Provera dužine linije je sada sastavni deo Proveri_Sintaksu_Numerisanog_Dokumenta().
 
                         if (OK && Numeriši_Linije.Checked)
                         {
