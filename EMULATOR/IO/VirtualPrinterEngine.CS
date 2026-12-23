@@ -579,12 +579,18 @@ namespace ORAO_BASKET.EMULATOR.IO
             return remaining;
         }
 
+        public void StartPaperScroll() => _sound.StartPaperScroll();
+        public void StopPaperScroll() => _sound.StopPaperScroll();
+        public void PlayScrollStep() => _sound.PlayScrollStep();
+        public void PlayInitCharTicks() => _sound.PlayInitCharTicks();
+
         public void FormFeed()
         {
             int advanced;
             lock (_sync)
             {
-                advanced = InsertPageBreak();
+                // Zvuk za svaki red pojedinačno pušta forma sinhrono sa animacijom skrola
+                advanced = InsertPageBreak(playFormFeedSound: false);
             }
             OutputChanged?.Invoke();
             if (advanced > 0)

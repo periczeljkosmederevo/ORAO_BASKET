@@ -23,6 +23,7 @@ namespace ORAO_BASKET.EMULATOR.IO
         private readonly SoundPlayer? _formFeedPlayer;
 
         private long _lastTickUtcMs;
+        private long _lastScrollStepUtcMs;
         private bool _disposed;
 
         /// <summary>
@@ -83,6 +84,58 @@ namespace ORAO_BASKET.EMULATOR.IO
             SafePlay(_carriageReturnPlayer);
         }
 
+        /// <summary>
+        /// Starts a smooth, soft, seamless paper-scroll loop for Form Feed / power-on feed.
+        /// Stop it via StopPaperScroll() when the animation finishes for exact 1:1 sync.
+        /// </summary>
+        public void StartPaperScroll()
+        {
+            if (!Enabled || _disposed || _formFeedPlayer == null)
+                return;
+
+            lock (_sync)
+            {
+                _lastTickUtcMs = Environment.TickCount64 + 3000;
+            }
+
+            try
+            {
+                _formFeedPlayer.PlayLooping();
+            }
+            catch
+            {
+                // Ignore playback errors on systems without an audio device
+            }
+        }
+
+        /// <summary>
+        /// Stops the continuous paper-scroll loop cleanly right when scrolling ends.
+        /// </summary>
+        public void StopPaperScroll()
+        {
+            if (_disposed || _formFeedPlayer == null)
+                return;
+
+            try
+            {
+                _formFeedPlayer.Stop();
+            }
+            catch
+            {
+                // Ignore stop errors
+            }
+
+            lock (_sync)
+            {
+                _lastTickUtcMs = Environment.TickCount64;
+            }
+        }
+
+        public void PlayScrollStep()
+        {
+            StartPaperScroll();
+        }
+
         public void PlayFormFeed()
         {
             if (!Enabled || _disposed || _formFeedPlayer == null)
@@ -90,25 +143,19 @@ namespace ORAO_BASKET.EMULATOR.IO
 
             lock (_sync)
             {
-                _lastTickUtcMs = Environment.TickCount64 + 1200;
+                _lastTickUtcMs = Environment.TickCount64 + 850;
             }
 
             SafePlay(_formFeedPlayer);
         }
 
-        public void PlayPowerOnInit(bool feedNewPage)
+        public void PlayInitCharTicks()
         {
             if (!Enabled || _disposed)
                 return;
 
             Task.Run(async () =>
             {
-                if (feedNewPage)
-                {
-                    PlayFormFeed();
-                    await Task.Delay(1240); // glava miruje dok traje skrol cele nove strane (~1.15 s)
-                }
-
                 for (int i = 0; i < 5; i++) // inicijalizacija glave: samo 5 karaktera bez pomeranja
                 {
                     if (!Enabled || _disposed)
@@ -118,6 +165,12 @@ namespace ORAO_BASKET.EMULATOR.IO
                     await Task.Delay(35);
                 }
             });
+        }
+
+        public void PlayPowerOnInit(bool feedNewPage)
+        {
+            if (!feedNewPage)
+                PlayInitCharTicks();
         }
 
         private static SoundPlayer CreateMemoryPlayer(byte[] wavBytes)
@@ -289,29 +342,64 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Continuous tractor-feed paper eject (~1.15 s) for full-page Form Feed.
+        /// Soft, smooth, seamless paper-scroll loop (~0.85 s) with zero harsh clicks or ratcheting.
+        /// Pink-filtered warm paper glide + very quiet micro-motor hum, crossfaded for clean looping.
         /// </summary>
         private static byte[] GeneratePaperScrollWav(float volume)
         {
-            int samples = (int)(SampleRate * 1.15);
-            var paper = new double[samples];
+            const double duration = 0.85;
+            int samples = (int)(SampleRate * duration);
+            var raw = new double[samples];
             var rng = new Random(1987);
+
+            // Pink-ish noise state for soft, velvety paper friction (no harsh crackle)
+            double b0 = 0.0, b1 = 0.0, b2 = 0.0;
+            double motorPhase = 0.0;
+            double quietScale = volume * 0.58;
 
             for (int i = 0; i < samples; i++)
             {
                 double t = (double)i / SampleRate;
-                double roller = 0.42 + 0.58 * Math.Pow(0.5 + 0.5 * Math.Sin(2.0 * Math.PI * 26.0 * t), 3.0);
-                double env = Math.Min(1.0, t / 0.045) * Math.Min(1.0, (1.15 - t) / 0.12);
-                paper[i] = (rng.NextDouble() * 2.0 - 1.0) * roller * env;
+                double w = rng.NextDouble() * 2.0 - 1.0;
+
+                b0 = 0.997 * b0 + w * 0.029;
+                b1 = 0.985 * b1 + w * 0.032;
+                b2 = 0.950 * b2 + w * 0.048;
+                double pink = (b0 + b1 + b2 + w * 0.16) * 1.45;
+
+                // Gentle, flowing roller wave (smooth, never choppy)
+                double flow = 0.78 + 0.22 * Math.Sin(2.0 * Math.PI * 10.0 * t);
+
+                // Subtle, quiet small-motor hum (~225 Hz)
+                motorPhase += 225.0 / SampleRate;
+                if (motorPhase >= 1.0)
+                    motorPhase -= 1.0;
+                double whir = (Math.Sin(2.0 * Math.PI * motorPhase) * 0.78 +
+                               Math.Sin(4.0 * Math.PI * motorPhase) * 0.22) * 0.09;
+
+                raw[i] = (pink * flow + whir);
             }
 
-            ApplyBandPass(paper, 1550.0, 0.95);
-            ApplyHighPass(paper, 480.0);
+            // Warm paper-glide frequency range (removes muddy rumble and harsh hiss/krčanje)
+            ApplyBandPass(raw, 1150.0, 0.70);
+            ApplyHighPass(raw, 420.0);
+
+            // Short equal-power crossfade at loop seam so PlayLooping() flows seamlessly
+            int fadeLen = (int)(SampleRate * 0.045);
+            for (int i = 0; i < fadeLen; i++)
+            {
+                double u = (double)i / fadeLen;
+                double inGain = Math.Sin(u * Math.PI * 0.5);
+                double outGain = Math.Cos(u * Math.PI * 0.5);
+                int tailIdx = samples - fadeLen + i;
+                raw[i] = raw[i] * inGain + raw[tailIdx] * outGain;
+                raw[tailIdx] = raw[i];
+            }
 
             var pcm = new short[samples];
             for (int i = 0; i < samples; i++)
             {
-                pcm[i] = ClampToInt16(paper[i] * volume);
+                pcm[i] = ClampToInt16(raw[i] * quietScale);
             }
 
             return BuildWavBytes(pcm);

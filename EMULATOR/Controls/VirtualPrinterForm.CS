@@ -409,9 +409,13 @@ namespace ORAO_BASKET.EMULATOR.Controls
             private float _initHeadFraction;
             private float _initPaperOffsetPx;
 
+            private int _initLastPlayedStep;
+
             private readonly System.Windows.Forms.Timer _ffTimer;
             private long _ffStartMs;
-            private int _ffDurationMs = 1150;
+            private int _ffDurationMs = 1452;
+            private int _ffTotalLines;
+            private int _ffLastPlayedStep;
             private float _ffTotalShiftPx;
             private float _ffOffsetPx;
 
@@ -419,7 +423,9 @@ namespace ORAO_BASKET.EMULATOR.Controls
             private const int TractorMargin = 38;
             private const int SidePadding = 16;
             private const int BottomPlatenMargin = 26;
-            private const int InitDurationMs = 1200;
+            private const int InitLines = 66;
+            private const int MsPerScrollLine = 22;
+            private const int InitDurationMs = InitLines * MsPerScrollLine;
 
             public TractorPaperCanvas(VirtualPrinterEngine engine)
             {
@@ -442,7 +448,9 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 _initStartMs = Environment.TickCount64;
                 _isPowerOnAnimating = true;
                 _initHeadFraction = 0f;
-                _initPaperOffsetPx = 0f;
+                _initPaperOffsetPx = InitLines * LineHeight;
+                _initLastPlayedStep = 0;
+                _engine.StartPaperScroll();
                 _initTimer.Start();
                 Invalidate();
             }
@@ -456,7 +464,9 @@ namespace ORAO_BASKET.EMULATOR.Controls
                     _initHeadFraction = 0f;
                     _initPaperOffsetPx = 0f;
                     _initTimer.Stop();
+                    _engine.StopPaperScroll();
                     Invalidate();
+                    _engine.PlayInitCharTicks();
                     return;
                 }
 
@@ -464,7 +474,7 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 double ease = 1.0 - Math.Pow(1.0 - u, 2.2);
 
                 // Uvlačenje cele nove strane (66 redova) dok glava miruje na 0
-                _initPaperOffsetPx = (float)(66f * LineHeight * (1.0 - ease));
+                _initPaperOffsetPx = (float)(InitLines * LineHeight * (1.0 - ease));
                 _initHeadFraction = 0f;
 
                 Invalidate();
@@ -472,10 +482,14 @@ namespace ORAO_BASKET.EMULATOR.Controls
 
             public void StartFormFeedAnimation(int linesAdvanced)
             {
-                _ffTotalShiftPx = linesAdvanced * LineHeight;
-                _ffDurationMs = Math.Clamp(linesAdvanced * 18, 550, 1250);
+                _ffTotalLines = Math.Max(0, linesAdvanced);
+                _ffLastPlayedStep = 0;
+                _ffTotalShiftPx = _ffTotalLines * LineHeight;
+                _ffDurationMs = Math.Max(180, _ffTotalLines * MsPerScrollLine);
                 _ffStartMs = Environment.TickCount64;
                 _ffOffsetPx = _ffTotalShiftPx;
+                if (_ffTotalLines > 0)
+                    _engine.StartPaperScroll();
                 _ffTimer.Start();
                 Invalidate();
             }
@@ -487,6 +501,7 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 {
                     _ffOffsetPx = 0f;
                     _ffTimer.Stop();
+                    _engine.StopPaperScroll();
                     Invalidate();
                     return;
                 }
