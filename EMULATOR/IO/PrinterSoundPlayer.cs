@@ -38,7 +38,7 @@ namespace ORAO_BASKET.EMULATOR.IO
         public bool Enabled { get; set; } = true;
 
         public PrinterSoundPlayer(
-            float printVolume = 0.72f,
+            float printVolume = 0.34f,
             float carriageVolume = 0.34f,
             float scrollVolume = 0.28f,
             float powerOnVolume = 0.42f)
@@ -342,47 +342,57 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Soft, smooth, seamless paper-scroll loop (~0.85 s) with zero harsh clicks or ratcheting.
-        /// Pink-filtered warm paper glide + very quiet micro-motor hum, crossfaded for clean looping.
+        /// Close-up, dry, smooth, seamless paper-scroll loop (~0.85 s) with zero harsh clicks.
+        /// Blended paper friction + upper presence band (~2.35 kHz / ~3.6 kHz) puts the sound right on the desk.
         /// </summary>
         private static byte[] GeneratePaperScrollWav(float volume)
         {
             const double duration = 0.85;
             int samples = (int)(SampleRate * duration);
-            var raw = new double[samples];
-            var rng = new Random(1987);
+            var body = new double[samples];
+            var air = new double[samples];
+            var rng = new Random(7);
 
-            // Pink-ish noise state for soft, velvety paper friction (no harsh crackle)
-            double b0 = 0.0, b1 = 0.0, b2 = 0.0;
+            double b0 = 0.0, b1 = 0.0;
             double motorPhase = 0.0;
-            double quietScale = volume * 0.58;
+            double quietScale = volume * 0.10;
 
             for (int i = 0; i < samples; i++)
             {
                 double t = (double)i / SampleRate;
                 double w = rng.NextDouble() * 2.0 - 1.0;
 
-                b0 = 0.997 * b0 + w * 0.029;
-                b1 = 0.985 * b1 + w * 0.032;
-                b2 = 0.950 * b2 + w * 0.048;
-                double pink = (b0 + b1 + b2 + w * 0.16) * 1.45;
+                // Lighter pink blend + dry white paper fibers for close-mic feel
+                b0 = 0.990 * b0 + w * 0.05;
+                b1 = 0.940 * b1 + w * 0.12;
+                double dryPaper = (b0 + b1) * 0.55 + w * 0.45;
 
-                // Gentle, flowing roller wave (smooth, never choppy)
-                double flow = 0.78 + 0.22 * Math.Sin(2.0 * Math.PI * 10.0 * t);
+                // Smooth flowing roller wave (zero harsh krčanje)
+                double flow = 0.80 + 0.20 * Math.Sin(2.0 * Math.PI * 10.0 * t);
 
-                // Subtle, quiet small-motor hum (~225 Hz)
-                motorPhase += 225.0 / SampleRate;
+                // Subtle, dry close-up motor whir (~340 Hz, much less hollow than 225 Hz)
+                motorPhase += 340.0 / SampleRate;
                 if (motorPhase >= 1.0)
                     motorPhase -= 1.0;
-                double whir = (Math.Sin(2.0 * Math.PI * motorPhase) * 0.78 +
-                               Math.Sin(4.0 * Math.PI * motorPhase) * 0.22) * 0.09;
+                double whir = (Math.Sin(2.0 * Math.PI * motorPhase) * 0.75 +
+                               Math.Sin(4.0 * Math.PI * motorPhase) * 0.25) * 0.045;
 
-                raw[i] = (pink * flow + whir);
+                body[i] = dryPaper * flow + whir;
+                air[i] = w * flow;
             }
 
-            // Warm paper-glide frequency range (removes muddy rumble and harsh hiss/krčanje)
-            ApplyBandPass(raw, 1150.0, 0.70);
-            ApplyHighPass(raw, 420.0);
+            // Cut hollow "hangar" low-mids and shift presence closer to the listener
+            ApplyBandPass(body, 2250.0, 0.60);
+            ApplyHighPass(body, 900.0);
+
+            // Delicate crisp dry-paper presence (~3.7 kHz) so it feels close-up on the desk
+            ApplyBandPass(air, 3700.0, 0.95);
+
+            var raw = new double[samples];
+            for (int i = 0; i < samples; i++)
+            {
+                raw[i] = body[i] * 0.88 + air[i] * 0.34;
+            }
 
             // Short equal-power crossfade at loop seam so PlayLooping() flows seamlessly
             int fadeLen = (int)(SampleRate * 0.045);
