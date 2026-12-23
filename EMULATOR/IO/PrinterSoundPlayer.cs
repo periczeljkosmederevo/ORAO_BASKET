@@ -23,7 +23,6 @@ namespace ORAO_BASKET.EMULATOR.IO
         private readonly SoundPlayer? _formFeedPlayer;
 
         private long _lastTickUtcMs;
-        private long _lastScrollStepUtcMs;
         private bool _disposed;
 
         /// <summary>
@@ -40,8 +39,7 @@ namespace ORAO_BASKET.EMULATOR.IO
         public PrinterSoundPlayer(
             float printVolume = 0.34f,
             float carriageVolume = 0.34f,
-            float scrollVolume = 0.28f,
-            float powerOnVolume = 0.42f)
+            float scrollVolume = 0.28f)
         {
             try
             {
