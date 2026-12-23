@@ -23,16 +23,18 @@ namespace ORAO_BASKET.EMULATOR.Controls
         private readonly ToolStripButton _btnPrint;
         private readonly ToolStripButton _btnClear;
         private readonly ToolStripStatusLabel _lblStatus;
+        private PrinterModel _lastModel;
+
         private int _printLineIndex;
 
         public VirtualPrinterForm(VirtualPrinterEngine engine)
         {
             _engine = engine ?? throw new ArgumentNullException(nameof(engine));
 
-            Size = new Size(920, 640);
-            MinimumSize = new Size(640, 420);
+            MinimumSize = new Size(280, 260);
             StartPosition = FormStartPosition.CenterParent;
             BackColor = Color.FromArgb(40, 44, 52);
+            _lastModel = _engine.Model;
 
             var toolbar = new ToolStrip { GripStyle = ToolStripGripStyle.Hidden, RenderMode = ToolStripRenderMode.System };
 
@@ -124,9 +126,37 @@ namespace ORAO_BASKET.EMULATOR.Controls
 
             _engine.OutputChanged += OnEngineOutputChanged;
             _engine.StateChanged += OnEngineStateChanged;
+            _engine.PowerOnInitialized += OnPowerOnInitialized;
+            _engine.FormFeedTriggered += OnFormFeedTriggered;
             LOCALIZATION_HELPER.LanguageChanged += OnLanguageChanged;
 
             ApplyLocalization();
+            FitWindowToPaper();
+        }
+
+        private void OnPowerOnInitialized(bool feedNewPage)
+        {
+            if (IsDisposed)
+                return;
+            if (InvokeRequired)
+            {
+                BeginInvoke(new Action(() => OnPowerOnInitialized(feedNewPage)));
+                return;
+            }
+            if (feedNewPage)
+                _canvas.StartPowerOnAnimation();
+        }
+
+        private void OnFormFeedTriggered(int linesAdvanced)
+        {
+            if (IsDisposed)
+                return;
+            if (InvokeRequired)
+            {
+                BeginInvoke(new Action(() => OnFormFeedTriggered(linesAdvanced)));
+                return;
+            }
+            _canvas.StartFormFeedAnimation(linesAdvanced);
         }
 
         private void OnLanguageChanged()
@@ -194,6 +224,12 @@ namespace ORAO_BASKET.EMULATOR.Controls
             Text = $"{LOCALIZATION_HELPER.GetString("emu.printer.title", "ORAO BASKET — Virtual Printer")} ({modelName})";
             _canvas.RefreshPaper(_btnAutoScroll.Checked);
             UpdateStatus();
+
+            if (_lastModel != _engine.Model)
+            {
+                _lastModel = _engine.Model;
+                FitWindowToPaper();
+            }
         }
 
         private void UpdateStatus()
@@ -276,6 +312,17 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 doc.Print();
         }
 
+        private void FitWindowToPaper()
+        {
+            int paperWidth = _canvas.GetPreferredPaperWidth();
+            int chromeW = Width - ClientSize.Width;
+
+            int targetWidth = paperWidth + 32 + SystemInformation.VerticalScrollBarWidth + chromeW;
+            int targetHeight = 640;
+
+            Size = new Size(targetWidth, targetHeight);
+        }
+
         protected override void Dispose(bool disposing)
         {
             if (disposing)
@@ -283,6 +330,8 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 LOCALIZATION_HELPER.LanguageChanged -= OnLanguageChanged;
                 _engine.OutputChanged -= OnEngineOutputChanged;
                 _engine.StateChanged -= OnEngineStateChanged;
+                _engine.PowerOnInitialized -= OnPowerOnInitialized;
+                _engine.FormFeedTriggered -= OnFormFeedTriggered;
             }
             base.Dispose(disposing);
         }
@@ -353,9 +402,24 @@ namespace ORAO_BASKET.EMULATOR.Controls
         {
             private readonly VirtualPrinterEngine _engine;
             private readonly Font _font = new Font("Courier New", 10.5f, FontStyle.Regular);
+
+            private readonly System.Windows.Forms.Timer _initTimer;
+            private long _initStartMs;
+            private bool _isPowerOnAnimating;
+            private float _initHeadFraction;
+            private float _initPaperOffsetPx;
+
+            private readonly System.Windows.Forms.Timer _ffTimer;
+            private long _ffStartMs;
+            private int _ffDurationMs = 1150;
+            private float _ffTotalShiftPx;
+            private float _ffOffsetPx;
+
             private const float LineHeight = 19f;
             private const int TractorMargin = 38;
             private const int SidePadding = 16;
+            private const int BottomPlatenMargin = 26;
+            private const int InitDurationMs = 1200;
 
             public TractorPaperCanvas(VirtualPrinterEngine engine)
             {
@@ -365,6 +429,72 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 DoubleBuffered = true;
                 ResizeRedraw = true;
                 BackColor = Color.FromArgb(56, 60, 68);
+
+                _initTimer = new System.Windows.Forms.Timer { Interval = 16 };
+                _initTimer.Tick += OnInitTick;
+
+                _ffTimer = new System.Windows.Forms.Timer { Interval = 16 };
+                _ffTimer.Tick += OnFormFeedTick;
+            }
+
+            public void StartPowerOnAnimation()
+            {
+                _initStartMs = Environment.TickCount64;
+                _isPowerOnAnimating = true;
+                _initHeadFraction = 0f;
+                _initPaperOffsetPx = 0f;
+                _initTimer.Start();
+                Invalidate();
+            }
+
+            private void OnInitTick(object? sender, EventArgs e)
+            {
+                long elapsed = Environment.TickCount64 - _initStartMs;
+                if (elapsed >= InitDurationMs)
+                {
+                    _isPowerOnAnimating = false;
+                    _initHeadFraction = 0f;
+                    _initPaperOffsetPx = 0f;
+                    _initTimer.Stop();
+                    Invalidate();
+                    return;
+                }
+
+                double u = elapsed / (double)InitDurationMs;
+                double ease = 1.0 - Math.Pow(1.0 - u, 2.2);
+
+                // Uvlačenje cele nove strane (66 redova) dok glava miruje na 0
+                _initPaperOffsetPx = (float)(66f * LineHeight * (1.0 - ease));
+                _initHeadFraction = 0f;
+
+                Invalidate();
+            }
+
+            public void StartFormFeedAnimation(int linesAdvanced)
+            {
+                _ffTotalShiftPx = linesAdvanced * LineHeight;
+                _ffDurationMs = Math.Clamp(linesAdvanced * 18, 550, 1250);
+                _ffStartMs = Environment.TickCount64;
+                _ffOffsetPx = _ffTotalShiftPx;
+                _ffTimer.Start();
+                Invalidate();
+            }
+
+            private void OnFormFeedTick(object? sender, EventArgs e)
+            {
+                long elapsed = Environment.TickCount64 - _ffStartMs;
+                if (elapsed >= _ffDurationMs)
+                {
+                    _ffOffsetPx = 0f;
+                    _ffTimer.Stop();
+                    Invalidate();
+                    return;
+                }
+
+                double u = (double)elapsed / _ffDurationMs;
+                double ease = 1.0 - Math.Pow(1.0 - u, 2.2);
+                _ffOffsetPx = (float)(_ffTotalShiftPx * (1.0 - ease));
+                Invalidate();
             }
 
             protected override void OnScroll(ScrollEventArgs se)
@@ -387,14 +517,18 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 return w < 4f ? 7.5f : w;
             }
 
+            public int GetPreferredPaperWidth()
+            {
+                using var g = CreateGraphics();
+                return TractorMargin * 2 + SidePadding * 2 + (int)Math.Ceiling((int)_engine.Model * MeasureCharWidth(g)) + 8;
+            }
+
             public void RefreshPaper(bool autoScroll)
             {
                 var lines = _engine.GetSnapshotLines();
-                float charWidth;
-                using (var g = CreateGraphics())
-                    charWidth = MeasureCharWidth(g);
-                int paperWidth = TractorMargin * 2 + SidePadding * 2 + (int)Math.Ceiling((int)_engine.Model * charWidth) + 8;
-                int paperHeight = Math.Max(400, (int)Math.Ceiling(ComputeTotalHeight(lines) + LineHeight * 3f));
+                int paperWidth = GetPreferredPaperWidth();
+                int totalTextHeight = (int)Math.Ceiling(ComputeTotalHeight(lines));
+                int paperHeight = Math.Max(ClientSize.Height, totalTextHeight + BottomPlatenMargin + 24);
                 AutoScrollMinSize = new Size(paperWidth, paperHeight);
 
                 if (autoScroll)
@@ -413,33 +547,55 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 var lines = _engine.GetSnapshotLines();
                 float charWidth = MeasureCharWidth(g);
                 int paperWidth = TractorMargin * 2 + SidePadding * 2 + (int)Math.Ceiling((int)_engine.Model * charWidth) + 8;
-                int paperHeight = Math.Max(ClientSize.Height - 16, (int)Math.Ceiling(ComputeTotalHeight(lines) + LineHeight * 3f));
+                float totalTextHeight = ComputeTotalHeight(lines);
+                int virtualHeight = Math.Max(ClientSize.Height, (int)Math.Ceiling(totalTextHeight + BottomPlatenMargin + 24));
                 int left = Math.Max(12, (Math.Max(ClientSize.Width, paperWidth) - paperWidth) / 2);
 
-                var sheet = new Rectangle(left, 12, paperWidth, paperHeight);
+                var sheet = new Rectangle(left, 0, paperWidth, virtualHeight);
                 g.FillRectangle(Brushes.WhiteSmoke, sheet);
                 g.DrawRectangle(Pens.DimGray, sheet);
 
                 using var perfPen = new Pen(Color.Silver) { DashStyle = DashStyle.Dash };
-                g.DrawLine(perfPen, left + TractorMargin, 12, left + TractorMargin, 12 + paperHeight);
-                g.DrawLine(perfPen, left + paperWidth - TractorMargin, 12, left + paperWidth - TractorMargin, 12 + paperHeight);
+                g.DrawLine(perfPen, left + TractorMargin, 0, left + TractorMargin, virtualHeight);
+                g.DrawLine(perfPen, left + paperWidth - TractorMargin, 0, left + paperWidth - TractorMargin, virtualHeight);
+
+                // Fiksna donja linija štampanja (platen): poslednji red je uvek ovde, stariji idu nagore
+                float platenBottomY = virtualHeight - BottomPlatenMargin + _initPaperOffsetPx + _ffOffsetPx;
 
                 using var holeBrush = new SolidBrush(BackColor);
-                for (int hy = 28; hy < paperHeight; hy += 36)
+                for (int hy = (int)(platenBottomY % 36); hy < virtualHeight; hy += 36)
                 {
-                    g.FillEllipse(holeBrush, left + 13, hy, 12, 12);
-                    g.FillEllipse(holeBrush, left + paperWidth - 25, hy, 12, 12);
+                    if (hy >= 0)
+                    {
+                        g.FillEllipse(holeBrush, left + 13, hy, 12, 12);
+                        g.FillEllipse(holeBrush, left + paperWidth - 25, hy, 12, 12);
+                    }
                 }
 
                 float textX = left + TractorMargin + SidePadding;
                 using var greenBar = new SolidBrush(Color.FromArgb(228, 242, 228));
                 using var pageBreakPen = new Pen(Color.Gray) { DashStyle = DashStyle.DashDot };
 
-                float y = 24f;
+                // Zelene štrafte preko cele vidljive visine papira, vezane za platenBottomY da se skroluju zajedno sa papirom
+                float greenBarHeight = LineHeight * 3f;
+                float stripePhase = (platenBottomY - totalTextHeight) % (greenBarHeight * 2f);
+                for (float gy = stripePhase - greenBarHeight * 2f; gy < virtualHeight; gy += greenBarHeight * 2f)
+                {
+                    float stripeY = gy + greenBarHeight;
+                    if (stripeY + greenBarHeight >= 0 && stripeY <= virtualHeight)
+                        g.FillRectangle(greenBar, left + TractorMargin + 1, stripeY, paperWidth - TractorMargin * 2 - 2, greenBarHeight);
+                }
+
+                float y = platenBottomY - totalTextHeight;
+                float activeLineY = platenBottomY - LineHeight;
+
                 for (int i = 0; i < lines.Count; i++)
                 {
                     var line = lines[i];
                     float rowH = line.HasDoubleHeight ? LineHeight * 2f : LineHeight;
+
+                    if (i == lines.Count - 1)
+                        activeLineY = y;
 
                     if (y > -AutoScrollPosition.Y + ClientSize.Height + rowH)
                         break;
@@ -452,21 +608,39 @@ namespace ORAO_BASKET.EMULATOR.Controls
                         }
                         else
                         {
-                            if ((i / 3) % 2 == 1)
-                                g.FillRectangle(greenBar, left + TractorMargin + 1, y, paperWidth - TractorMargin * 2 - 2, rowH);
-
                             DrawLineCells(g, line, textX, y + 1, _font);
                         }
                     }
 
                     y += rowH;
                 }
+
+                // Diskretna vođica i marker glave štampača (miruje u aktivnom redu)
+                float headAreaWidth = paperWidth - TractorMargin * 2 - SidePadding * 2;
+                float headX = _isPowerOnAnimating
+                    ? textX + headAreaWidth * _initHeadFraction
+                    : Math.Min(textX + _engine.CurrentColumn * charWidth, textX + headAreaWidth);
+
+                float railY = activeLineY + LineHeight + 3f;
+                using var railPen = new Pen(Color.FromArgb(110, 90, 96, 108), 1f);
+                g.DrawLine(railPen, left + TractorMargin, railY, left + paperWidth - TractorMargin, railY);
+
+                using var headBrush = new SolidBrush(_engine.IsPoweredOn
+                    ? Color.FromArgb(180, 46, 204, 86)
+                    : Color.FromArgb(150, 160, 48, 48));
+                g.FillRectangle(headBrush, headX, railY - 2f, 10f, 5f);
             }
 
             protected override void Dispose(bool disposing)
             {
                 if (disposing)
+                {
+                    _initTimer.Stop();
+                    _initTimer.Dispose();
+                    _ffTimer.Stop();
+                    _ffTimer.Dispose();
                     _font.Dispose();
+                }
                 base.Dispose(disposing);
             }
         }

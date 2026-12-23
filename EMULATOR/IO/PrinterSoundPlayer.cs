@@ -10,7 +10,8 @@ namespace ORAO_BASKET.EMULATOR.IO
     /// Acoustic profile modeled after high-pitched vintage 9-pin impact printers:
     /// - Print burst: sharp, raspy metallic needle impacts (~3.8-5.8 kHz) + crisp platen snap (~1.9 kHz)
     /// - Line advance (CR): short mechanical stop + very quiet stepper/paper tick
-    /// - Paper scroll (FF): softer, dry tractor-feed friction noise
+    /// - Paper scroll (FF): continuous tractor-feed friction noise
+    /// - Power-on init: paper-tension tug + slow full-width carriage sweep ("pzzzzzz") + home click
     /// </summary>
     public sealed class PrinterSoundPlayer : IDisposable
     {
@@ -38,7 +39,8 @@ namespace ORAO_BASKET.EMULATOR.IO
         public PrinterSoundPlayer(
             float printVolume = 0.72f,
             float carriageVolume = 0.34f,
-            float scrollVolume = 0.28f)
+            float scrollVolume = 0.28f,
+            float powerOnVolume = 0.42f)
         {
             try
             {
@@ -88,10 +90,34 @@ namespace ORAO_BASKET.EMULATOR.IO
 
             lock (_sync)
             {
-                _lastTickUtcMs = Environment.TickCount64 + 190;
+                _lastTickUtcMs = Environment.TickCount64 + 1200;
             }
 
             SafePlay(_formFeedPlayer);
+        }
+
+        public void PlayPowerOnInit(bool feedNewPage)
+        {
+            if (!Enabled || _disposed)
+                return;
+
+            Task.Run(async () =>
+            {
+                if (feedNewPage)
+                {
+                    PlayFormFeed();
+                    await Task.Delay(1240); // glava miruje dok traje skrol cele nove strane (~1.15 s)
+                }
+
+                for (int i = 0; i < 5; i++) // inicijalizacija glave: samo 5 karaktera bez pomeranja
+                {
+                    if (!Enabled || _disposed)
+                        break;
+
+                    PlayCharTick();
+                    await Task.Delay(35);
+                }
+            });
         }
 
         private static SoundPlayer CreateMemoryPlayer(byte[] wavBytes)
@@ -170,9 +196,8 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Sharp, high-pitched, raspy 9-pin needle impact burst (~38 ms):
-        /// rapid needle-firing spikes (580 Hz pulse train) driving high-band noise (4.6 kHz)
-        /// plus a crisp platen impact snap (1.95 kHz).
+        /// Sharp, high-pitched, raspy 9-pin needle impact burst (~52 ms):
+        /// rapid needle-firing spikes driving high-band noise plus a crisp platen impact snap.
         /// </summary>
         private static byte[] GenerateNeedleBurstWav(float volume)
         {
@@ -182,7 +207,6 @@ namespace ORAO_BASKET.EMULATOR.IO
             var buzzHarm = new double[samples];
             var rng = new Random(1986);
 
-            // Fast, high-pitched 9-pin solenoid buzz
             const double pinRateHz = 1150.0;
             double phase = 0.0;
 
@@ -192,7 +216,6 @@ namespace ORAO_BASKET.EMULATOR.IO
                 phase += pinRateHz / SampleRate;
                 double frac = phase - Math.Floor(phase);
 
-                // Tight repeating pulse train that fuses into a continuous buzz
                 double strike = frac < 0.32 ? Math.Exp(-frac * 10.5) : 0.0;
                 double pinDensity = 0.80 + 0.20 * Math.Sin(2.0 * Math.PI * 190.0 * t);
 
@@ -202,7 +225,6 @@ namespace ORAO_BASKET.EMULATOR.IO
                 double env = Math.Min(1.0, t / 0.0005) * Math.Min(1.0, (0.052 - t) / 0.003);
                 crispPins[i] = (rawNoise * 0.80 + spike * 0.70) * strike * pinDensity * env;
                 platenSnap[i] = (rng.NextDouble() * 2.0 - 1.0) * strike * env;
-                // Subtle high metallic buzz resonance (980 Hz + 1960 Hz + 2940 Hz harmonics)
                 buzzHarm[i] = (
                     Math.Sin(2.0 * Math.PI * pinRateHz * t) * 0.26 +
                     Math.Sin(2.0 * Math.PI * pinRateHz * 2.0 * t) * 0.18 +
@@ -227,7 +249,6 @@ namespace ORAO_BASKET.EMULATOR.IO
 
         /// <summary>
         /// Quiet line-advance / carriage step (~95 ms): brief dry paper tug + soft stop click.
-        /// Intentionally much quieter than the printing needles.
         /// </summary>
         private static byte[] GenerateLineStepWav(float volume)
         {
@@ -268,24 +289,24 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Soft, dry tractor-feed paper scroll (~220 ms) — noticeably quieter than needle strikes.
+        /// Continuous tractor-feed paper eject (~1.15 s) for full-page Form Feed.
         /// </summary>
         private static byte[] GeneratePaperScrollWav(float volume)
         {
-            int samples = (int)(SampleRate * 0.220);
+            int samples = (int)(SampleRate * 1.15);
             var paper = new double[samples];
             var rng = new Random(1987);
 
             for (int i = 0; i < samples; i++)
             {
                 double t = (double)i / SampleRate;
-                double roller = 0.35 + 0.65 * Math.Pow(0.5 + 0.5 * Math.Sin(2.0 * Math.PI * 30.0 * t), 4.0);
-                double env = Math.Min(1.0, t / 0.020) * Math.Min(1.0, (0.220 - t) / 0.045);
+                double roller = 0.42 + 0.58 * Math.Pow(0.5 + 0.5 * Math.Sin(2.0 * Math.PI * 26.0 * t), 3.0);
+                double env = Math.Min(1.0, t / 0.045) * Math.Min(1.0, (1.15 - t) / 0.12);
                 paper[i] = (rng.NextDouble() * 2.0 - 1.0) * roller * env;
             }
 
-            ApplyBandPass(paper, 1650.0, 0.9);
-            ApplyHighPass(paper, 520.0);
+            ApplyBandPass(paper, 1550.0, 0.95);
+            ApplyHighPass(paper, 480.0);
 
             var pcm = new short[samples];
             for (int i = 0; i < samples; i++)

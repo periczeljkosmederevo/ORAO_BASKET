@@ -89,6 +89,8 @@ namespace ORAO_BASKET.EMULATOR.IO
         private bool _yuAsciiEnabled = true;
         private bool _autoCrOnWrap = true;
         private bool _lastWasCr;
+        private long _lastWriteUtcMs;
+        private bool _wasPrintingWhenPoweredOff;
         private bool _isConnected = false;
         private bool _isPoweredOn = false;
         private bool _isOnline = false;
@@ -114,6 +116,8 @@ namespace ORAO_BASKET.EMULATOR.IO
 
         public event Action? OutputChanged;
         public event Action? StateChanged;
+        public event Action<bool>? PowerOnInitialized;
+        public event Action<int>? FormFeedTriggered;
 
         /// <summary>
         /// Enables or disables procedural dot-matrix sound effects played via the PC audio output
@@ -184,17 +188,51 @@ namespace ORAO_BASKET.EMULATOR.IO
             set
             {
                 bool changed;
+                bool turnedOn = false;
+                bool feedNewPage = false;
+                bool resumeInterrupted = false;
                 lock (_sync)
                 {
                     if (value && !_isConnected)
                         return;
                     changed = _isPoweredOn != value;
                     _isPoweredOn = value;
-                    if (value)
-                        _isOnline = true;
+                    if (changed)
+                    {
+                        if (value)
+                        {
+                            _isOnline = true;
+                            turnedOn = true;
+                            if (_wasPrintingWhenPoweredOff)
+                            {
+                                resumeInterrupted = true;
+                                _wasPrintingWhenPoweredOff = false;
+                            }
+                            else
+                            {
+                                feedNewPage = _rawBytes.Count == 0;
+                            }
+                        }
+                        else
+                        {
+                            _wasPrintingWhenPoweredOff = _lastWriteUtcMs > 0
+                                && (Environment.TickCount64 - _lastWriteUtcMs) < 1500;
+                        }
+                    }
                 }
                 if (changed)
-                    StateChanged?.Invoke();
+                {
+                    if (turnedOn && !resumeInterrupted)
+                    {
+                        _sound.PlayPowerOnInit(feedNewPage);
+                        StateChanged?.Invoke();
+                        PowerOnInitialized?.Invoke(feedNewPage);
+                    }
+                    else
+                    {
+                        StateChanged?.Invoke();
+                    }
+                }
             }
         }
 
@@ -296,6 +334,8 @@ namespace ORAO_BASKET.EMULATOR.IO
                     _lines.Clear();
                     _lines.Add(new PrinterLine());
                     _rawBytes.Clear();
+                    _lastWriteUtcMs = 0;
+                    _wasPrintingWhenPoweredOff = false;
                     _col = 0;
                     _lineOnPage = 0;
                     _pageCount = 1;
@@ -310,6 +350,7 @@ namespace ORAO_BASKET.EMULATOR.IO
             lock (_sync)
             {
                 _rawBytes.Add(b);
+                _lastWriteUtcMs = Environment.TickCount64;
 
                 if (_escState != EscState.None)
                 {
@@ -520,23 +561,32 @@ namespace ORAO_BASKET.EMULATOR.IO
             }
         }
 
-        private void InsertPageBreak()
+        private int InsertPageBreak()
         {
             _col = 0;
+            int remaining = Math.Max(0, _linesPerPage - _lineOnPage);
+
+            for (int i = 0; i < remaining; i++)
+                _lines.Add(new PrinterLine());
+
             _lineOnPage = 0;
             _pageCount++;
             _lines.Add(new PrinterLine { IsPageBreak = true });
             _lines.Add(new PrinterLine());
             _sound.PlayFormFeed();
+            return remaining;
         }
 
         public void FormFeed()
         {
+            int advanced;
             lock (_sync)
             {
-                InsertPageBreak();
+                advanced = InsertPageBreak();
             }
             OutputChanged?.Invoke();
+            if (advanced > 0)
+                FormFeedTriggered?.Invoke(advanced);
         }
 
         public List<PrinterLine> GetSnapshotLines()
