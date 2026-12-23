@@ -557,11 +557,12 @@ namespace ORAO_BASKET.EMULATOR.IO
 
             if (_lineOnPage >= _linesPerPage)
             {
-                InsertPageBreak();
+                // Automatski prelaz preko perforacije u toku štampe: samo tihi prelaz reda, bez dugog Form Feed zvuka
+                InsertPageBreak(playFormFeedSound: false);
             }
         }
 
-        private int InsertPageBreak()
+        private int InsertPageBreak(bool playFormFeedSound = true)
         {
             _col = 0;
             int remaining = Math.Max(0, _linesPerPage - _lineOnPage);
@@ -573,7 +574,8 @@ namespace ORAO_BASKET.EMULATOR.IO
             _pageCount++;
             _lines.Add(new PrinterLine { IsPageBreak = true });
             _lines.Add(new PrinterLine());
-            _sound.PlayFormFeed();
+            if (playFormFeedSound)
+                _sound.PlayFormFeed();
             return remaining;
         }
 

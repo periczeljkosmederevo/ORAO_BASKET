@@ -411,7 +411,7 @@ namespace ORAO_BASKET.EMULATOR.Controls
 
             private readonly System.Windows.Forms.Timer _ffTimer;
             private long _ffStartMs;
-            private int _ffDurationMs = 2300;
+            private int _ffDurationMs = 1150;
             private float _ffTotalShiftPx;
             private float _ffOffsetPx;
 
@@ -419,7 +419,7 @@ namespace ORAO_BASKET.EMULATOR.Controls
             private const int TractorMargin = 38;
             private const int SidePadding = 16;
             private const int BottomPlatenMargin = 26;
-            private const int InitDurationMs = 2400;
+            private const int InitDurationMs = 1200;
 
             public TractorPaperCanvas(VirtualPrinterEngine engine)
             {
@@ -473,7 +473,7 @@ namespace ORAO_BASKET.EMULATOR.Controls
             public void StartFormFeedAnimation(int linesAdvanced)
             {
                 _ffTotalShiftPx = linesAdvanced * LineHeight;
-                _ffDurationMs = Math.Clamp(linesAdvanced * 36, 1100, 2500);
+                _ffDurationMs = Math.Clamp(linesAdvanced * 18, 550, 1250);
                 _ffStartMs = Environment.TickCount64;
                 _ffOffsetPx = _ffTotalShiftPx;
                 _ffTimer.Start();
