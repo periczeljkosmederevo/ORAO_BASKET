@@ -586,6 +586,9 @@ namespace ORAO_BASKET.EMULATOR.IO
 
         public void FormFeed()
         {
+            if (!IsPoweredOn)
+                return;
+
             int advanced;
             lock (_sync)
             {

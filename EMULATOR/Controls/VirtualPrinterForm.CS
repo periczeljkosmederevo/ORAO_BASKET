@@ -230,6 +230,8 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 _lastModel = _engine.Model;
                 FitWindowToPaper();
             }
+
+            _btnFeed.Enabled = _engine.IsPoweredOn;
         }
 
         private void UpdateStatus()
@@ -247,6 +249,8 @@ namespace ORAO_BASKET.EMULATOR.Controls
             _ledIndicator.ToolTipText = state;
             _ledIndicator.Invalidate();
             _lblStatus.Text = $"{state} | {mode} | {colLbl}: {_engine.CurrentColumn}/{_engine.MaxColumns} | {linesLbl}: {_engine.CurrentLineCount} | {pagesLbl}: {_engine.CurrentPageCount} | {bytesLbl}: {_engine.TotalBytesReceived}";
+
+            _btnFeed.Enabled = _engine.IsPoweredOn;
         }
 
         private void SaveAsText()
