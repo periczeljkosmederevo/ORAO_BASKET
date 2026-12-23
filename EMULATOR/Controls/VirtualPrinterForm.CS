@@ -555,21 +555,29 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 g.FillRectangle(Brushes.WhiteSmoke, sheet);
                 g.DrawRectangle(Pens.DimGray, sheet);
 
-                using var perfPen = new Pen(Color.Silver) { DashStyle = DashStyle.Dash };
+                // Fiksna donja linija štampanja (platen): poslednji red je uvek ovde, stariji idu nagore
+                float platenBottomY = virtualHeight - BottomPlatenMargin + _initPaperOffsetPx + _ffOffsetPx;
+                float paperAnchorY = platenBottomY - totalTextHeight;
+
+                // Perforacija se skroluje zajedno sa ostatkom papira
+                using var perfPen = new Pen(Color.Silver)
+                {
+                    DashStyle = DashStyle.Dash,
+                    DashOffset = -(paperAnchorY % 12f)
+                };
                 g.DrawLine(perfPen, left + TractorMargin, 0, left + TractorMargin, virtualHeight);
                 g.DrawLine(perfPen, left + paperWidth - TractorMargin, 0, left + paperWidth - TractorMargin, virtualHeight);
 
-                // Fiksna donja linija štampanja (platen): poslednji red je uvek ovde, stariji idu nagore
-                float platenBottomY = virtualHeight - BottomPlatenMargin + _initPaperOffsetPx + _ffOffsetPx;
-
+                // Rupice traktora vezane za paperAnchorY (isto kao tekst i zelene štrafte)
+                const float holeSpacing = 36f;
+                float holePhase = paperAnchorY % holeSpacing;
+                if (holePhase < 0f)
+                    holePhase += holeSpacing;
                 using var holeBrush = new SolidBrush(BackColor);
-                for (int hy = (int)(platenBottomY % 36); hy < virtualHeight; hy += 36)
+                for (float hy = holePhase - holeSpacing; hy < virtualHeight + holeSpacing; hy += holeSpacing)
                 {
-                    if (hy >= 0)
-                    {
-                        g.FillEllipse(holeBrush, left + 13, hy, 12, 12);
-                        g.FillEllipse(holeBrush, left + paperWidth - 25, hy, 12, 12);
-                    }
+                    g.FillEllipse(holeBrush, left + 13, hy, 12, 12);
+                    g.FillEllipse(holeBrush, left + paperWidth - 25, hy, 12, 12);
                 }
 
                 float textX = left + TractorMargin + SidePadding;
