@@ -145,6 +145,9 @@ namespace ORAO_BASKET.EMULATOR.IO
             }
         }
 
+        /// <summary>Nominalna brzina štampanja (SK 9/1986): P-40 = 40 z/s, P-80 = 100 z/s.</summary>
+        public int MaxCharsPerSecond => _model == PrinterModel.P80 ? 100 : 40;
+
         public bool YuAsciiEnabled
         {
             get { lock (_sync) return _yuAsciiEnabled; }
@@ -586,9 +589,6 @@ namespace ORAO_BASKET.EMULATOR.IO
 
         public void FormFeed()
         {
-            if (!IsPoweredOn)
-                return;
-
             int advanced;
             lock (_sync)
             {

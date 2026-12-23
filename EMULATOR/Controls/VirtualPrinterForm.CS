@@ -230,8 +230,6 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 _lastModel = _engine.Model;
                 FitWindowToPaper();
             }
-
-            _btnFeed.Enabled = _engine.IsPoweredOn;
         }
 
         private void UpdateStatus()
@@ -249,8 +247,6 @@ namespace ORAO_BASKET.EMULATOR.Controls
             _ledIndicator.ToolTipText = state;
             _ledIndicator.Invalidate();
             _lblStatus.Text = $"{state} | {mode} | {colLbl}: {_engine.CurrentColumn}/{_engine.MaxColumns} | {linesLbl}: {_engine.CurrentLineCount} | {pagesLbl}: {_engine.CurrentPageCount} | {bytesLbl}: {_engine.TotalBytesReceived}";
-
-            _btnFeed.Enabled = _engine.IsPoweredOn;
         }
 
         private void SaveAsText()
@@ -539,7 +535,10 @@ namespace ORAO_BASKET.EMULATOR.Controls
             public int GetPreferredPaperWidth()
             {
                 using var g = CreateGraphics();
-                return TractorMargin * 2 + SidePadding * 2 + (int)Math.Ceiling((int)_engine.Model * MeasureCharWidth(g)) + 8;
+                bool isP80 = _engine.Model == PrinterModel.P80;
+                int tractorMargin = isP80 ? TractorMargin : 0;
+                int sidePad = isP80 ? SidePadding : 14;
+                return tractorMargin * 2 + sidePad * 2 + (int)Math.Ceiling((int)_engine.Model * MeasureCharWidth(g)) + 8;
             }
 
             public void RefreshPaper(bool autoScroll)
@@ -563,54 +562,73 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 g.TranslateTransform(AutoScrollPosition.X, AutoScrollPosition.Y);
 
+                bool isP80 = _engine.Model == PrinterModel.P80;
+                int tractorMargin = isP80 ? TractorMargin : 0;
+                int sidePad = isP80 ? SidePadding : 14;
+
                 var lines = _engine.GetSnapshotLines();
                 float charWidth = MeasureCharWidth(g);
-                int paperWidth = TractorMargin * 2 + SidePadding * 2 + (int)Math.Ceiling((int)_engine.Model * charWidth) + 8;
+                int paperWidth = tractorMargin * 2 + sidePad * 2 + (int)Math.Ceiling((int)_engine.Model * charWidth) + 8;
                 float totalTextHeight = ComputeTotalHeight(lines);
                 int virtualHeight = Math.Max(ClientSize.Height, (int)Math.Ceiling(totalTextHeight + BottomPlatenMargin + 24));
                 int left = Math.Max(12, (Math.Max(ClientSize.Width, paperWidth) - paperWidth) / 2);
 
                 var sheet = new Rectangle(left, 0, paperWidth, virtualHeight);
-                g.FillRectangle(Brushes.WhiteSmoke, sheet);
+                if (isP80)
+                {
+                    g.FillRectangle(Brushes.WhiteSmoke, sheet);
+                }
+                else
+                {
+                    // PEL P-40: običan papir u rolni (11,5 cm), blago krem/bela bez rupica i zelenih štrafti
+                    using var rollPaper = new SolidBrush(Color.FromArgb(250, 249, 244));
+                    g.FillRectangle(rollPaper, sheet);
+                }
                 g.DrawRectangle(Pens.DimGray, sheet);
 
                 // Fiksna donja linija štampanja (platen): poslednji red je uvek ovde, stariji idu nagore
                 float platenBottomY = virtualHeight - BottomPlatenMargin + _initPaperOffsetPx + _ffOffsetPx;
                 float paperAnchorY = platenBottomY - totalTextHeight;
 
-                // Perforacija se skroluje zajedno sa ostatkom papira
-                using var perfPen = new Pen(Color.Silver)
+                if (isP80)
                 {
-                    DashStyle = DashStyle.Dash,
-                    DashOffset = -(paperAnchorY % 12f)
-                };
-                g.DrawLine(perfPen, left + TractorMargin, 0, left + TractorMargin, virtualHeight);
-                g.DrawLine(perfPen, left + paperWidth - TractorMargin, 0, left + paperWidth - TractorMargin, virtualHeight);
+                    // Perforacija se skroluje zajedno sa ostatkom papira (samo PEL P-80)
+                    using var perfPen = new Pen(Color.Silver)
+                    {
+                        DashStyle = DashStyle.Dash,
+                        DashOffset = -(paperAnchorY % 12f)
+                    };
+                    g.DrawLine(perfPen, left + tractorMargin, 0, left + tractorMargin, virtualHeight);
+                    g.DrawLine(perfPen, left + paperWidth - tractorMargin, 0, left + paperWidth - tractorMargin, virtualHeight);
 
-                // Rupice traktora vezane za paperAnchorY (isto kao tekst i zelene štrafte)
-                const float holeSpacing = 36f;
-                float holePhase = paperAnchorY % holeSpacing;
-                if (holePhase < 0f)
-                    holePhase += holeSpacing;
-                using var holeBrush = new SolidBrush(BackColor);
-                for (float hy = holePhase - holeSpacing; hy < virtualHeight + holeSpacing; hy += holeSpacing)
-                {
-                    g.FillEllipse(holeBrush, left + 13, hy, 12, 12);
-                    g.FillEllipse(holeBrush, left + paperWidth - 25, hy, 12, 12);
+                    // Rupice traktora vezane za paperAnchorY (isto kao tekst i zelene štrafte)
+                    const float holeSpacing = 36f;
+                    float holePhase = paperAnchorY % holeSpacing;
+                    if (holePhase < 0f)
+                        holePhase += holeSpacing;
+                    using var holeBrush = new SolidBrush(BackColor);
+                    for (float hy = holePhase - holeSpacing; hy < virtualHeight + holeSpacing; hy += holeSpacing)
+                    {
+                        g.FillEllipse(holeBrush, left + 13, hy, 12, 12);
+                        g.FillEllipse(holeBrush, left + paperWidth - 25, hy, 12, 12);
+                    }
                 }
 
-                float textX = left + TractorMargin + SidePadding;
-                using var greenBar = new SolidBrush(Color.FromArgb(228, 242, 228));
+                float textX = left + tractorMargin + sidePad;
                 using var pageBreakPen = new Pen(Color.Gray) { DashStyle = DashStyle.DashDot };
 
-                // Zelene štrafte preko cele vidljive visine papira, vezane za platenBottomY da se skroluju zajedno sa papirom
-                float greenBarHeight = LineHeight * 3f;
-                float stripePhase = (platenBottomY - totalTextHeight) % (greenBarHeight * 2f);
-                for (float gy = stripePhase - greenBarHeight * 2f; gy < virtualHeight; gy += greenBarHeight * 2f)
+                if (isP80)
                 {
-                    float stripeY = gy + greenBarHeight;
-                    if (stripeY + greenBarHeight >= 0 && stripeY <= virtualHeight)
-                        g.FillRectangle(greenBar, left + TractorMargin + 1, stripeY, paperWidth - TractorMargin * 2 - 2, greenBarHeight);
+                    // Zelene štrafte samo za kontinualni greenbar papir (PEL P-80)
+                    using var greenBar = new SolidBrush(Color.FromArgb(228, 242, 228));
+                    float greenBarHeight = LineHeight * 3f;
+                    float stripePhase = (platenBottomY - totalTextHeight) % (greenBarHeight * 2f);
+                    for (float gy = stripePhase - greenBarHeight * 2f; gy < virtualHeight; gy += greenBarHeight * 2f)
+                    {
+                        float stripeY = gy + greenBarHeight;
+                        if (stripeY + greenBarHeight >= 0 && stripeY <= virtualHeight)
+                            g.FillRectangle(greenBar, left + tractorMargin + 1, stripeY, paperWidth - tractorMargin * 2 - 2, greenBarHeight);
+                    }
                 }
 
                 float y = platenBottomY - totalTextHeight;
@@ -631,7 +649,7 @@ namespace ORAO_BASKET.EMULATOR.Controls
                     {
                         if (line.IsPageBreak)
                         {
-                            g.DrawLine(pageBreakPen, left + TractorMargin, y + rowH / 2f, left + paperWidth - TractorMargin, y + rowH / 2f);
+                            g.DrawLine(pageBreakPen, left + tractorMargin, y + rowH / 2f, left + paperWidth - tractorMargin, y + rowH / 2f);
                         }
                         else
                         {
@@ -643,14 +661,14 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 }
 
                 // Diskretna vođica i marker glave štampača (miruje u aktivnom redu)
-                float headAreaWidth = paperWidth - TractorMargin * 2 - SidePadding * 2;
+                float headAreaWidth = paperWidth - tractorMargin * 2 - sidePad * 2;
                 float headX = _isPowerOnAnimating
                     ? textX + headAreaWidth * _initHeadFraction
                     : Math.Min(textX + _engine.CurrentColumn * charWidth, textX + headAreaWidth);
 
                 float railY = activeLineY + LineHeight + 3f;
                 using var railPen = new Pen(Color.FromArgb(110, 90, 96, 108), 1f);
-                g.DrawLine(railPen, left + TractorMargin, railY, left + paperWidth - TractorMargin, railY);
+                g.DrawLine(railPen, left + tractorMargin, railY, left + paperWidth - tractorMargin, railY);
 
                 using var headBrush = new SolidBrush(_engine.IsPoweredOn
                     ? Color.FromArgb(180, 46, 204, 86)
