@@ -90,7 +90,7 @@ namespace ORAO_BASKET.EMULATOR.IO
 
             lock (_sync)
             {
-                _lastTickUtcMs = Environment.TickCount64 + 1200;
+                _lastTickUtcMs = Environment.TickCount64 + 2350;
             }
 
             SafePlay(_formFeedPlayer);
@@ -106,7 +106,7 @@ namespace ORAO_BASKET.EMULATOR.IO
                 if (feedNewPage)
                 {
                     PlayFormFeed();
-                    await Task.Delay(1240); // glava miruje dok traje skrol cele nove strane (~1.15 s)
+                    await Task.Delay(2390); // glava miruje dok traje skrol cele nove strane (~2.30 s)
                 }
 
                 for (int i = 0; i < 5; i++) // inicijalizacija glave: samo 5 karaktera bez pomeranja
@@ -289,19 +289,20 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Continuous tractor-feed paper eject (~1.15 s) for full-page Form Feed.
+        /// Continuous tractor-feed paper eject (~2.30 s, 50% speed) for full-page Form Feed.
         /// </summary>
         private static byte[] GeneratePaperScrollWav(float volume)
         {
-            int samples = (int)(SampleRate * 1.15);
+            const double duration = 2.30;
+            int samples = (int)(SampleRate * duration);
             var paper = new double[samples];
             var rng = new Random(1987);
 
             for (int i = 0; i < samples; i++)
             {
                 double t = (double)i / SampleRate;
-                double roller = 0.42 + 0.58 * Math.Pow(0.5 + 0.5 * Math.Sin(2.0 * Math.PI * 26.0 * t), 3.0);
-                double env = Math.Min(1.0, t / 0.045) * Math.Min(1.0, (1.15 - t) / 0.12);
+                double roller = 0.42 + 0.58 * Math.Pow(0.5 + 0.5 * Math.Sin(2.0 * Math.PI * 13.0 * t), 3.0);
+                double env = Math.Min(1.0, t / 0.08) * Math.Min(1.0, (duration - t) / 0.22);
                 paper[i] = (rng.NextDouble() * 2.0 - 1.0) * roller * env;
             }
 
