@@ -127,6 +127,8 @@ namespace ORAO_BASKET
             Učitaj_Osnovni_Dokument_Opcija = new ToolStripMenuItem();
             Snimi_Osnovni_Dokument_Opcija = new ToolStripMenuItem();
             Snimi_Finalni_Dokument_Opcija = new ToolStripMenuItem();
+            toolStripSeparator22 = new ToolStripSeparator();
+            Uvezi_Finalni_Dokument_Opcija = new ToolStripMenuItem();
             Učitaj_Dokument_Dijalog = new OpenFileDialog();
             SNIMI_DOKUMENT_DIJALOG = new SaveFileDialog();
             SAVE_TAP_DIALOG = new SaveFileDialog();
@@ -507,11 +509,11 @@ namespace ORAO_BASKET
             // BASIC_MENI
             // 
             BASIC_MENI.Font = new Font("Courier New", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            BASIC_MENI.Items.AddRange(new ToolStripItem[] { Učitaj_i_Pokreni_u_Emulatoru_Opcija, toolStripSeparator15, Učitaj_U_Emulator_Opcija, toolStripSeparator12, Izvezi_U_TAP_Dokument_Opcija, toolStripSeparator4, Kreiraj_WAV_Opcija, toolStripSeparator13, Učitaj_Osnovni_Dokument_Opcija, Snimi_Osnovni_Dokument_Opcija, Snimi_Finalni_Dokument_Opcija });
+            BASIC_MENI.Items.AddRange(new ToolStripItem[] { Učitaj_i_Pokreni_u_Emulatoru_Opcija, toolStripSeparator15, Učitaj_U_Emulator_Opcija, toolStripSeparator12, Izvezi_U_TAP_Dokument_Opcija, toolStripSeparator4, Kreiraj_WAV_Opcija, toolStripSeparator13, Učitaj_Osnovni_Dokument_Opcija, Snimi_Osnovni_Dokument_Opcija, Snimi_Finalni_Dokument_Opcija, toolStripSeparator22, Uvezi_Finalni_Dokument_Opcija });
             BASIC_MENI.Name = "Osnovni_Dokument_Meni";
             BASIC_MENI.RenderMode = ToolStripRenderMode.System;
             BASIC_MENI.ShowImageMargin = false;
-            BASIC_MENI.Size = new Size(364, 210);
+            BASIC_MENI.Size = new Size(364, 264);
             // 
             // Učitaj_i_Pokreni_u_Emulatoru_Opcija
             // 
@@ -591,6 +593,18 @@ namespace ORAO_BASKET
             Snimi_Finalni_Dokument_Opcija.Text = "Snimi finalni dokument";
             Snimi_Finalni_Dokument_Opcija.Visible = false;
             Snimi_Finalni_Dokument_Opcija.Click += Snimi_Numerisani_Dokument_OpcijaClick;
+            // 
+            // toolStripSeparator22
+            // 
+            toolStripSeparator22.Name = "toolStripSeparator22";
+            toolStripSeparator22.Size = new Size(360, 6);
+            // 
+            // Uvezi_Finalni_Dokument_Opcija
+            // 
+            Uvezi_Finalni_Dokument_Opcija.Name = "Uvezi_Finalni_Dokument_Opcija";
+            Uvezi_Finalni_Dokument_Opcija.Size = new Size(363, 26);
+            Uvezi_Finalni_Dokument_Opcija.Text = "Uvezi finalni dokument";
+            Uvezi_Finalni_Dokument_Opcija.Click += Uvezi_Finalni_Dokument_OpcijaClick;
             // 
             // Učitaj_Dokument_Dijalog
             // 
@@ -1164,7 +1178,7 @@ namespace ORAO_BASKET
             tabPage2.Location = new Point(4, 4);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1000, 695);
+            tabPage2.Size = new Size(1000, 701);
             tabPage2.TabIndex = 1;
             tabPage2.Text = " BASIC ";
             // 
@@ -1178,7 +1192,7 @@ namespace ORAO_BASKET
             BASIC_TAB.Location = new Point(3, 3);
             BASIC_TAB.Name = "BASIC_TAB";
             BASIC_TAB.SelectedIndex = 0;
-            BASIC_TAB.Size = new Size(994, 689);
+            BASIC_TAB.Size = new Size(994, 695);
             BASIC_TAB.TabIndex = 1;
             BASIC_TAB.SelectedIndexChanged += BASIC_TABSelectedIndexChanged;
             BASIC_TAB.Selecting += BASIC_TABSelecting;
@@ -1189,7 +1203,7 @@ namespace ORAO_BASKET
             tabPage3.Location = new Point(4, 30);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3);
-            tabPage3.Size = new Size(986, 655);
+            tabPage3.Size = new Size(986, 661);
             tabPage3.TabIndex = 1;
             tabPage3.Text = " Pregled osnovnog dokumenta ";
             tabPage3.UseVisualStyleBackColor = true;
@@ -1209,7 +1223,7 @@ namespace ORAO_BASKET
             Izvorni_Program.Name = "Izvorni_Program";
             Izvorni_Program.ParseMode = BasicParseMode.OsnovniDokument;
             Izvorni_Program.ScrollBars = ScrollBars.Vertical;
-            Izvorni_Program.Size = new Size(980, 649);
+            Izvorni_Program.Size = new Size(980, 655);
             Izvorni_Program.TabIndex = 0;
             Izvorni_Program.Text = "        REM  Osnovni dokument\r\n        CLS\r\n        I=0\r\n:L1:    PRINT I;\".\"\r\n        I=I+1\r\n        IF I<10 THEN :L1:\r\n        END";
             Izvorni_Program.KeyDown += Osnovni_DokumentKeyDown;
@@ -1254,10 +1268,10 @@ namespace ORAO_BASKET
             tabPage5.Controls.Add(groupBox3);
             tabPage5.Controls.Add(groupBox2);
             tabPage5.Controls.Add(groupBox1);
-            tabPage5.Location = new Point(4, 30);
+            tabPage5.Location = new Point(4, 24);
             tabPage5.Name = "tabPage5";
             tabPage5.Padding = new Padding(3);
-            tabPage5.Size = new Size(986, 655);
+            tabPage5.Size = new Size(986, 661);
             tabPage5.TabIndex = 3;
             tabPage5.Text = " Opcije ";
             tabPage5.UseVisualStyleBackColor = true;
@@ -3153,5 +3167,7 @@ namespace ORAO_BASKET
         private CheckBox Osnovni_Dokument_Maksimalno_Karaktera_U_Liniji;
         private Label label21;
         private NumericUpDown Maksimalno_Karaktera_Finalni_Dokument;
+        private ToolStripMenuItem Uvezi_Finalni_Dokument_Opcija;
+        private ToolStripSeparator toolStripSeparator22;
     }
 }

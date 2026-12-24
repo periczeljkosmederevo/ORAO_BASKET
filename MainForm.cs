@@ -3066,6 +3066,40 @@ namespace ORAO_BASKET
             }
         }
 
+        void Uvezi_Numerisani_Dokument()
+        {
+            Učitaj_Dokument_Dijalog.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO OSNOVNI";
+            Učitaj_Dokument_Dijalog.FileName = "";
+            Učitaj_Dokument_Dijalog.DefaultExt = ".txt";
+            Učitaj_Dokument_Dijalog.Filter = "BASIC / Text (*.bas;*.txt)|*.bas;*.txt|All files (*.*)|*.*";
+            Učitaj_Dokument_Dijalog.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_import_num", "Uvezi numerisani BASIC");
+            Učitaj_Dokument_Dijalog.Multiselect = false;
+            Učitaj_Dokument_Dijalog.SupportMultiDottedExtensions = true;
+            Učitaj_Dokument_Dijalog.RestoreDirectory = true;
+
+            if (Učitaj_Dokument_Dijalog.ShowDialog() != DialogResult.OK)
+                return;
+
+            string[] rawLines = File.ReadAllLines(Učitaj_Dokument_Dijalog.FileName);
+            var denumerator = new BASIC_LINE_DENUMERATOR();
+            var result = denumerator.Denumeriši(rawLines, useSequentialLabels: true);
+
+            Izvorni_Program.Clear();
+            Izvorni_Program.Lines = result.Lines;
+
+            if (result.MissingTargets.Count > 0 || result.DynamicJumps.Count > 0)
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine("Uvoz završen uz napomene za ručnu proveru:");
+                if (result.MissingTargets.Count > 0)
+                    sb.AppendLine("• Skok na nepostojeće linije: " + string.Join(", ", result.MissingTargets));
+                if (result.DynamicJumps.Count > 0)
+                    sb.AppendLine("• Dinamički skokovi (npr. GOTO X) u linijama: " + string.Join(", ", result.DynamicJumps));
+
+                MessageBox.Show(sb.ToString(), "Uvezi numerisani BASIC", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
         void Snimi_Numerisani_Dokument()
         {
             Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
@@ -3312,6 +3346,11 @@ namespace ORAO_BASKET
             Snimi_Numerisani_Dokument();
         }
 
+        void Uvezi_Finalni_Dokument_OpcijaClick(object sender, EventArgs e)
+        {
+            Uvezi_Numerisani_Dokument();
+        }
+
         private void Učitaj_i_Pokreni_u_Emulatoru_Opcija_Click(object sender, EventArgs e)
         {
             RunBasicInEmulator(autoStart: true);
@@ -3432,6 +3471,8 @@ namespace ORAO_BASKET
                 Učitaj_Osnovni_Dokument_Opcija.Visible = true;
                 Snimi_Osnovni_Dokument_Opcija.Visible = true;
                 Snimi_Finalni_Dokument_Opcija.Visible = false;
+                toolStripSeparator22.Visible = true;
+                Uvezi_Finalni_Dokument_Opcija.Visible = true;
 
                 Izvorni_Program.Select();
                 Izvorni_Program.ScrollToCaret();
@@ -3445,6 +3486,8 @@ namespace ORAO_BASKET
                 Učitaj_Osnovni_Dokument_Opcija.Visible = false;
                 Snimi_Osnovni_Dokument_Opcija.Visible = false;
                 Snimi_Finalni_Dokument_Opcija.Visible = true;
+                toolStripSeparator22.Visible = false;
+                Uvezi_Finalni_Dokument_Opcija.Visible = false;
 
                 Numerisani_Program.Select();
                 Numerisani_Program.ScrollToCaret();
