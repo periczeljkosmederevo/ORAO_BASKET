@@ -3071,8 +3071,8 @@ namespace ORAO_BASKET
             Učitaj_Dokument_Dijalog.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO OSNOVNI";
             Učitaj_Dokument_Dijalog.FileName = "";
             Učitaj_Dokument_Dijalog.DefaultExt = ".txt";
-            Učitaj_Dokument_Dijalog.Filter = "BASIC / Text (*.bas;*.txt)|*.bas;*.txt|All files (*.*)|*.*";
-            Učitaj_Dokument_Dijalog.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_import_num", "Uvezi numerisani BASIC");
+            Učitaj_Dokument_Dijalog.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.bas_import_num");
+            Učitaj_Dokument_Dijalog.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_import_num");
             Učitaj_Dokument_Dijalog.Multiselect = false;
             Učitaj_Dokument_Dijalog.SupportMultiDottedExtensions = true;
             Učitaj_Dokument_Dijalog.RestoreDirectory = true;
@@ -3090,13 +3090,13 @@ namespace ORAO_BASKET
             if (result.MissingTargets.Count > 0 || result.DynamicJumps.Count > 0)
             {
                 var sb = new StringBuilder();
-                sb.AppendLine("Uvoz završen uz napomene za ručnu proveru:");
+                sb.AppendLine(LOCALIZATION_HELPER.GetString("mf.msg.bas_import_notes"));
                 if (result.MissingTargets.Count > 0)
-                    sb.AppendLine("• Skok na nepostojeće linije: " + string.Join(", ", result.MissingTargets));
+                    sb.AppendLine(LOCALIZATION_HELPER.GetString("mf.msg.bas_import_missing_targets", string.Join(", ", result.MissingTargets)));
                 if (result.DynamicJumps.Count > 0)
-                    sb.AppendLine("• Dinamički skokovi (npr. GOTO X) u linijama: " + string.Join(", ", result.DynamicJumps));
+                    sb.AppendLine(LOCALIZATION_HELPER.GetString("mf.msg.bas_import_dynamic_jumps", string.Join(", ", result.DynamicJumps)));
 
-                MessageBox.Show(sb.ToString(), "Uvezi numerisani BASIC", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(sb.ToString(), LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_import_num"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 

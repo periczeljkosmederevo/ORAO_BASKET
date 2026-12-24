@@ -66,6 +66,7 @@ namespace ORAO_BASKET
             Učitaj_Osnovni_Dokument_Opcija.Text = LOCALIZATION_HELPER.GetString("mf.bas.load_src");
             Snimi_Osnovni_Dokument_Opcija.Text = LOCALIZATION_HELPER.GetString("mf.bas.save_src");
             Snimi_Finalni_Dokument_Opcija.Text = LOCALIZATION_HELPER.GetString("mf.bas.save_final");
+            Uvezi_Finalni_Dokument_Opcija.Text = LOCALIZATION_HELPER.GetString("mf.bas.import_numbered");
             Učitaj_Dokument_Dijalog.Filter = LOCALIZATION_HELPER.GetString("mf.bas.filter_txt");
             SNIMI_DOKUMENT_DIJALOG.Filter = LOCALIZATION_HELPER.GetString("mf.bas.filter_txt");
             groupBox6.Text = LOCALIZATION_HELPER.GetString("mf.bas.compress_group");
