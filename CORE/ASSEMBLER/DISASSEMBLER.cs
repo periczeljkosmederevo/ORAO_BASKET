@@ -445,7 +445,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                 DASM.Syntax_Ok =
                     " Syntax Error.   \n\n" +
                     " Mnemonic can't be placed in line starting with   \n" +
-                    " labels :STAR ADDRESS: , :DATA: and :END DATA:   \n\n";
+                    " labels :START ADDRESS: , :DATA: and :END DATA:   \n\n";
 
                 return DASM;
             }
@@ -985,7 +985,6 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                         if (v < 256)
                         {
                             ADDRESS_value += ((int)oa[0]).ToString("X2");
-                            ;
                             oa = oa.Remove(0, 1);
                         }
                         else
@@ -1287,7 +1286,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             return Opcode;
         }
 
-        public string ADD(string ADDRESS_Mode)
+        public string AND(string ADDRESS_Mode)
         {
             string Opcode = string.Empty;
             switch (ADDRESS_Mode)
