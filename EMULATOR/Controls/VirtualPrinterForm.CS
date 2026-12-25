@@ -287,7 +287,12 @@ namespace ORAO_BASKET.EMULATOR.Controls
                         break;
                     }
 
-                    float lineHeight = line.HasDoubleHeight ? baseLineHeight * 2f : baseLineHeight;
+                    float ppCharW = e.Graphics!.MeasureString("M", baseFont, PointF.Empty, StringFormat.GenericTypographic).Width;
+                    if (ppCharW < 4f)
+                        ppCharW = 7.5f;
+                    float lineHeight = line.IsPureGraphics
+                        ? Math.Clamp((ppCharW / 6f) * 8f, 8f, baseLineHeight)
+                        : (line.HasDoubleHeight ? baseLineHeight * 2f : baseLineHeight);
                     if (y + lineHeight > e.MarginBounds.Bottom && y > e.MarginBounds.Top)
                     {
                         e.HasMorePages = true;
@@ -295,7 +300,7 @@ namespace ORAO_BASKET.EMULATOR.Controls
                     }
 
                     _printLineIndex++;
-                    DrawLineCells(e.Graphics!, line, e.MarginBounds.Left, y, baseFont);
+                    DrawLineCells(e.Graphics!, line, e.MarginBounds.Left, y, baseFont, line.IsPureGraphics ? lineHeight : 0f);
                     y += lineHeight;
 
                     if (y + baseLineHeight > e.MarginBounds.Bottom && _printLineIndex < lines.Count)
@@ -336,7 +341,7 @@ namespace ORAO_BASKET.EMULATOR.Controls
             base.Dispose(disposing);
         }
 
-        internal static void DrawLineCells(Graphics g, PrinterLine line, float startX, float y, Font baseFont)
+        internal static void DrawLineCells(Graphics g, PrinterLine line, float startX, float y, Font baseFont, float pureGfxBandHeight = 0f)
         {
             float charWidth = g.MeasureString("M", baseFont, PointF.Empty, StringFormat.GenericTypographic).Width;
             if (charWidth < 4f)
@@ -363,12 +368,16 @@ namespace ORAO_BASKET.EMULATOR.Controls
             }
 
             if (line.Graphics.Count > 0)
-                DrawLineGraphics(g, line, startX, y, charWidth);
+            {
+                float bandH = line.IsPureGraphics
+                    ? (pureGfxBandHeight > 0f ? pureGfxBandHeight : Math.Clamp((charWidth / 6f) * 8f, 8f, 19f))
+                    : 16f;
+                DrawLineGraphics(g, line, startX, y, charWidth, bandH);
+            }
         }
 
-        private static void DrawLineGraphics(Graphics g, PrinterLine line, float startX, float y, float charWidth)
+        private static void DrawLineGraphics(Graphics g, PrinterLine line, float startX, float y, float charWidth, float pinBandHeight)
         {
-            const float pinBandHeight = 16f; // 8 vertical pins inside LineHeight = 19f
             float dotH = pinBandHeight / 8f;
             var prevSmoothing = g.SmoothingMode;
             g.SmoothingMode = SmoothingMode.None;
@@ -561,11 +570,18 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 Invalidate();
             }
 
-            private static float ComputeTotalHeight(System.Collections.Generic.List<PrinterLine> lines)
+            private static float GetRowHeight(PrinterLine line, float charWidth)
+            {
+                if (line.IsPureGraphics)
+                    return Math.Clamp((charWidth / 6f) * 8f, 8f, LineHeight);
+                return line.HasDoubleHeight ? LineHeight * 2f : LineHeight;
+            }
+
+            private static float ComputeTotalHeight(System.Collections.Generic.List<PrinterLine> lines, float charWidth)
             {
                 float h = 0f;
                 for (int i = 0; i < lines.Count; i++)
-                    h += lines[i].HasDoubleHeight ? LineHeight * 2f : LineHeight;
+                    h += GetRowHeight(lines[i], charWidth);
                 return h;
             }
 
@@ -587,8 +603,11 @@ namespace ORAO_BASKET.EMULATOR.Controls
             public void RefreshPaper(bool autoScroll)
             {
                 var lines = _engine.GetSnapshotLines();
+                float charWidth;
+                using (var g = CreateGraphics())
+                    charWidth = MeasureCharWidth(g);
                 int paperWidth = GetPreferredPaperWidth();
-                int totalTextHeight = (int)Math.Ceiling(ComputeTotalHeight(lines));
+                int totalTextHeight = (int)Math.Ceiling(ComputeTotalHeight(lines, charWidth));
                 int paperHeight = Math.Max(ClientSize.Height, totalTextHeight + BottomPlatenMargin + 24);
                 AutoScrollMinSize = new Size(paperWidth, paperHeight);
 
@@ -612,7 +631,7 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 var lines = _engine.GetSnapshotLines();
                 float charWidth = MeasureCharWidth(g);
                 int paperWidth = tractorMargin * 2 + sidePad * 2 + (int)Math.Ceiling((int)_engine.Model * charWidth) + 8;
-                float totalTextHeight = ComputeTotalHeight(lines);
+                float totalTextHeight = ComputeTotalHeight(lines, charWidth);
                 int virtualHeight = Math.Max(ClientSize.Height, (int)Math.Ceiling(totalTextHeight + BottomPlatenMargin + 24));
                 int left = Math.Max(12, (Math.Max(ClientSize.Width, paperWidth) - paperWidth) / 2);
 
@@ -676,14 +695,18 @@ namespace ORAO_BASKET.EMULATOR.Controls
 
                 float y = platenBottomY - totalTextHeight;
                 float activeLineY = platenBottomY - LineHeight;
+                float activeRowH = LineHeight;
 
                 for (int i = 0; i < lines.Count; i++)
                 {
                     var line = lines[i];
-                    float rowH = line.HasDoubleHeight ? LineHeight * 2f : LineHeight;
+                    float rowH = GetRowHeight(line, charWidth);
 
                     if (i == lines.Count - 1)
+                    {
                         activeLineY = y;
+                        activeRowH = rowH;
+                    }
 
                     if (y > -AutoScrollPosition.Y + ClientSize.Height + rowH)
                         break;
@@ -696,7 +719,8 @@ namespace ORAO_BASKET.EMULATOR.Controls
                         }
                         else
                         {
-                            DrawLineCells(g, line, textX, y + 1, _font);
+                            float drawY = line.IsPureGraphics ? y : y + 1f;
+                            DrawLineCells(g, line, textX, drawY, _font, line.IsPureGraphics ? rowH : 0f);
                         }
                     }
 
@@ -709,7 +733,7 @@ namespace ORAO_BASKET.EMULATOR.Controls
                     ? textX + headAreaWidth * _initHeadFraction
                     : Math.Min(textX + _engine.CurrentColumn * charWidth, textX + headAreaWidth);
 
-                float railY = activeLineY + LineHeight + 3f;
+                float railY = activeLineY + activeRowH + 3f;
                 using var railPen = new Pen(Color.FromArgb(110, 90, 96, 108), 1f);
                 g.DrawLine(railPen, left + tractorMargin, railY, left + paperWidth - tractorMargin, railY);
 

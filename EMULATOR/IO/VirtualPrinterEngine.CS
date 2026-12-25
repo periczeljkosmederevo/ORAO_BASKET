@@ -89,6 +89,29 @@ namespace ORAO_BASKET.EMULATOR.IO
                 return false;
             }
         }
+
+        public bool IsPureGraphics
+        {
+            get
+            {
+                if (Graphics.Count == 0 || IsPageBreak)
+                    return false;
+                for (int i = 0; i < Cells.Count; i++)
+                {
+                    if (!Cells[i].IsSpacer && Cells[i].Character != ' ')
+                        return false;
+                }
+                foreach (var list in Overstrikes.Values)
+                {
+                    for (int i = 0; i < list.Count; i++)
+                    {
+                        if (!list[i].IsSpacer && list[i].Character != ' ')
+                            return false;
+                    }
+                }
+                return true;
+            }
+        }
     }
 
     /// <summary>
