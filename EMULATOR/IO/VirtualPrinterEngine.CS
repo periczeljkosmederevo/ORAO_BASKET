@@ -348,6 +348,7 @@ namespace ORAO_BASKET.EMULATOR.IO
         public void WriteByte(byte b)
         {
             bool changed = false;
+            int formFeedLines = 0;
             lock (_sync)
             {
                 _rawBytes.Add(b);
@@ -360,12 +361,14 @@ namespace ORAO_BASKET.EMULATOR.IO
                 }
                 else
                 {
-                    changed = HandleNormalByte(b);
+                    changed = HandleNormalByte(b, out formFeedLines);
                 }
             }
 
             if (changed)
                 OutputChanged?.Invoke();
+            if (formFeedLines > 0)
+                FormFeedTriggered?.Invoke(formFeedLines);
         }
 
         private void HandleEscByte(byte b)
@@ -436,8 +439,9 @@ namespace ORAO_BASKET.EMULATOR.IO
             }
         }
 
-        private bool HandleNormalByte(byte b)
+        private bool HandleNormalByte(byte b, out int formFeedLines)
         {
+            formFeedLines = 0;
             switch (b)
             {
                 case 0x1B: // ESC
@@ -454,7 +458,7 @@ namespace ORAO_BASKET.EMULATOR.IO
                     return true;
 
                 case 0x0C: // FF (Form Feed) - authentic mechanical behavior: always advance to next page
-                    InsertPageBreak();
+                    formFeedLines = InsertPageBreak(playFormFeedSound: false);
                     return true;
 
                 case 0x09: // HT (Tab, 8-column stops)
@@ -487,6 +491,7 @@ namespace ORAO_BASKET.EMULATOR.IO
                 case 0x07: // BEL
                     return false;
             }
+
 
             if (b >= 0x20 && (b <= 0x7E || (b == 0x7F && _yuAsciiEnabled)))
             {
@@ -548,7 +553,7 @@ namespace ORAO_BASKET.EMULATOR.IO
             _lineOnPage++;
             _lines.Add(new PrinterLine());
             if (playScrollSound)
-                _sound.PlayScrollStep();
+                _sound.PlayCarriageReturn();
 
             if (_lineOnPage >= _linesPerPage)
             {
