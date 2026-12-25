@@ -43,10 +43,30 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
     }
 
+    public sealed class PrinterGraphicSpan
+    {
+        /// <summary>Starting horizontal offset in character columns (0-based).</summary>
+        public int StartColumn { get; }
+
+        /// <summary>Graphic dots per character column: 6 = single (ESC K), 12 = double (ESC L / Y), 24 = quad (ESC Z).</summary>
+        public int DotsPerCharColumn { get; }
+
+        /// <summary>Raw 8-pin vertical slices (bit 7 = top pin, bit 0 = bottom pin).</summary>
+        public byte[] Columns { get; }
+
+        public PrinterGraphicSpan(int startColumn, int dotsPerCharColumn, byte[] columns)
+        {
+            StartColumn = startColumn;
+            DotsPerCharColumn = dotsPerCharColumn;
+            Columns = columns;
+        }
+    }
+
     public sealed class PrinterLine
     {
         public List<PrinterCell> Cells { get; } = new List<PrinterCell>();
         public Dictionary<int, List<PrinterCell>> Overstrikes { get; } = new Dictionary<int, List<PrinterCell>>();
+        public List<PrinterGraphicSpan> Graphics { get; } = new List<PrinterGraphicSpan>();
         public bool IsPageBreak { get; set; }
 
         public bool HasDoubleHeight
@@ -109,9 +129,23 @@ namespace ORAO_BASKET.EMULATOR.IO
         private bool _doubleStrike;
         private bool _condensed;
 
-        // Simple ESC sequence parser
-        private enum EscState { None, Esc, EscDash, EscW }
+        // ESC & ESC/P 8-pin bit-image parser
+        private enum EscState
+        {
+            None,
+            Esc,
+            EscDash,
+            EscW,
+            EscBitImageMode,
+            EscBitImageN1,
+            EscBitImageN2,
+            EscBitImageData
+        }
         private EscState _escState = EscState.None;
+        private int _gfxDotsPerChar = 6;
+        private int _gfxExpectedCols;
+        private int _gfxStartCol;
+        private readonly List<byte> _gfxBuffer = new List<byte>();
 
         public event Action? OutputChanged;
         public event Action? StateChanged;
@@ -294,7 +328,7 @@ namespace ORAO_BASKET.EMULATOR.IO
 
             if (pc == 0xE759 && (ram0210 & 0x80) != 0)
             {
-                WriteByte((byte)(registerA & 0x7F));
+                WriteByte(ShouldPassRaw8Bit() ? registerA : (byte)(registerA & 0x7F));
                 return true;
             }
             return false;
@@ -311,10 +345,21 @@ namespace ORAO_BASKET.EMULATOR.IO
 
             if (pc == 0xEEE9 && (ram0210 & 0x80) != 0)
             {
-                WriteByte((byte)(registerA & 0x7F));
+                WriteByte(ShouldPassRaw8Bit() ? registerA : (byte)(registerA & 0x7F));
                 return true;
             }
             return false;
+        }
+
+        private bool ShouldPassRaw8Bit()
+        {
+            lock (_sync)
+            {
+                return _escState == EscState.EscBitImageMode
+                    || _escState == EscState.EscBitImageN1
+                    || _escState == EscState.EscBitImageN2
+                    || _escState == EscState.EscBitImageData;
+            }
         }
 
         public void Reset(bool clearPaper = true)
@@ -329,6 +374,8 @@ namespace ORAO_BASKET.EMULATOR.IO
                 _doubleStrike = false;
                 _condensed = false;
                 _escState = EscState.None;
+                _gfxExpectedCols = 0;
+                _gfxBuffer.Clear();
 
                 if (clearPaper)
                 {
@@ -424,6 +471,19 @@ namespace ORAO_BASKET.EMULATOR.IO
                         case 'W': // Double width ON/OFF (ESC/P)
                             _escState = EscState.EscW;
                             break;
+                        case 'K': // 8-pin single-density bit-image (60 dpi, 6 dots/col)
+                            BeginBitImage(6);
+                            break;
+                        case 'L': // 8-pin double-density bit-image (120 dpi, 12 dots/col)
+                        case 'Y': // 8-pin high-speed double-density bit-image (120 dpi, 12 dots/col)
+                            BeginBitImage(12);
+                            break;
+                        case 'Z': // 8-pin quadruple-density bit-image (240 dpi, 24 dots/col)
+                            BeginBitImage(24);
+                            break;
+                        case '*': // General bit-image mode: ESC * m n1 n2 data...
+                            _escState = EscState.EscBitImageMode;
+                            break;
                     }
                     break;
 
@@ -436,7 +496,72 @@ namespace ORAO_BASKET.EMULATOR.IO
                     _doubleWidth = b == 1 || b == (byte)'1';
                     _escState = EscState.None;
                     break;
+
+                case EscState.EscBitImageMode:
+                    _gfxDotsPerChar = b switch
+                    {
+                        1 or 2 or 4 => 12,
+                        3 or 6 => 24,
+                        _ => 6
+                    };
+                    _gfxBuffer.Clear();
+                    _gfxStartCol = _col;
+                    _escState = EscState.EscBitImageN1;
+                    break;
+
+                case EscState.EscBitImageN1:
+                    _gfxExpectedCols = b;
+                    _escState = EscState.EscBitImageN2;
+                    break;
+
+                case EscState.EscBitImageN2:
+                    _gfxExpectedCols = Math.Clamp(_gfxExpectedCols + (b * 256), 0, 4096);
+                    if (_gfxExpectedCols == 0)
+                    {
+                        _escState = EscState.None;
+                    }
+                    else
+                    {
+                        _escState = EscState.EscBitImageData;
+                    }
+                    break;
+
+                case EscState.EscBitImageData:
+                    _gfxBuffer.Add(b);
+                    if ((_gfxBuffer.Count & 3) == 1 && b != 0)
+                        _sound.PlayCharTick();
+                    if (_gfxBuffer.Count >= _gfxExpectedCols)
+                    {
+                        CommitBitImageLocked();
+                        _escState = EscState.None;
+                    }
+                    break;
             }
+        }
+
+        private void BeginBitImage(int dotsPerChar)
+        {
+            _gfxDotsPerChar = dotsPerChar;
+            _gfxExpectedCols = 0;
+            _gfxStartCol = _col;
+            _gfxBuffer.Clear();
+            _escState = EscState.EscBitImageN1;
+        }
+
+        private void CommitBitImageLocked()
+        {
+            if (_gfxBuffer.Count == 0)
+                return;
+
+            var line = _lines[^1];
+            var cols = _gfxBuffer.ToArray();
+            line.Graphics.Add(new PrinterGraphicSpan(_gfxStartCol, _gfxDotsPerChar, cols));
+
+            int advanceCols = (cols.Length + _gfxDotsPerChar - 1) / _gfxDotsPerChar;
+            int maxCols = GetActiveMaxColsLocked();
+            _col = Math.Min(maxCols, _gfxStartCol + advanceCols);
+            _gfxBuffer.Clear();
+            _gfxExpectedCols = 0;
         }
 
         private bool HandleNormalByte(byte b, out int formFeedLines)
@@ -615,6 +740,8 @@ namespace ORAO_BASKET.EMULATOR.IO
                     lineCopy.Cells.AddRange(line.Cells);
                     foreach (var kv in line.Overstrikes)
                         lineCopy.Overstrikes[kv.Key] = new List<PrinterCell>(kv.Value);
+                    if (line.Graphics.Count > 0)
+                        lineCopy.Graphics.AddRange(line.Graphics);
                     copy.Add(lineCopy);
                 }
                 return copy;

@@ -361,6 +361,49 @@ namespace ORAO_BASKET.EMULATOR.Controls
 
                 x += step;
             }
+
+            if (line.Graphics.Count > 0)
+                DrawLineGraphics(g, line, startX, y, charWidth);
+        }
+
+        private static void DrawLineGraphics(Graphics g, PrinterLine line, float startX, float y, float charWidth)
+        {
+            const float pinBandHeight = 16f; // 8 vertical pins inside LineHeight = 19f
+            float dotH = pinBandHeight / 8f;
+            var prevSmoothing = g.SmoothingMode;
+            g.SmoothingMode = SmoothingMode.None;
+
+            try
+            {
+                for (int gi = 0; gi < line.Graphics.Count; gi++)
+                {
+                    var span = line.Graphics[gi];
+                    int dotsPerChar = span.DotsPerCharColumn > 0 ? span.DotsPerCharColumn : 6;
+                    float dotW = Math.Max(0.5f, charWidth / dotsPerChar);
+                    float gxBase = startX + span.StartColumn * charWidth;
+
+                    for (int c = 0; c < span.Columns.Length; c++)
+                    {
+                        byte slice = span.Columns[c];
+                        if (slice == 0)
+                            continue;
+
+                        float gx = gxBase + c * dotW;
+                        float drawW = Math.Max(1f, dotW + 0.15f);
+                        float drawH = Math.Max(1f, dotH + 0.15f);
+
+                        for (int bit = 0; bit < 8; bit++)
+                        {
+                            if ((slice & (0x80 >> bit)) != 0)
+                                g.FillRectangle(Brushes.Black, gx, y + bit * dotH, drawW, drawH);
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                g.SmoothingMode = prevSmoothing;
+            }
         }
 
         private static void DrawSingleCell(Graphics g, PrinterCell cell, float x, float y, Font baseFont)
