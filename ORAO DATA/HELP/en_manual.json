@@ -2,8 +2,8 @@
   "_meta": {
     "title": "ORAO BASKET — User Manual",
     "pageWord": "Page",
-    "totalPages": 29,
-    "keyCount": 366,
+    "totalPages": 30,
+    "keyCount": 390,
     "notes": "Keep all HTML tags (<code>, <strong>, <em>, <br/>, <a>, <span>, <sub>), URLs, emails, and ORAO technical terms unchanged."
   },
   "strings": {
@@ -372,6 +372,30 @@
     "prn_36": "Ensure the power button is green (<strong>ONLINE</strong>), then click the <strong>printer icon</strong> to open the virtual paper window.",
     "prn_37": "Enable printer output from ORAO (<code>PTR 1</code>), print text or listings from BASIC/Monitor, and use <strong>Copy</strong>, <strong>Save .TXT</strong>, or <strong>Print</strong> to export your output.",
     "prn_38": "The virtual printer hooks ORAO ROM output (<code>CRT13.ROM</code> at <code>$E76C</code> when <code>PTR 1</code> is active). Condensed ESC/P mode supports up to <strong>132</strong> columns on <strong>P-80</strong> and <strong>66</strong> columns on <strong>P-40</strong>.",
-    "prn_nt_39": "Tip"
+    "prn_nt_39": "Tip",
+    "prn_8b": "<strong>Print Screen Button (PrtSc icon):</strong> prints the current ORAO screen (<code>$6000–$7FFF</code>, 256×256) directly to the active printer (<strong>PEL P-40</strong> or <strong>PEL P-80</strong>) in exact 1:1 proportions. If the printer is not connected, turned off, or offline, a warning dialog is shown. If the current page already contains output, a new page is automatically fed first (<em>Form Feed</em>).",
+    "prn_esc_1": "PEL P-80 — Supported Control &amp; ESC Sequences",
+    "prn_esc_2": "The virtual printer implements strict hardware <code>CR</code>+<code>LF</code> handling (<code>CHR$(13)+CHR$(10)</code> for every new line) and supports the following control and ESC/P formatting commands used by <strong>ORAO 102/103</strong> and <strong>ORAO BASKET</strong>:",
+    "prn_esc_th1": "Sequence",
+    "prn_esc_th2": "Decimal Codes",
+    "prn_esc_th3": "Function",
+    "prn_esc_r1": "<strong>CR</strong> — carriage return to column 0 (no paper feed).",
+    "prn_esc_r2": "<strong>LF</strong> — line feed by 1 row (head stays in the same column).",
+    "prn_esc_r3": "<strong>FF</strong> — advance paper to the top of the next page (Form Feed).",
+    "prn_esc_r4": "<strong>SO / DC4</strong> — double width ON / OFF.",
+    "prn_esc_r5": "<strong>SI / DC2</strong> — condensed printing (132 columns) ON / OFF.",
+    "prn_esc_r6": "Reset all text styles and return print head to column 0.",
+    "prn_esc_r7": "<strong>Bold (Emphasized)</strong> ON / OFF.",
+    "prn_esc_r8": "<strong>Double-Strike</strong> (phase-shifted characters) ON / OFF.",
+    "prn_esc_r9": "<strong>Double height</strong> ON (PEL P-80).",
+    "prn_esc_r10": "<strong>Double width &amp; height</strong> ON (PEL P-80).",
+    "prn_esc_r11": "Double height / width OFF (PEL P-80).",
+    "prn_esc_r12": "<strong>Italic</strong> ON / OFF (ESC/P).",
+    "prn_esc_r13": "<strong>Underline</strong> ON (<code>1</code>) / OFF (<code>0</code>) (ESC/P).",
+    "prn_esc_r14": "<strong>Double width</strong> ON (<code>1</code>) / OFF (<code>0</code>) (ESC/P).",
+    "prn_esc_fig": "Test output on <strong>PEL P-80</strong> demonstrating all normal (80-column) and condensed (132-column) styles: standard, double width, double height, double width &amp; height, bold, double-strike, italic, underline, and <code>ESC W</code> double width.",
+    "toc_video_tutorials": "▶ Video Tutorials",
+    "video_note_title": "Video Tutorials (YouTube)",
+    "video_note_body": "Watch step-by-step video guides for working with <strong>ORAO BASKET</strong> on the official <a href=\"https://www.youtube.com/playlist?list=PLCk-miu0HNNM\" target=\"_blank\" rel=\"noopener noreferrer\">ORAO BASKET YouTube playlist</a>."
   }
 }
