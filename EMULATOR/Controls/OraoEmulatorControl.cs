@@ -1197,7 +1197,7 @@ public sealed class OraoEmulatorControl : UserControl
 
         try
         {
-            OraoTapProgram tap = OraoTapeLoader.LoadFromFile(dialog.FileName);
+            OraoTapProgram tap = OraoTapLoader.LoadFromFile(dialog.FileName);
             if (tap.Type == OraoTapType.Basic)
             {
                 _machine.EnqueueAutoType(tap.BasicText + "\r");

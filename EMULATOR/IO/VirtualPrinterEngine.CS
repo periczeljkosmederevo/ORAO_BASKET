@@ -88,7 +88,6 @@ namespace ORAO_BASKET.EMULATOR.IO
         private PrinterModel _model = PrinterModel.P80;
         private bool _yuAsciiEnabled = true;
         private bool _autoCrOnWrap = true;
-        private bool _lastWasCr;
         private long _lastWriteUtcMs;
         private bool _wasPrintingWhenPoweredOff;
         private bool _isConnected = false;
@@ -330,7 +329,6 @@ namespace ORAO_BASKET.EMULATOR.IO
                 _doubleStrike = false;
                 _condensed = false;
                 _escState = EscState.None;
-                _lastWasCr = false;
 
                 if (clearPaper)
                 {
@@ -446,31 +444,26 @@ namespace ORAO_BASKET.EMULATOR.IO
                     _escState = EscState.Esc;
                     return false;
 
-                case 0x0D: // CR
-                    AdvanceLine();
-                    _lastWasCr = true;
+                case 0x0D: // CR (strogo hardverski: samo povratak glave na kolonu 0, bez pomeranja papira)
+                    _col = 0;
+                    _sound.PlayCarriageReturn();
                     return true;
 
-                case 0x0A: // LF
-                    if (!_lastWasCr)
-                        AdvanceLine();
-                    _lastWasCr = false;
+                case 0x0A: // LF (strogo hardverski: samo pomak papira za 1 red nadole, kolona ostaje ista)
+                    LineFeed();
                     return true;
 
                 case 0x0C: // FF (Form Feed) - authentic mechanical behavior: always advance to next page
-                    _lastWasCr = false;
                     InsertPageBreak();
                     return true;
 
                 case 0x09: // HT (Tab, 8-column stops)
-                    _lastWasCr = false;
                     int nextTab = ((_col / 8) + 1) * 8;
                     while (_col < nextTab && _col < GetActiveMaxColsLocked())
                         PutCharLocked(' ');
                     return true;
 
                 case 0x08: // BS (Backspace) - authentic: moves print head left without erasing ink
-                    _lastWasCr = false;
                     if (_col > 0)
                         _col--;
                     return true;
@@ -494,8 +487,6 @@ namespace ORAO_BASKET.EMULATOR.IO
                 case 0x07: // BEL
                     return false;
             }
-
-            _lastWasCr = false;
 
             if (b >= 0x20 && (b <= 0x7E || (b == 0x7F && _yuAsciiEnabled)))
             {
@@ -550,19 +541,27 @@ namespace ORAO_BASKET.EMULATOR.IO
             }
         }
 
-        private void AdvanceLine()
+        private void LineFeed(bool playScrollSound = true)
         {
             // Authentic PEL P-80: CHR$(14) double-width persists across CR/LF until CHR$(20), ESC 3, or ESC @.
-            _col = 0;
+            // _col ostaje nepromenjen — samo se papir pomera za 1 red nadole.
             _lineOnPage++;
             _lines.Add(new PrinterLine());
-            _sound.PlayCarriageReturn();
+            if (playScrollSound)
+                _sound.PlayScrollStep();
 
             if (_lineOnPage >= _linesPerPage)
             {
                 // Automatski prelaz preko perforacije u toku štampe: samo tihi prelaz reda, bez dugog Form Feed zvuka
                 InsertPageBreak(playFormFeedSound: false);
             }
+        }
+
+        private void AdvanceLine()
+        {
+            _col = 0;
+            _sound.PlayCarriageReturn();
+            LineFeed(playScrollSound: false);
         }
 
         private int InsertPageBreak(bool playFormFeedSound = true)

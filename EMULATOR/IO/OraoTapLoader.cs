@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using ORAO_BASKET.HELPERS;
+using System.Text;
 
 namespace ORAO_BASKET.EMULATOR.IO;
 
@@ -22,7 +23,7 @@ public sealed record OraoTapProgram(
     IReadOnlyList<OraoTapSegment> Segments,
     ushort? AutoStartAddress);
 
-public static class OraoTapeLoader
+public static class OraoTapLoader
 {
     private static readonly byte[] BasicBlockMarker = [0x7F, 0x1B, 0x1B, 0x1B, 0x1B, (byte)'B'];
     private static readonly byte[] ObjectBlockMarker = [0x7F, 0x1B, 0x1B, 0x1B, 0x1B, (byte)'O'];
@@ -39,7 +40,19 @@ public static class OraoTapeLoader
     {
         if (data.Length >= 18 && data[0] == (byte)'h' && data[1] == 0x01 && data[2] == 0x00)
         {
-            return ParseV134(data, fallbackName);
+            byte typeByte = data[13];
+            if (typeByte == (byte)'B' || typeByte == (byte)'O')
+                return ParseV134(data, fallbackName);
+
+            // Prazan/oštećen v1.34 хедер (npr. Teksted_103.tap): probaj sirovi bitstream posle 360 B
+            ReadOnlySpan<byte> body = data.Length > 360 ? data.Slice(360) : data;
+            if (TryParseV154AnyBitOrder(body, fallbackName, out OraoTapProgram? hybridProgram))
+                return hybridProgram!;
+
+            if (body.Length != data.Length && TryParseV154AnyBitOrder(data, fallbackName, out hybridProgram))
+                return hybridProgram!;
+
+            throw new InvalidDataException(LOCALIZATION_HELPER.GetString("emu.err.tap_unknown_type", typeByte));
         }
 
         if (IsV154Format(data))
@@ -47,7 +60,11 @@ public static class OraoTapeLoader
             return ParseV154(data, fallbackName);
         }
 
-        throw new InvalidDataException("Fajl nema validno ORAO TAP zaglavlje ('h' 01 00 ili v1.54 bit-tok).");
+        // Poslednji fallback: skeniraj bitstream bez obzira na header / MSB vs LSB pakovanje
+        if (TryParseV154AnyBitOrder(data, fallbackName, out OraoTapProgram? fallbackProgram))
+            return fallbackProgram!;
+
+        throw new InvalidDataException(LOCALIZATION_HELPER.GetString("emu.err.tap_header"));
     }
 
     private static OraoTapProgram ParseV134(ReadOnlySpan<byte> data, string fallbackName)
@@ -95,7 +112,7 @@ public static class OraoTapeLoader
                 autoStart);
         }
 
-        throw new InvalidDataException($"Nepoznat tip TAP programa: 0x{typeByte:X2}.");
+        throw new InvalidDataException(LOCALIZATION_HELPER.GetString("emu.err.tap_unknown_type", typeByte));
     }
 
     private static List<OraoTapSegment> ExtractAllObjectSegments(ReadOnlySpan<byte> data, string fallbackName)
@@ -261,7 +278,7 @@ public static class OraoTapeLoader
             return data[^byteCount..].ToArray();
         }
 
-        throw new InvalidDataException("TAP fajl je skraćen i ne sadrži kompletan objektni kod.");
+        throw new InvalidDataException(LOCALIZATION_HELPER.GetString("emu.err.tap_truncated"));
     }
 
     private static bool IsV154Format(ReadOnlySpan<byte> data)
@@ -281,6 +298,26 @@ public static class OraoTapeLoader
 
     private static OraoTapProgram ParseV154(ReadOnlySpan<byte> data, string fallbackName)
     {
+        if (TryParseV154AnyBitOrder(data, fallbackName, out OraoTapProgram? program))
+            return program!;
+
+        throw new InvalidDataException(LOCALIZATION_HELPER.GetString("emu.err.tap_v154_blocks"));
+    }
+
+    private static bool TryParseV154AnyBitOrder(ReadOnlySpan<byte> data, string fallbackName, out OraoTapProgram? program)
+    {
+        if (TryParseBitstream(data, msbFirst: true, fallbackName, out program))
+            return true;
+
+        return TryParseBitstream(data, msbFirst: false, fallbackName, out program);
+    }
+
+    private static bool TryParseBitstream(ReadOnlySpan<byte> data, bool msbFirst, string fallbackName, out OraoTapProgram? program)
+    {
+        program = null;
+        if (data.Length < 32)
+            return false;
+
         int startByte = (data[0] == (byte)'O' || data[0] == (byte)'B') ? 1 : 0;
         int totalBits = (data.Length - startByte) * 8;
         byte[] bits = new byte[totalBits];
@@ -288,8 +325,16 @@ public static class OraoTapeLoader
         for (int i = startByte; i < data.Length; i++)
         {
             byte b = data[i];
-            for (int k = 7; k >= 0; k--)
-                bits[bi++] = (byte)((b >> k) & 1);
+            if (msbFirst)
+            {
+                for (int k = 7; k >= 0; k--)
+                    bits[bi++] = (byte)((b >> k) & 1);
+            }
+            else
+            {
+                for (int k = 0; k < 8; k++)
+                    bits[bi++] = (byte)((b >> k) & 1);
+            }
         }
 
         var segments = new List<OraoTapSegment>();
@@ -351,7 +396,10 @@ public static class OraoTapeLoader
                     ushort startAddr = (ushort)(ReadLsbByte(bits, pos + 17 * 8) | (ReadLsbByte(bits, pos + 18 * 8) << 8));
                     ushort byteCount = (ushort)(ReadLsbByte(bits, pos + 19 * 8) | (ReadLsbByte(bits, pos + 20 * 8) << 8));
 
-                    // Posle 256-bajtnog zaglavlja preskačemo 0xFF lider i tražimo sledeći 0x7F početak koda
+                    byte expectedBl = (byte)((byteCount & 0xFF) < 255 ? (byteCount & 0xFF) + 1 : 0);
+                    byte expectedBh = (byte)(((byteCount >> 8) & 0xFF) < 255 ? ((byteCount >> 8) & 0xFF) + 1 : 0);
+
+                    // Posle 256-bajtnog zaglavlja preskačemo lider i tražimo 0x7F početak koda (ili tačan kodMarker)
                     int searchBit = pos + 256 * 8;
                     while (searchBit < bits.Length && bits[searchBit] == 0)
                         searchBit++;
@@ -359,8 +407,23 @@ public static class OraoTapeLoader
                         searchBit++;
 
                     int dataMarkerBit = searchBit - 7;
-                    if (dataMarkerBit >= 0 && dataMarkerBit + (3 + byteCount) * 8 <= bits.Length &&
-                        ReadLsbByte(bits, dataMarkerBit) == 0x7F)
+                    if (dataMarkerBit < 0 || dataMarkerBit + (3 + byteCount) * 8 > bits.Length ||
+                        ReadLsbByte(bits, dataMarkerBit) != 0x7F)
+                    {
+                        dataMarkerBit = -1;
+                        for (int p = pos + 256 * 8; p + (3 + byteCount) * 8 <= bits.Length; p++)
+                        {
+                            if (ReadLsbByte(bits, p) == 0x7F &&
+                                ReadLsbByte(bits, p + 8) == expectedBl &&
+                                ReadLsbByte(bits, p + 16) == expectedBh)
+                            {
+                                dataMarkerBit = p;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (dataMarkerBit >= 0 && dataMarkerBit + (3 + byteCount) * 8 <= bits.Length)
                     {
                         int payloadBit = dataMarkerBit + 3 * 8;
                         byte[] objBytes = new byte[byteCount];
@@ -378,7 +441,7 @@ public static class OraoTapeLoader
 
         if (detectedType == (byte)'B')
         {
-            return new OraoTapProgram(
+            program = new OraoTapProgram(
                 OraoTapType.Basic,
                 primaryName,
                 NormalizeBasicNewLines(basicSb.ToString()),
@@ -386,12 +449,13 @@ public static class OraoTapeLoader
                 Array.Empty<byte>(),
                 Array.Empty<OraoTapSegment>(),
                 null);
+            return true;
         }
 
         if (detectedType == (byte)'O' && segments.Count > 0)
         {
             OraoTapSegment primary = segments[^1];
-            return new OraoTapProgram(
+            program = new OraoTapProgram(
                 OraoTapType.ObjectCode,
                 primaryName,
                 string.Empty,
@@ -399,9 +463,10 @@ public static class OraoTapeLoader
                 primary.Bytes,
                 segments,
                 TryDetectAutoStartAddress(segments));
+            return true;
         }
 
-        throw new InvalidDataException("v1.54 TAP fajl ne sadrži prepoznatljive ORAO blokove.");
+        return false;
     }
 
     private static byte ReadLsbByte(byte[] bits, int bitPos)
