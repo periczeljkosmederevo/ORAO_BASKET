@@ -98,6 +98,12 @@ public sealed class OraoEmulatorControl : UserControl
     private VirtualPrinterForm? _printerForm;
     private readonly NonSelectableButton _btnPrinterPower;
     private readonly NonSelectableButton _btnOpenPrinter;
+    private readonly NonSelectableButton _btnPrintScreen;
+    private byte[] _printScreenData = [];
+    private int _printScreenPos;
+    private int _printScreenChunkSize = 8;
+    private long _printScreenStartAtMs;
+    private readonly System.Windows.Forms.Timer _printScreenTimer;
     private readonly Panel _cassetteVisual;
     private readonly NonSelectableButton _btnTapeEject;
     private readonly NonSelectableButton _btnTapeRewind;
@@ -516,7 +522,60 @@ public sealed class OraoEmulatorControl : UserControl
             FocusScreen();
         };
 
-        _printerDeckPanel.Controls.AddRange([_lblPrinterStatus, _btnPrinterPower, _btnOpenPrinter]);
+        _btnPrintScreen = new NonSelectableButton
+        {
+            Text = string.Empty,
+            AutoSize = false,
+            Size = new Size(34, 22),
+            FlatStyle = FlatStyle.Flat,
+            BackColor = Color.FromArgb(32, 34, 40),
+            ForeColor = Color.White,
+            Padding = Padding.Empty,
+            Margin = new Padding(4, 0, 0, 0)
+        };
+        _btnPrintScreen.FlatAppearance.BorderSize = 1;
+        _btnPrintScreen.FlatAppearance.BorderColor = Color.FromArgb(72, 76, 86);
+        _btnPrintScreen.Paint += (_, e) =>
+        {
+            var g = e.Graphics;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            int w = _btnPrintScreen.ClientSize.Width;
+            int h = _btnPrintScreen.ClientSize.Height;
+            int x = (w - 18) / 2;
+            int y = (h - 15) / 2;
+
+            bool ready = _machine.Printer.IsReadyForHandshake;
+            Color fg = ready ? Color.FromArgb(225, 228, 235) : Color.FromArgb(125, 128, 138);
+            Color accent = ready ? Color.FromArgb(90, 210, 125) : Color.FromArgb(120, 122, 130);
+
+            using var linePen = new Pen(fg, 1.3f);
+            using var screenBrush = new SolidBrush(Color.FromArgb(16, 18, 22));
+            using var accentPen = new Pen(accent, 1.5f)
+            {
+                StartCap = System.Drawing.Drawing2D.LineCap.Round,
+                EndCap = System.Drawing.Drawing2D.LineCap.Round
+            };
+
+            // Mini monitor frame (PrtSc)
+            g.FillRectangle(screenBrush, x + 1, y, 16, 11);
+            g.DrawRectangle(linePen, x + 1, y, 16, 11);
+
+            // Monitor stand
+            g.DrawLine(linePen, x + 9, y + 11, x + 9, y + 14);
+            g.DrawLine(linePen, x + 5, y + 14, x + 13, y + 14);
+
+            // Downward capture arrow inside screen
+            g.DrawLine(accentPen, x + 9, y + 2.5f, x + 9, y + 8f);
+            g.DrawLine(accentPen, x + 6.5f, y + 5.8f, x + 9, y + 8.3f);
+            g.DrawLine(accentPen, x + 11.5f, y + 5.8f, x + 9, y + 8.3f);
+        };
+        _btnPrintScreen.Click += (_, _) =>
+        {
+            PrintScreenToPrinter();
+            FocusScreen();
+        };
+
+        _printerDeckPanel.Controls.AddRange([_lblPrinterStatus, _btnPrinterPower, _btnOpenPrinter, _btnPrintScreen]);
         _topPanel.Controls.Add(_printerDeckPanel);
 
         _screenHost = new Panel
@@ -547,6 +606,9 @@ public sealed class OraoEmulatorControl : UserControl
 
         _tickTimer = new System.Windows.Forms.Timer { Interval = 20 };
         _tickTimer.Tick += OnTimerTick;
+        _printScreenTimer = new System.Windows.Forms.Timer { Interval = 15 };
+        _printScreenTimer.Tick += (_, _) => ProcessNextPrintScreenChunk();
+
         _tickTimer.Start();
     }
 
@@ -609,8 +671,195 @@ public sealed class OraoEmulatorControl : UserControl
             : Color.FromArgb(95, 25, 25);
         _btnPrinterPower.Invalidate();
         _btnOpenPrinter.Invalidate();
+        _btnPrintScreen.Invalidate();
         _tapeToolTip.SetToolTip(_btnPrinterPower, LOCALIZATION_HELPER.GetString("emu.printer.tip.power", "Power ON / OFF"));
         _tapeToolTip.SetToolTip(_btnOpenPrinter, LOCALIZATION_HELPER.GetString("emu.printer.tip.open", "Open printer window"));
+        _tapeToolTip.SetToolTip(_btnPrintScreen, LOCALIZATION_HELPER.GetString("emu.printer.tip.prtsc", "Štampaj ekran (PrtSc)"));
+    }
+
+    private void PrintScreenToPrinter()
+    {
+        if (_printScreenTimer.Enabled)
+            return;
+
+        var printer = _machine.Printer;
+        if (!printer.IsConnected)
+        {
+            MessageBox.Show(
+                this,
+                LOCALIZATION_HELPER.GetString("emu.printer.err.not_connected", "Štampač nije povezan. Izaberite PEL P-40 ili PEL P-80 u podešavanjima."),
+                LOCALIZATION_HELPER.GetString("emu.printer.err.title", "Štampač nije spreman"),
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+            return;
+        }
+
+        if (!printer.IsPoweredOn)
+        {
+            MessageBox.Show(
+                this,
+                LOCALIZATION_HELPER.GetString("emu.printer.err.powered_off", "Štampač je isključen. Uključite ga na dugme ON/OFF pre štampe ekrana."),
+                LOCALIZATION_HELPER.GetString("emu.printer.err.title", "Štampač nije spreman"),
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+            return;
+        }
+
+        if (!printer.IsOnline)
+        {
+            MessageBox.Show(
+                this,
+                LOCALIZATION_HELPER.GetString("emu.printer.err.offline", "Štampač je u OFFLINE režimu. Prebacite ga na ONLINE pre štampe ekrana."),
+                LOCALIZATION_HELPER.GetString("emu.printer.err.title", "Štampač nije spreman"),
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+            return;
+        }
+
+        OpenVirtualPrinter();
+
+        // Ako na tekućoj strani već ima štampe, uvuci novu stranu pre početka PrtSc štampe
+        int ffDelayMs = 0;
+        if (printer.HasContentOnCurrentPage)
+        {
+            int linesRemaining = printer.LinesRemainingOnPage;
+            printer.FormFeed();
+            ffDelayMs = Math.Max(220, linesRemaining * 22 + 120);
+        }
+
+        // Snapshot VRAM at click time so scrolling/game updates don't tear the image mid-print
+        byte[] vram = new byte[OraoMachine.VideoRamLength];
+        Array.Copy(_machine.Memory, OraoMachine.VideoRamStart, vram, 0, OraoMachine.VideoRamLength);
+
+        const int bytesPerRow = 32;   // 256 px / 8
+        const int totalRows = 256;    // $6000..$7FFF (8 KB)
+
+        var stream = new List<byte>(printer.Model == PrinterModel.P80 ? 38000 : 8600);
+
+        if (printer.Model == PrinterModel.P80)
+        {
+            // P-80: centrirano 8 razmaka + ESC L 0 3 (768 kolona, 3x1.5 = tačno 1:1 proporcija)
+            ReadOnlySpan<int> rowMap =
+            [
+                0, 0, 1, 2, 2, 3, 4, 4,
+                5, 6, 6, 7, 8, 8, 9, 10,
+                10, 11, 12, 12, 13, 14, 14, 15
+            ];
+
+            for (int baseRow = 0; baseRow < totalRows; baseRow += 16)
+            {
+                for (int sub = 0; sub < 24; sub += 8)
+                {
+                    for (int s = 0; s < 8; s++)
+                        stream.Add(0x20);
+
+                    stream.Add(0x1B);
+                    stream.Add(0x4C); // ESC L (double density, 12 dots/col)
+                    stream.Add(0x00);
+                    stream.Add(0x03); // 768 columns
+
+                    for (int bx = 0; bx < bytesPerRow; bx++)
+                    {
+                        for (int bit = 0; bit < 8; bit++)
+                        {
+                            byte mask = (byte)(1 << bit);
+                            byte outByte = 0;
+                            for (int p = 0; p < 8; p++)
+                            {
+                                int srcRow = baseRow + rowMap[sub + p];
+                                outByte <<= 1;
+                                if ((vram[srcRow * bytesPerRow + bx] & mask) != 0)
+                                    outByte |= 1;
+                            }
+                            stream.Add(outByte);
+                            stream.Add(outByte);
+                            stream.Add(outByte);
+                        }
+                    }
+
+                    stream.Add(0x0D);
+                    stream.Add(0x0A);
+                }
+            }
+
+            _printScreenChunkSize = 24; // ~0.5 s po traci (realistična brzina glave)
+        }
+        else
+        {
+            // P-40: ESC K 0 1 (256 kolona, 1x1)
+            for (int baseRow = 0; baseRow < totalRows; baseRow += 8)
+            {
+                stream.Add(0x1B);
+                stream.Add(0x4B); // ESC K (single density, 6 dots/col)
+                stream.Add(0x00);
+                stream.Add(0x01); // 256 columns
+
+                for (int bx = 0; bx < bytesPerRow; bx++)
+                {
+                    for (int bit = 0; bit < 8; bit++)
+                    {
+                        byte mask = (byte)(1 << bit);
+                        byte outByte = 0;
+                        for (int r = 0; r < 8; r++)
+                        {
+                            int srcRow = baseRow + r;
+                            outByte <<= 1;
+                            if ((vram[srcRow * bytesPerRow + bx] & mask) != 0)
+                                outByte |= 1;
+                        }
+                        stream.Add(outByte);
+                    }
+                }
+
+                stream.Add(0x0D);
+                stream.Add(0x0A);
+            }
+
+            _printScreenChunkSize = 8; // ~0.5 s po traci (realistična brzina glave)
+        }
+
+        // Reset štampača (ESC @) na kraju štampe ekrana
+        stream.Add(0x1B);
+        stream.Add(0x40);
+
+        _printScreenData = stream.ToArray();
+        _printScreenPos = 0;
+        _printScreenStartAtMs = Environment.TickCount64 + ffDelayMs;
+
+        _btnPrintScreen.Enabled = false;
+        _btnPrintScreen.Invalidate();
+        _printScreenTimer.Start();
+    }
+
+    private void ProcessNextPrintScreenChunk()
+    {
+        var printer = _machine.Printer;
+        if (_printScreenPos >= _printScreenData.Length || !printer.IsConnected || !printer.IsPoweredOn || !printer.IsOnline)
+        {
+            _printScreenTimer.Stop();
+            _printScreenData = [];
+            _printScreenPos = 0;
+            _btnPrintScreen.Enabled = true;
+            _btnPrintScreen.Invalidate();
+            return;
+        }
+
+        if (Environment.TickCount64 < _printScreenStartAtMs)
+            return;
+
+        int end = Math.Min(_printScreenData.Length, _printScreenPos + _printScreenChunkSize);
+        for (int i = _printScreenPos; i < end; i++)
+            printer.WriteByte(_printScreenData[i]);
+        _printScreenPos = end;
+
+        if (_printScreenPos >= _printScreenData.Length)
+        {
+            _printScreenTimer.Stop();
+            _printScreenData = [];
+            _printScreenPos = 0;
+            _btnPrintScreen.Enabled = true;
+            _btnPrintScreen.Invalidate();
+        }
     }
 
     public void FocusScreen() => _screenControl.Focus();
@@ -1689,6 +1938,8 @@ public sealed class OraoEmulatorControl : UserControl
         {
             LOCALIZATION_HELPER.LanguageChanged -= OnLanguageChanged;
             _machine.Printer.StateChanged -= UpdatePrinterBarUi;
+            _printScreenTimer.Stop();
+            _printScreenTimer.Dispose();
             _tickTimer.Stop();
             _tickTimer.Dispose();
             _machine.Tape.Stop();

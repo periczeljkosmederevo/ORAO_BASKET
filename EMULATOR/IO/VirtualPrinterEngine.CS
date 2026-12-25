@@ -197,6 +197,8 @@ namespace ORAO_BASKET.EMULATOR.IO
         private int _gfxDotsPerChar = 6;
         private int _gfxExpectedCols;
         private int _gfxStartCol;
+        private int _activeGfxSpanIndex = -1;
+        private PrinterLine? _activeGfxLine;
         private List<byte> _gfxBuffer = new List<byte>();
 
         public VirtualPrinterEngine()
@@ -419,6 +421,24 @@ namespace ORAO_BASKET.EMULATOR.IO
 
         public int CurrentColumn { get { lock (_sync) return _col; } }
         public int CurrentLineCount { get { lock (_sync) return _lines.Count; } }
+        public int LinesRemainingOnPage { get { lock (_sync) return Math.Max(0, _linesPerPage - _lineOnPage); } }
+        public bool HasContentOnCurrentPage
+        {
+            get
+            {
+                lock (_sync)
+                {
+                    if (_lineOnPage > 0 || _col > 0)
+                        return true;
+                    if (_lines.Count > 0)
+                    {
+                        var last = _lines[^1];
+                        return last.Cells.Count > 0 || last.Graphics.Count > 0;
+                    }
+                    return false;
+                }
+            }
+        }
         public int CurrentPageCount { get { lock (_sync) return _pageCount; } }
         public int TotalBytesReceived { get { lock (_sync) return _rawBytes.Count; } }
 
@@ -514,8 +534,7 @@ namespace ORAO_BASKET.EMULATOR.IO
 
                 if (_escState != EscState.None)
                 {
-                    HandleEscByte(b);
-                    changed = true;
+                    changed = HandleEscByte(b);
                 }
                 else
                 {
@@ -529,7 +548,7 @@ namespace ORAO_BASKET.EMULATOR.IO
                 FormFeedTriggered?.Invoke(formFeedLines);
         }
 
-        private void HandleEscByte(byte b)
+        private bool HandleEscByte(byte b)
         {
             switch (_escState)
             {
@@ -645,9 +664,17 @@ namespace ORAO_BASKET.EMULATOR.IO
                     {
                         CommitBitImageLocked();
                         _escState = EscState.None;
+                        return true;
                     }
-                    break;
+                    // Progressive head & dot update every char-column worth of slices (6/12/24)
+                    if ((_gfxBuffer.Count % _gfxDotsPerChar) == 0)
+                    {
+                        FlushLiveBitImageLocked();
+                        return true;
+                    }
+                    return false;
             }
+            return _escState == EscState.None;
         }
 
         private void BeginBitImage(int dotsPerChar)
@@ -655,8 +682,33 @@ namespace ORAO_BASKET.EMULATOR.IO
             _gfxDotsPerChar = dotsPerChar;
             _gfxExpectedCols = 0;
             _gfxStartCol = _col;
+            _activeGfxSpanIndex = -1;
+            _activeGfxLine = null;
             _gfxBuffer.Clear();
             _escState = EscState.EscBitImageN1;
+        }
+
+        private void FlushLiveBitImageLocked()
+        {
+            if (_gfxBuffer.Count == 0)
+                return;
+
+            var line = _lines[^1];
+            var span = new PrinterGraphicSpan(_gfxStartCol, _gfxDotsPerChar, _gfxBuffer.ToArray());
+            if (_activeGfxLine == line && _activeGfxSpanIndex >= 0 && _activeGfxSpanIndex < line.Graphics.Count)
+            {
+                line.Graphics[_activeGfxSpanIndex] = span;
+            }
+            else
+            {
+                _activeGfxLine = line;
+                _activeGfxSpanIndex = line.Graphics.Count;
+                line.Graphics.Add(span);
+            }
+
+            int advanceCols = (_gfxBuffer.Count + _gfxDotsPerChar - 1) / _gfxDotsPerChar;
+            int maxCols = GetActiveMaxColsLocked();
+            _col = Math.Min(maxCols, _gfxStartCol + advanceCols);
         }
 
         private void CommitBitImageLocked()
@@ -664,13 +716,9 @@ namespace ORAO_BASKET.EMULATOR.IO
             if (_gfxBuffer.Count == 0)
                 return;
 
-            var line = _lines[^1];
-            var cols = _gfxBuffer.ToArray();
-            line.Graphics.Add(new PrinterGraphicSpan(_gfxStartCol, _gfxDotsPerChar, cols));
-
-            int advanceCols = (cols.Length + _gfxDotsPerChar - 1) / _gfxDotsPerChar;
-            int maxCols = GetActiveMaxColsLocked();
-            _col = Math.Min(maxCols, _gfxStartCol + advanceCols);
+            FlushLiveBitImageLocked();
+            _activeGfxSpanIndex = -1;
+            _activeGfxLine = null;
             _gfxBuffer.Clear();
             _gfxExpectedCols = 0;
         }
