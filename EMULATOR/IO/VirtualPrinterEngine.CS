@@ -124,8 +124,37 @@ namespace ORAO_BASKET.EMULATOR.IO
     public sealed class VirtualPrinterEngine : IDisposable
     {
         private readonly object _sync = new object();
-        private readonly List<PrinterLine> _lines = new List<PrinterLine> { new PrinterLine() };
-        private readonly List<byte> _rawBytes = new List<byte>();
+        private sealed class PrinterBuffer
+        {
+            public List<PrinterLine> Lines = new List<PrinterLine> { new PrinterLine() };
+            public List<byte> RawBytes = new List<byte>();
+            public long LastWriteUtcMs;
+            public bool WasPrintingWhenPoweredOff;
+            public int Col;
+            public int LineOnPage;
+            public int PageCount = 1;
+            public bool Bold;
+            public bool Underline;
+            public bool Italic;
+            public bool DoubleWidth;
+            public bool DoubleHeight;
+            public bool DoubleStrike;
+            public bool Condensed;
+            public EscState EscState = EscState.None;
+            public int GfxDotsPerChar = 6;
+            public int GfxExpectedCols;
+            public int GfxStartCol;
+            public List<byte> GfxBuffer = new List<byte>();
+        }
+
+        private readonly Dictionary<PrinterModel, PrinterBuffer> _buffers = new Dictionary<PrinterModel, PrinterBuffer>
+        {
+            [PrinterModel.P40] = new PrinterBuffer(),
+            [PrinterModel.P80] = new PrinterBuffer()
+        };
+
+        private List<PrinterLine> _lines = new List<PrinterLine> { new PrinterLine() };
+        private List<byte> _rawBytes = new List<byte>();
         private readonly PrinterSoundPlayer _sound = new PrinterSoundPlayer();
 
         private PrinterModel _model = PrinterModel.P80;
@@ -168,7 +197,12 @@ namespace ORAO_BASKET.EMULATOR.IO
         private int _gfxDotsPerChar = 6;
         private int _gfxExpectedCols;
         private int _gfxStartCol;
-        private readonly List<byte> _gfxBuffer = new List<byte>();
+        private List<byte> _gfxBuffer = new List<byte>();
+
+        public VirtualPrinterEngine()
+        {
+            LoadCurrentBufferLocked();
+        }
 
         public event Action? OutputChanged;
         public event Action? StateChanged;
@@ -194,11 +228,65 @@ namespace ORAO_BASKET.EMULATOR.IO
                 {
                     if (_model == value)
                         return;
+                    SaveCurrentBufferLocked();
                     _model = value;
+                    LoadCurrentBufferLocked();
                 }
                 OutputChanged?.Invoke();
                 StateChanged?.Invoke();
             }
+        }
+
+        private void SaveCurrentBufferLocked()
+        {
+            var buf = _buffers[_model];
+            buf.Lines = _lines;
+            buf.RawBytes = _rawBytes;
+            buf.LastWriteUtcMs = _lastWriteUtcMs;
+            buf.WasPrintingWhenPoweredOff = _wasPrintingWhenPoweredOff;
+            buf.Col = _col;
+            buf.LineOnPage = _lineOnPage;
+            buf.PageCount = _pageCount;
+            buf.Bold = _bold;
+            buf.Underline = _underline;
+            buf.Italic = _italic;
+            buf.DoubleWidth = _doubleWidth;
+            buf.DoubleHeight = _doubleHeight;
+            buf.DoubleStrike = _doubleStrike;
+            buf.Condensed = _condensed;
+            buf.EscState = _escState;
+            buf.GfxDotsPerChar = _gfxDotsPerChar;
+            buf.GfxExpectedCols = _gfxExpectedCols;
+            buf.GfxStartCol = _gfxStartCol;
+            buf.GfxBuffer = _gfxBuffer;
+        }
+
+        private void LoadCurrentBufferLocked()
+        {
+            if (!_buffers.TryGetValue(_model, out var buf))
+            {
+                buf = new PrinterBuffer();
+                _buffers[_model] = buf;
+            }
+            _lines = buf.Lines;
+            _rawBytes = buf.RawBytes;
+            _lastWriteUtcMs = buf.LastWriteUtcMs;
+            _wasPrintingWhenPoweredOff = buf.WasPrintingWhenPoweredOff;
+            _col = buf.Col;
+            _lineOnPage = buf.LineOnPage;
+            _pageCount = buf.PageCount;
+            _bold = buf.Bold;
+            _underline = buf.Underline;
+            _italic = buf.Italic;
+            _doubleWidth = buf.DoubleWidth;
+            _doubleHeight = buf.DoubleHeight;
+            _doubleStrike = buf.DoubleStrike;
+            _condensed = buf.Condensed;
+            _escState = buf.EscState;
+            _gfxDotsPerChar = buf.GfxDotsPerChar;
+            _gfxExpectedCols = buf.GfxExpectedCols;
+            _gfxStartCol = buf.GfxStartCol;
+            _gfxBuffer = buf.GfxBuffer;
         }
 
         /// <summary>Nominalna brzina štampanja (SK 9/1986): P-40 = 40 z/s, P-80 = 100 z/s.</summary>
