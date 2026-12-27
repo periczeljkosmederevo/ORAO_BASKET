@@ -98,7 +98,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             //
             #region
             //
-            // Memorija računara ORAO ima kapacitet 65535 + 1 bajtova (64 KB)
+            // Memorija računara ORAO ima kapacitet 65536 bajtova (64 KB)
             // Adresni prostor je od 0000 do FFFF heksadecimalno
             //
             // Nulti blok 		od 0000 do 03FF
