@@ -1,4 +1,62 @@
-﻿using ORAO_BASKET.HELPERS;
+﻿/******************************************************************************
+ * Class name    : OraoTapLoader                                              *
+ * Class ver.    : 1.0                                                        *
+ * Created by    : MS Visual Studio 2026                                      *
+ * Code author   : Perić Željko with Gemini AI                                *
+ * Code language : C#                                                         *
+ * Date created  : 27.12.2026                                                 *
+ * Time created  : 19:58                                                      *
+ *                                                                            *
+ *                                                                            *
+ * Class Description :                                                        *
+ * Parser ORAO TAP kasetnih formata (v1.34 i v1.54 bitstream)                 *
+ * za učitavanje BASIC i višekodeksnih mašinskih programa.                    *
+ *                                                                            *
+ *                                                     All the best,          *
+ *                                                     Author                 *
+ *                                                                            *
+ ******************************************************************************/
+/************************************************************************
+ * Program Licence :                                                    *
+ *                                                                      *
+ * Copyright  27.12.2026, Perić Željko                                  *
+ * (periczeljkosmederevo@yahoo.com)                                     *
+ *                                                                      *
+ * According to it's main purpose , this program is licensed            *
+ * under the therms of 'Free Software' licence agreement.               *
+ *                                                                      *
+ * If You do not know what those therms applies to                      *
+ * please read explanation at the following link :                      *
+ * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
+ *                                                                      *
+ * Since it is Free Software this program has no warranty of any kind.  *
+ ************************************************************************
+ * Ethical Notice :                                                     *
+ *                                                                      *
+ * It is not ethical to change program code signed by it's author       *
+ * and then to redistribute it under the same author name ,             *
+ * especially if it is incorrect.                                       *
+ *                                                                      *
+ * It is recommended that if You make improvement in program code ,     *
+ * to make remarks of it and then to sign it with Your own name ,       *
+ * for further redistribution as new major version of program.          *
+ *                                                                      *
+ * Author name and references of old program code version should be     *
+ * kept , for tracking history of program development.                  *
+ *                                                                      *
+ * For any further information please contact code author at his email. *
+ ************************************************************************/
+
+/****************************************
+ * List Of Revisions                    *
+ ****************************************
+ * Author : Perić Željko with Gemini AI *
+ * Date   : 27.12.2026                  *
+ * Dodato zaglavlje i izvršena revizija *
+ * komentara na srpskoj latinici.       *
+ ****************************************/
+
+using ORAO_BASKET.HELPERS;
 using System.Text;
 
 namespace ORAO_BASKET.EMULATOR.IO;
@@ -44,7 +102,7 @@ public static class OraoTapLoader
             if (typeByte == (byte)'B' || typeByte == (byte)'O')
                 return ParseV134(data, fallbackName);
 
-            // Prazan/oštećen v1.34 хедер (npr. Teksted_103.tap): probaj sirovi bitstream posle 360 B
+            // Prazan/oštećen v1.34 heder (npr. Teksted_103.tap): probaj sirovi tok bitova posle 360 B
             ReadOnlySpan<byte> body = data.Length > 360 ? data.Slice(360) : data;
             if (TryParseV154AnyBitOrder(body, fallbackName, out OraoTapProgram? hybridProgram))
                 return hybridProgram!;
@@ -60,7 +118,7 @@ public static class OraoTapLoader
             return ParseV154(data, fallbackName);
         }
 
-        // Poslednji fallback: skeniraj bitstream bez obzira na header / MSB vs LSB pakovanje
+        // Poslednja alternativa: skeniraj tok bitova bez obzira na zaglavlje / MSB ili LSB pakovanje
         if (TryParseV154AnyBitOrder(data, fallbackName, out OraoTapProgram? fallbackProgram))
             return fallbackProgram!;
 
@@ -271,7 +329,7 @@ public static class OraoTapLoader
             }
         }
 
-        // Fallback: poslednjih byteCount bajtova
+        // Alternativa: poslednjih byteCount bajtova
         if (data.Length >= byteCount)
         {
             nextOffset = data.Length;

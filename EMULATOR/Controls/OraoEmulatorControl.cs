@@ -1,4 +1,62 @@
-﻿using ORAO_BASKET.EMULATOR.Emulation;
+﻿/******************************************************************************
+ * Class name    : OraoEmulatorControl                                        *
+ * Class ver.    : 1.0                                                        *
+ * Created by    : MS Visual Studio 2026                                      *
+ * Code author   : Perić Željko with Gemini AI                                *
+ * Code language : C#                                                         *
+ * Date created  : 27.12.2026                                                 *
+ * Time created  : 19:58                                                      *
+ *                                                                            *
+ *                                                                            *
+ * Class Description :                                                        *
+ * Glavna WinForms kontrola ugrađenog ORAO 102/103 emulatora                  *
+ * sa ekranom, virtuelnim kasetofonom, štampačem i menijima.                  *
+ *                                                                            *
+ *                                                     All the best,          *
+ *                                                     Author                 *
+ *                                                                            *
+ ******************************************************************************/
+/************************************************************************
+ * Program Licence :                                                    *
+ *                                                                      *
+ * Copyright  27.12.2026, Perić Željko                                  *
+ * (periczeljkosmederevo@yahoo.com)                                     *
+ *                                                                      *
+ * According to it's main purpose , this program is licensed            *
+ * under the therms of 'Free Software' licence agreement.               *
+ *                                                                      *
+ * If You do not know what those therms applies to                      *
+ * please read explanation at the following link :                      *
+ * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
+ *                                                                      *
+ * Since it is Free Software this program has no warranty of any kind.  *
+ ************************************************************************
+ * Ethical Notice :                                                     *
+ *                                                                      *
+ * It is not ethical to change program code signed by it's author       *
+ * and then to redistribute it under the same author name ,             *
+ * especially if it is incorrect.                                       *
+ *                                                                      *
+ * It is recommended that if You make improvement in program code ,     *
+ * to make remarks of it and then to sign it with Your own name ,       *
+ * for further redistribution as new major version of program.          *
+ *                                                                      *
+ * Author name and references of old program code version should be     *
+ * kept , for tracking history of program development.                  *
+ *                                                                      *
+ * For any further information please contact code author at his email. *
+ ************************************************************************/
+
+/****************************************
+ * List Of Revisions                    *
+ ****************************************
+ * Author : Perić Željko with Gemini AI *
+ * Date   : 27.12.2026                  *
+ * Dodato zaglavlje i izvršena revizija *
+ * komentara na srpskoj latinici.       *
+ ****************************************/
+
+using ORAO_BASKET.EMULATOR.Emulation;
 using ORAO_BASKET.EMULATOR.IO;
 using ORAO_BASKET.HELPERS;
 using System.Diagnostics;
@@ -494,22 +552,22 @@ public sealed class OraoEmulatorControl : UserControl
             using var paperBrush = new SolidBrush(Color.FromArgb(235, 238, 242));
             using var bodyBrush = new SolidBrush(Color.FromArgb(70, 74, 84));
 
-            // Paper top
+            // Gornja ivica papira
             g.FillRectangle(paperBrush, x + 4, y, 10, 5);
             g.DrawRectangle(linePen, x + 4, y, 10, 5);
 
-            // Printer body
+            // Telo štampača
             g.FillRectangle(bodyBrush, x, y + 4, 18, 8);
             g.DrawRectangle(linePen, x, y + 4, 18, 8);
 
-            // Status LED dot on printer body
+            // Statusna LED tačka na telu štampača
             Color ledColor = !_machine.Printer.IsPoweredOn
                 ? Color.FromArgb(110, 110, 120)
                 : (_machine.Printer.IsOnline ? Color.FromArgb(70, 225, 105) : Color.FromArgb(240, 185, 70));
             using (var ledBrush = new SolidBrush(ledColor))
                 g.FillEllipse(ledBrush, x + 13, y + 6.5f, 3f, 3f);
 
-            // Paper tray bottom
+            // Donja fioka papira
             g.FillRectangle(paperBrush, x + 3, y + 10, 12, 6);
             g.DrawRectangle(linePen, x + 3, y + 10, 12, 6);
             using var textPen = new Pen(Color.FromArgb(80, 84, 92), 1f);
@@ -556,15 +614,15 @@ public sealed class OraoEmulatorControl : UserControl
                 EndCap = System.Drawing.Drawing2D.LineCap.Round
             };
 
-            // Mini monitor frame (PrtSc)
+            // Okvir mini monitora (PrtSc)
             g.FillRectangle(screenBrush, x + 1, y, 16, 11);
             g.DrawRectangle(linePen, x + 1, y, 16, 11);
 
-            // Monitor stand
+            // Postolje monitora
             g.DrawLine(linePen, x + 9, y + 11, x + 9, y + 14);
             g.DrawLine(linePen, x + 5, y + 14, x + 13, y + 14);
 
-            // Downward capture arrow inside screen
+            // Strelica nadole za snimak ekrana
             g.DrawLine(accentPen, x + 9, y + 2.5f, x + 9, y + 8f);
             g.DrawLine(accentPen, x + 6.5f, y + 5.8f, x + 9, y + 8.3f);
             g.DrawLine(accentPen, x + 11.5f, y + 5.8f, x + 9, y + 8.3f);
@@ -727,12 +785,12 @@ public sealed class OraoEmulatorControl : UserControl
             ffDelayMs = Math.Max(220, linesRemaining * 22 + 120);
         }
 
-        // Snapshot VRAM at click time so scrolling/game updates don't tear the image mid-print
+        // Snimak VRAM-a u trenutku klika da skrolovanje ili igra ne pocepaju sliku tokom štampe
         byte[] vram = new byte[OraoMachine.VideoRamLength];
         Array.Copy(_machine.Memory, OraoMachine.VideoRamStart, vram, 0, OraoMachine.VideoRamLength);
 
-        const int bytesPerRow = 32;   // 256 px / 8
-        const int totalRows = 256;    // $6000..$7FFF (8 KB)
+        const int bytesPerRow = 32;   // 256 px / 8 bajtova po redu
+        const int totalRows = 256;    // $6000..$7FFF (8 KB video RAM)
 
         var stream = new List<byte>(printer.Model == PrinterModel.P80 ? 38000 : 8600);
 
@@ -754,9 +812,9 @@ public sealed class OraoEmulatorControl : UserControl
                         stream.Add(0x20);
 
                     stream.Add(0x1B);
-                    stream.Add(0x4C); // ESC L (double density, 12 dots/col)
+                    stream.Add(0x4C); // ESC L (dvostruka gustina, 12 tačaka/koloni)
                     stream.Add(0x00);
-                    stream.Add(0x03); // 768 columns
+                    stream.Add(0x03); // 768 kolona
 
                     for (int bx = 0; bx < bytesPerRow; bx++)
                     {
@@ -790,9 +848,9 @@ public sealed class OraoEmulatorControl : UserControl
             for (int baseRow = 0; baseRow < totalRows; baseRow += 8)
             {
                 stream.Add(0x1B);
-                stream.Add(0x4B); // ESC K (single density, 6 dots/col)
+                stream.Add(0x4B); // ESC K (jednostruka gustina, 6 tačaka/koloni)
                 stream.Add(0x00);
-                stream.Add(0x01); // 256 columns
+                stream.Add(0x01); // 256 kolona
 
                 for (int bx = 0; bx < bytesPerRow; bx++)
                 {
@@ -1722,7 +1780,7 @@ public sealed class OraoEmulatorControl : UserControl
         bool loaded = _machine.Tape.IsLoaded;
         bool recording = _machine.Tape.IsRecording;
 
-        // Top label strip
+        // Gornja traka za etiketu kasete
         Color labelColor = recording
             ? Color.FromArgb(165, 45, 45)
             : (loaded ? Color.FromArgb(45, 110, 170) : Color.FromArgb(55, 55, 60));
@@ -1731,13 +1789,13 @@ public sealed class OraoEmulatorControl : UserControl
             g.FillRectangle(labelBrush, 3, 3, w - 6, 6);
         }
 
-        // Tape window
+        // Prozorčić za pregled trake
         using (var winBrush = new SolidBrush(Color.FromArgb(14, 14, 16)))
         {
             g.FillRectangle(winBrush, 5, 11, w - 10, 12);
         }
 
-        // Two cassette reels
+        // Dva kotura kasete
         DrawReel(g, 13, 17, 4.5f, loaded || recording);
         DrawReel(g, w - 13, 17, 4.5f, loaded || recording);
     }

@@ -43,4 +43,11 @@
 	  </None>
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="EMULATOR\Peripherals\Floppy\" />
+	  <Folder Include="EMULATOR\Peripherals\Printer\" />
+	  <Folder Include="EMULATOR\Ports\Expansion\" />
+	  <Folder Include="EMULATOR\Ports\Serial\" />
+	</ItemGroup>
+
 </Project>

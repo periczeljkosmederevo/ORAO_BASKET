@@ -1,4 +1,62 @@
-﻿using System.Text;
+﻿/******************************************************************************
+ * Class name    : OraoTapeDeck                                               *
+ * Class ver.    : 1.0                                                        *
+ * Created by    : MS Visual Studio 2026                                      *
+ * Code author   : Perić Željko with Gemini AI                                *
+ * Code language : C#                                                         *
+ * Date created  : 27.12.2026                                                 *
+ * Time created  : 19:58                                                      *
+ *                                                                            *
+ *                                                                            *
+ * Class Description :                                                        *
+ * Emulacija virtuelnog kasetofona sa podrškom za TAP i WAV trake,            *
+ * reprodukciju, snimanje u realnom vremenu i četvorocifreni brojač.          *
+ *                                                                            *
+ *                                                     All the best,          *
+ *                                                     Author                 *
+ *                                                                            *
+ ******************************************************************************/
+/************************************************************************
+ * Program Licence :                                                    *
+ *                                                                      *
+ * Copyright  27.12.2026, Perić Željko                                  *
+ * (periczeljkosmederevo@yahoo.com)                                     *
+ *                                                                      *
+ * According to it's main purpose , this program is licensed            *
+ * under the therms of 'Free Software' licence agreement.               *
+ *                                                                      *
+ * If You do not know what those therms applies to                      *
+ * please read explanation at the following link :                      *
+ * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
+ *                                                                      *
+ * Since it is Free Software this program has no warranty of any kind.  *
+ ************************************************************************
+ * Ethical Notice :                                                     *
+ *                                                                      *
+ * It is not ethical to change program code signed by it's author       *
+ * and then to redistribute it under the same author name ,             *
+ * especially if it is incorrect.                                       *
+ *                                                                      *
+ * It is recommended that if You make improvement in program code ,     *
+ * to make remarks of it and then to sign it with Your own name ,       *
+ * for further redistribution as new major version of program.          *
+ *                                                                      *
+ * Author name and references of old program code version should be     *
+ * kept , for tracking history of program development.                  *
+ *                                                                      *
+ * For any further information please contact code author at his email. *
+ ************************************************************************/
+
+/****************************************
+ * List Of Revisions                    *
+ ****************************************
+ * Author : Perić Željko with Gemini AI *
+ * Date   : 27.12.2026                  *
+ * Dodato zaglavlje i izvršena revizija *
+ * komentara na srpskoj latinici.       *
+ ****************************************/
+
+using System.Text;
 
 namespace ORAO_BASKET.EMULATOR.IO;
 
@@ -822,13 +880,13 @@ public sealed class OraoTapeDeck
         BitConverter.TryWriteBytes(wav.AsSpan(4, 4), 36 + dataSize);
         Encoding.ASCII.GetBytes("WAVE", wav.AsSpan(8, 4));
         Encoding.ASCII.GetBytes("fmt ", wav.AsSpan(12, 4));
-        BitConverter.TryWriteBytes(wav.AsSpan(16, 4), 16); // PCM fmt chunk size
-        BitConverter.TryWriteBytes(wav.AsSpan(20, 2), (ushort)1); // PCM
-        BitConverter.TryWriteBytes(wav.AsSpan(22, 2), (ushort)1); // Mono
+        BitConverter.TryWriteBytes(wav.AsSpan(16, 4), 16); // Veličina PCM fmt bloka
+        BitConverter.TryWriteBytes(wav.AsSpan(20, 2), (ushort)1); // PCM format
+        BitConverter.TryWriteBytes(wav.AsSpan(22, 2), (ushort)1); // Mono kanal
         BitConverter.TryWriteBytes(wav.AsSpan(24, 4), sampleRate);
-        BitConverter.TryWriteBytes(wav.AsSpan(28, 4), sampleRate); // ByteRate = SampleRate * 1 * 1
-        BitConverter.TryWriteBytes(wav.AsSpan(32, 2), (ushort)1); // BlockAlign
-        BitConverter.TryWriteBytes(wav.AsSpan(34, 2), (ushort)8); // BitsPerSample
+        BitConverter.TryWriteBytes(wav.AsSpan(28, 4), sampleRate); // Protok bajtova (ByteRate = SampleRate * 1 * 1)
+        BitConverter.TryWriteBytes(wav.AsSpan(32, 2), (ushort)1); // Poravnanje bloka (BlockAlign)
+        BitConverter.TryWriteBytes(wav.AsSpan(34, 2), (ushort)8); // Broj bitova po uzorku (BitsPerSample)
         Encoding.ASCII.GetBytes("data", wav.AsSpan(36, 4));
         BitConverter.TryWriteBytes(wav.AsSpan(40, 4), dataSize);
 

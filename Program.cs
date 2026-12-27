@@ -63,6 +63,10 @@
  * Implemented OraoEmulatorControl  *
  * for ORAO emulator integration.   *
  * New version 2.0                  *
+ * Revizija komentara
+ * Author : Perić Željko with Gemini AI
+ * Date   : 27.12.2026
+ * Svi komentari revidirani na srpsku latinicu.
  ************************************/
 
 using ORAO_BASKET.HELPERS;
@@ -71,12 +75,12 @@ using System.Text;
 namespace ORAO_BASKET
 {
     /// <summary>
-    /// Class with program entry point.
+    /// Klasa sa ulaznom tačkom programa.
     /// </summary>
     internal sealed class Program
     {
         /// <summary>
-        /// Program entry point.
+        /// Ulazna tačka programa.
         /// </summary>
         [STAThread]
         private static void Main(string[] args)

@@ -1,4 +1,62 @@
-﻿using System.Text;
+﻿/******************************************************************************
+ * Class name    : VirtualPrinterEngine                                       *
+ * Class ver.    : 1.0                                                        *
+ * Created by    : MS Visual Studio 2026                                      *
+ * Code author   : Perić Željko with Gemini AI                                *
+ * Code language : C#                                                         *
+ * Date created  : 27.12.2026                                                 *
+ * Time created  : 19:58                                                      *
+ *                                                                            *
+ *                                                                            *
+ * Class Description :                                                        *
+ * Logika emulacije matričnog štampača PEL P-40 / P-80 povezanog              *
+ * na RS-232 port sa podrškom za ESC/P kodove i bit-image grafiku.            *
+ *                                                                            *
+ *                                                     All the best,          *
+ *                                                     Author                 *
+ *                                                                            *
+ ******************************************************************************/
+/************************************************************************
+ * Program Licence :                                                    *
+ *                                                                      *
+ * Copyright  27.12.2026, Perić Željko                                  *
+ * (periczeljkosmederevo@yahoo.com)                                     *
+ *                                                                      *
+ * According to it's main purpose , this program is licensed            *
+ * under the therms of 'Free Software' licence agreement.               *
+ *                                                                      *
+ * If You do not know what those therms applies to                      *
+ * please read explanation at the following link :                      *
+ * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
+ *                                                                      *
+ * Since it is Free Software this program has no warranty of any kind.  *
+ ************************************************************************
+ * Ethical Notice :                                                     *
+ *                                                                      *
+ * It is not ethical to change program code signed by it's author       *
+ * and then to redistribute it under the same author name ,             *
+ * especially if it is incorrect.                                       *
+ *                                                                      *
+ * It is recommended that if You make improvement in program code ,     *
+ * to make remarks of it and then to sign it with Your own name ,       *
+ * for further redistribution as new major version of program.          *
+ *                                                                      *
+ * Author name and references of old program code version should be     *
+ * kept , for tracking history of program development.                  *
+ *                                                                      *
+ * For any further information please contact code author at his email. *
+ ************************************************************************/
+
+/****************************************
+ * List Of Revisions                    *
+ ****************************************
+ * Author : Perić Željko with Gemini AI *
+ * Date   : 27.12.2026                  *
+ * Dodato zaglavlje i izvršena revizija *
+ * komentara na srpskoj latinici.       *
+ ****************************************/
+
+using System.Text;
 
 namespace ORAO_BASKET.EMULATOR.IO
 {
@@ -45,13 +103,13 @@ namespace ORAO_BASKET.EMULATOR.IO
 
     public sealed class PrinterGraphicSpan
     {
-        /// <summary>Starting horizontal offset in character columns (0-based).</summary>
+        /// <summary>Početni horizontalni pomeraj u kolonama znakova (od 0).</summary>
         public int StartColumn { get; }
 
-        /// <summary>Graphic dots per character column: 6 = single (ESC K), 12 = double (ESC L / Y), 24 = quad (ESC Z).</summary>
+        /// <summary>Grafičkih tačaka po koloni znaka: 6 = jednostruka (ESC K), 12 = dvostruka (ESC L / Y), 24 = četvorostruka (ESC Z).</summary>
         public int DotsPerCharColumn { get; }
 
-        /// <summary>Raw 8-pin vertical slices (bit 7 = top pin, bit 0 = bottom pin).</summary>
+        /// <summary>Sirovi 8-iglični vertikalni isečci (bit 7 = gornja iglica, bit 0 = donja iglica).</summary>
         public byte[] Columns { get; }
 
         public PrinterGraphicSpan(int startColumn, int dotsPerCharColumn, byte[] columns)
@@ -115,11 +173,11 @@ namespace ORAO_BASKET.EMULATOR.IO
     }
 
     /// <summary>
-    /// Full dot-matrix virtual printer emulation for PEL P-40 / P-80 connected to ORAO 102/103 RS-232.
-    /// Hooks CRT13.ROM at PC=$E759 (before TXA overwrites A) when PTR 1 is active (bit 7 of RAM $0210 is set).
-    /// Models physical cable connection (IsConnected), power switch (IsPoweredOn), and panel ON LINE toggle (IsOnline).
-    /// Supports authentic PEL P-80 control/ESC codes including Double Height (ESC [), Double Width+Height (ESC \),
-    /// Double Height/Width OFF (ESC 3), Emphasized/Bold (ESC E/F), and Double-Strike (ESC G/H).
+    /// Potpuna emulacija matričnog virtuelnog štampača PEL P-40 / P-80 povezanog na ORAO 102/103 RS-232.
+    /// Presreće CRT13.ROM na PC=$E759 (pre nego što TXA prepiše A) kada je aktivan PTR 1 (bit 7 RAM-a $0210).
+    /// Modeluje fizičku vezu kabla (IsConnected), prekidač napajanja (IsPoweredOn) i taster ON LINE (IsOnline).
+    /// Podržava autentične PEL P-80 kontrolne/ESC kodove uključujući dvostruku visinu (ESC [), dvostruku širinu i visinu (ESC \),
+    /// isključivanje dvostruke visine/širine (ESC 3), podebljano (ESC E/F) i dvostruki udarac (ESC G/H).
     /// </summary>
     public sealed class VirtualPrinterEngine : IDisposable
     {
@@ -166,13 +224,13 @@ namespace ORAO_BASKET.EMULATOR.IO
         private bool _isPoweredOn = false;
         private bool _isOnline = false;
 
-        // Current cursor & page metrics
+        // Tekući kursor i mere strane
         private int _col;
         private int _linesPerPage = 66;
         private int _lineOnPage;
         private int _pageCount = 1;
 
-        // PEL P-80 / ESC style state
+        // Stanje stila PEL P-80 / ESC
         private bool _bold;
         private bool _underline;
         private bool _italic;
@@ -181,7 +239,7 @@ namespace ORAO_BASKET.EMULATOR.IO
         private bool _doubleStrike;
         private bool _condensed;
 
-        // ESC & ESC/P 8-pin bit-image parser
+        // Parser za ESC i ESC/P 8-igličnu grafiku
         private enum EscState
         {
             None,
@@ -212,8 +270,8 @@ namespace ORAO_BASKET.EMULATOR.IO
         public event Action<int>? FormFeedTriggered;
 
         /// <summary>
-        /// Enables or disables procedural dot-matrix sound effects played via the PC audio output
-        /// (completely independent of the ORAO beeper).
+        /// Uključuje ili isključuje proceduralne zvučne efekte štampača preko PC audio izlaza
+        /// (potpuno nezavisno od ORAO zvučnika).
         /// </summary>
         public bool SoundEnabled
         {
@@ -306,8 +364,8 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Physical RS-232 cable connection (controlled from Settings -> Components -> Printer).
-        /// Disconnecting automatically powers the printer off.
+        /// Fizička veza RS-232 kabla (podešava se u Podešavanja -> Komponente -> Štampač).
+        /// Prekid veze automatski isključuje štampač.
         /// </summary>
         public bool IsConnected
         {
@@ -328,8 +386,8 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Mains power switch (controlled from the ON/OFF button on the emulator bar).
-        /// Powering on sets the printer to ON LINE by default.
+        /// Prekidač napajanja (taster ON/OFF na traci emulatora).
+        /// Uključivanje podrazumevano postavlja štampač u ON LINE režim.
         /// </summary>
         public bool IsPoweredOn
         {
@@ -386,8 +444,8 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Front-panel ON LINE / OFF LINE button (controlled from VirtualPrinterForm).
-        /// Independent of closing the preview window.
+        /// Prednji taster ON LINE / OFF LINE (kontroliše se iz VirtualPrinterForm).
+        /// Nezavisan od zatvaranja prozora pregleda papira.
         /// </summary>
         public bool IsOnline
         {
@@ -443,14 +501,14 @@ namespace ORAO_BASKET.EMULATOR.IO
         public int TotalBytesReceived { get { lock (_sync) return _rawBytes.Count; } }
 
         /// <summary>
-        /// Ready/CTS bit for ORAO 103 address $8000 (bit 7 = 1 means printer is ready).
-        /// Checked by CRT13.ROM at $E75B and CRT12.ROM at $EEEE (BIT $8000 / BPL).
+        /// Ready/CTS bit za ORAO 103 adresu $8000 (bit 7 = 1 znači da je štampač spreman).
+        /// Proverava CRT13.ROM na $E75B i CRT12.ROM na $EEEE (BIT $8000 / BPL).
         /// </summary>
         public bool IsReadyForHandshake => IsConnected && IsPoweredOn && IsOnline;
 
         /// <summary>
-        /// Call from CPU step loop BEFORE executing opcode at PC.
-        /// For CRT13.ROM / ORAO13.ROM: intercepts $E759 (PHA) when PTR 1 (RAM $0210 bit 7 == 1).
+        /// Poziva se iz petlje koraka CPU-a PRE izvršavanja opkoda na PC.
+        /// Za CRT13.ROM / ORAO13.ROM: presreće $E759 (PHA) kada je aktivan PTR 1 (RAM $0210 bit 7 == 1).
         /// </summary>
         public bool TryInterceptOrao13(ushort pc, byte registerA, byte ram0210)
         {
@@ -466,8 +524,8 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Call from CPU step loop BEFORE executing opcode at PC.
-        /// For CRT12.ROM (ORAO 102): intercepts $EEE9 (PHA) when printer is enabled via CTRL+B/CTRL+R/F2 (RAM $0210 bit 7 == 1).
+        /// Poziva se iz petlje koraka CPU-a PRE izvršavanja opkoda na PC.
+        /// Za CRT12.ROM (ORAO 102): presreće $EEE9 (PHA) kada je štampač uključen preko CTRL+B/CTRL+R/F2 (RAM $0210 bit 7 == 1).
         /// </summary>
         public bool TryInterceptOrao12(ushort pc, byte registerA, byte ram0210)
         {
@@ -556,7 +614,7 @@ namespace ORAO_BASKET.EMULATOR.IO
                     _escState = EscState.None;
                     switch ((char)b)
                     {
-                        case '@': // Reset printer style
+                        case '@': // Resetuj stil štampača
                             _bold = false;
                             _underline = false;
                             _italic = false;
@@ -566,52 +624,52 @@ namespace ORAO_BASKET.EMULATOR.IO
                             _condensed = false;
                             _col = 0;
                             break;
-                        case 'E': // Emphasized (bold) ON
+                        case 'E': // Podebljano (Emphasized) UKLJ.
                             _bold = true;
                             break;
-                        case 'F': // Emphasized (bold) OFF
+                        case 'F': // Podebljano (Emphasized) ISKLJ.
                             _bold = false;
                             break;
-                        case 'G': // Double-strike (phase-shifted) ON (PEL P-80)
+                        case 'G': // Dvostruki udarac (Double-strike) UKLJ. (PEL P-80)
                             _doubleStrike = true;
                             break;
-                        case 'H': // Double-strike (phase-shifted) OFF (PEL P-80)
+                        case 'H': // Dvostruki udarac (Double-strike) ISKLJ. (PEL P-80)
                             _doubleStrike = false;
                             break;
-                        case '[': // Double height ON (PEL P-80: ESC [ / CHR$(27);CHR$(91))
+                        case '[': // Dvostruka visina UKLJ. (PEL P-80: ESC [ / CHR$(27);CHR$(91))
                             _doubleHeight = true;
                             break;
-                        case '\\': // Double width + double height ON (PEL P-80: ESC \ / CHR$(27);CHR$(92))
+                        case '\\': // Dvostruka širina + dvostruka visina UKLJ. (PEL P-80: ESC \ / CHR$(27);CHR$(92))
                             _doubleWidth = true;
                             _doubleHeight = true;
                             break;
-                        case '3': // Double height / width+height OFF (PEL P-80: ESC 3 / CHR$(27);CHR$(51))
+                        case '3': // Dvostruka visina / širina+visina ISKLJ. (PEL P-80: ESC 3 / CHR$(27);CHR$(51))
                             _doubleWidth = false;
                             _doubleHeight = false;
                             break;
-                        case '4': // Italic ON
+                        case '4': // Kurziv (Italic) UKLJ.
                             _italic = true;
                             break;
-                        case '5': // Italic OFF
+                        case '5': // Kurziv (Italic) ISKLJ.
                             _italic = false;
                             break;
-                        case '-': // Underline ON/OFF
+                        case '-': // Podvlačenje (Underline) UKLJ./ISKLJ.
                             _escState = EscState.EscDash;
                             break;
-                        case 'W': // Double width ON/OFF (ESC/P)
+                        case 'W': // Dvostruka širina UKLJ./ISKLJ. (ESC/P)
                             _escState = EscState.EscW;
                             break;
-                        case 'K': // 8-pin single-density bit-image (60 dpi, 6 dots/col)
+                        case 'K': // 8-iglična grafika jednostruke gustine (60 dpi, 6 tačaka/kol.)
                             BeginBitImage(6);
                             break;
-                        case 'L': // 8-pin double-density bit-image (120 dpi, 12 dots/col)
-                        case 'Y': // 8-pin high-speed double-density bit-image (120 dpi, 12 dots/col)
+                        case 'L': // 8-iglična grafika dvostruke gustine (120 dpi, 12 tačaka/kol.)
+                        case 'Y': // 8-iglična brza grafika dvostruke gustine (120 dpi, 12 tačaka/kol.)
                             BeginBitImage(12);
                             break;
-                        case 'Z': // 8-pin quadruple-density bit-image (240 dpi, 24 dots/col)
+                        case 'Z': // 8-iglična grafika četvorostruke gustine (240 dpi, 24 tačke/kol.)
                             BeginBitImage(24);
                             break;
-                        case '*': // General bit-image mode: ESC * m n1 n2 data...
+                        case '*': // Opšti grafički režim: ESC * m n1 n2 podaci...
                             _escState = EscState.EscBitImageMode;
                             break;
                     }
@@ -666,7 +724,7 @@ namespace ORAO_BASKET.EMULATOR.IO
                         _escState = EscState.None;
                         return true;
                     }
-                    // Progressive head & dot update every char-column worth of slices (6/12/24)
+                    // Postepeno ažuriranje glave i tačaka za svaku kolonu znaka (6/12/24)
                     if ((_gfxBuffer.Count % _gfxDotsPerChar) == 0)
                     {
                         FlushLiveBitImageLocked();
@@ -741,34 +799,34 @@ namespace ORAO_BASKET.EMULATOR.IO
                     LineFeed();
                     return true;
 
-                case 0x0C: // FF (Form Feed) - authentic mechanical behavior: always advance to next page
+                case 0x0C: // FF (Form Feed) - autentično mehaničko ponašanje: uvek pređi na sledeću stranu
                     formFeedLines = InsertPageBreak(playFormFeedSound: false);
                     return true;
 
-                case 0x09: // HT (Tab, 8-column stops)
+                case 0x09: // HT (Tabulator, koraci od 8 kolona)
                     int nextTab = ((_col / 8) + 1) * 8;
                     while (_col < nextTab && _col < GetActiveMaxColsLocked())
                         PutCharLocked(' ');
                     return true;
 
-                case 0x08: // BS (Backspace) - authentic: moves print head left without erasing ink
+                case 0x08: // BS (Backspace) - autentično: pomera glavu ulevo bez brisanja otiska
                     if (_col > 0)
                         _col--;
                     return true;
 
-                case 0x0F: // SI (Condensed on)
+                case 0x0F: // SI (Uski ispis UKLJ.)
                     _condensed = true;
                     return false;
 
-                case 0x12: // DC2 (Condensed off)
+                case 0x12: // DC2 (Uski ispis ISKLJ.)
                     _condensed = false;
                     return false;
 
-                case 0x0E: // SO (Double-width on until DC4 / ESC 3 / ESC @)
+                case 0x0E: // SO (Dvostruka širina UKLJ. do DC4 / ESC 3 / ESC @)
                     _doubleWidth = true;
                     return false;
 
-                case 0x14: // DC4 (Double-width off)
+                case 0x14: // DC4 (Dvostruka širina ISKLJ.)
                     _doubleWidth = false;
                     return false;
 
@@ -832,7 +890,7 @@ namespace ORAO_BASKET.EMULATOR.IO
 
         private void LineFeed(bool playScrollSound = true)
         {
-            // Authentic PEL P-80: CHR$(14) double-width persists across CR/LF until CHR$(20), ESC 3, or ESC @.
+            // Autentični PEL P-80: dvostruka širina CHR$(14) traje preko CR/LF do CHR$(20), ESC 3 ili ESC @.
             // _col ostaje nepromenjen — samo se papir pomera za 1 red nadole.
             _lineOnPage++;
             _lines.Add(new PrinterLine());

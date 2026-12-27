@@ -1,17 +1,75 @@
-﻿using System.Media;
+﻿/******************************************************************************
+ * Class name    : PrinterSoundPlayer                                         *
+ * Class ver.    : 1.0                                                        *
+ * Created by    : MS Visual Studio 2026                                      *
+ * Code author   : Perić Željko with Gemini AI                                *
+ * Code language : C#                                                         *
+ * Date created  : 27.12.2026                                                 *
+ * Time created  : 19:58                                                      *
+ *                                                                            *
+ *                                                                            *
+ * Class Description :                                                        *
+ * Proceduralni sintetizator zvuka 9-igličnog matričnog štampača              *
+ * (PEL P-40 / P-80) bez spoljnih WAV resursa.                                *
+ *                                                                            *
+ *                                                     All the best,          *
+ *                                                     Author                 *
+ *                                                                            *
+ ******************************************************************************/
+/************************************************************************
+ * Program Licence :                                                    *
+ *                                                                      *
+ * Copyright  27.12.2026, Perić Željko                                  *
+ * (periczeljkosmederevo@yahoo.com)                                     *
+ *                                                                      *
+ * According to it's main purpose , this program is licensed            *
+ * under the therms of 'Free Software' licence agreement.               *
+ *                                                                      *
+ * If You do not know what those therms applies to                      *
+ * please read explanation at the following link :                      *
+ * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
+ *                                                                      *
+ * Since it is Free Software this program has no warranty of any kind.  *
+ ************************************************************************
+ * Ethical Notice :                                                     *
+ *                                                                      *
+ * It is not ethical to change program code signed by it's author       *
+ * and then to redistribute it under the same author name ,             *
+ * especially if it is incorrect.                                       *
+ *                                                                      *
+ * It is recommended that if You make improvement in program code ,     *
+ * to make remarks of it and then to sign it with Your own name ,       *
+ * for further redistribution as new major version of program.          *
+ *                                                                      *
+ * Author name and references of old program code version should be     *
+ * kept , for tracking history of program development.                  *
+ *                                                                      *
+ * For any further information please contact code author at his email. *
+ ************************************************************************/
+
+/****************************************
+ * List Of Revisions                    *
+ ****************************************
+ * Author : Perić Željko with Gemini AI *
+ * Date   : 27.12.2026                  *
+ * Dodato zaglavlje i izvršena revizija *
+ * komentara na srpskoj latinici.       *
+ ****************************************/
+
+using System.Media;
 
 namespace ORAO_BASKET.EMULATOR.IO
 {
     /// <summary>
-    /// Pure procedural 9-pin dot-matrix printer sound synthesizer (PEL P-40 / P-80 style)
-    /// with zero external WAV files. Played directly through the PC audio output via
-    /// System.Media.SoundPlayer, completely independent of the ORAO beeper.
+    /// Proceduralni sintetizator zvuka 9-igličnog matričnog štampača (PEL P-40 / P-80)
+    /// bez spoljnih WAV fajlova. Reprodukuje se direktno preko PC audio izlaza putem
+    /// System.Media.SoundPlayer, potpuno nezavisno od ORAO zvučnika (beeper).
     ///
-    /// Acoustic profile modeled after high-pitched vintage 9-pin impact printers:
-    /// - Print burst: sharp, raspy metallic needle impacts (~3.8-5.8 kHz) + crisp platen snap (~1.9 kHz)
-    /// - Line advance (CR): short mechanical stop + very quiet stepper/paper tick
-    /// - Paper scroll (FF): continuous tractor-feed friction noise
-    /// - Power-on init: paper-tension tug + slow full-width carriage sweep ("pzzzzzz") + home click
+    /// Akustični profil modelovan prema starim 9-igličnim udarnim štampačima:
+    /// - Udarci štampe: oštri metalni udarci iglica (~3.8-5.8 kHz) + zvuk valjka (~1.9 kHz)
+    /// - Pomak reda (CR): kratko mehaničko zaustavljanje + tih zvuk papira/motora
+    /// - Premotavanje papira (FF): neprekidan šum trenja traktorskog papira
+    /// - Inicijalizacija pri uključivanju: zatezanje papira + spor prolaz glave + klik na početak
     /// </summary>
     public sealed class PrinterSoundPlayer : IDisposable
     {
@@ -26,13 +84,13 @@ namespace ORAO_BASKET.EMULATOR.IO
         private bool _disposed;
 
         /// <summary>
-        /// Minimum gap between needle-burst calls (ms).
-        /// Matches the tight buzz of a 9-pin print head during BASIC output.
+        /// Minimalni razmak između poziva zvuka iglica (ms).
+        /// Odgovara brzom zujanju 9-iglične glave štampača pri ispisu iz BASIC-a.
         /// </summary>
         public int MinTickIntervalMs { get; set; } = 32;
 
         /// <summary>
-        /// Enables or disables PC speaker sound effects for the virtual printer.
+        /// Uključuje ili isključuje zvučne efekte virtuelnog štampača na PC zvučnicima.
         /// </summary>
         public bool Enabled { get; set; } = true;
 
@@ -83,8 +141,8 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Starts a smooth, soft, seamless paper-scroll loop for Form Feed / power-on feed.
-        /// Stop it via StopPaperScroll() when the animation finishes for exact 1:1 sync.
+        /// Pokreće glatku, neprekidnu petlju zvuka pomeranja papira za Form Feed / uključivanje.
+        /// Zaustavi preko StopPaperScroll() kada se animacija završi radi tačne sinhronizacije.
         /// </summary>
         public void StartPaperScroll()
         {
@@ -102,12 +160,12 @@ namespace ORAO_BASKET.EMULATOR.IO
             }
             catch
             {
-                // Ignore playback errors on systems without an audio device
+                // Ignoriši greške reprodukcije na sistemima bez audio uređaja
             }
         }
 
         /// <summary>
-        /// Stops the continuous paper-scroll loop cleanly right when scrolling ends.
+        /// Čisto zaustavlja neprekidnu petlju zvuka pomeranja papira na kraju skrolovanja.
         /// </summary>
         public void StopPaperScroll()
         {
@@ -120,7 +178,7 @@ namespace ORAO_BASKET.EMULATOR.IO
             }
             catch
             {
-                // Ignore stop errors
+                // Ignoriši greške pri zaustavljanju reprodukcije
             }
 
             lock (_sync)
@@ -187,12 +245,12 @@ namespace ORAO_BASKET.EMULATOR.IO
             }
             catch
             {
-                // Ignore playback errors on systems without an audio device
+                // Ignoriši greške reprodukcije na sistemima bez audio uređaja
             }
         }
 
         /// <summary>
-        /// 2-pole resonant biquad bandpass filter for crisp metallic/paper transients.
+        /// Dvopolni rezonantni biquad bandpass filter za oštre metalne/papirne prelaze.
         /// </summary>
         private static void ApplyBandPass(double[] buf, double centerHz, double q)
         {
@@ -227,7 +285,7 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Simple 1-pole high-pass filter to remove muddy low-end and keep the sound razor-crisp.
+        /// Jednostavan jednopolni high-pass filter za uklanjanje dubokih mutnih tonova.
         /// </summary>
         private static void ApplyHighPass(double[] buf, double cutoffHz)
         {
@@ -247,8 +305,8 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Sharp, high-pitched, raspy 9-pin needle impact burst (~52 ms):
-        /// rapid needle-firing spikes driving high-band noise plus a crisp platen impact snap.
+        /// Oštar, visokofrekventni prasak udaraca 9-iglične glave (~52 ms):
+        /// brzi impulsi iglica kroz visokofrekventni šum uz oštar udarac o valjak.
         /// </summary>
         private static byte[] GenerateNeedleBurstWav(float volume)
         {
@@ -299,7 +357,7 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Quiet line-advance / carriage step (~95 ms): brief dry paper tug + soft stop click.
+        /// Tih pomak reda / korak kolica (~95 ms): kratko povlačenje papira + blagi klik zaustavljanja.
         /// </summary>
         private static byte[] GenerateLineStepWav(float volume)
         {
@@ -340,8 +398,8 @@ namespace ORAO_BASKET.EMULATOR.IO
         }
 
         /// <summary>
-        /// Close-up, dry, smooth, seamless paper-scroll loop (~0.85 s) with zero harsh clicks.
-        /// Blended paper friction + upper presence band (~2.35 kHz / ~3.6 kHz) puts the sound right on the desk.
+        /// Glatka, neprekidna petlja zvuka pomeranja papira (~0.85 s) bez oštrih klikova.
+        /// Kombinacija trenja papira i višeg opsega (~2.35 kHz / ~3.6 kHz) za realističan zvuk na stolu.
         /// </summary>
         private static byte[] GeneratePaperScrollWav(float volume)
         {
@@ -360,15 +418,15 @@ namespace ORAO_BASKET.EMULATOR.IO
                 double t = (double)i / SampleRate;
                 double w = rng.NextDouble() * 2.0 - 1.0;
 
-                // Lighter pink blend + dry white paper fibers for close-mic feel
+                // Blaža mešavina ružičastog i suvog belog šuma za zvuk papira izbliza
                 b0 = 0.990 * b0 + w * 0.05;
                 b1 = 0.940 * b1 + w * 0.12;
                 double dryPaper = (b0 + b1) * 0.55 + w * 0.45;
 
-                // Smooth flowing roller wave (zero harsh krčanje)
+                // Glatko talasanje valjka (bez grubog krčanja)
                 double flow = 0.80 + 0.20 * Math.Sin(2.0 * Math.PI * 10.0 * t);
 
-                // Subtle, dry close-up motor whir (~340 Hz, much less hollow than 225 Hz)
+                // Suptilno zujanje motora izbliza (~340 Hz, manje šuplje od 225 Hz)
                 motorPhase += 340.0 / SampleRate;
                 if (motorPhase >= 1.0)
                     motorPhase -= 1.0;
@@ -379,11 +437,11 @@ namespace ORAO_BASKET.EMULATOR.IO
                 air[i] = w * flow;
             }
 
-            // Cut hollow "hangar" low-mids and shift presence closer to the listener
+            // Odseci šuplje donje srednje tonove i približi prisutnost slušaocu
             ApplyBandPass(body, 2250.0, 0.60);
             ApplyHighPass(body, 900.0);
 
-            // Delicate crisp dry-paper presence (~3.7 kHz) so it feels close-up on the desk
+            // Fina oštrina suvog papira (~3.7 kHz) za utisak zvuka na stolu
             ApplyBandPass(air, 3700.0, 0.95);
 
             var raw = new double[samples];
@@ -392,7 +450,7 @@ namespace ORAO_BASKET.EMULATOR.IO
                 raw[i] = body[i] * 0.88 + air[i] * 0.34;
             }
 
-            // Short equal-power crossfade at loop seam so PlayLooping() flows seamlessly
+            // Kratko preklapanje na spoju petlje da bi PlayLooping() tekao bez prekida
             int fadeLen = (int)(SampleRate * 0.045);
             for (int i = 0; i < fadeLen; i++)
             {

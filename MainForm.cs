@@ -63,6 +63,10 @@
  * Implemented OraoEmulatorControl  *
  * for ORAO emulator integration.   *
  * New version 2.0                  *
+ * Revizija komentara
+ * Author : Perić Željko with Gemini AI
+ * Date   : 27.12.2026
+ * Svi komentari revidirani na srpsku latinicu.
  ************************************/
 
 using ORAO_BASKET.CORE.ASSEMBLER;
@@ -81,7 +85,7 @@ namespace ORAO_BASKET
 {
 
     /// <summary>
-    /// Description of MainForm.
+    /// Glavna forma aplikacije ORAO BASKET.
     /// </summary>
     public partial class MainForm : Form
     {
@@ -97,99 +101,99 @@ namespace ORAO_BASKET
         //
         #region-   ASSEMBLER AND BASIC   -
         //
-        // Disassembled Line of Assembler Code Structure
+        // Struktura disasemblirane linije asemblerskog koda
         //
         public struct Disassembly
         {
-            // Current Instruction Hexadecimal Memory ADDRESS
+            // Heksadecimalna memorijska adresa tekuće instrukcije
             public string Current_Instruction_Memory_ADDRESS;
 
-            // Assembler Line Fields
+            // Polja linije asemblerskog koda
             public string Label;
             public string Mnemonic;
             public string Operand;
             public string Comment;
 
-            // Operand Memory ADDRESS Fields
+            // Polja memorijske adrese operanda
             public string Operand_ADDRESS;
             public string Operand_ADDRESS_Value;
             public string Operand_ADDRESS_Value_Format;
             public string Operand_ADDRESS_LL_Byte;
             public string Operand_ADDRESS_HH_Byte;
 
-            // Mnemonic ADDRESSing mode
+            // Način adresiranja mnemonika
             public string Mnemonic_ADDRESSing_Mode;
 
-            // Hexadecimal Mnemonic Opcode
+            // Heksadecimalni opkod mnemonika
             public string Mnemonic_Opcode;
 
-            // Number Of Instruction Bytes
+            // Broj bajtova instrukcije
             public string Number_Of_Bytes;
 
-            // Next Instruction Hexadecimal Memory ADDRESS
+            // Heksadecimalna memorijska adresa sledeće instrukcije
             public string Next_Instruction_Memory_ADDRESS;
 
-            // Assembler Code Syntax Check Flag
+            // Zastavica rezultata provere sintakse asemblerskog koda
             public string Syntax_Ok;
         }
 
         //
-        // Disassembled and syntax checked
-        // assembler program code table
+        // Disasemblirana i sintaksno proverena
+        // tabela asemblerskog programskog koda
         //
         Disassembly[] DASM;
 
         //
-        // DASM with instruction hexadecimal memory ADDRESS set
-        // and final syntax and semantic check
+        // DASM sa postavljenim heksadecimalnim memorijskim adresama instrukcija
+        // i završnom sintaksnom i semantičkom proverom
         //
         Disassembly[] NEW_DASM;
 
         //
-        // Main program start and end ADDRESS
+        // Početna i krajnja adresa glavnog programa
         //
         string Start;
         string End;
 
         //
-        // Computer RAM capacity in bytes
+        // Kapacitet adresnog prostora računara u bajtovima
         //
         int RAM = 65536;
 
         //
-        // Assembler text box
+        // Tekstualno polje asemblera
         //
-        // Contains Assembler program
-        // source code
+        // Sadrži izvorni kod
+        // asemblerskog programa
         //
         TextBox ASSEMBLER = new TextBox();
 
         //
-        // Disassembler text box
+        // Tekstualno polje disasemblera
         //
-        // Contains disassembled and
-        // syntax checked assembler program code
+        // Sadrži disasemblirani i
+        // sintaksno provereni asemblerski programski kod
         //
         TextBox DISASSEMBLER = new TextBox();
 
         //
-        // BASIC text box
+        // Tekstualno polje za BASIC
         //
-        // Contains disassembled and
-        // syntax checked assembler program code
-        // represented as series of
-        // hexadecimal instruction bytes
-        // converted to BASIC program
+        // Sadrži disasemblirani i
+        // sintaksno provereni asemblerski programski kod
+        // predstavljen kao niz
+        // heksadecimalnih bajtova instrukcija
+        // konvertovanih u BASIC program
         //
         TextBox BASIC = new TextBox();
 
         //
-        // HEXDUMP text box
+        // Tekstualno polje za heksadecimalni izvod (HEXDUMP)
         //
-        // Contains disassembled and
-        // syntax checked assembler program code
-        // represented as series of
-        // hexadecimal instruction bytes
+        // Sadrži disasemblirani i
+        // sintaksno provereni asemblerski programski kod
+        // predstavljen kao niz
+        // heksadecimalnih bajtova instrukcija
         //
         TextBox HEXDUMP = new TextBox();
 
@@ -199,7 +203,7 @@ namespace ORAO_BASKET
         string Osnovni_Folder = Directory.GetCurrentDirectory();
 
         //
-        // BASIC Syntax check
+        // Provera sintakse za BASIC
         //
         readonly ORAO_BASIC_PARSER Basic_Parser = new();
         #endregion
@@ -209,77 +213,77 @@ namespace ORAO_BASKET
         //
         #region-   IMAGE IMPORTER   -
         //
-        // Contains imported image code
+        // Sadrži kod uvezene slike
         //
         string Image_Code;
 
         //
-        // Background color of selected image
+        // Boja pozadine izabrane slike
         //
-        // Converted image size depends on
-        // selected back color
+        // Veličina konvertovane slike zavisi od
+        // izabrane boje pozadine
         //
         string Image_Back_Color;
 
         //
-        // Image type
+        // Tip slike
         //
-        // Black and White monochrome raster image
-        // one byte per pixel
-        // max size 255 x 255 pixels
+        // Crno-bela monohromatska rasterska slika
+        // jedan bajt po pikselu
+        // maksimalna veličina 255 x 255 piksela
         //
-        // Sprite image
-        // same as above
-        // max size 16 x 16 pixels
+        // Slika sprajta
+        // isto kao gore
+        // maksimalna veličina 16 x 16 piksela
         //
         string Bit_Numbering;
 
         //
-        // Selected image conversion method
+        // Izabrani metod konverzije slike
         //
-        // Line array
-        // Convert image to array of decimal numbers
-        // each representing line length,
-        // number of successive pixels that have same collor.
+        // Niz linija
+        // Konvertuj sliku u niz decimalnih brojeva
+        // gde svaki predstavlja dužinu linije,
+        // odnosno broj uzastopnih piksela iste boje.
         //
-        // Byte array
-        // Convert image to byte array.
-        // Each byte represents eight bit long
-        // line of black and white pixels
+        // Niz bajtova
+        // Konvertuj sliku u niz bajtova.
+        // Svaki bajt predstavlja osmopikselni niz
+        // crno-belih piksela
         // 
         //
         string Image_Conversion_Method;
 
         //
-        // Compresion is possible only
-        // for BASIC export document
+        // Kompresija je moguća samo
+        // za izvoz u BASIC dokument
         //
         string Use_Image_Compression;
 
         //
-        // Compression methods
+        // Metodi kompresije
         //
-        // Conversion methods has two compresson algorithms
+        // Metodi konverzije koriste dva algoritma kompresije
         //
-        // First replaces same byte values with
-        // -count of bytes, byte value
+        // Prvi zamenjuje iste vrednosti bajtova sa
+        // -broj bajtova, vrednost bajta
         //
-        // This method is comonly used for importing image
-        // trough BASIC program, when converting to line array
+        // Ovaj metod se najčešće koristi za uvoz slike
+        // kroz BASIC program, pri konverziji u niz linija
         //
-        // Second counts only $FF and $00 byte values
-        // and replace them with
-        // byte value, count of bytes
+        // Drugi broji samo vrednosti $FF i $00
+        // i zamenjuje ih sa
+        // vrednost bajta, broj bajtova
         //
-        // Used when importing image directly to memory,
-        // trough ASSEMBLER TAP document,
-        // when converting to byte array
+        // Koristi se pri uvozu slike direktno u memoriju,
+        // kroz ASSEMBLER TAP dokument,
+        // pri konverziji u niz bajtova
         //
         //
         string Compression_Method;
 
         //
-        // Start memory ADDRESS for importing image
+        // Početna memorijska adresa za uvoz slike
         //
         string Image_Start_Address;
 
@@ -316,19 +320,19 @@ namespace ORAO_BASKET
         string Sprite_Drawing_Option;
 
         //
-        // Sprite bit table
+        // Tabela bitova sprajta
         //
         int[,] Sprite_Bits = new int[16, 16];
 
 
         //
-        // Sprite bit table copy
+        // Kopija tabele bitova sprajta
         //
         int[,] Sprite_Bits_S = new int[16, 16];
         int[,] Sprite_Bits_E = new int[16, 16];
 
         //
-        // Start memory ADDRESS for SPRITE image
+        // Početna memorijska adresa za sliku sprajta
         //
         string SPRITE_Start_Address;
 
@@ -365,43 +369,43 @@ namespace ORAO_BASKET
         string Letter_Drawing_Option;
 
         //
-        // Letter bit table
+        // Tabela bitova znaka
         //
         int[,] Letter_Bits = new int[8, 8];
 
 
         //
-        // Letter bit table copy
+        // Kopija tabele bitova znaka
         //
         int[,] Letter_Bits_S = new int[8, 8];
         int[,] Letter_Bits_E = new int[8, 8];
 
         //
-        // Font bitmaps
+        // Bitmape fonta
         //
         Bitmap Font_Preview;
 
         //
-        // Font bit table
+        // Tabela bitova fonta
         //
         int[,] Font_Bits = new int[8, 256];
         //
-        // Free letter position
+        // Slobodna pozicija znaka
         //
         int Font_Letter_Counter;
 
         //
-        // Start memory ADDRESS
+        // Početna memorijska adresa
         //
         string FONT_Start_Address;
 
         //
-        // Type of export document
+        // Tip izvoznog dokumenta
         //
         string FONT_Export_Document;
 
         //
-        // Font character set
+        // Skup znakova fonta
         //
         string FONT_Character_Set;
 
@@ -414,8 +418,8 @@ namespace ORAO_BASKET
         public MainForm()
         {
             //
-            // The InitializeComponent() call
-            // is required for Windows Forms designer support.
+            // Poziv InitializeComponent()
+            // je neophodan za podršku Windows Forms dizajnera.
             //
             InitializeComponent();
 
@@ -474,13 +478,13 @@ namespace ORAO_BASKET
         }
 
         //
-        // Initialize
+        // Inicijalizacija
         //
         #region-   Global Variable Initialization   -
         void Program_Initialization()
         {
             //
-            // Set start character at Assembler text box
+            // Postavi početni znak u tekstualnom polju asemblera
             //
             ASSEMBLER_IMPORT_DOCUMENT.SelectionStart = 0;
             ASSEMBLER_IMPORT_DOCUMENT.Select();
@@ -544,13 +548,13 @@ namespace ORAO_BASKET
             Image_Start_Address = IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Text;
 
             //
-            // Update image export document
+            // Ažuriraj izvozni dokument slike
             //
             UPDATE_IMAGE_EXPORT_DOCUMENT();
             #endregion
 
             //
-            // Sprite
+            // Sprajt
             //
             Sprite_Preview = new Bitmap(16, 16);
 
@@ -585,25 +589,25 @@ namespace ORAO_BASKET
         bool GET_DASM()
         {
             //
-            // Get disassembled program code into DASM table
+            // Učitaj disasemblirani programski kod u DASM tabelu
             //
 
-            // Get Number Of Assembler Program Code Lines
+            // Dobij broj linija asemblerskog programskog koda
             int n = ASSEMBLER_IMPORT_DOCUMENT.Lines.Count();
 
             //
-            // Disassembled assembler code table
+            // Tabela disasembliranog asemblerskog koda
             //
             DASM = new Disassembly[n];
 
             //
-            // Set initial values to DASM table
+            // Postavi početne vrednosti u DASM tabelu
             //
             #region
             n = 0;
             foreach (var element in DASM)
             {
-                // Set DASM initial values
+                // Postavi početne vrednosti za DASM
                 DASM[n].Current_Instruction_Memory_ADDRESS = string.Empty;
 
                 DASM[n].Label = string.Empty;
@@ -634,10 +638,10 @@ namespace ORAO_BASKET
             bool DASM_OK = true;
 
             //
-            // GET DISASSEMBLED ASSEMBLER PROGRAM CODE
+            // DOBIJ DISEASMBLIRANI ASEMBLERSKI PROGRAMSKI KOD
             //
 
-            // Syntax check
+            // Provera sintakse
             DISASSEMBLER Check = new DISASSEMBLER();
 
             n = 0;
@@ -646,8 +650,8 @@ namespace ORAO_BASKET
                 string l = line;
 
                 //
-                // Set ORAO YUSCII code page
-                // characters replacement
+                // Primeni ORAO YUSCII kodnu tabelu
+                // zamena karaktera
                 //
                 if (ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
                 {
@@ -674,7 +678,7 @@ namespace ORAO_BASKET
                                     MessageBoxIcon.Error);
 
                     //
-                    // Set cursor position to line with error
+                    // Postavi kursor na liniju sa greškom
                     //
                     ASSEMBLER_IMPORT_DOCUMENT.SelectionStart =
                         ASSEMBLER_IMPORT_DOCUMENT.GetFirstCharIndexFromLine(n) +
@@ -690,9 +694,9 @@ namespace ORAO_BASKET
             }
 
             //
-            // Check number of Bytes
-            // if number of bytes is zero
-            // there is no program code
+            // Proveri broj bajtova
+            // ako je broj bajtova nula
+            // nema programskog koda
             //
             DASM_OK = false;
             foreach (var d in DASM)
@@ -723,7 +727,7 @@ namespace ORAO_BASKET
             int k = 0;
 
             //
-            // Missing LABEL check
+            // Provera nedostajuće labele
             //
             #region
 
@@ -733,7 +737,7 @@ namespace ORAO_BASKET
                 if (d.Operand_ADDRESS_Value != string.Empty && d.Operand_ADDRESS_Value[0] == ':')
                 {
                     //
-                    // Find LABEL at the begining of line
+                    // Pronađi labelu na početku linije
                     //
                     Label_Ok = false;
                     foreach (var e in DASM)
@@ -763,7 +767,7 @@ namespace ORAO_BASKET
             }
             #endregion
             //
-            // Unused LABEL check
+            // Provera neiskorišćene labele
             //
             #region
             Label_Ok = true;
@@ -778,7 +782,7 @@ namespace ORAO_BASKET
                    d.Label != ":END:")
                 {
                     //
-                    // Find LABEL at program code
+                    // Pronađi labelu u programskom kodu
                     //
                     Label_Ok = false;
                     foreach (var e in DASM)
@@ -813,7 +817,7 @@ namespace ORAO_BASKET
             }
             #endregion
             //
-            // Duplicate LABEL check
+            // Provera dupliranih labela
             //
             #region
             Label_Ok = true;
@@ -824,7 +828,7 @@ namespace ORAO_BASKET
                 if (d.Label != string.Empty)
                 {
                     //
-                    // Find same LABEL at program code
+                    // Pronađi istu labelu u programskom kodu
                     //
                     k = 0;
                     foreach (var e in DASM)
@@ -865,7 +869,7 @@ namespace ORAO_BASKET
             }
             #endregion
             //
-            // Missing :DATA: => :END DATA: LABEL relation check
+            // Provera nedostajućeg para labela :DATA: => :END DATA:
             //
             #region
             Label_Ok = true;
@@ -876,7 +880,7 @@ namespace ORAO_BASKET
                 if (DASM[j].Label.StartsWith(":DATA"))
                 {
                     //
-                    // Find :END DATA: LABEL at program code
+                    // Pronađi labelu :END DATA: u programskom kodu
                     //
                     Label_Ok = false;
                     j++;
@@ -929,7 +933,7 @@ namespace ORAO_BASKET
             }
             #endregion
             //
-            // Data block out of :DATA: => :END DATA: label range
+            // Blok podataka van opsega labela :DATA: => :END DATA:
             //
             #region
             Label_Ok = true;
@@ -940,7 +944,7 @@ namespace ORAO_BASKET
                 if (DASM[j].Label.StartsWith(":DATA"))
                 {
                     //
-                    // Find :END DATA: LABEL at program code
+                    // Pronađi labelu :END DATA: u programskom kodu
                     //
                     j++;
                     for (int i = j; i < DASM.Count(); i++)
@@ -974,7 +978,7 @@ namespace ORAO_BASKET
             }
             #endregion
             //
-            // Not permitted content inside :DATA: => :END DATA: label range
+            // Nedozvoljen sadržaj unutar opsega labela :DATA: => :END DATA:
             //
             #region
             Label_Ok = true;
@@ -985,8 +989,8 @@ namespace ORAO_BASKET
                 if (DASM[j].Label.StartsWith(":DATA"))
                 {
                     //
-                    // Find :END DATA: LABEL at program code
-                    // and check is there unallowed content
+                    // Pronađi labelu :END DATA: u programskom kodu
+                    // i proveri da li ima nedozvoljenog sadržaja
                     //
                     j++;
                     for (int i = j; i < DASM.Count(); i++)
@@ -1017,7 +1021,7 @@ namespace ORAO_BASKET
             }
             #endregion/
             //
-            // No data in :DATA: => :END DATA: label range
+            // Nema podataka unutar opsega labela :DATA: => :END DATA:
             //
             #region
             Label_Ok = true;
@@ -1029,8 +1033,8 @@ namespace ORAO_BASKET
                     Label_Ok = false;
 
                     //
-                    // Find :END DATA: LABEL at program code
-                    // and check is there any data
+                    // Pronađi labelu :END DATA: u programskom kodu
+                    // i proveri da li ima podataka
                     //
                     for (int i = j; i < DASM.Count(); i++)
                     {
@@ -1086,7 +1090,7 @@ namespace ORAO_BASKET
             int b = 0;
 
             //
-            // Get total number of instruction bytes
+            // Izračunaj ukupan broj bajtova instrukcija
             //
             int BYTES = 0;
             foreach (var d in DASM)
@@ -1096,18 +1100,18 @@ namespace ORAO_BASKET
             }
 
             //
-            // NEW DASM
+            // NOVI DASM
             //
             NEW_DASM = new Disassembly[BYTES + 1];
 
             //
-            // Set initial values to NEW DASM table
+            // Postavi početne vrednosti u tabelu NEW DASM
             //
             #region
             n = 0;
             foreach (var element in NEW_DASM)
             {
-                // Set NEW DASM initial values
+                // Postavi početne vrednosti za NEW DASM
                 NEW_DASM[n].Current_Instruction_Memory_ADDRESS = string.Empty;
 
                 NEW_DASM[n].Label = string.Empty;
@@ -1134,8 +1138,8 @@ namespace ORAO_BASKET
             #endregion
 
             //
-            // COPY AND SET INSTRUCTION HEXADECIMAL MEMORY ADDRESS
-            // ( PROGRAM LINE ADDRESS )
+            // KOPIRAJ I POSTAVI HEKSADECIMALNU MEMORIJSKU ADRESU INSTRUKCIJE
+            // ( ADRESA LINIJE PROGRAMA )
             //
             #region
             n = 0;
@@ -1144,8 +1148,8 @@ namespace ORAO_BASKET
             Start = "0";
             End = "0";
 
-            // Initial,
-            // current and next instruction hexadecimal memory ADDRESS
+            // Početna,
+            // tekuća i sledeća heksadecimalna memorijska adresa instrukcije
             //
             NEW_DASM[n].Current_Instruction_Memory_ADDRESS = "0000";
             NEW_DASM[n].Next_Instruction_Memory_ADDRESS = "0001";
@@ -1165,7 +1169,7 @@ namespace ORAO_BASKET
                     else if (d.Label == ":START ADDRESS:")
                     {
                         //
-                        // Set current instruction memory ADDRESS
+                        // Postavi memorijsku adresu tekuće instrukcije
                         //
                         NEW_DASM[n].Current_Instruction_Memory_ADDRESS = d.Operand_ADDRESS_Value;
                     }
@@ -1175,7 +1179,7 @@ namespace ORAO_BASKET
                         if (d.Operand_ADDRESS_Value_Format == "String Value")
                         {
                             //
-                            // Set :DATA: Label
+                            // Postavi labelu :DATA:
                             //
                             if (d.Label != string.Empty && d.Label.StartsWith(":DATA") &&
                                NEW_DASM[n].Label == string.Empty)
@@ -1222,7 +1226,7 @@ namespace ORAO_BASKET
                             }
 
                             //
-                            // Set :END DATA: Label
+                            // Postavi labelu :END DATA:
                             //
                             if (d.Label != string.Empty && d.Label.StartsWith(":END DATA") &&
                                NEW_DASM[n].Label == string.Empty)
@@ -1269,7 +1273,7 @@ namespace ORAO_BASKET
                             d.Label != string.Empty && d.Label.StartsWith(":DATA"))
                     {
                         //
-                        // Set :DATA: Label
+                        // Postavi labelu :DATA:
                         //
                         NEW_DASM[n].Label = d.Label;
                     }
@@ -1277,7 +1281,7 @@ namespace ORAO_BASKET
                             d.Label != string.Empty && d.Label.StartsWith(":END DATA"))
                     {
                         //
-                        // Set :END DATA: Label
+                        // Postavi labelu :END DATA:
                         //
                         if (NEW_DASM[n - 1].Label == string.Empty)
                             NEW_DASM[n - 1].Label = d.Label;
@@ -1289,12 +1293,12 @@ namespace ORAO_BASKET
             #endregion
 
             //
-            // REMOVE EMPTY LINES
+            // UKLONI PRAZNE LINIJE
             //
             #region
 
             //
-            // Get number of non empty lines
+            // Dobij broj nepraznih linija
             //
             n = 0;
             foreach (var e in NEW_DASM)
@@ -1304,18 +1308,18 @@ namespace ORAO_BASKET
             }
 
             //
-            // Copy NEW DASM table with no empty lines to NDM
+            // Kopiraj tabelu NEW DASM bez praznih linija u NDM
             //
             Disassembly[] NDM = new Disassembly[n];
 
             //
-            // Set initial values to NDM table
+            // Postavi početne vrednosti u tabelu NDM
             //
             #region
             n = 0;
             foreach (var element in NDM)
             {
-                // Set NEW DASM initial values
+                // Postavi početne vrednosti za NEW DASM
                 NDM[n].Current_Instruction_Memory_ADDRESS = string.Empty;
 
                 NDM[n].Label = string.Empty;
@@ -1355,7 +1359,7 @@ namespace ORAO_BASKET
             }
 
             //
-            // Copy NDM back to NEW DASM
+            // Kopiraj NDM nazad u NEW DASM
             //
             NEW_DASM = new Disassembly[n];
             NEW_DASM = NDM;
@@ -1363,21 +1367,21 @@ namespace ORAO_BASKET
             #endregion
 
             //
-            // REPLACE LABELS AT OPERANDS WITH ADDRESS BYTES
+            // ZAMENI LABELE U OPERANDIMA BAJTOVIMA ADRESA
             //
             #region
             n = 0;
             foreach (var nd in NEW_DASM)
             {
                 //
-                // Find LABEL at the begining of line
+                // Pronađi labelu na početku linije
                 //
                 if (nd.Label != string.Empty &&
                    nd.Label != ":START ADDRESS:")
                 {
                     //
-                    // Check instruction for
-                    // LABEL at mnemonic operand memory ADDRESS field
+                    // Proveri da li instrukcija sadrži
+                    // labelu u polju memorijske adrese operanda
                     //
                     b = 0;
                     foreach (var e in NEW_DASM)
@@ -1385,14 +1389,14 @@ namespace ORAO_BASKET
                         if (nd.Label == e.Operand_ADDRESS_Value)
                         {
                             //
-                            // Replace LABEL with ADDRESS
+                            // Zameni labelu adresom
                             //
                             NEW_DASM[b].Operand_ADDRESS_Value =
                                 NEW_DASM[b].Operand_ADDRESS_Value.Replace(
                                     NEW_DASM[b].Operand_ADDRESS_Value,
                                     NEW_DASM[n].Current_Instruction_Memory_ADDRESS);
                             //
-                            // Set HH LL bytes
+                            // Postavi bajtove HH i LL
                             //
                             if (e.Mnemonic_ADDRESSing_Mode != "Relative")
                             {
@@ -1410,7 +1414,7 @@ namespace ORAO_BASKET
             #endregion
 
             //
-            // CHECK PROGRAM LINE ADDRESS VALUES
+            // PROVERI VREDNOSTI MEMORIJSKIH ADRESA LINIJA PROGRAMA
             //
             #region
             Syntax_Ok = true;
@@ -1449,7 +1453,7 @@ namespace ORAO_BASKET
                                Convert.ToInt32(e.Operand_ADDRESS_Value, 16) < 1024)
                             {
                                 //
-                                // Set cursor position to line with error
+                                // Postavi kursor na liniju sa greškom
                                 //
                                 ASSEMBLER_IMPORT_DOCUMENT.SelectionStart =
                                     ASSEMBLER_IMPORT_DOCUMENT.GetFirstCharIndexFromLine(b) +
@@ -1467,7 +1471,7 @@ namespace ORAO_BASKET
                         if (b != 0)
                         {
                             //
-                            // Set cursor position to first line
+                            // Postavi kursor na prvu liniju
                             //
                             ASSEMBLER_IMPORT_DOCUMENT.SelectionStart = 0;
                             ASSEMBLER_IMPORT_DOCUMENT.Select();
@@ -1494,7 +1498,7 @@ namespace ORAO_BASKET
                                Convert.ToInt32(e.Operand_ADDRESS_Value, 16) + BYTES > 24575)
                             {
                                 //
-                                // Set cursor position to line with error
+                                // Postavi kursor na liniju sa greškom
                                 //
                                 ASSEMBLER_IMPORT_DOCUMENT.SelectionStart =
                                     ASSEMBLER_IMPORT_DOCUMENT.GetFirstCharIndexFromLine(b) +
@@ -1512,7 +1516,7 @@ namespace ORAO_BASKET
                         if (b != 0)
                         {
                             //
-                            // Set cursor position to first line
+                            // Postavi kursor na prvu liniju
                             //
                             ASSEMBLER_IMPORT_DOCUMENT.SelectionStart = 0;
                             ASSEMBLER_IMPORT_DOCUMENT.Select();
@@ -1538,7 +1542,7 @@ namespace ORAO_BASKET
                            Convert.ToInt32(e.Operand_ADDRESS_Value, 16) + BYTES > RAM)
                         {
                             //
-                            // Set cursor position to line with error
+                            // Postavi kursor na liniju sa greškom
                             //
                             ASSEMBLER_IMPORT_DOCUMENT.SelectionStart =
                                 ASSEMBLER_IMPORT_DOCUMENT.GetFirstCharIndexFromLine(b) +
@@ -1556,7 +1560,7 @@ namespace ORAO_BASKET
                     if (b != 0)
                     {
                         //
-                        // Set cursor position to first line
+                        // Postavi kursor na prvu liniju
                         //
                         ASSEMBLER_IMPORT_DOCUMENT.SelectionStart = 0;
                         ASSEMBLER_IMPORT_DOCUMENT.Select();
@@ -1568,7 +1572,7 @@ namespace ORAO_BASKET
             #endregion
 
             //
-            // CHECK EXISTANCE OF INSTRUCTION MEMORY ADDRESS
+            // PROVERI POSTOJANJE MEMORIJSKE ADRESE INSTRUKCIJE
             //
             #region
             Syntax_Ok = true;
@@ -1604,7 +1608,7 @@ namespace ORAO_BASKET
                                    e.Operand == m.Operand)
                                 {
                                     //
-                                    // Set cursor position to line with error
+                                    // Postavi kursor na liniju sa greškom
                                     //
                                     ASSEMBLER_IMPORT_DOCUMENT.SelectionStart =
                                         ASSEMBLER_IMPORT_DOCUMENT.GetFirstCharIndexFromLine(b) +
@@ -1625,7 +1629,7 @@ namespace ORAO_BASKET
             #endregion
 
             //
-            // RECALCULATE BRANCHING RELATIVE ADDRESS BYTES
+            // PRERAČUNAJ RELATIVNE ADRESNE BAJTOVE GRANANJA
             //
             #region
             Syntax_Ok = true;
@@ -1643,7 +1647,7 @@ namespace ORAO_BASKET
                     bb = Convert.ToInt32(nd.Operand_ADDRESS_Value, 16);
 
                     //
-                    // Check distance of jump ADDRESS
+                    // Proveri rastojanje adrese skoka
                     //
                     if (Math.Abs(bb - ba) > 127)
                     {
@@ -1661,7 +1665,7 @@ namespace ORAO_BASKET
                                e.Operand == nd.Operand)
                             {
                                 //
-                                // Set cursor position to line with error
+                                // Postavi kursor na liniju sa greškom
                                 //
                                 ASSEMBLER_IMPORT_DOCUMENT.SelectionStart =
                                     ASSEMBLER_IMPORT_DOCUMENT.GetFirstCharIndexFromLine(b) +
@@ -1702,12 +1706,12 @@ namespace ORAO_BASKET
         void CREATE_DISASSEMBLER_DOCUMENT()
         {
             //
-            // Clear DISASSEMBLER text box
+            // Obriši sadržaj tekstualnog polja disasemblera
             //
             DISASSEMBLER.Clear();
 
             //
-            // Helper table
+            // Pomoćna tabela
             //
             string[] disassembler = new string[NEW_DASM.Length];
 
@@ -1738,11 +1742,11 @@ namespace ORAO_BASKET
                 n++;
             }
 
-            // Sort disassembled code by ADDRESS line bytes
+            // Sortiraj disasemblirani kod po adresnim bajtovima linija
             Array.Sort(disassembler);
 
             //
-            // Set DISASSEMBLE text box text value
+            // Postavi tekst u polje disasemblera
             //
             DISASSEMBLER.Lines = disassembler;
         }
@@ -1750,20 +1754,20 @@ namespace ORAO_BASKET
         void CREATE_BASIC_DOCUMENT()
         {
             //
-            // First create HEXDUMP document
+            // Prvo kreiraj HEXDUMP dokument
             //
             CREATE_HEXDUMP_DOCUMENT();
 
             //
-            // Clear BASIC text box
+            // Obriši sadržaj tekstualnog polja BASIC
             //
             BASIC.Clear();
 
             //
-            // FOR NEXT LOOP RESOLVE
+            // RAZREŠAVANJE FOR NEXT PETLJE
             //
 
-            // How many FOR NEXT loops
+            // Broj FOR NEXT petlji
             int n = 1;
 
             int a1 = Convert.ToInt32( HEXDUMP.Lines[0].Substring( 0, 4 ), 16 );
@@ -1778,7 +1782,7 @@ namespace ORAO_BASKET
             }
 
             //
-            // Get loop START and END value
+            // Dobij početnu i krajnju vrednost petlje
             //
             string[,] se = new string[n, 2];
 
@@ -1805,7 +1809,7 @@ namespace ORAO_BASKET
             n++;
 
             //
-            // BASIC FOR NEXT LOOP program lines
+            // Programske linije BASIC FOR NEXT petlje
             //
             for (int i = 0; i < n; i++)
             {
@@ -1839,7 +1843,7 @@ namespace ORAO_BASKET
             n++;
 
             //
-            // Set call function if :START: ADDRESS exists
+            // Postavi poziv potprograma ako postoji adresa :START:
             //
             if (Start != null && Start != string.Empty)
             {
@@ -1872,7 +1876,7 @@ namespace ORAO_BASKET
             }
 
             //
-            // Get DATA values
+            // Dobij vrednosti DATA
             //
             string DATA = string.Empty;
             for (int i = 0; i < HEXDUMP.Lines.Length; i++)
@@ -1885,7 +1889,7 @@ namespace ORAO_BASKET
             DATA = DATA.TrimStart('*');
 
             //
-            // BASIC DATA program lines
+            // Programske linije BASIC DATA
             //
             string[] D = DATA.Split( '*' );
 
@@ -1949,19 +1953,19 @@ namespace ORAO_BASKET
         void CREATE_HEXDUMP_DOCUMENT()
         {
             //
-            // Clear HEXDUMP text box
+            // Obriši sadržaj tekstualnog polja HEXDUMP
             //
             HEXDUMP.Clear();
 
             //
-            // Get total number of instruction bytes
+            // Izračunaj ukupan broj bajtova instrukcija
             //
             int n = 0;
             foreach (var d in NEW_DASM)
             {
                 n += int.Parse(d.Number_Of_Bytes);
             }
-            // Helper table
+            // Pomoćna tabela
             //
             string[] hexdump = new string[n];
 
@@ -1998,11 +2002,11 @@ namespace ORAO_BASKET
                 }
             }
 
-            // Sort disassembled code by ADDRESS line bytes
+            // Sortiraj disasemblirani kod po adresnim bajtovima linija
             Array.Sort(hexdump);
 
             //
-            // Set HEXDUMP text box text value
+            // Postavi tekst u polje HEXDUMP
             //
             HEXDUMP.Lines = hexdump;
         }
@@ -2391,7 +2395,7 @@ namespace ORAO_BASKET
 
             if (result == DialogResult.OK && ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
             {
-                // Replace YUSCII characters
+                // Zameni YUSCII karaktere
                 string Text = ASSEMBLER_IMPORT_DOCUMENT.Text.
                     Replace( "^", "`" ).
                     Replace( "Ć", "\\" ).
@@ -2433,7 +2437,7 @@ namespace ORAO_BASKET
             {
                 string Text = File.ReadAllText( LOAD_DIALOG.FileName, YUSCII );
 
-                // Replace YUSCII characters
+                // Zameni YUSCII karaktere
                 Text = Text.
                     Replace("\\", "Ć").
                     Replace("|", "ć").
@@ -2517,7 +2521,7 @@ namespace ORAO_BASKET
                     {
                         string File_Path = SAVE_TAP_DIALOG.FileName;
 
-                        // Folder path
+                        // Putanja foldera
                         string[] ND = File_Path.Split( '\\' );
                         string Folder = string.Empty;
                         for (int i = 0; i < ND.Length - 1; i++)
@@ -2525,7 +2529,7 @@ namespace ORAO_BASKET
                             Folder += ND[i] + "\\";
                         }
 
-                        // File Name
+                        // Naziv fajla
                         string File_Name = File_Path.Replace( Folder, "" );
                         ND = File_Name.Split('.');
                         File_Name = ND[0];
@@ -2533,8 +2537,8 @@ namespace ORAO_BASKET
                         string Assembler_Program_Name = File_Name;
 
                         //
-                        // Set ORAO YUSCII code page
-                        // characters replacement
+                        // Primeni ORAO YUSCII kodnu tabelu
+                        // zamena karaktera
                         //
                         Assembler_Program_Name = Assembler_Program_Name.
                             Replace("Ć", "\\").
@@ -2550,16 +2554,16 @@ namespace ORAO_BASKET
 
                         if (Assembler_Program_Name.Length < 11)
                         {
-                            // Increase length of file name up to ten letters
+                            // Dopuni naziv fajla do deset karaktera
                             while (Assembler_Program_Name.Length < 10)
                             {
                                 Assembler_Program_Name += " ";
                             }
 
                             //
-                            // If File Name contains any of
-                            // Š š Đ đ Č č Ć ć Ž ž characters
-                            // Characters replacement
+                            // Ako naziv fajla sadrži neki od znakova
+                            // Š š Đ đ Č č Ć ć Ž ž
+                            // Zamena karaktera
                             //
                             File_Name = File_Name.
                                 Replace("Ć", "C").
@@ -2640,7 +2644,7 @@ namespace ORAO_BASKET
                     {
                         string File_Path = SAVE_TAP_DIALOG.FileName;
 
-                        // Folder path
+                        // Putanja foldera
                         string[] ND = File_Path.Split( '\\' );
                         string Folder = string.Empty;
                         for (int i = 0; i < ND.Length - 1; i++)
@@ -2648,7 +2652,7 @@ namespace ORAO_BASKET
                             Folder += ND[i] + "\\";
                         }
 
-                        // File Name
+                        // Naziv fajla
                         string File_Name = File_Path.Replace( Folder, "" );
                         ND = File_Name.Split('.');
                         File_Name = ND[0];
@@ -2656,8 +2660,8 @@ namespace ORAO_BASKET
                         string Basic_Program_Name = File_Name;
 
                         //
-                        // Set ORAO YUSCII code page
-                        // characters replacement
+                        // Primeni ORAO YUSCII kodnu tabelu
+                        // zamena karaktera
                         //
                         Basic_Program_Name = Basic_Program_Name.
                             Replace("Ć", "\\").
@@ -2673,16 +2677,16 @@ namespace ORAO_BASKET
 
                         if (Basic_Program_Name.Length < 11)
                         {
-                            // Increase length of file name up to ten letters
+                            // Dopuni naziv fajla do deset karaktera
                             while (Basic_Program_Name.Length < 10)
                             {
                                 Basic_Program_Name += " ";
                             }
 
                             //
-                            // If File Name contains any of
-                            // Š š Đ đ Č č Ć ć Ž ž characters
-                            // Characters replacement
+                            // Ako naziv fajla sadrži neki od znakova
+                            // Š š Đ đ Č č Ć ć Ž ž
+                            // Zamena karaktera
                             //
                             File_Name = File_Name.
                                 Replace("Ć", "C").
@@ -2815,7 +2819,7 @@ namespace ORAO_BASKET
 
 
             //
-            // Proveri duplicate labela
+            // Proveri duplikate labela
             //
             OK = true;
             for (i = 0; i < r - 1; i++)
@@ -2892,7 +2896,7 @@ namespace ORAO_BASKET
             Numerisani_Program.Lines = kopija;
 
             //
-            // Proveri postojanje ne upotrebljene labele
+            // Proveri postojanje neupotrebljene labele
             //
             for (j = 0; j < r; j++)
             {
@@ -3636,7 +3640,7 @@ namespace ORAO_BASKET
                     {
                         string File_Path = SAVE_TAP_DIALOG.FileName;
 
-                        // Folder path
+                        // Putanja foldera
                         string[] ND = File_Path.Split( '\\' );
                         string Folder = string.Empty;
                         for (int i = 0; i < ND.Length - 1; i++)
@@ -3644,7 +3648,7 @@ namespace ORAO_BASKET
                             Folder += ND[i] + "\\";
                         }
 
-                        // File Name
+                        // Naziv fajla
                         string File_Name = File_Path.Replace( Folder, "" );
                         ND = File_Name.Split('.');
                         File_Name = ND[0];
@@ -3652,8 +3656,8 @@ namespace ORAO_BASKET
                         string Basic_Program_Name = File_Name;
 
                         //
-                        // Set ORAO YUSCII code page
-                        // characters replacement
+                        // Primeni ORAO YUSCII kodnu tabelu
+                        // zamena karaktera
                         //
                         Basic_Program_Name = Basic_Program_Name.
                             Replace("Ć", "\\").
@@ -3669,16 +3673,16 @@ namespace ORAO_BASKET
 
                         if (Basic_Program_Name.Length < 11)
                         {
-                            // Increase length of file name up to ten letters
+                            // Dopuni naziv fajla do deset karaktera
                             while (Basic_Program_Name.Length < 10)
                             {
                                 Basic_Program_Name += " ";
                             }
 
                             //
-                            // If File Name contains any of
-                            // Š š Đ đ Č č Ć ć Ž ž characters
-                            // Characters replacement
+                            // Ako naziv fajla sadrži neki od znakova
+                            // Š š Đ đ Č č Ć ć Ž ž
+                            // Zamena karaktera
                             //
                             File_Name = File_Name.
                                 Replace("Ć", "C").
@@ -3746,7 +3750,7 @@ namespace ORAO_BASKET
                 {
                     string File_Path = SAVE_TAP_DIALOG.FileName;
 
-                    // Folder path
+                    // Putanja foldera
                     string[] ND = File_Path.Split( '\\' );
                     string Folder = string.Empty;
                     for (int i = 0; i < ND.Length - 1; i++)
@@ -3754,7 +3758,7 @@ namespace ORAO_BASKET
                         Folder += ND[i] + "\\";
                     }
 
-                    // File Name
+                    // Naziv fajla
                     string File_Name = File_Path.Replace( Folder, "" );
                     ND = File_Name.Split('.');
                     File_Name = ND[0];
@@ -3762,8 +3766,8 @@ namespace ORAO_BASKET
                     string Assembler_Program_Name = File_Name;
 
                     //
-                    // Set ORAO YUSCII code page
-                    // characters replacement
+                    // Primeni ORAO YUSCII kodnu tabelu
+                    // zamena karaktera
                     //
                     Assembler_Program_Name = Assembler_Program_Name.
                         Replace("Ć", "\\").
@@ -3779,16 +3783,16 @@ namespace ORAO_BASKET
 
                     if (Assembler_Program_Name.Length < 11)
                     {
-                        // Increase length of file name up to ten letters
+                        // Dopuni naziv fajla do deset karaktera
                         while (Assembler_Program_Name.Length < 10)
                         {
                             Assembler_Program_Name += " ";
                         }
 
                         //
-                        // If File Name contains any of
-                        // Š š Đ đ Č č Ć ć Ž ž characters
-                        // Characters replacement
+                        // Ako naziv fajla sadrži neki od znakova
+                        // Š š Đ đ Č č Ć ć Ž ž
+                        // Zamena karaktera
                         //
                         File_Name = File_Name.
                             Replace("Ć", "C").
@@ -3853,7 +3857,7 @@ namespace ORAO_BASKET
                 {
                     string File_Path = SAVE_TAP_DIALOG.FileName;
 
-                    // Folder path
+                    // Putanja foldera
                     string[] ND = File_Path.Split( '\\' );
                     string Folder = string.Empty;
                     for (int i = 0; i < ND.Length - 1; i++)
@@ -3861,7 +3865,7 @@ namespace ORAO_BASKET
                         Folder += ND[i] + "\\";
                     }
 
-                    // File Name
+                    // Naziv fajla
                     string File_Name = File_Path.Replace( Folder, "" );
                     ND = File_Name.Split('.');
                     File_Name = ND[0];
@@ -3869,8 +3873,8 @@ namespace ORAO_BASKET
                     string Assembler_Program_Name = File_Name;
 
                     //
-                    // Set ORAO YUSCII code page
-                    // characters replacement
+                    // Primeni ORAO YUSCII kodnu tabelu
+                    // zamena karaktera
                     //
                     Assembler_Program_Name = Assembler_Program_Name.
                         Replace("Ć", "\\").
@@ -3886,16 +3890,16 @@ namespace ORAO_BASKET
 
                     if (Assembler_Program_Name.Length < 11)
                     {
-                        // Increase length of file name up to ten letters
+                        // Dopuni naziv fajla do deset karaktera
                         while (Assembler_Program_Name.Length < 10)
                         {
                             Assembler_Program_Name += " ";
                         }
 
                         //
-                        // If File Name contains any of
-                        // Š š Đ đ Č č Ć ć Ž ž characters
-                        // Characters replacement
+                        // Ako naziv fajla sadrži neki od znakova
+                        // Š š Đ đ Č č Ć ć Ž ž
+                        // Zamena karaktera
                         //
                         File_Name = File_Name.
                             Replace("Ć", "C").
@@ -4207,7 +4211,7 @@ namespace ORAO_BASKET
         {
             ConfigureExportCodeEditor(IMAGE_EXPORT_DOCUMENT, IMAGE_ASSEMBLER_BUTTON.Checked, IMAGE_BASIC_BUTTON.Checked);
             //
-            // Convert image to object code
+            // Konvertuj sliku u objektni kod
             //
             Image_Code = string.Empty;
 
@@ -4227,7 +4231,7 @@ namespace ORAO_BASKET
             }
 
             //
-            // Create Hexdump document
+            // Kreiraj Hexdump dokument
             //
             HEXDUMP.Clear();
 
@@ -4576,12 +4580,12 @@ namespace ORAO_BASKET
 
 
             //
-            // Clear Sprite
+            // Obriši sprajt
             //
             Sprite_Table.Clear(Sprite_Pencil_Rubber);
 
             //
-            // Initialize Sprite Bits
+            // Inicijalizuj bitove sprajta
             //
             int x = 0;
             int y = 0;
@@ -4590,8 +4594,8 @@ namespace ORAO_BASKET
                 for (y = 0; y < 16; y++)
                 {
                     //
-                    // -1 empty cell  bit = 0
-                    //  1 filled cell bit = 1
+                    // -1 prazna ćelija (bit = 0)
+                    //  1 popunjena ćelija (bit = 1)
                     //
                     Sprite_Bits[x, y] = -1;
                 }
@@ -4607,7 +4611,7 @@ namespace ORAO_BASKET
             Sprite_delta_Y = 0;
 
             //
-            // Initialize Sprite Bits copy
+            // Inicijalizuj kopiju bitova sprajta
             //
             x = 0;
             y = 0;
@@ -4616,8 +4620,8 @@ namespace ORAO_BASKET
                 for (y = 0; y < 16; y++)
                 {
                     //
-                    // -1 empty cell  bit = 0
-                    //  1 filled cell bit = 1
+                    // -1 prazna ćelija (bit = 0)
+                    //  1 popunjena ćelija (bit = 1)
                     //
                     Sprite_Bits_S[x, y] = -1;
                     Sprite_Bits_E[x, y] = -1;
@@ -5434,7 +5438,7 @@ namespace ORAO_BASKET
         void REDRAW_SPRITE()
         {
             //
-            // Draw grid
+            // Iscrtaj mrežu
             //
             int x = 0;
             int y = 0;
@@ -5452,7 +5456,7 @@ namespace ORAO_BASKET
             }
 
             //
-            // Draw Sprite Bits
+            // Iscrtaj bitove sprajta
             //
             x = 0;
             y = 0;
@@ -5589,18 +5593,18 @@ namespace ORAO_BASKET
         {
             ConfigureExportCodeEditor(SPRITE_EXPORT_DOCUMENT, SPRITE_ASSEMBLER_BUTTON.Checked, SPRITE_BASIC_BUTTON.Checked);
             //
-            // Copy SPRITE bits to Sprite Byte Array,
+            // Kopiraj bitove sprajta u niz bajtova sprajta,
             //
             string Sprite_Bytes = string.Empty;
 
             Sprite_Bytes = COPY_SPRITE_BITS_TO_BYTES();
 
             //
-            // Update export document
+            // Ažuriraj izvozni dokument
             //
 
             //
-            // Create Hexdump document
+            // Kreiraj Hexdump dokument
             //
             HEXDUMP.Clear();
 
@@ -5967,7 +5971,7 @@ namespace ORAO_BASKET
                     {
                         string File_Path = SAVE_TAP_DIALOG.FileName;
 
-                        // Folder path
+                        // Putanja foldera
                         string[] ND = File_Path.Split( '\\' );
                         string Folder = string.Empty;
                         for (int i = 0; i < ND.Length - 1; i++)
@@ -5975,7 +5979,7 @@ namespace ORAO_BASKET
                             Folder += ND[i] + "\\";
                         }
 
-                        // File Name
+                        // Naziv fajla
                         string File_Name = File_Path.Replace( Folder, "" );
                         ND = File_Name.Split('.');
                         File_Name = ND[0];
@@ -5983,8 +5987,8 @@ namespace ORAO_BASKET
                         string Basic_Program_Name = File_Name;
 
                         //
-                        // Set ORAO YUSCII code page
-                        // characters replacement
+                        // Primeni ORAO YUSCII kodnu tabelu
+                        // zamena karaktera
                         //
                         Basic_Program_Name = Basic_Program_Name.
                             Replace("Ć", "\\").
@@ -6000,16 +6004,16 @@ namespace ORAO_BASKET
 
                         if (Basic_Program_Name.Length < 11)
                         {
-                            // Increase length of file name up to ten letters
+                            // Dopuni naziv fajla do deset karaktera
                             while (Basic_Program_Name.Length < 10)
                             {
                                 Basic_Program_Name += " ";
                             }
 
                             //
-                            // If File Name contains any of
-                            // Š š Đ đ Č č Ć ć Ž ž characters
-                            // Characters replacement
+                            // Ako naziv fajla sadrži neki od znakova
+                            // Š š Đ đ Č č Ć ć Ž ž
+                            // Zamena karaktera
                             //
                             File_Name = File_Name.
                                 Replace("Ć", "C").
@@ -6077,7 +6081,7 @@ namespace ORAO_BASKET
                 {
                     string File_Path = SAVE_TAP_DIALOG.FileName;
 
-                    // Folder path
+                    // Putanja foldera
                     string[] ND = File_Path.Split( '\\' );
                     string Folder = string.Empty;
                     for (int i = 0; i < ND.Length - 1; i++)
@@ -6085,7 +6089,7 @@ namespace ORAO_BASKET
                         Folder += ND[i] + "\\";
                     }
 
-                    // File Name
+                    // Naziv fajla
                     string File_Name = File_Path.Replace( Folder, "" );
                     ND = File_Name.Split('.');
                     File_Name = ND[0];
@@ -6093,8 +6097,8 @@ namespace ORAO_BASKET
                     string Assembler_Program_Name = File_Name;
 
                     //
-                    // Set ORAO YUSCII code page
-                    // characters replacement
+                    // Primeni ORAO YUSCII kodnu tabelu
+                    // zamena karaktera
                     //
                     Assembler_Program_Name = Assembler_Program_Name.
                         Replace("Ć", "\\").
@@ -6110,16 +6114,16 @@ namespace ORAO_BASKET
 
                     if (Assembler_Program_Name.Length < 11)
                     {
-                        // Increase length of file name up to ten letters
+                        // Dopuni naziv fajla do deset karaktera
                         while (Assembler_Program_Name.Length < 10)
                         {
                             Assembler_Program_Name += " ";
                         }
 
                         //
-                        // If File Name contains any of
-                        // Š š Đ đ Č č Ć ć Ž ž characters
-                        // Characters replacement
+                        // Ako naziv fajla sadrži neki od znakova
+                        // Š š Đ đ Č č Ć ć Ž ž
+                        // Zamena karaktera
                         //
                         File_Name = File_Name.
                             Replace("Ć", "C").
@@ -6184,7 +6188,7 @@ namespace ORAO_BASKET
                 {
                     string File_Path = SAVE_TAP_DIALOG.FileName;
 
-                    // Folder path
+                    // Putanja foldera
                     string[] ND = File_Path.Split( '\\' );
                     string Folder = string.Empty;
                     for (int i = 0; i < ND.Length - 1; i++)
@@ -6192,7 +6196,7 @@ namespace ORAO_BASKET
                         Folder += ND[i] + "\\";
                     }
 
-                    // File Name
+                    // Naziv fajla
                     string File_Name = File_Path.Replace( Folder, "" );
                     ND = File_Name.Split('.');
                     File_Name = ND[0];
@@ -6200,8 +6204,8 @@ namespace ORAO_BASKET
                     string Assembler_Program_Name = File_Name;
 
                     //
-                    // Set ORAO YUSCII code page
-                    // characters replacement
+                    // Primeni ORAO YUSCII kodnu tabelu
+                    // zamena karaktera
                     //
                     Assembler_Program_Name = Assembler_Program_Name.
                         Replace("Ć", "\\").
@@ -6217,16 +6221,16 @@ namespace ORAO_BASKET
 
                     if (Assembler_Program_Name.Length < 11)
                     {
-                        // Increase length of file name up to ten letters
+                        // Dopuni naziv fajla do deset karaktera
                         while (Assembler_Program_Name.Length < 10)
                         {
                             Assembler_Program_Name += " ";
                         }
 
                         //
-                        // If File Name contains any of
-                        // Š š Đ đ Č č Ć ć Ž ž characters
-                        // Characters replacement
+                        // Ako naziv fajla sadrži neki od znakova
+                        // Š š Đ đ Č č Ć ć Ž ž
+                        // Zamena karaktera
                         //
                         File_Name = File_Name.
                             Replace("Ć", "C").
@@ -6325,7 +6329,7 @@ namespace ORAO_BASKET
                 string Sprite_Bytes = File.ReadAllText( LOAD_DIALOG.FileName, YUSCII );
 
                 //
-                // Sprite bytes to bits
+                // Konvertuj bajtove sprajta u bitove
                 //
                 string[] SB = Sprite_Bytes.Split( ',' );
                 int i = 0;
@@ -6426,12 +6430,12 @@ namespace ORAO_BASKET
 
 
             //
-            // Clear Letter
+            // Obriši znak
             //
             Letter_Table.Clear(Letter_Pencil_Rubber);
 
             //
-            // Initialize Letter Bits
+            // Inicijalizuj bitove znaka
             //
             int x = 0;
             int y = 0;
@@ -6440,8 +6444,8 @@ namespace ORAO_BASKET
                 for (y = 0; y < 8; y++)
                 {
                     //
-                    // -1 empty cell  bit = 0
-                    //  1 filled cell bit = 1
+                    // -1 prazna ćelija (bit = 0)
+                    //  1 popunjena ćelija (bit = 1)
                     //
                     Letter_Bits[x, y] = -1;
                 }
@@ -6457,7 +6461,7 @@ namespace ORAO_BASKET
             Letter_delta_Y = 0;
 
             //
-            // Initialize Letter Bits copy
+            // Inicijalizuj kopiju bitova znaka
             //
             x = 0;
             y = 0;
@@ -6466,8 +6470,8 @@ namespace ORAO_BASKET
                 for (y = 0; y < 8; y++)
                 {
                     //
-                    // -1 empty cell  bit = 0
-                    //  1 filled cell bit = 1
+                    // -1 prazna ćelija (bit = 0)
+                    //  1 popunjena ćelija (bit = 1)
                     //
                     Letter_Bits_S[x, y] = -1;
                     Letter_Bits_E[x, y] = -1;
@@ -6488,7 +6492,7 @@ namespace ORAO_BASKET
         void Initialize_Font()
         {
             //
-            // Initialize Font Bits
+            // Inicijalizuj bitove fonta
             //
             int x = 0;
             int y = 0;
@@ -6497,8 +6501,8 @@ namespace ORAO_BASKET
                 for (x = 0; x < 8; x++)
                 {
                     //
-                    // -1 empty cell  bit = 0
-                    //  1 filled cell bit = 1
+                    // -1 prazna ćelija (bit = 0)
+                    //  1 popunjena ćelija (bit = 1)
                     //
                     Font_Bits[x, y] = -1;
                 }
@@ -6507,10 +6511,10 @@ namespace ORAO_BASKET
             REDRAW_FONT_BITS();
 
             //
-            // Font letter counter
+            // Brojač znakova fonta
             //
-            // Free letter position inside
-            // font table
+            // Slobodna pozicija znaka unutar
+            // tabele fonta
             //
             Font_Letter_Counter = 0;
         }
@@ -7390,7 +7394,7 @@ namespace ORAO_BASKET
         void REDRAW_LETTER()
         {
             //
-            // Draw grid
+            // Iscrtaj mrežu
             //
             int x = 0;
             int y = 0;
@@ -7408,7 +7412,7 @@ namespace ORAO_BASKET
             }
 
             //
-            // Draw Font Bits
+            // Iscrtaj bitove fonta
             //
             x = 0;
             y = 0;
@@ -7545,7 +7549,7 @@ namespace ORAO_BASKET
         {
             ConfigureExportCodeEditor(FONT_EXPORT_DOCUMENT, FONT_ASSEMBLER_BUTTON.Checked, FONT_BASIC_BUTTON.Checked);
             //
-            // Copy FONT bits to Font Byte Array,
+            // Kopiraj bitove fonta u niz bajtova fonta,
             //
             string Font_Bytes = string.Empty;
 
@@ -7554,11 +7558,11 @@ namespace ORAO_BASKET
             else
                 Font_Bytes = COPY_FONT_BITS_TO_BYTES();
             //
-            // Update export document
+            // Ažuriraj izvozni dokument
             //
 
             //
-            // Create Hexdump document
+            // Kreiraj Hexdump dokument
             //
             HEXDUMP.Clear();
 
@@ -7616,8 +7620,8 @@ namespace ORAO_BASKET
             int y = 0;
 
             //
-            // Get font byte from font bits
-            // in reverse order , ORAO font bit numbering !
+            // Izračunaj bajt fonta iz bitova fonta
+            // u obrnutom redosledu (ORAO numeracija bitova fonta)!
             //
             for (y = 0; y < 8; y++)
             {
@@ -7648,8 +7652,8 @@ namespace ORAO_BASKET
             int y = 0;
 
             //
-            // Get font byte from font bits
-            // in reverse order , ORAO font bit numbering !
+            // Izračunaj bajt fonta iz bitova fonta
+            // u obrnutom redosledu (ORAO numeracija bitova fonta)!
             //
             for (y = 0; y < 256; y++)
             {
@@ -7658,7 +7662,7 @@ namespace ORAO_BASKET
                 for (x = 0; x < 8; x++)
                 {
                     //
-                    //	Upper case letter
+                    //	Veliko slovo
                     //
                     if (Font_Bits[x, y] == 1)
                         Bits = Bits.Insert(0, "1");
@@ -7969,7 +7973,7 @@ namespace ORAO_BASKET
                     {
                         string File_Path = SAVE_TAP_DIALOG.FileName;
 
-                        // Folder path
+                        // Putanja foldera
                         string[] ND = File_Path.Split( '\\' );
                         string Folder = string.Empty;
                         for (int i = 0; i < ND.Length - 1; i++)
@@ -7977,7 +7981,7 @@ namespace ORAO_BASKET
                             Folder += ND[i] + "\\";
                         }
 
-                        // File Name
+                        // Naziv fajla
                         string File_Name = File_Path.Replace( Folder, "" );
                         ND = File_Name.Split('.');
                         File_Name = ND[0];
@@ -7985,8 +7989,8 @@ namespace ORAO_BASKET
                         string Basic_Program_Name = File_Name;
 
                         //
-                        // Set ORAO YUSCII code page
-                        // characters replacement
+                        // Primeni ORAO YUSCII kodnu tabelu
+                        // zamena karaktera
                         //
                         Basic_Program_Name = Basic_Program_Name.
                             Replace("Ć", "\\").
@@ -8002,16 +8006,16 @@ namespace ORAO_BASKET
 
                         if (Basic_Program_Name.Length < 11)
                         {
-                            // Increase length of file name up to ten letters
+                            // Dopuni naziv fajla do deset karaktera
                             while (Basic_Program_Name.Length < 10)
                             {
                                 Basic_Program_Name += " ";
                             }
 
                             //
-                            // If File Name contains any of
-                            // Š š Đ đ Č č Ć ć Ž ž characters
-                            // Characters replacement
+                            // Ako naziv fajla sadrži neki od znakova
+                            // Š š Đ đ Č č Ć ć Ž ž
+                            // Zamena karaktera
                             //
                             File_Name = File_Name.
                                 Replace("Ć", "C").
@@ -8079,7 +8083,7 @@ namespace ORAO_BASKET
                 {
                     string File_Path = SAVE_TAP_DIALOG.FileName;
 
-                    // Folder path
+                    // Putanja foldera
                     string[] ND = File_Path.Split( '\\' );
                     string Folder = string.Empty;
                     for (int i = 0; i < ND.Length - 1; i++)
@@ -8087,7 +8091,7 @@ namespace ORAO_BASKET
                         Folder += ND[i] + "\\";
                     }
 
-                    // File Name
+                    // Naziv fajla
                     string File_Name = File_Path.Replace( Folder, "" );
                     ND = File_Name.Split('.');
                     File_Name = ND[0];
@@ -8095,8 +8099,8 @@ namespace ORAO_BASKET
                     string Assembler_Program_Name = File_Name;
 
                     //
-                    // Set ORAO YUSCII code page
-                    // characters replacement
+                    // Primeni ORAO YUSCII kodnu tabelu
+                    // zamena karaktera
                     //
                     Assembler_Program_Name = Assembler_Program_Name.
                         Replace("Ć", "\\").
@@ -8112,16 +8116,16 @@ namespace ORAO_BASKET
 
                     if (Assembler_Program_Name.Length < 11)
                     {
-                        // Increase length of file name up to ten letters
+                        // Dopuni naziv fajla do deset karaktera
                         while (Assembler_Program_Name.Length < 10)
                         {
                             Assembler_Program_Name += " ";
                         }
 
                         //
-                        // If File Name contains any of
-                        // Š š Đ đ Č č Ć ć Ž ž characters
-                        // Characters replacement
+                        // Ako naziv fajla sadrži neki od znakova
+                        // Š š Đ đ Č č Ć ć Ž ž
+                        // Zamena karaktera
                         //
                         File_Name = File_Name.
                             Replace("Ć", "C").
@@ -8186,7 +8190,7 @@ namespace ORAO_BASKET
                 {
                     string File_Path = SAVE_TAP_DIALOG.FileName;
 
-                    // Folder path
+                    // Putanja foldera
                     string[] ND = File_Path.Split( '\\' );
                     string Folder = string.Empty;
                     for (int i = 0; i < ND.Length - 1; i++)
@@ -8194,7 +8198,7 @@ namespace ORAO_BASKET
                         Folder += ND[i] + "\\";
                     }
 
-                    // File Name
+                    // Naziv fajla
                     string File_Name = File_Path.Replace( Folder, "" );
                     ND = File_Name.Split('.');
                     File_Name = ND[0];
@@ -8202,8 +8206,8 @@ namespace ORAO_BASKET
                     string Assembler_Program_Name = File_Name;
 
                     //
-                    // Set ORAO YUSCII code page
-                    // characters replacement
+                    // Primeni ORAO YUSCII kodnu tabelu
+                    // zamena karaktera
                     //
                     Assembler_Program_Name = Assembler_Program_Name.
                         Replace("Ć", "\\").
@@ -8219,16 +8223,16 @@ namespace ORAO_BASKET
 
                     if (Assembler_Program_Name.Length < 11)
                     {
-                        // Increase length of file name up to ten letters
+                        // Dopuni naziv fajla do deset karaktera
                         while (Assembler_Program_Name.Length < 10)
                         {
                             Assembler_Program_Name += " ";
                         }
 
                         //
-                        // If File Name contains any of
-                        // Š š Đ đ Č č Ć ć Ž ž characters
-                        // Characters replacement
+                        // Ako naziv fajla sadrži neki od znakova
+                        // Š š Đ đ Č č Ć ć Ž ž
+                        // Zamena karaktera
                         //
                         File_Name = File_Name.
                             Replace("Ć", "C").
@@ -8329,7 +8333,7 @@ namespace ORAO_BASKET
                 string Letter_Bytes = File.ReadAllText( LOAD_DIALOG.FileName, YUSCII );
 
                 //
-                // Letter bytes to bits
+                // Konvertuj bajtove znaka u bitove
                 //
                 string[] SB = Letter_Bytes.Split( ',' );
                 int i = 0;
@@ -8429,7 +8433,7 @@ namespace ORAO_BASKET
                     string Letter_Bytes = File.ReadAllText( LOAD_DIALOG.FileName, YUSCII );
 
                     //
-                    // Letter bytes to Font bits
+                    // Konvertuj bajtove znaka u bitove fonta
                     //
                     string[] SB = Letter_Bytes.Split( ',' );
                     int i = 0;
@@ -8468,7 +8472,7 @@ namespace ORAO_BASKET
                 Font_Letter_Counter--;
 
                 //
-                // Erase Font bits
+                // Obriši bitove fonta
                 //
                 for (int x = 0; x < 8; x++)
                 {
@@ -8559,7 +8563,7 @@ namespace ORAO_BASKET
                 string Font_Bytes = File.ReadAllText( LOAD_DIALOG.FileName, YUSCII );
 
                 //
-                // Font bytes to bits
+                // Konvertuj bajtove fonta u bitove
                 //
                 string[] SB = Font_Bytes.Split( ',' );
                 int[] B = new int[SB.Length];
@@ -8679,11 +8683,11 @@ namespace ORAO_BASKET
         {
             switch (GLAVNI_TAB.SelectedIndex)
             {
-                case 0: // MOS_6502 ASSEMBLER
+                case 0: // MOS_6502 ASEMBLER
                     RunAssemblerInEmulator(autoStart, enterBasic);
                     break;
 
-                case 2: // IMAGE IMPORTER
+                case 2: // UVOZ SLIKE
                     UPDATE_IMAGE_EXPORT_DOCUMENT();
                     if (IMAGE_BASIC_BUTTON.Checked)
                     {
@@ -8695,7 +8699,7 @@ namespace ORAO_BASKET
                     }
                     break;
 
-                case 3: // SPRITE DESIGNER
+                case 3: // DIZAJNER SPRAJTOVA
                     UPDATE_SPRITE_EXPORT_DOCUMENT();
                     if (SPRITE_BASIC_BUTTON.Checked)
                     {
@@ -8707,7 +8711,7 @@ namespace ORAO_BASKET
                     }
                     break;
 
-                case 4: // FONT DESIGNER
+                case 4: // DIZAJNER FONTA
                     UPDATE_FONT_EXPORT_DOCUMENT();
                     if (FONT_BASIC_BUTTON.Checked)
                     {

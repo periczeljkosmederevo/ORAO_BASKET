@@ -1,4 +1,62 @@
-﻿using ORAO_BASKET.HELPERS;
+﻿/******************************************************************************
+ * Class name    : MainForm.Localization                                      *
+ * Class ver.    : 1.0                                                        *
+ * Created by    : MS Visual Studio 2026                                      *
+ * Code author   : Perić Željko with Gemini AI                                *
+ * Code language : C#                                                         *
+ * Date created  : 27.12.2026                                                 *
+ * Time created  : 19:58                                                      *
+ *                                                                            *
+ *                                                                            *
+ * Class Description :
+ * Parcijalna klasa glavne forme zadužena za primenu lokalizacije
+ * korisničkog interfejsa na izabrani jezik u realnom vremenu.
+ *                                                                            *
+ *                                                     All the best,        *
+ *                                                     Author               *
+ *                                                                            *
+ ******************************************************************************/
+/************************************************************************
+ * Program Licence :                                                    *
+ *                                                                      *
+ * Copyright  27.12.2026, Perić Željko                                  *
+ * (periczeljkosmederevo@yahoo.com)                                     *
+ *                                                                      *
+ * According to it's main purpose , this program is licensed            *
+ * under the therms of 'Free Software' licence agreement.               *
+ *                                                                      *
+ * If You do not know what those therms applies to                      *
+ * please read explanation at the following link :                      *
+ * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
+ *                                                                      *
+ * Since it is Free Software this program has no warranty of any kind.  *
+ ************************************************************************
+ * Ethical Notice :                                                     *
+ *                                                                      *
+ * It is not ethical to change program code signed by it's author       *
+ * and then to redistribute it under the same author name ,             *
+ * especially if it is incorrect.                                       *
+ *                                                                      *
+ * It is recommended that if You make improvement in program code ,     *
+ * to make remarks of it and then to sign it with Your own name ,       *
+ * for further redistribution as new major version of program.          *
+ *                                                                      *
+ * Author name and references of old program code version should be     *
+ * kept , for tracking history of program development.                  *
+ *                                                                      *
+ * For any further information please contact code author at his email. *
+ ************************************************************************/
+
+/************************************
+ * List Of Revisions                *
+ ************************************
+ * Author : Perić Željko with Gemini AI
+ * Date   : 27.12.2026
+ * Dodato zaglavlje i izvršena revizija
+ * komentara na srpskoj latinici.
+ ************************************/
+
+using ORAO_BASKET.HELPERS;
 
 namespace ORAO_BASKET
 {
@@ -16,7 +74,7 @@ namespace ORAO_BASKET
 
         private void ApplyMainFormLocalization()
         {
-            // Kartice (Tabs)
+            // Kartice (jezičci)
             tabPage1.Text = LOCALIZATION_HELPER.GetString("mf.tab.assembler");
             tabPage2.Text = LOCALIZATION_HELPER.GetString("mf.tab.basic");
             tabPage3.Text = LOCALIZATION_HELPER.GetString("mf.tab.basic_source");
@@ -27,7 +85,7 @@ namespace ORAO_BASKET
             tabPage8.Text = LOCALIZATION_HELPER.GetString("mf.tab.font");
             tabPage9.Text = LOCALIZATION_HELPER.GetString("mf.tab.emulator");
 
-            // MOS_6502 ASSEMBLER tab
+            // Kartica MOS_6502 ASEMBLER
             ASSEMBLER_GROUPBOX.Text = LOCALIZATION_HELPER.GetString("mf.asm.group");
             ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX.Text = LOCALIZATION_HELPER.GetString("mf.opt.doc_options");
             ASSEMBLER_SET_LINE_NUMBERS.Text = LOCALIZATION_HELPER.GetString("mf.opt.set_basic_lines");
@@ -58,7 +116,7 @@ namespace ORAO_BASKET
             SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.asm.filter_txt");
             SAVE_TAP_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.asm.filter_tap");
 
-            // BASIC tab
+            // Kartica BASIC
             Učitaj_i_Pokreni_u_Emulatoru_Opcija.Text = LOCALIZATION_HELPER.GetString("mf.bas.upload_run");
             Učitaj_U_Emulator_Opcija.Text = LOCALIZATION_HELPER.GetString("mf.bas.upload");
             Izvezi_U_TAP_Dokument_Opcija.Text = LOCALIZATION_HELPER.GetString("mf.bas.export_tap");
@@ -87,7 +145,7 @@ namespace ORAO_BASKET
             label3.Text = LOCALIZATION_HELPER.GetString("mf.opt.first_line");
             label4.Text = LOCALIZATION_HELPER.GetString("mf.opt.step");
 
-            // IMAGE IMPORTER tab
+            // Kartica UVOZ SLIKE
             IMAGE_GROUPBOX.Text = LOCALIZATION_HELPER.GetString("mf.img.group");
             IMAGE_BIT_NUMBERING_GROUPBOX.Text = LOCALIZATION_HELPER.GetString("mf.img.bit_num");
             IMAGE_LSB_0.Text = LOCALIZATION_HELPER.GetString("mf.img.lsb0");
@@ -128,7 +186,7 @@ namespace ORAO_BASKET
             IMAGE_LOAD_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.img.dlg_filter");
             IMAGE_LOAD_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.img.dlg_title");
 
-            // SPRITE DESIGNER tab
+            // Kartica DIZAJNER SPRAJTOVA
             SPRITE_PREVIEW_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.spr.preview");
             SPRITE_DOCUMENT_OPTIONS_GROUPBOX.Text = LOCALIZATION_HELPER.GetString("mf.opt.doc_options");
             label13.Text = LOCALIZATION_HELPER.GetString("mf.opt.asm_dec_addr");
@@ -165,7 +223,7 @@ namespace ORAO_BASKET
                 : LOCALIZATION_HELPER.GetString("mf.action.export_bas_tap");
             toolStripMenuItem3.Text = LOCALIZATION_HELPER.GetString("mf.action.create_wav");
 
-            // FONT DESIGNER tab
+            // Kartica DIZAJNER FONTA
             FONT_GROUP_BOX.Text = LOCALIZATION_HELPER.GetString("mf.fnt.group");
             if (Controls.Find("FONT_I_O_ERASE_ALL_LETTERS", true).FirstOrDefault() is Control eraseAllLettersBtn)
                 eraseAllLettersBtn.Text = LOCALIZATION_HELPER.GetString("mf.fnt.erase_all");
