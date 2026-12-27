@@ -152,9 +152,9 @@ namespace ORAO_BASKET
         string End;
 
         //
-        // Computer RAM capacity
+        // Computer RAM capacity in bytes
         //
-        int RAM = 65535;
+        int RAM = 65536;
 
         //
         // Assembler text box
@@ -1521,7 +1521,7 @@ namespace ORAO_BASKET
                         return Syntax_Ok;
                     }
                 }
-                else if (Convert.ToInt32(m.Current_Instruction_Memory_ADDRESS, 16) > RAM)
+                else if (Convert.ToInt32(m.Next_Instruction_Memory_ADDRESS, 16) > RAM)
                 {
                     Syntax_Ok = false;
                     DialogResult result =
@@ -2466,18 +2466,18 @@ namespace ORAO_BASKET
                 {
                     CREATE_HEXDUMP_DOCUMENT();
 
-                    if (HEXDUMP.Text != string.Empty && HEXDUMP.Lines.Length < RAM)
+                    if (HEXDUMP.Text != string.Empty && HEXDUMP.Lines.Length <= RAM)
                         CREATE_ASSEMBLER_TAP();
                 }
             }
-            else if (ASSEMBLER_HEXDUMP_BUTTON.Checked && HEXDUMP.Lines.Length < RAM)
+            else if (ASSEMBLER_HEXDUMP_BUTTON.Checked && HEXDUMP.Lines.Length <= RAM)
             {
                 bool OK = HEXDUMP_UPDATE();
 
                 if (OK && HEXDUMP.Text != string.Empty)
                     CREATE_ASSEMBLER_TAP();
             }
-            else if (ASSEMBLER_BASIC_BUTTON.Checked && BASIC.Text.Length < RAM)
+            else if (ASSEMBLER_BASIC_BUTTON.Checked && BASIC.Text.Length <= RAM)
             {
                 bool OK = BASIC_UPDATE();
 

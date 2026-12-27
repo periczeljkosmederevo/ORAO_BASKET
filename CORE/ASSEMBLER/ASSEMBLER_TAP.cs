@@ -110,7 +110,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             // BASIC ROM    	od C000 do DFFF
             // Sistemski ROM 	od E000 do FFFF
             //
-            string[] MEMORIJA_RAČUNARA = new string[65535];
+            string[] MEMORIJA_RAČUNARA = new string[65536];
 
             //
             // Prva memorijska adresa objektnog koda
