@@ -19,15 +19,15 @@
  *                                                                            *
  ******************************************************************************/
 /************************************************************************
- * Program Licence :                                                    *
+ * Program License :                                                    *
  *                                                                      *
  * Copyright  28.7.2018  , Perić Željko                                 *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
- * According to it's main purpose , this program is licensed            *
- * under the therms of 'Free Software' licence agreement.               *
+ * According to its main purpose, this program is licensed              *
+ * under the terms of 'Free Software' license agreement.                *
  *                                                                      *
- * If You do not know what those therms applies to                      *
+ * If You do not know what those terms apply to                         *
  * please read explanation at the following link :                      *
  * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
  *                                                                      *
@@ -35,7 +35,7 @@
  ************************************************************************
  * Ethical Notice :                                                     *
  *                                                                      *
- * It is not ethical to change program code signed by it's author       *
+ * It is not ethical to change program code signed by its author        *
  * and then to redistribute it under the same author name ,             *
  * especially if it is incorrect.                                       *
  *                                                                      *
@@ -51,14 +51,16 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 27.12.2026 - Revizija komentara  *
+ *   (bez izmene programskog koda;  *
+ *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
 namespace ORAO_BASKET.CORE.ASSEMBLER
 {
     /// <summary>
-    /// Description of ASSEMBLER_TAP.
     /// Kreira TAP dokument iz objektnog koda dobijenog
-    /// direktnim  disasembliranjem izvornog assembler
+    /// direktnim disasembliranjem izvornog assembler
     /// programa u hexdump dokument.
     /// </summary>
     public class ASSEMBLER_TAP
@@ -67,7 +69,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
         {
 
             //
-            // Heksadecimalni karakter set kodne strane windows-1251, YUSCII
+            // Unicode mapa karaktera kodne strane Windows-1251 (ćirilica)
             //
             #region
             char[] page_1251 = new char[256] {
@@ -95,8 +97,9 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             //
             #region
             //
-            // Memorija računara ORAO koja ima kapacitet 65535 + 1 bajtova
-            // Adresni prostor od 0000 do FFFF +1 heksadecimalno
+            // Memorija računara ORAO ima kapacitet 65536 bajtova (64 KB)
+            // Adresni prostor je od 0000 do FFFF heksadecimalno
+            // Napomena: niz ispod alocira 65535 elemenata (indeksi 0..65534)
             //
             // Nulti blok 		od 0000 do 03FF
             // BASIC RAM 		od 0400 do 5FFF
@@ -134,7 +137,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             string BB = bb.ToString("X4");
 
             //
-            // HH i LL bajt heksadecmilne vrednosti ukupnog broja bajtova
+            // HH i LL bajt heksadecimalne vrednosti ukupnog broja bajtova
             //
             string BH = BB.Substring(0, 2);
             string BL = BB.Substring(2, 2);
@@ -144,8 +147,8 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
 
 
             //
-            // Popuni MEMORIJU RAČUNARA objektnim kodom
-            // konvertovanim iz heksadecimalnog u decimalni format broja
+            // Popuni MEMORIJU RAČUNARA heksadecimalnim bajtovima objektnog koda
+            // (adresa se konvertuje iz heksadecimalnog u decimalni indeks niza)
             //
             foreach (var element in HEXDUMP)
             {
@@ -163,9 +166,9 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             string ZAGLAVLJE = string.Empty;
 
             string zaglavlje_H = string.Empty;
-            zaglavlje_H += page_1251[104];  //'h'
-            zaglavlje_H += page_1251[1];    //'SOH'
-            zaglavlje_H += page_1251[0];    //'NUL'
+            zaglavlje_H += page_1251[104];  // 'h'
+            zaglavlje_H += page_1251[1];    // 'SOH'
+            zaglavlje_H += page_1251[0];    // 'NUL'
 
             string zaglavlje_N = string.Empty;
             foreach (var e in Naziv_Programa)
@@ -175,19 +178,19 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
 
 
             string zaglavlje_A = string.Empty;
-            zaglavlje_A += page_1251[79];   //'O' tip programa
-            zaglavlje_A += page_1251[LL];   //LL bajt start adrese
-            zaglavlje_A += page_1251[HH];   //HH bajt start adrese
-            zaglavlje_A += page_1251[bl];   //LL bajt od ukupnog broja bajtova
-            zaglavlje_A += page_1251[bh];   //HH bajt od ukupnog broja bajtova
+            zaglavlje_A += page_1251[79];   // 'O' - tip programa
+            zaglavlje_A += page_1251[LL];   // LL bajt početne adrese
+            zaglavlje_A += page_1251[HH];   // HH bajt početne adrese
+            zaglavlje_A += page_1251[bl];   // LL bajt ukupnog broja bajtova
+            zaglavlje_A += page_1251[bh];   // HH bajt ukupnog broja bajtova
 
-            //
+            // Popuna zaglavlja (razmaci i NUL bajtovi)
             string prva_linija = string.Empty;
 
-            prva_linija += page_1251[0];        //'NUL'
+            prva_linija += page_1251[0];        // 'NUL'
             prva_linija += page_1251[0];
             prva_linija += page_1251[0];
-            prva_linija += page_1251[32];       //' ' , razmaknica
+            prva_linija += page_1251[32];       // ' ', razmaknica
             prva_linija += page_1251[32];
             prva_linija += page_1251[32];
             prva_linija += page_1251[32];
@@ -200,14 +203,14 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             prva_linija += page_1251[32];
 
             string druga_linija = string.Empty;
-            druga_linija += page_1251[0];       //'NUL'
+            druga_linija += page_1251[0];       // 'NUL'
             druga_linija += page_1251[0];
             druga_linija += page_1251[0];
             druga_linija += page_1251[0];
             druga_linija += prva_linija;
 
             string treća_linija = string.Empty;
-            treća_linija += page_1251[0];       //'NUL'
+            treća_linija += page_1251[0];       // 'NUL'
             treća_linija += page_1251[0];
             treća_linija += page_1251[0];
             treća_linija += page_1251[0];
@@ -222,10 +225,11 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             }
             t_linija += treća_linija;
 
+            // 256 sinhronizacionih bajtova (0xFF / 'я' u Windows-1251)
             string r_linija = string.Empty;
             for (int i = 0; i < 256; i++)
             {
-                r_linija += page_1251[255];     //'я'
+                r_linija += page_1251[255];     // 'я' (0xFF)
             }
 
             //
@@ -239,27 +243,29 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             //
             #region
             string blok_H = string.Empty;
-            blok_H += page_1251[127];       //'DEL'
-            blok_H += page_1251[27];        //'ESC'
-            blok_H += page_1251[27];        //'ESC'
-            blok_H += page_1251[27];        //'ESC'
-            blok_H += page_1251[27];        //'ESC'
-            blok_H += page_1251[79];        //'O'
+            // Zaglavlje bloka: DEL, 4x ESC, 'O' (tip programa)
+            blok_H += page_1251[127];       // 'DEL'
+            blok_H += page_1251[27];        // 'ESC'
+            blok_H += page_1251[27];        // 'ESC'
+            blok_H += page_1251[27];        // 'ESC'
+            blok_H += page_1251[27];        // 'ESC'
+            blok_H += page_1251[79];        // 'O'
 
             string blok_N = string.Empty;
             blok_N = Naziv_Programa;
 
             string blok_A = string.Empty;
-            blok_A += page_1251[0];     //'NUL'
-            blok_A += page_1251[LL];    // start ADDRESS LL byte
-            blok_A += page_1251[HH];    // start ADDRESS HH byte
-            blok_A += page_1251[bl];    //LL bajt od ukupnog broja bajtova
-            blok_A += page_1251[bh];    //HH bajt od ukupnog broja bajtova
+            blok_A += page_1251[0];     // 'NUL'
+            blok_A += page_1251[LL];    // LL bajt početne adrese
+            blok_A += page_1251[HH];    // HH bajt početne adrese
+            blok_A += page_1251[bl];    // LL bajt ukupnog broja bajtova
+            blok_A += page_1251[bh];    // HH bajt ukupnog broja bajtova
 
+            // Popuna praznog bloka (235 razmaka)
             string b_linija = string.Empty;
             for (int i = 0; i < 235; i++)
             {
-                b_linija += page_1251[32]; //' ' , razmaknica
+                b_linija += page_1251[32]; // ' ', razmaknica
             }
 
             //
@@ -274,7 +280,8 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             //
             #region
             string kod_H = string.Empty;
-            kod_H += page_1251[127];
+            kod_H += page_1251[127]; // 'DEL' - početak zaglavlja koda
+            // Uvećanje LL i HH bajta dužine za 1 (prema ORAO TAP formatu)
             if (bl < 255)
                 bl++;
             else
