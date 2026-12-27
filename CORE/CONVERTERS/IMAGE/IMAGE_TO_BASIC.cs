@@ -8,8 +8,8 @@
  * Time created  : 22:01                                                      *
  *                                                                            *
  *                                                                            *
- * Program Description : Creates BASIC program that shows image from,         *
- *                       image object code                                    *
+ * Class Description : Kreira BASIC program koji prikazuje sliku iz           *
+ *                       objektnog koda slike.                                *
  *                                                                            *
  *                                                                            *
  *                                                                            *
@@ -18,15 +18,15 @@
  *                                                                            *
  ******************************************************************************/
 /************************************************************************
- * Program Licence :                                                    *
+ * Program License :                                                    *
  *                                                                      *
  * Copyright  10.8.2018  , Perić Željko                                 *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
- * According to it's main purpose , this program is licensed            *
- * under the therms of 'Free Software' licence agreement.               *
+ * According to its main purpose, this program is licensed              *
+ * under the terms of 'Free Software' license agreement.                *
  *                                                                      *
- * If You do not know what those therms applies to                      *
+ * If You do not know what those terms apply to                         *
  * please read explanation at the following link :                      *
  * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
  *                                                                      *
@@ -34,7 +34,7 @@
  ************************************************************************
  * Ethical Notice :                                                     *
  *                                                                      *
- * It is not ethical to change program code signed by it's author       *
+ * It is not ethical to change program code signed by its author        *
  * and then to redistribute it under the same author name ,             *
  * especially if it is incorrect.                                       *
  *                                                                      *
@@ -51,6 +51,10 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 27.12.2026 - Revizija komentara  *
+ *   na srpskoj latinici            *
+ *   (bez izmene programskog koda;  *
+ *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
 namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
@@ -132,7 +136,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                 draw_mode = -1;
 
             //
-            // DRAW IMAGE
+            // ISCRTAJ SLIKU
             //
             BASIC += "     REM *********************" + "\n";
             BASIC += "     REM *     DRAW IMAGE    *" + "\n";
@@ -156,7 +160,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             BASIC += ":L1: NEXT I" + "\n";
             BASIC += "     END" + "\n";
             //
-            // DATA LINES
+            // DATA LINIJE
             //
             BASIC += "     REM *********************" + "\n";
             BASIC += "     REM *     IMAGE CODE    *" + "\n";
@@ -214,7 +218,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                 h = (Image_Height / 8) + 1;
 
             //
-            // DRAW IMAGE
+            // ISCRTAJ SLIKU
             //
             BASIC += "     REM *********************" + "\n";
             BASIC += "     REM *     DRAW IMAGE    *" + "\n";
@@ -234,7 +238,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             BASIC += "     NEXT I" + "\n";
             BASIC += "     END" + "\n";
             //
-            // DATA LINES
+            // DATA LINIJE
             //
             BASIC += "     REM *********************" + "\n";
             BASIC += "     REM *     IMAGE CODE    *" + "\n";
@@ -286,7 +290,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                 draw_mode = -1;
 
             //
-            // DRAW IMAGE
+            // ISCRTAJ SLIKU
             //
             BASIC += "     REM *********************" + "\n";
             BASIC += "     REM *     DRAW IMAGE    *" + "\n";
@@ -326,7 +330,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             BASIC += "     NEXT D" + "\n";
             BASIC += "     RETURN" + "\n";
             //
-            // DATA LINES
+            // DATA LINIJE
             //
             BASIC += "     REM *********************" + "\n";
             BASIC += "     REM *     IMAGE CODE    *" + "\n";
@@ -385,7 +389,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                 h = (Image_Height / 8) + 1;
 
             //
-            // DRAW IMAGE
+            // ISCRTAJ SLIKU
             //
             BASIC += "     REM *********************" + "\n";
             BASIC += "     REM *     DRAW IMAGE    *" + "\n";
@@ -422,7 +426,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             BASIC += "     RETURN" + "\n";
 
             //
-            // DATA LINES
+            // DATA LINIJE
             //
             BASIC += "     REM *********************" + "\n";
             BASIC += "     REM *     IMAGE CODE    *" + "\n";
@@ -479,7 +483,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                 h = (Image_Height / 8) + 1;
 
             //
-            // DRAW IMAGE
+            // ISCRTAJ SLIKU
             //
             BASIC += "     REM *********************" + "\n";
             BASIC += "     REM *     DRAW IMAGE    *" + "\n";
@@ -515,7 +519,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             BASIC += "     NEXT K" + "\n";
             BASIC += "     RETURN" + "\n";
             //
-            // DATA LINES
+            // DATA LINIJE
             //
             BASIC += "     REM *********************" + "\n";
             BASIC += "     REM *     IMAGE CODE    *" + "\n";

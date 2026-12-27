@@ -15,20 +15,28 @@
  *                     - Redosled bitova u bajtu: LSB-first                   *
  ******************************************************************************/
 /************************************************************************
- * Program Licence :                                                    *
+ * Program License :                                                    *
  *                                                                      *
  * Copyright  1.7.2018  , Perić Željko                                  *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
- * According to it's main purpose , this program is licensed            *
- * under the therms of 'Free Software' licence agreement.               *
+ * According to its main purpose, this program is licensed              *
+ * under the terms of 'Free Software' license agreement.                *
  *                                                                      *
- * If You do not know what those therms applies to                      *
+ * If You do not know what those terms apply to                         *
  * please read explanation at the following link :                      *
  * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
  *                                                                      *
  * Since it is Free Software this program has no warranty of any kind.  *
  ************************************************************************/
+/************************************
+ * List Of Revisions                *
+ ************************************
+ * 27.12.2026 - Revizija komentara  *
+ *   na srpskoj latinici            *
+ *   (bez izmene programskog koda;  *
+ *   repozitorijum koristi CC0 1.0) *
+ ************************************/
 
 using ORAO_BASKET.CORE.ASSEMBLER;
 using ORAO_BASKET.CORE.BASIC;
@@ -70,7 +78,7 @@ namespace ORAO_BASKET.CORE.AUDIO
         }
 
         /// <summary>
-        /// Konvertuje TAP string (kodiran u windows-1251 / YUSCII) u .wav fajl.
+        /// Konvertuje TAP string (kodiran u Windows-1251) u .wav fajl.
         /// </summary>
         public static void ExportTapStringToWav(string tapContent, string outputWavPath)
         {
@@ -250,7 +258,7 @@ namespace ORAO_BASKET.CORE.AUDIO
 
         private static void WriteEncodedByte(Stream output, byte value)
         {
-            // LSB-first: bit 0 .. bit 7
+            // Prvo najniži bit (LSB): bit 0 .. bit 7
             for (int bit = 0; bit < 8; bit++)
             {
                 bool isOne = ((value >> bit) & 1) != 0;
@@ -289,22 +297,22 @@ namespace ORAO_BASKET.CORE.AUDIO
             using var ms = new MemoryStream(44 + dataLength);
             using var bw = new BinaryWriter(ms, Encoding.ASCII, leaveOpen: true);
 
-            // RIFF header
+            // RIFF zaglavlje
             bw.Write(Encoding.ASCII.GetBytes("RIFF"));
             bw.Write(riffChunkSize);
             bw.Write(Encoding.ASCII.GetBytes("WAVE"));
 
-            // fmt subchunk
+            // fmt podblok
             bw.Write(Encoding.ASCII.GetBytes("fmt "));
-            bw.Write(16);                       // Subchunk1Size (PCM)
-            bw.Write((short)1);                 // AudioFormat (1 = PCM)
+            bw.Write(16);                       // Veličina fmt podbloka (PCM)
+            bw.Write((short)1);                 // Format zvuka (1 = PCM)
             bw.Write((short)Channels);
             bw.Write(SampleRate);
             bw.Write(byteRate);
             bw.Write(blockAlign);
             bw.Write((short)BitsPerSample);
 
-            // data subchunk
+            // data podblok
             bw.Write(Encoding.ASCII.GetBytes("data"));
             bw.Write(dataLength);
             bw.Write(pcmData);

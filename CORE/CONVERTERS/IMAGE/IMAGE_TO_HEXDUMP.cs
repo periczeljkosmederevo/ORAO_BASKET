@@ -8,7 +8,7 @@
  * Time created  : 18:29                                                      *
  *                                                                            *
  *                                                                            *
- * Class Description : Creates Hexdump document from image object code.       *
+ * Class Description : Kreira Hexdump dokument iz objektnog koda slike.       *
  *                                                                            *
  *                                                                            *
  *                                                                            *
@@ -17,15 +17,15 @@
  *                                                                            *
  ******************************************************************************/
 /************************************************************************
- * Program Licence :                                                    *
+ * Program License :                                                    *
  *                                                                      *
  * Copyright  11.8.2018  , Perić Željko                                 *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
- * According to it's main purpose , this program is licensed            *
- * under the therms of 'Free Software' licence agreement.               *
+ * According to its main purpose, this program is licensed              *
+ * under the terms of 'Free Software' license agreement.                *
  *                                                                      *
- * If You do not know what those therms applies to                      *
+ * If You do not know what those terms apply to                         *
  * please read explanation at the following link :                      *
  * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
  *                                                                      *
@@ -33,7 +33,7 @@
  ************************************************************************
  * Ethical Notice :                                                     *
  *                                                                      *
- * It is not ethical to change program code signed by it's author       *
+ * It is not ethical to change program code signed by its author        *
  * and then to redistribute it under the same author name ,             *
  * especially if it is incorrect.                                       *
  *                                                                      *
@@ -50,12 +50,16 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 27.12.2026 - Revizija komentara  *
+ *   na srpskoj latinici            *
+ *   (bez izmene programskog koda;  *
+ *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
 namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
 {
     /// <summary>
-    /// Description of IMAGE_TO_HEXDUMP.
+    /// Kreira Hexdump dokument iz objektnog koda slike.
     /// </summary>
     public class IMAGE_TO_HEXDUMP
     {

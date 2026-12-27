@@ -8,13 +8,13 @@
  * Time created  : 14:37                                                      *
  *                                                                            *
  *                                                                            *
- * Class Description : Standalone C# (.NET 10) lexical and syntax analyzer    *
- *                     for ORAO BASIC v.103 (ROM 13: BAS13.ROM + CRT13.ROM).  *
- *                     Supports two validation modes:                         *
+ * Class Description : Samostalni leksički i sintaksni analizator             *
+ *                     za ORAO BASIC v.103 (ROM 13: BAS13.ROM + CRT13.ROM).   *
+ *                     Podržava dva režima provere:                           *
  *                     1. OsnovniDokument                                     *
- *                        (unnumbered source with :LABEL: tags)               *
+ *                        (nenumerisani kod sa :LABELA: oznakama)             *
  *                     2. FinalniDokument                                     *
- *                        (strict numbered ORAO BASIC ROM 13)                 *
+ *                        (strogo numerisani ORAO BASIC ROM 13)               *
  *                                                                            *
  *                                                                            *
  *                                                                            *
@@ -23,15 +23,15 @@
  *                                                                            *
  ******************************************************************************/
 /************************************************************************
- * Program Licence :                                                    *
+ * Program License :                                                    *
  *                                                                      *
  * Copyright  28.7.2018  , Perić Željko                                 *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
- * According to it's main purpose , this program is licensed            *
- * under the therms of 'Free Software' licence agreement.               *
+ * According to its main purpose, this program is licensed              *
+ * under the terms of 'Free Software' license agreement.                *
  *                                                                      *
- * If You do not know what those therms applies to                      *
+ * If You do not know what those terms apply to                         *
  * please read explanation at the following link :                      *
  * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
  *                                                                      *
@@ -39,7 +39,7 @@
  ************************************************************************
  * Ethical Notice :                                                     *
  *                                                                      *
- * It is not ethical to change program code signed by it's author       *
+ * It is not ethical to change program code signed by its author        *
  * and then to redistribute it under the same author name ,             *
  * especially if it is incorrect.                                       *
  *                                                                      *
@@ -55,6 +55,10 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 27.12.2026 - Revizija komentara  *
+ *   na srpskoj latinici            *
+ *   (bez izmene programskog koda;  *
+ *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
 using ORAO_BASKET.HELPERS;

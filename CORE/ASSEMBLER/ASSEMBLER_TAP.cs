@@ -9,7 +9,7 @@
  *                                                                            *
  *                                                                            *
  * Class Description : Kreira TAP dokument iz objektnog koda dobijenog        *
- *                     direktnim  disasembliranjem izvornog assembler         *
+ *                     direktnim disasembliranjem izvornog assembler         *
  *                     programa u hexdump dokument.                           *
  *                                                                            *
  *                                                                            *
@@ -52,6 +52,7 @@
  * List Of Revisions                *
  ************************************
  * 27.12.2026 - Revizija komentara  *
+ *   na srpskoj latinici            *
  *   (bez izmene programskog koda;  *
  *   repozitorijum koristi CC0 1.0) *
  ************************************/
@@ -97,9 +98,8 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             //
             #region
             //
-            // Memorija računara ORAO ima kapacitet 65536 bajtova (64 KB)
+            // Memorija računara ORAO ima kapacitet 65535 + 1 bajtova (64 KB)
             // Adresni prostor je od 0000 do FFFF heksadecimalno
-            // Napomena: niz ispod alocira 65535 elemenata (indeksi 0..65534)
             //
             // Nulti blok 		od 0000 do 03FF
             // BASIC RAM 		od 0400 do 5FFF
@@ -184,7 +184,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             zaglavlje_A += page_1251[bl];   // LL bajt ukupnog broja bajtova
             zaglavlje_A += page_1251[bh];   // HH bajt ukupnog broja bajtova
 
-            // Popuna zaglavlja (razmaci i NUL bajtovi)
+            //
             string prva_linija = string.Empty;
 
             prva_linija += page_1251[0];        // 'NUL'
@@ -243,7 +243,6 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             //
             #region
             string blok_H = string.Empty;
-            // Zaglavlje bloka: DEL, 4x ESC, 'O' (tip programa)
             blok_H += page_1251[127];       // 'DEL'
             blok_H += page_1251[27];        // 'ESC'
             blok_H += page_1251[27];        // 'ESC'

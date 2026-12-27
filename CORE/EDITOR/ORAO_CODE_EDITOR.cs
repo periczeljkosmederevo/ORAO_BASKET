@@ -6,29 +6,29 @@
  * Code language : C#                                                         *
  * Date created  : 12.12.2026                                                 *
  *                                                                            *
- * Class Description : Universal WinForms code editor control with:           *
- *                     - Automatic line-number gutter & active-line highlight *
- *                     - Multi-level Undo/Redo history (Ctrl+Z / Ctrl+Y)      *
- *                     - Configurable syntax highlighting:                    *
- *                       * ORAO BASIC ROM 13 preset via ParseMode             *
- *                       * ORAO MOS 6502 Assembler preset via                 *
+ * Class Description : Univerzalna WinForms kontrola za uređivanje koda:      *
+ *                     - Automatsko numerisanje linija i isticanje aktivne    *
+ *                     - Višestepena Undo/Redo istorija (Ctrl+Z / Ctrl+Y)     *
+ *                     - Podesivo bojenje sintakse:                           *
+ *                       * ORAO BASIC ROM 13 putem ParseMode                  *
+ *                       * ORAO MOS 6502 Assembler putem                      *
  *                         ConfigureOraoAssembler(...)                        *
- *                       * Custom keywords, comments & validator delegate     *
- *                     - Optional live syntax checking via ParseMode or       *
- *                       custom SyntaxValidator delegate with red error-line  *
- *                       highlighting, gutter tooltips and status bar         *
- *                     - Plain-text paste enforcement                         *
+ *                       * Prilagođene ključne reči, komentari i validator    *
+ *                     - Opciona provera sintakse uživo putem ParseMode       *
+ *                       ili delegata SyntaxValidator uz crveno isticanje     *
+ *                       grešaka, opise na margini i statusnu traku           *
+ *                     - Lepljenje isključivo kao običan tekst                *
  ******************************************************************************/
 /************************************************************************
- * Program Licence :                                                    *
+ * Program License :                                                    *
  *                                                                      *
  * Copyright  1.7.2018  , Perić Željko                                  *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
- * According to it's main purpose , this program is licensed            *
- * under the therms of 'Free Software' licence agreement.               *
+ * According to its main purpose, this program is licensed              *
+ * under the terms of 'Free Software' license agreement.                *
  *                                                                      *
- * If You do not know what those therms applies to                      *
+ * If You do not know what those terms apply to                         *
  * please read explanation at the following link :                      *
  * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
  *                                                                      *
@@ -37,6 +37,10 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 27.12.2026 - Revizija komentara  *
+ *   na srpskoj latinici            *
+ *   (bez izmene programskog koda;  *
+ *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
 using ORAO_BASKET.CORE.BASIC;
@@ -112,7 +116,7 @@ namespace ORAO_BASKET.CORE.EDITOR
 
         private static readonly string[] OraoBasicKeywords =
         {
-            // Standard BAS13.ROM keywords & functions
+            // Standardne BAS13.ROM ključne reči i funkcije
             "END", "FOR", "NEXT", "DATA", "INPUT", "DIM", "READ", "DDT", "LET",
             "GOTO", "GO", "RUN", "IF", "RESTORE", "GOSUB", "RETURN", "REM",
             "STOP", "ON", "DRAW", "WAIT", "LOAD", "SAVE", "DEF", "POKE", "PRINT",
@@ -120,7 +124,7 @@ namespace ORAO_BASKET.CORE.EDITOR
             "THEN", "NOT", "STEP", "AND", "OR", "SGN", "INT", "ABS", "USR",
             "FRE", "POS", "SQR", "RND", "LOG", "EXP", "COS", "SIN", "TAN", "ATN",
             "PEEK", "LEN", "STR$", "VAL", "ASC", "CHR$", "LEFT$", "RIGHT$", "MID$",
-            // Extended CRT13.ROM keywords & functions
+            // Proširene CRT13.ROM ključne reči i funkcije
             "MODE", "MOVE", "EXIT", "LNK", "LETTER", "DMEM", "LMEM", "INKEY",
             "OPENW", "WRITE", "CLOSEW", "OPENG", "CLOSEG", "SOUND", "CLS", "VDU",
             "RATE", "CUR", "TGAP", "SCREEN$", "DOT", "CRT", "INV", "SMOVE",
@@ -2118,10 +2122,10 @@ namespace ORAO_BASKET.CORE.EDITOR
             if (IsInsideCommentOrString(line, col))
                 return false;
 
-            // 1. Assembler-specific help (when _highlightPrefixedNumbers is enabled)
+            // 1. Bojenje specifično za Assembler (kada je uključeno _highlightPrefixedNumbers)
             if (_highlightPrefixedNumbers)
             {
-                // Directives / labels :...:
+                // Direktive / labele :...:
                 int leftColon = line.LastIndexOf(':', col);
                 if (leftColon >= 0)
                 {
@@ -2140,7 +2144,7 @@ namespace ORAO_BASKET.CORE.EDITOR
                     }
                 }
 
-                // Addressing mode punctuation: #, (, ), ,X, ,Y
+                // Oznake načina adresiranja: #, (, ), ,X, ,Y
                 char ch = line[col];
                 if (ch == '#')
                 {
@@ -2163,7 +2167,7 @@ namespace ORAO_BASKET.CORE.EDITOR
                     return true;
                 }
 
-                // Hex address/value $...
+                // Heksadecimalna adresa/vrednost $...
                 int hexStart = col;
                 while (hexStart > 0 && (Uri.IsHexDigit(line[hexStart]) || line[hexStart] == '$'))
                 {
@@ -2211,7 +2215,7 @@ namespace ORAO_BASKET.CORE.EDITOR
                 }
             }
 
-            // 2. Word token (6502 mnemonic, Accumulator 'A', or ORAO BASIC keyword/function)
+            // 2. Reč (6502 mnemonik, akumulator 'A' ili ORAO BASIC ključna reč/funkcija)
             if (char.IsLetter(line[col]) || (line[col] == '$' && col > 0 && char.IsLetter(line[col - 1])))
             {
                 int start = col;

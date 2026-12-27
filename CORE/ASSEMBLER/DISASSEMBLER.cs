@@ -8,8 +8,8 @@
  * Time created  : 9:02                                                       *
  *                                                                            *
  *                                                                            *
- * Class Description : This class was writen for disassembly and sintax       *
- *                     check of single line of assembler program code.        *
+ * Class Description : Ova klasa služi za disasembliranje i sintaksnu         *
+ *                     proveru jedne linije asemblerskog koda.                *
  *                                                                            *
  *                     Checks :                                               *
  *                     - Missing label start and end ':' characters           *
@@ -67,15 +67,15 @@
  *                                                                            *
  ******************************************************************************/
 /************************************************************************
- * Program Licence :                                                    *
+ * Program License :                                                    *
  *                                                                      *
  * Copyright  1.7.2018  , Perić Željko                                  *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
- * According to it's main purpose , this program is licensed            *
- * under the therms of 'Free Software' licence agreement.               *
+ * According to its main purpose, this program is licensed              *
+ * under the terms of 'Free Software' license agreement.                *
  *                                                                      *
- * If You do not know what those therms applies to                      *
+ * If You do not know what those terms apply to                         *
  * please read explanation at the following link :                      *
  * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
  *                                                                      *
@@ -83,7 +83,7 @@
  ************************************************************************
  * Ethical Notice :                                                     *
  *                                                                      *
- * It is not ethical to change program code signed by it's author       *
+ * It is not ethical to change program code signed by its author        *
  * and then to redistribute it under the same author name ,             *
  * especially if it is incorrect.                                       *
  *                                                                      *
@@ -99,6 +99,10 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 27.12.2026 - Revizija komentara  *
+ *   na srpskoj latinici            *
+ *   (bez izmene programskog koda;  *
+ *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
 using System.Reflection;
@@ -106,10 +110,8 @@ using System.Reflection;
 namespace ORAO_BASKET.CORE.ASSEMBLER
 {
     /// <summary>
-    /// Description of Class.
-    /// Disassemble and check sintax of one line
-    /// of assembler program code
-    /// Return disassembled line of assembler code as structure
+    /// Disasemblira i proverava sintaksu jedne linije
+    /// asemblerskog programskog koda i vraća rezultat kao strukturu.
     /// </summary>
     public class DISASSEMBLER
     {
@@ -118,7 +120,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
 
         #region-   Mnemonic tables   -
 
-        // Table Of All Mnemonics
+        // Tabela svih mnemonika
         string [] Mnemonics = new string[56]{
             "ADC","AND","ASL","BCC","BCS","BEQ","BIT","BMI",
             "BNE","BPL","BRK","BVC","BVS","CLC","CLD","CLI",
@@ -130,7 +132,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
         };
 
         //
-        // Tables Containing Mnemonics According To ADDRESS Mode
+        // Tabele mnemonika po načinu adresiranja
         //
         string [] ADDRESS_Mode_Implied = new string[25]{
             "BRK","CLC","CLD","CLI","CLV","DEX","DEY","INX",
@@ -205,11 +207,11 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
         public MainForm.Disassembly Code_Syntax(string Code)
         {
 
-            // Disassembled Line Of Assembler Code
+            // Disasemblirana linija asemblerskog koda
             MainForm.Disassembly DASM = new MainForm.Disassembly();
 
 
-            // Set DASM initial values
+            // Postavi početne DASM vrednosti
 
             #region
             DASM.Current_Instruction_Memory_ADDRESS = string.Empty;
@@ -237,13 +239,13 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             #endregion
 
             //
-            // Missing characters Syntax Check
+            // Sintaksna provera nedostajućih karaktera
             //
             #region
-            // Check missing label ':' character
+            // Proveri da li nedostaje ':' kod labele
             if (Code.Contains(":"))
             {
-                // Search for missing Label ':' characters
+                // Traži nedostajuće ':' kod labele
                 int c = 0;
                 foreach (var element in Code)
                 {
@@ -254,7 +256,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                 }
                 if (c % 2 != 0)
                 {
-                    // Return
+                    // Vrati rezultat
                     DASM.Syntax_Ok =
                         " Missing Label ' : ' Character.   ";
 
@@ -262,10 +264,10 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                 }
             }
 
-            // Check missing ADDRESS value char '"' character
+            // Proveri da li nedostaje '"' kod vrednosti adrese
             if (Code.Contains('"'.ToString()))
             {
-                // Search for missing ADDRESS value char '"' character
+                // Traži nedostajuće '"' kod vrednosti adrese
                 int c = 0;
                 foreach (var element in Code)
                 {
@@ -276,7 +278,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                 }
                 if (c == 1)
                 {
-                    // Return
+                    // Vrati rezultat
                     DASM.Syntax_Ok =
                         " Missing ' " +
                         '"' +
@@ -286,10 +288,10 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                 }
             }
 
-            // Check missing '('  ')' characters
+            // Proveri da li nedostaju '(' ili ')'
             if (Code.Contains('(') || Code.Contains(')'))
             {
-                // Search for char '(' character
+                // Traži karakter '('
                 int c = 0;
                 foreach (var element in Code)
                 {
@@ -298,7 +300,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                     if (element == '(')
                         c++;
                 }
-                // Search for char ')' character
+                // Traži karakter ')'
                 foreach (var element in Code)
                 {
                     if (element == '"' || element == ';')
@@ -308,7 +310,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                 }
                 if (c != 0)
                 {
-                    // Return
+                    // Vrati rezultat
                     DASM.Syntax_Ok =
                         " Missing Bracket ( ) Character.   ";
 
@@ -318,33 +320,33 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             #endregion
 
             //
-            // Get Comment, Label, Mnemonic and Operand ADDRESS
+            // Izdvoj komentar, labelu, mnemonik i adresu operanda
             //
             #region
             //
-            // Get Comment
+            // Izdvoj komentar
             //
 
-            // Remove empty spaces from start and end of Code
+            // Ukloni razmake sa početka i kraja linije
             Code = Code.Trim();
 
-            // If Code is not empty string and contains Comment
+            // Ako linija nije prazna i sadrži komentar
             if (Code != string.Empty && Code.Contains(";"))
             {
                 DASM.Comment = Get_Comment(Code);
 
-                // Remove Comment from Code
+                // Ukloni komentar iz linije
                 Code = Code.Replace(DASM.Comment, string.Empty);
             }
 
             //
-            // Get Label
+            // Izdvoj labelu
             //
 
-            // Remove empty spaces from start and end of Code
+            // Ukloni razmake sa početka i kraja linije
             Code = Code.Trim();
 
-            // If Code is not empty string and contains Label
+            // Ako linija nije prazna i sadrži labelu
             if (Code != string.Empty && Code.StartsWith(":"))
             {
                 DASM.Label = Get_Label(Code);
@@ -355,7 +357,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                 if (Code == string.Empty && !(DASM.Label.StartsWith(":DATA") ||
                                            DASM.Label.StartsWith(":END DATA")))
                 {
-                    // Return
+                    // Vrati rezultat
                     DASM.Syntax_Ok =
                         " Label Syntax Error.   \n\n" +
                         " Only :DATA: and :END DATA: labels " +
@@ -365,9 +367,9 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                 }
                 if (DASM.Label.Length == 2)
                 {
-                    // Check empty label
+                    // Proveri praznu labelu
 
-                    // Return
+                    // Vrati rezultat
                     DASM.Syntax_Ok =
                         " Missing Label Name Error.   :???: \n\n" +
                         " Minimum Length Of Label Name Is One Character.   \n\n";
@@ -377,13 +379,13 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             }
 
             //
-            // Get Mnemonic
+            // Izdvoj mnemonik
             //
 
-            // Remove empty spaces from start and end of Code
+            // Ukloni razmake sa početka i kraja linije
             Code = Code.Trim();
 
-            // If Code is not empty string and starts with Mnemonic
+            // Ako linija nije prazna i počinje mnemonikom
             if (Code != string.Empty && Code.Length > 2 &&
                Mnemonics.Contains(Code.Substring(0, 3)))
             {
@@ -394,10 +396,10 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             }
 
             //
-            // Get Operand
+            // Izdvoj operand
             //
 
-            // Remove empty spaces from start and end of Code
+            // Ukloni razmake sa početka i kraja linije
             Code = Code.Trim();
 
             if (Code != string.Empty)
@@ -410,7 +412,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             }
 
             //
-            // Get operand ADDRESS
+            // Izdvoj adresu operanda
             //
             DASM.Operand = DASM.Operand.Trim();
 
@@ -430,18 +432,18 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             #endregion
 
             //
-            // Operand Syntax Check
+            // Sintaksna provera operanda
             //
             #region
 
             //
-            // Check Operand Syntax
+            // Proveri sintaksu operanda
             //
             if ((DASM.Label == ":START ADDRESS:" ||
                 DASM.Label.StartsWith(":DATA") ||
                 DASM.Label.StartsWith(":END DATA")) && DASM.Mnemonic != string.Empty)
             {
-                // Return
+                // Vrati rezultat
                 DASM.Syntax_Ok =
                     " Syntax Error.   \n\n" +
                     " Mnemonic can't be placed in line starting with   \n" +
@@ -459,7 +461,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                 operand = operand.Replace(" ", string.Empty);
 
                 //
-                // Allowed operand syntax
+                // Dozvoljena sintaksa operanda
                 //
                 if (operand != string.Empty &&
                    operand != "A" &&
@@ -471,7 +473,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                    operand != ",Y")
                 {
 
-                    // Return
+                    // Vrati rezultat
                     DASM.Syntax_Ok =
                         " Operand Syntax Error.   \n\n" +
                         " Unrecognizable Operand Format.   \n\n" +
@@ -505,7 +507,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
 
                 if (operand != string.Empty)
                 {
-                    // Return
+                    // Vrati rezultat
                     DASM.Syntax_Ok =
                         " Syntax Error.   \n\n" +
                         " Unrecognizable Sequence Of Characters Inside Line.   \n\n" +
@@ -518,14 +520,14 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             #endregion
 
             //
-            // Get Operand ADDRESS Value,
-            // Operand ADDRESS Value Hexadecimal Format,
-            // HH and LL Operand ADDRESS Byte
+            // Izdvoj operand ADDRESS Value,
+            // heksadecimalni format adrese operanda,
+            // i HH i LL bajt adrese operanda
             //
             #region
 
             //
-            // Get operand ADDRESS value
+            // Izdvoj adresu operanda value
             //
             DASM.Operand_ADDRESS = DASM.Operand_ADDRESS.Trim();
 
@@ -545,40 +547,40 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             }
 
             //
-            // Get Operand ADDRESS Value Hexadecimal Format
+            // Izdvoj operand ADDRESS Value Hexadecimal Format
             //
             //
-            // $LL   value < FF+1 (255 + 1)
+            // $LL   vrednost < 256 ($FF+1)
             //
-            // $HHLL value > FF   (255)
+            // $HHLL vrednost > 255 ($FF)
             //
-            // If adresing mode is immediate '#'
+            // Ako je način adresiranja neposredan ('#')
             //
-            // $LL value < FF+1 (255 + 1)
+            // $LL vrednost < 256 ($FF+1)
             //
-            // If ADDRESSing mode is implied
+            // Ako je način adresiranja implicitan
             //
-            // empty string
+            // prazan string
             //
-            // If operand is AC (implied single byte instruction)
+            // Ako je operand akumulator AC (jednobajtna instrukcija)
             //
             // A
             //
-            // Any other format is error
+            // Svaki drugi format je greška
             //
 
             //
-            // Check ADDRESS Value
+            // Proveri vrednost adrese
             //
-            // value = null , ADDRESSing mode is implied
+            // value = null, implicitno adresiranje
             //
-            // value = 'A' , operand is AC (implied single byte instruction)
+            // value = 'A', operand je akumulator AC
             //
-            // -1 < value < FFFF + 1 hexadecimal
+            // 0 <= vrednost <= FFFF heksadecimalno
             //
-            // -1 < value < 65535 + 1 integer
+            // 0 <= vrednost <= 65535 decimalno
             // 
-            // Any other value is error
+            // Svaka druga vrednost je greška
             //
 
             if (DASM.Operand_ADDRESS_Value != string.Empty)
@@ -595,7 +597,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             }
 
             //
-            // Get HH and LL ADDRESS Byte
+            // Izdvoj HH i LL bajt adrese
             //
             if (!ADDRESS_Mode_Relative.Contains(DASM.Mnemonic) && DASM.Operand_ADDRESS_Value != string.Empty && DASM.Operand_ADDRESS_Value[0] != ':')
             {
@@ -608,14 +610,14 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             #endregion
 
             //
-            // Get ADDRESSing Mode , Number of Bytes and Opcode
+            // Odredi način adresiranja, broj bajtova i opkod
             //
             #region
 
             if (DASM.Mnemonic != string.Empty)
             {
                 //
-                // Check Mnemonics vs ADDRESS Mode
+                // Proveri mnemonik u odnosu na način adresiranja
                 //
 
                 DASM.Mnemonic_ADDRESSing_Mode =
@@ -695,7 +697,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             else
             {
                 //
-                //  Get number of Bytes for DATA lines
+                // Odredi broj bajtova za DATA linije
                 //
                 if (DASM.Label == string.Empty || DASM.Label != ":START ADDRESS:")
                 {
@@ -709,7 +711,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
 
             #endregion
 
-            // Return DASM value
+            // Vrati rezultat DASM value
             return DASM;
         }
 
@@ -721,7 +723,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
         {
             string comment = string.Empty;
 
-            // Find semicolon char in Code
+            // Pronađi tačku-zarez (';') u liniji
             while (Code[0] != ';')
             {
                 Code = Code.Remove(0, 1);
@@ -740,7 +742,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
 
             c = Code;
 
-            // Get and erase label at the begining of c
+            // Izdvoj i ukloni labelu sa početka stringa c
             label = string.Empty;
             label += c[0].ToString();
             c = c.Remove(0, 1);
@@ -776,13 +778,13 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
 
         string Get_Operand_ADDRESS(string Operand)
         {
-            // First character of Operand ADDRESS
+            // Prvi karakter adrese operanda
             char [] first_char = new char[5]{'A',':','$','%','"'};
 
-            // Hexadecimal ADDRESS characters
+            // Heksadecimalni karakteri adrese
             const string hexadecimal_char = "0123456789ABCDEF";
 
-            // Integer adres characters
+            // Decimalni karakteri adrese
             const string integer_char = "0123456789";
 
             string ADDRESS = string.Empty;
@@ -796,20 +798,20 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                 o = o.Remove(0, 1);
             }
 
-            // Check first character of Operand
+            // Proveri prvi karakter operanda
             if (o.Length > 0 && first_char.Contains(o[0]))
             {
 
-                // If ADDRESSing mode is implied single byte instruction
-                // Operand ADDRESS is Accumulator
+                // Ako je način adresiranja implicitan single byte instruction
+                // Operand je akumulator
                 if (o[0] == 'A' && o.Length == 1)
                 {
                     ADDRESS += o[0];
                 }
-                // If Operand ADDRESS is label
+                // Ako je adresa operanda labela
                 else if (o[0] == ':')
                 {
-                    // Get and erase label at the begining of o
+                    // Izdvoj i ukloni labelu sa početka stringa o
                     ADDRESS += o[0];
                     o = o.Remove(0, 1);
                     while (o.Contains(':'.ToString()))
@@ -818,10 +820,10 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                         o = o.Remove(0, 1);
                     }
                 }
-                // If operand ADDRESS is string value
+                // Ako je adresa operanda tekstualna vrednost
                 else if (o[0] == '"')
                 {
-                    // Get and erase string value at the begining of o
+                    // Izdvoj i ukloni tekstualnu vrednost sa početka stringa o
                     ADDRESS += o[0];
                     o = o.Remove(0, 1);
                     while (o.Contains('"'.ToString()))
@@ -830,10 +832,10 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                         o = o.Remove(0, 1);
                     }
                 }
-                // If operand ADDRESS is hexadecimal value
+                // Ako je adresa operanda heksadecimalna vrednost
                 else if (o[0] == '$')
                 {
-                    // Get and erase hexadecimal value at the begining of o
+                    // Izdvoj i ukloni heksadecimalnu vrednost sa početka stringa o
                     ADDRESS += o[0];
                     o = o.Remove(0, 1);
                     while (o.Length > 0 && hexadecimal_char.Contains(o[0]))
@@ -842,10 +844,10 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                         o = o.Remove(0, 1);
                     }
                 }
-                // If operand ADDRESS is integer value
+                // Ako je adresa operanda celobrojna vrednost
                 else if (o[0] == '%')
                 {
-                    // Get and erase integer value at the begining of o
+                    // Izdvoj i ukloni celobrojnu vrednost sa početka stringa o
                     ADDRESS += o[0];
                     o = o.Remove(0, 1);
                     while (o.Length > 0 && integer_char.Contains(o[0]))
@@ -869,7 +871,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
 
             if (oa[0] == 'A')
             {
-                // Set ADDRESS value
+                // Postavi vrednost adrese
                 ADDRESS_value += oa[0];
 
                 if (Mnemonic == string.Empty)
@@ -880,7 +882,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             }
             else if (oa[0] == ':')
             {
-                // Set ADDRESS value
+                // Postavi vrednost adrese
                 ADDRESS_value += oa[0];
                 oa = oa.Remove(0, 1);
                 while (oa.Contains(':'.ToString()))
@@ -896,9 +898,9 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                         "   Only Inside Mnemonic Operand.   ";
                 if (ADDRESS_value.Length == 2)
                 {
-                    // Empty label
+                    // Prazna labela
 
-                    // Return
+                    // Vrati rezultat
                     ADDRESS_value =
                         " Missing Label Name Error.   :???: \n\n" +
                         " Minimum Length Of Label Name Is One Character.   \n\n";
@@ -906,7 +908,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             }
             else if (oa[0] == '$' && oa.Length > 1)
             {
-                // Set ADDRESS value
+                // Postavi vrednost adrese
                 oa = oa.Remove(0, 1);
                 if (Label == ":START ADDRESS:" && oa.Length < 5)
                 {
@@ -928,7 +930,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             }
             else if (oa[0] == '%' && oa.Length > 1)
             {
-                // Set ADDRESS value hexadecimal format
+                // Postavi heksadecimalni format adrese
                 oa = oa.Remove(0, 1);
                 if (Label == ":START ADDRESS:" && int.Parse(oa) < 65536)
                     ADDRESS_value = int.Parse(oa).ToString("X4");
@@ -939,7 +941,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                     else
                         oa = int.Parse(oa).ToString("X2");
 
-                    // Check and set ADDRESS value
+                    // Proveri i postavi vrednost adrese
                     if (Mnemonic == string.Empty && oa.Length == 2)
                         ADDRESS_value = oa;
                     else if (Mnemonic != string.Empty)
@@ -950,7 +952,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             }
             else if (oa[0] == '"')
             {
-                // Set ADDRESS value hexadecimal format
+                // Postavi heksadecimalni format adrese
                 if (oa.Length == 3 && Label != ":START ADDRESS:")
                 {
                     int v = (int)oa[1];
@@ -1017,22 +1019,22 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
 
             if (oav == "A")
             {
-                // Set ADDRESS value format
+                // Postavi format vrednosti adrese
                 ADDRESS_value_format = "A";
             }
             else if (oav[0] == ':')
             {
-                // Set ADDRESS value format
+                // Postavi format vrednosti adrese
                 ADDRESS_value_format = "$HHLL";
             }
             else if (oav.Length == 2)
             {
-                // Set ADDRESS value format
+                // Postavi format vrednosti adrese
                 ADDRESS_value_format = "$LL";
             }
             else if (oav.Length == 4 && Operand_ADDRESS[0] != '"')
             {
-                // Set ADDRESS value format
+                // Postavi format vrednosti adrese
                 ADDRESS_value_format = "$HHLL";
             }
             else
@@ -1102,7 +1104,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
         {
             string ADDRESS_Mode = string.Empty;
             //
-            // If Mnemonic Exists
+            // Ako mnemonik postoji
             //
             if (Mnemonic != string.Empty)
             {

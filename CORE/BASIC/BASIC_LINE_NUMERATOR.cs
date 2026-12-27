@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
- * Program name  : Program                                                    *
- * Program ver.  : 1.0                                                        *
+ * Class name    : Program                                                    *
+ * Class ver.    : 1.0                                                        *
  * Created by    : SharpDevelop                                               *
  * Code author   : Perić Željko                                               *
  * Code language : C#                                                         *
@@ -8,7 +8,8 @@
  * Time created  : 20:09                                                      *
  *                                                                            *
  *                                                                            *
- * Program Description :
+ * Class Description : Numeriše linije osnovnog ORAO BASIC dokumenta i        *
+ *                     zamenjuje labele brojevima linija.                     *
  *                                                                            *
  *                                                                            *
  *                                                                            *
@@ -17,15 +18,15 @@
  *                                                                            *
  ******************************************************************************/
 /************************************************************************
- * Program Licence :                                                    *
+ * Program License :                                                    *
  *                                                                      *
  * Copyright  26.7.2018  , Perić Željko                                 *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
- * According to it's main purpose , this program is licensed            *
- * under the therms of 'Free Software' licence agreement.               *
+ * According to its main purpose, this program is licensed              *
+ * under the terms of 'Free Software' license agreement.                *
  *                                                                      *
- * If You do not know what those therms applies to                      *
+ * If You do not know what those terms apply to                         *
  * please read explanation at the following link :                      *
  * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
  *                                                                      *
@@ -33,7 +34,7 @@
  ************************************************************************
  * Ethical Notice :                                                     *
  *                                                                      *
- * It is not ethical to change program code signed by it's author       *
+ * It is not ethical to change program code signed by its author        *
  * and then to redistribute it under the same author name ,             *
  * especially if it is incorrect.                                       *
  *                                                                      *
@@ -50,6 +51,10 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 27.12.2026 - Revizija komentara  *
+ *   na srpskoj latinici            *
+ *   (bez izmene programskog koda;  *
+ *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
 using ORAO_BASKET.HELPERS;
@@ -57,7 +62,7 @@ using ORAO_BASKET.HELPERS;
 namespace ORAO_BASKET.CORE.BASIC
 {
     /// <summary>
-    /// Description of BASIC_LINE_NUMERATOR.
+    /// Numeriše linije osnovnog ORAO BASIC dokumenta i zamenjuje labele brojevima linija.
     /// </summary>
     public class BASIC_LINE_NUMERATOR
     {
@@ -114,7 +119,7 @@ namespace ORAO_BASKET.CORE.BASIC
 
 
             //
-            // Proveri duplicate labela
+            // Proveri duplikate labela
             //
             OK = true;
             for (i = 0; i < r - 1; i++)

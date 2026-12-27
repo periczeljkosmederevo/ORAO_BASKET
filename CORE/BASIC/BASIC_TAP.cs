@@ -18,15 +18,15 @@
  *                                                                            *
  ******************************************************************************/
 /************************************************************************
- * Program Licence :                                                    *
+ * Program License :                                                    *
  *                                                                      *
  * Copyright  28.7.2018  , Perić Željko                                 *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
- * According to it's main purpose , this program is licensed            *
- * under the therms of 'Free Software' licence agreement.               *
+ * According to its main purpose, this program is licensed              *
+ * under the terms of 'Free Software' license agreement.                *
  *                                                                      *
- * If You do not know what those therms applies to                      *
+ * If You do not know what those terms apply to                         *
  * please read explanation at the following link :                      *
  * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
  *                                                                      *
@@ -34,7 +34,7 @@
  ************************************************************************
  * Ethical Notice :                                                     *
  *                                                                      *
- * It is not ethical to change program code signed by it's author       *
+ * It is not ethical to change program code signed by its author        *
  * and then to redistribute it under the same author name ,             *
  * especially if it is incorrect.                                       *
  *                                                                      *
@@ -51,12 +51,15 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 27.12.2026 - Revizija komentara  *
+ *   na srpskoj latinici            *
+ *   (bez izmene programskog koda;  *
+ *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
 namespace ORAO_BASKET.CORE.BASIC
 {
     /// <summary>
-    /// Description of BASIC_TAP.
     /// Kreira TAP dokument iz BASIC programskog koda.
     /// </summary>
     public class BASIC_TAP
@@ -64,7 +67,7 @@ namespace ORAO_BASKET.CORE.BASIC
         public string TAP(string BASIC_PROGRAM, string Naziv_Programa)
         {
             //
-            // Heksadecimalni karakter set kodne strane windows-1251, YUSCII
+            // Unicode mapa karaktera kodne strane Windows-1251 (ćirilica)
             //
             #region
             char[] page_1251 = new char[256] {
@@ -94,8 +97,8 @@ namespace ORAO_BASKET.CORE.BASIC
             //
             BASIC_PROGRAM = BASIC_PROGRAM.Trim();
             // BASIC program mora da se završi sa SUB i razmaknicom
-            BASIC_PROGRAM += page_1251[13];     // carriage return
-            BASIC_PROGRAM += page_1251[10];     // line feed
+            BASIC_PROGRAM += page_1251[13];     // povratak na početak reda (CR)
+            BASIC_PROGRAM += page_1251[10];     // prelazak u novi red (LF)
             BASIC_PROGRAM += page_1251[26];     // 'SUB'
 
             string BASIC_BLOKOVI = string.Empty;
@@ -107,14 +110,14 @@ namespace ORAO_BASKET.CORE.BASIC
                 string BASIC_BLOK = string.Empty;
 
                 string blok_H = string.Empty;
-                blok_H += page_1251[127];       //'DEL'
-                blok_H += page_1251[27];        //'ESC'
-                blok_H += page_1251[27];        //'ESC'
-                blok_H += page_1251[27];        //'ESC'
-                blok_H += page_1251[27];        //'ESC'
+                blok_H += page_1251[127];       // 'DEL'
+                blok_H += page_1251[27];        // 'ESC'
+                blok_H += page_1251[27];        // 'ESC'
+                blok_H += page_1251[27];        // 'ESC'
+                blok_H += page_1251[27];        // 'ESC'
 
                 string blok_T = string.Empty;
-                blok_T += page_1251[66];        //'B'
+                blok_T += page_1251[66];        // 'B'
 
                 string blok_N = string.Empty;
                 foreach (var e in Naziv_Programa)
@@ -144,7 +147,7 @@ namespace ORAO_BASKET.CORE.BASIC
                     string blok_R = string.Empty;
                     for (int i = 0; i < 256; i++)
                     {
-                        blok_R += page_1251[255];   //'я'
+                        blok_R += page_1251[255];   // 'я' (0xFF)
                     }
 
                     BASIC_BLOKOVI += blok_R;
@@ -204,9 +207,9 @@ namespace ORAO_BASKET.CORE.BASIC
             string ZAGLAVLJE = string.Empty;
 
             string zaglavlje_H = string.Empty;
-            zaglavlje_H += page_1251[104];      //'h'
-            zaglavlje_H += page_1251[1];        //'SOH'
-            zaglavlje_H += page_1251[0];        //'NUL'
+            zaglavlje_H += page_1251[104];      // 'h'
+            zaglavlje_H += page_1251[1];        // 'SOH'
+            zaglavlje_H += page_1251[0];        // 'NUL'
 
             string zaglavlje_N = string.Empty;
             foreach (var e in Naziv_Programa)
@@ -215,7 +218,7 @@ namespace ORAO_BASKET.CORE.BASIC
             }
 
             string zaglavlje_T = string.Empty;
-            zaglavlje_T += page_1251[66];       //'B'
+            zaglavlje_T += page_1251[66];       // 'B'
 
             string zaglavlje_B = string.Empty;
             int Broj_Blokova = Broj_Bloka - 1;
@@ -224,13 +227,13 @@ namespace ORAO_BASKET.CORE.BASIC
             //
             string prva_linija = string.Empty;
 
-            prva_linija += page_1251[0];        //'NUL'
+            prva_linija += page_1251[0];        // 'NUL'
             prva_linija += page_1251[0];
             prva_linija += page_1251[0];
             prva_linija += page_1251[0];
             prva_linija += page_1251[0];
             prva_linija += page_1251[0];
-            prva_linija += page_1251[32];       //' ' , razmaknica
+            prva_linija += page_1251[32];       // ' ', razmaknica
             prva_linija += page_1251[32];
             prva_linija += page_1251[32];
             prva_linija += page_1251[32];
@@ -248,7 +251,7 @@ namespace ORAO_BASKET.CORE.BASIC
 
 
             string treća_linija = string.Empty;
-            treća_linija += page_1251[0];       //'NUL'
+            treća_linija += page_1251[0];       // 'NUL'
             treća_linija += page_1251[0];
             treća_linija += page_1251[0];
             treća_linija += page_1251[0];
@@ -265,7 +268,7 @@ namespace ORAO_BASKET.CORE.BASIC
             string r_linija = string.Empty;
             for (int i = 0; i < 256; i++)
             {
-                r_linija += page_1251[255];     //'я'
+                r_linija += page_1251[255];     // 'я' (0xFF)
             }
 
 

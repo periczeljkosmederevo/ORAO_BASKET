@@ -8,7 +8,7 @@
  * Time created  : 19:37                                                      *
  *                                                                            *
  *                                                                            *
- * Class Description : Creates image object code.                             *
+ * Class Description : Kreira objektni kod slike.                             *
  *                                                                            *
  *                                                                            *
  *                                                                            *
@@ -17,15 +17,15 @@
  *                                                                            *
  ******************************************************************************/
 /************************************************************************
- * Program Licence :                                                    *
+ * Program License :                                                    *
  *                                                                      *
  * Copyright  10.8.2018  , Perić Željko                                 *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
- * According to it's main purpose , this program is licensed            *
- * under the therms of 'Free Software' licence agreement.               *
+ * According to its main purpose, this program is licensed              *
+ * under the terms of 'Free Software' license agreement.                *
  *                                                                      *
- * If You do not know what those therms applies to                      *
+ * If You do not know what those terms apply to                         *
  * please read explanation at the following link :                      *
  * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
  *                                                                      *
@@ -33,7 +33,7 @@
  ************************************************************************
  * Ethical Notice :                                                     *
  *                                                                      *
- * It is not ethical to change program code signed by it's author       *
+ * It is not ethical to change program code signed by its author        *
  * and then to redistribute it under the same author name ,             *
  * especially if it is incorrect.                                       *
  *                                                                      *
@@ -50,6 +50,10 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 27.12.2026 - Revizija komentara  *
+ *   na srpskoj latinici            *
+ *   (bez izmene programskog koda;  *
+ *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
 using System.Drawing.Imaging;
@@ -78,7 +82,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             int x = 0;
 
             //
-            // Generate image object code
+            // Generiši objektni kod slike
             //
             if (Background_Color == "WHITE")
             {
@@ -172,7 +176,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             }
 
             //
-            // Compress object code
+            // Komprimuj objektni kod
             //
             if (Compression == "YES")
             {
@@ -190,28 +194,28 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                                             string Compression,
                                             string Method)
         {
-            // Copy original image to new bitmap
+            // Kopiraj originalnu sliku u novu bitmapu
             Bitmap bmp = (Bitmap)Original_image.Clone();
 
-            // image width and height
+            // Širina i visina slike
             int Image_width = bmp.Width;
             int Image_height = bmp.Height;
 
-            // Rectangle size
+            // Dimenzije pravougaonika
             Rectangle Rectangle = new Rectangle(0, 0, Image_width, Image_height);
 
-            // Lock bitmap inside memory for faster processing and load bitmap data
+            // Zaključaj bitmapu u memoriji radi brže obrade i učitaj podatke
             BitmapData bmp_Data = bmp.LockBits(Rectangle, ImageLockMode.ReadOnly, bmp.PixelFormat);
 
-            // Load ADDRESS of the first byte of the bitmap,
-            // it is pointer to the ADDRESS
+            // Učitaj adresu prvog bajta bitmape
+            // (pokazivač na adresu)
             IntPtr bmp_First_byte_ADDRESS = bmp_Data.Scan0;
 
-            // Exact total number of bytes
+            // Tačan ukupan broj bajtova
             int Number_of_bytes = bmp_Data.Stride * bmp_Data.Height;
 
             //
-            // Calculate number of aligment bytes
+            // Izračunaj broj bajtova za poravnanje
             //
             int  line_byte_number = 0;
             if (bmp_Data.Width % 8 == 0)
@@ -224,29 +228,29 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
 
             int Number_of_aligment_bytes = bmp_Data.Stride - line_byte_number;
 
-            // One dimensional byte array for memorizing bitmap bytes
+            // Jednodimenzionalni niz za čuvanje bajtova bitmape
             byte[] bmp_RGB_values = new byte[Number_of_bytes];
 
-            // Copy values of RGB components of pixel color from bitmap to matrix
+            // Kopiraj RGB komponente boje piksela iz bitmape u niz
             Marshal.Copy(bmp_First_byte_ADDRESS, bmp_RGB_values, 0, Number_of_bytes);
 
 
-            // Unlock bitmap inside memory
+            // Otključaj bitmapu u memoriji
             bmp.UnlockBits(bmp_Data);
 
             //
-            // Copy bytes to Byte Array,
-            // and skip aligment bytes
+            // Kopiraj bajtove u izlazni niz,
+            // i preskoči bajtove za poravnanje
             //
             string Byte_Array = string.Empty;
 
-            // Byte counter
+            // Brojač bajtova
             int b = 0;
             for (int i = 0; i < Number_of_bytes; i++)
             {
 
                 //
-                // Get
+                // Uzmi vrednost
                 //
                 string bin = (Convert.ToString(bmp_RGB_values[i],2));
                 string rb = bin;
@@ -254,8 +258,8 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                 if (Image_Type == "RASTER IMAGE")
                 {
                     //
-                    // For Raster image type
-                    // Reverse bit order and get value
+                    // Za rasterski tip slike
+                    // Obrni redosled bitova i uzmi vrednost
                     //					
                     while (bin.Length < 8)
                     {
@@ -275,10 +279,10 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                 b++;
                 if (b == line_byte_number)
                 {
-                    // reset byte counter
+                    // Resetuj brojač bajtova
                     b = 0;
 
-                    // skip aligment bytes at the begining of line
+                    // Preskoči bajtove za poravnanje na početku linije
                     i += Number_of_aligment_bytes;
                 }
             }
@@ -287,7 +291,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             Byte_Array = Byte_Array.TrimEnd(',');
 
             //
-            // Compress object code
+            // Komprimuj objektni kod
             //
             if (Compression == "YES")
             {
@@ -299,7 +303,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
 
 
             //
-            // Return converted image bytes to byte array
+            // Vrati konvertovane bajtove slike
             // 
             return Byte_Array;
         }
@@ -307,26 +311,26 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
         public string Basic_Code_Compression(string Code)
         {
             //
-            // If object code contains
-            // more than three same byte values in a row compress it to :
+            // Ako objektni kod sadrži
+            // više od tri ista uzastopna bajta, komprimuj u:
             //
-            // - Count of bytes, Byte value
+            // - Broj bajtova, vrednost bajta
             //
-            // - for start of compressed code
+            // - oznaka početka komprimovanog koda
             //
 
             //
-            // Array of image bytes
+            // Niz bajtova slike
             //
             string [] Bytes = Code.Split(',');
 
-            string CC = string.Empty; // compresed code
+            string CC = string.Empty; // Komprimovani kod
 
-            string b = string.Empty; // byte value
+            string b = string.Empty; // Vrednost bajta
 
-            int n = 0; // counter of same byte values
-            int x = 0; // byte counter end position
-            int y = 0; // byte counter start position
+            int n = 0; // Brojač istih uzastopnih bajtova
+            int x = 0; // Krajnja pozicija brojača bajtova
+            int y = 0; // Početna pozicija brojača bajtova
 
             while (x < Bytes.Length)
             {
@@ -362,24 +366,24 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
         public string Assembler_Code_Compression(string Code)
         {
             //
-            // If object code contains
-            // $FF or $00 byte values in a row compress it to :
+            // Ako objektni kod sadrži
+            // uzastopne $FF ili $00 bajtove, komprimuj u:
             //
-            //  Byte value, Count of bytes,
+            //  Vrednost bajta, broj bajtova
             //
             //
 
             //
-            // Array of image bytes
+            // Niz bajtova slike
             //
             string [] Bytes = Code.Split(',');
 
-            string CC = string.Empty; // compresed code
+            string CC = string.Empty; // Komprimovani kod
 
-            string b = string.Empty; // byte value
+            string b = string.Empty; // Vrednost bajta
 
-            int n = 0; // counter of same byte values
-            int x = 0; // byte counter
+            int n = 0; // Brojač istih uzastopnih bajtova
+            int x = 0; // Brojač bajtova
 
             for (x = 0; x < Bytes.Length; x++)
             {

@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
- * Program name  : Program                                                    *
- * Program ver.  : 1.0                                                        *
+ * Class name    : Program                                                    *
+ * Class ver.    : 1.0                                                        *
  * Created by    : SharpDevelop                                               *
  * Code author   : Perić Željko                                               *
  * Code language : C#                                                         *
@@ -8,8 +8,8 @@
  * Time created  : 2:11                                                       *
  *                                                                            *
  *                                                                            *
- * Program Description : Creates BASIC program that shows sprite from,        *
- *                       sprite object code.                                  *
+ * Class Description : Kreira BASIC program koji prikazuje sprajt iz        *
+ *                       objektnog koda sprajta.                                  *
  *                                                                            *
  *                                                                            *
  *                                                                            *
@@ -18,15 +18,15 @@
  *                                                                            *
  ******************************************************************************/
 /************************************************************************
- * Program Licence :                                                    *
+ * Program License :                                                    *
  *                                                                      *
  * Copyright  13.4.2019  , Perić Željko                                 *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
- * According to it's main purpose , this program is licensed            *
- * under the therms of 'Free Software' licence agreement.               *
+ * According to its main purpose, this program is licensed              *
+ * under the terms of 'Free Software' license agreement.                *
  *                                                                      *
- * If You do not know what those therms applies to                      *
+ * If You do not know what those terms apply to                         *
  * please read explanation at the following link :                      *
  * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
  *                                                                      *
@@ -34,7 +34,7 @@
  ************************************************************************
  * Ethical Notice :                                                     *
  *                                                                      *
- * It is not ethical to change program code signed by it's author       *
+ * It is not ethical to change program code signed by its author        *
  * and then to redistribute it under the same author name ,             *
  * especially if it is incorrect.                                       *
  *                                                                      *
@@ -51,12 +51,16 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 27.12.2026 - Revizija komentara  *
+ *   na srpskoj latinici            *
+ *   (bez izmene programskog koda;  *
+ *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
 namespace ORAO_BASKET.CORE.CONVERTERS.SPRITES
 {
     /// <summary>
-    /// Description of SPRITE_TO_BASIC.
+    /// Kreira BASIC program koji prikazuje sprajt iz objektnog koda.
     /// </summary>
     public class SPRITE_TO_BASIC
     {
@@ -72,7 +76,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.SPRITES
 
 
             //
-            // DATA LINES
+            // DATA LINIJE
             //
             BASIC += "     REM *********************" + "\n";
             BASIC += "     REM *     SPRITE CODE   *" + "\n";
@@ -96,7 +100,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.SPRITES
                 BASIC += "\n";
             }
             //
-            // DRAW IMAGE
+            // ISCRTAJ SPRAJT
             //
             BASIC += "     REM *********************" + "\n";
             BASIC += "     REM *     DRAW SPRITE   *" + "\n";

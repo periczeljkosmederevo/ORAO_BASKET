@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
- * Program name  : Program                                                    *
- * Program ver.  : 1.0                                                        *
+ * Class name    : Program                                                    *
+ * Class ver.    : 1.0                                                        *
  * Created by    : SharpDevelop                                               *
  * Code author   : Perić Željko                                               *
  * Code language : C#                                                         *
@@ -8,8 +8,8 @@
  * Time created  : 9:55                                                       *
  *                                                                            *
  *                                                                            *
- * Program Description : Creates BASIC program that shows font from,          *
- *                       font object code.                                    *
+ * Class Description : Kreira BASIC program koji prikazuje font iz            *
+ *                     objektnog koda fonta.                                  *
  *                                                                            *
  *                                                                            *
  *                                                                            *
@@ -19,15 +19,15 @@
  *                                                                            *
  ******************************************************************************/
 /************************************************************************
- * Program Licence :                                                    *
+ * Program License :                                                    *
  *                                                                      *
  * Copyright  20.4.2019  , Perić Željko                                   *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
- * According to it's main purpose , this program is licensed            *
- * under the therms of 'Free Software' licence agreement.               *
+ * According to its main purpose, this program is licensed              *
+ * under the terms of 'Free Software' license agreement.                *
  *                                                                      *
- * If You do not know what those therms applies to                      *
+ * If You do not know what those terms apply to                         *
  * please read explanation at the following link :                      *
  * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
  *                                                                      *
@@ -35,7 +35,7 @@
  ************************************************************************
  * Ethical Notice :                                                     *
  *                                                                      *
- * It is not ethical to change program code signed by it's author       *
+ * It is not ethical to change program code signed by its author        *
  * and then to redistribute it under the same author name ,             *
  * especially if it is incorrect.                                       *
  *                                                                      *
@@ -52,12 +52,16 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 27.12.2026 - Revizija komentara  *
+ *   na srpskoj latinici            *
+ *   (bez izmene programskog koda;  *
+ *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
 namespace ORAO_BASKET.CORE.CONVERTERS.FONT
 {
     /// <summary>
-    /// Description of FONT_TO_BASIC.
+    /// Kreira BASIC program koji prikazuje font iz objektnog koda.
     /// </summary>
     public class FONT_TO_BASIC
     {
@@ -89,7 +93,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.FONT
             int i = 0;
 
             //
-            // TITLE
+            // NASLOV
             //
             BASIC += "     REM *********************" + "\n";
             if (Document_Type == "Font")
@@ -98,7 +102,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.FONT
                 BASIC += "     REM *   LETTER CODE     *" + "\n";
             BASIC += "     REM *********************" + "\n";
             //
-            // DATA LINES
+            // DATA LINIJE
             //
             n = OC.Length;
             m = 0;
@@ -120,12 +124,12 @@ namespace ORAO_BASKET.CORE.CONVERTERS.FONT
             if (Document_Type == "Font")
             {
                 //
-                // SET FONT CODE TO MEMORY ZERO PAGE 10
-                // AND SET VECTOR DECIMAL ADDRESS
+                // UPIŠI KOD FONTA U NULTU STRANU (ZP=16 dec. / $10 hex.)
+                // I POSTAVI DECIMALNU ADRESU VEKTORA
                 // 
-                // SPECIAL CHAR - 513
-                // UPPER CASE 	- 514
-                // LOWER CASE 	- 515
+                // SPECIJALNI ZNACI - 513
+                // VELIKA SLOVA     - 514
+                // MALA SLOVA       - 515
                 //
                 BASIC += "     REM *********************" + "\n";
                 BASIC += "     REM *      SET FONT     *" + "\n";

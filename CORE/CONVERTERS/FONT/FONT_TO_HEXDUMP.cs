@@ -1,6 +1,6 @@
 ﻿/******************************************************************************
- * Program name  : Program                                                    *
- * Program ver.  : 1.0                                                        *
+ * Class name    : Program                                                    *
+ * Class ver.    : 1.0                                                        *
  * Created by    : SharpDevelop                                               *
  * Code author   : Perić Željko                                               *
  * Code language : C#                                                         *
@@ -8,7 +8,7 @@
  * Time created  : 9:55                                                       *
  *                                                                            *
  *                                                                            *
- * Program Description : Creates Hexdump document from font object code.      * 
+ * Class Description : Kreira Hexdump dokument iz objektnog koda fonta.       * 
  *                                                                            *
  *                                                                            *
  *                                                                            *
@@ -17,15 +17,15 @@
  *                                                                            *
  ******************************************************************************/
 /************************************************************************
- * Program Licence :                                                    *
+ * Program License :                                                    *
  *                                                                      *
  * Copyright  20.4.2019  , Perić Željko                                 *
  * (periczeljkosmederevo@yahoo.com)                                     *
  *                                                                      *
- * According to it's main purpose , this program is licensed            *
- * under the therms of 'Free Software' licence agreement.               *
+ * According to its main purpose, this program is licensed              *
+ * under the terms of 'Free Software' license agreement.                *
  *                                                                      *
- * If You do not know what those therms applies to                      *
+ * If You do not know what those terms apply to                         *
  * please read explanation at the following link :                      *
  * (http://www.gnu.org/philosophy/free-sw.html.en)                      *
  *                                                                      *
@@ -33,7 +33,7 @@
  ************************************************************************
  * Ethical Notice :                                                     *
  *                                                                      *
- * It is not ethical to change program code signed by it's author       *
+ * It is not ethical to change program code signed by its author        *
  * and then to redistribute it under the same author name ,             *
  * especially if it is incorrect.                                       *
  *                                                                      *
@@ -50,12 +50,16 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 27.12.2026 - Revizija komentara  *
+ *   na srpskoj latinici            *
+ *   (bez izmene programskog koda;  *
+ *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
 namespace ORAO_BASKET.CORE.CONVERTERS.FONT
 {
     /// <summary>
-    /// Description of FONT_TO_HEXDUMP.
+    /// Kreira Hexdump dokument iz objektnog koda fonta.
     /// </summary>
     public class FONT_TO_HEXDUMP
     {
