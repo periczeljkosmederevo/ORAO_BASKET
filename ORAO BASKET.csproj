@@ -16,6 +16,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<Compile Remove="EMULATOR\Peripherals\**" />
+		<Compile Remove="EMULATOR\Ports\**" />
+		<EmbeddedResource Remove="EMULATOR\Peripherals\**" />
+		<EmbeddedResource Remove="EMULATOR\Ports\**" />
+		<None Remove="EMULATOR\Peripherals\**" />
+		<None Remove="EMULATOR\Ports\**" />
 		<None Remove="ORAO DATA\**\*" />
 		<None Include="ORAO DATA\**\*" Exclude="ORAO DATA\HELP\SCREENSHOTS\**\*;ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\**\*">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -41,13 +47,6 @@
 	  <None Update="ORAO DATA\UPUTSTVO\UPUTSTVO.pdf">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </None>
-	</ItemGroup>
-
-	<ItemGroup>
-	  <Folder Include="EMULATOR\Peripherals\Floppy\" />
-	  <Folder Include="EMULATOR\Peripherals\Printer\" />
-	  <Folder Include="EMULATOR\Ports\Expansion\" />
-	  <Folder Include="EMULATOR\Ports\Serial\" />
 	</ItemGroup>
 
 </Project>
