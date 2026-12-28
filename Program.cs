@@ -53,21 +53,21 @@
 *                                                                      *
 * For any further information please contact code author at his email. *
 ************************************************************************/
-/************************************
- * List Of Revisions                *
- ************************************
- * Major version 1.0 revision       *
- * Author : Perić Željko            *
- * Date   : 11.12.2026              *     
- * Updated to .NET 10               *
- * Implemented OraoEmulatorControl  *
- * for ORAO emulator integration.   *
- * New version 2.0                  *
- * Revizija komentara
- * Author : Perić Željko with Gemini AI
- * Date   : 27.12.2026
- * Svi komentari revidirani na srpsku latinicu.
- ************************************/
+/******************************************************
+ * List Of Revisions                                  *
+ ******************************************************
+ * Major version 1.0 revision                         *
+ * Author : Perić Željko                              *
+ * Date   : 11.12.2026                                *     
+ * Updated to .NET 10                                 *
+ * Implemented OraoEmulatorControl                    *
+ * for ORAO emulator integration.                     *
+ * New version 2.0                                    *
+ * Revizija komentara na srpsku latinicu.             *
+ * Author : Perić Željko with Gemini AI               *
+ * Date   : 27.12.2026                                *
+ * Svi komentari revidirani na srpsku latinicu.       *
+ ******************************************************/
 
 using ORAO_BASKET.HELPERS;
 using System.Text;
