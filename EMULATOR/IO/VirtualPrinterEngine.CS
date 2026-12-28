@@ -47,14 +47,14 @@
  * For any further information please contact code author at his email. *
  ************************************************************************/
 
-/****************************************
- * List Of Revisions                    *
- ****************************************
- * Author : Perić Željko with Gemini AI *
- * Date   : 27.12.2026                  *
- * Dodato zaglavlje i izvršena revizija *
- * komentara na srpskoj latinici.       *
- ****************************************/
+/************************************
+ * List Of Revisions                *
+ ************************************
+ * Author : Perić Željko with Gemini AI
+ * Date   : 27.12.2026
+ * Dodato zaglavlje i izvršena revizija
+ * komentara na srpskoj latinici.
+ ************************************/
 
 using System.Text;
 
@@ -508,14 +508,15 @@ namespace ORAO_BASKET.EMULATOR.IO
 
         /// <summary>
         /// Poziva se iz petlje koraka CPU-a PRE izvršavanja opkoda na PC.
-        /// Za CRT13.ROM / ORAO13.ROM: presreće $E759 (PHA) kada je aktivan PTR 1 (RAM $0210 bit 7 == 1).
+        /// Za CRT13.ROM / ORAO13.ROM: presreće svaki izlaz na štampač ($E759, PHA),
+        /// uključujući direktne pozive JSR $E759 bez uključenog PTR 1 (RAM $0210 bit 7).
         /// </summary>
         public bool TryInterceptOrao13(ushort pc, byte registerA, byte ram0210)
         {
             if (!IsReadyForHandshake)
                 return false;
 
-            if (pc == 0xE759 && (ram0210 & 0x80) != 0)
+            if (pc == 0xE759)
             {
                 WriteByte(ShouldPassRaw8Bit() ? registerA : (byte)(registerA & 0x7F));
                 return true;
@@ -525,14 +526,15 @@ namespace ORAO_BASKET.EMULATOR.IO
 
         /// <summary>
         /// Poziva se iz petlje koraka CPU-a PRE izvršavanja opkoda na PC.
-        /// Za CRT12.ROM (ORAO 102): presreće $EEE9 (PHA) kada je štampač uključen preko CTRL+B/CTRL+R/F2 (RAM $0210 bit 7 == 1).
+        /// Za CRT12.ROM (ORAO 102): presreće svaki izlaz na štampač ($EEE9, PHA),
+        /// uključujući direktne pozive bez uključenog PTR 1 (RAM $0210 bit 7).
         /// </summary>
         public bool TryInterceptOrao12(ushort pc, byte registerA, byte ram0210)
         {
             if (!IsReadyForHandshake)
                 return false;
 
-            if (pc == 0xEEE9 && (ram0210 & 0x80) != 0)
+            if (pc == 0xEEE9)
             {
                 WriteByte(ShouldPassRaw8Bit() ? registerA : (byte)(registerA & 0x7F));
                 return true;
