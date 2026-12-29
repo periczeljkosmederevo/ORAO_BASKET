@@ -51,6 +51,25 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 29.12.2026 - Korak 1 (duplikati) *
+ *   (Perić Željko with Gemini AI): *
+ *   - Dodat BasicNumberingResult,  *
+ *     BasicNumberingErrorKind i    *
+ *     Numeriši_Sa_Proverom(...)    *
+ *   - Objedinjena logika iz        *
+ *     MainForm.cs i                *
+ *     MainForm.Basic.cs (provera   *
+ *     duplih/neiskorišćenih labela,*
+ *     praznih linija i max 63999)  *
+ ************************************
+ * 29.12.2026 - Faza 2 optimizacije *
+ *   (Perić Željko with Gemini AI): *
+ *   - Uklonjen MessageBox.Show iz  *
+ *     CORE/BASIC (opciono callback *
+ *     upozorenje onDuplicateLabel) *
+ *   - IndexOf/Substring umesto     *
+ *     Remove(0, 1) po karakteru    *
+ ************************************
  * 27.12.2026 - Revizija komentara  *
  *   na srpskoj latinici            *
  *   (bez izmene programskog koda;  *
@@ -62,124 +81,195 @@ using ORAO_BASKET.HELPERS;
 namespace ORAO_BASKET.CORE.BASIC
 {
     /// <summary>
+    /// Vrsta greške prilikom numeracije osnovnog ORAO BASIC dokumenta.
+    /// </summary>
+    public enum BasicNumberingErrorKind
+    {
+        None = 0,
+        DuplicateLabel = 1,
+        LineNumberOverflow = 2
+    }
+
+    /// <summary>
+    /// Rezultat numeracije linija osnovnog ORAO BASIC dokumenta.
+    /// </summary>
+    public sealed class BasicNumberingResult
+    {
+        public bool Success { get; init; }
+        public string[] Lines { get; init; } = Array.Empty<string>();
+        public BasicNumberingErrorKind ErrorKind { get; init; } = BasicNumberingErrorKind.None;
+        public string? ErrorTitle { get; init; }
+        public string? ErrorMessage { get; init; }
+        public List<string> UnusedLabels { get; init; } = new();
+    }
+
+    /// <summary>
     /// Numeriše linije osnovnog ORAO BASIC dokumenta i zamenjuje labele brojevima linija.
     /// </summary>
     public class BASIC_LINE_NUMERATOR
     {
-        public string[] Numeriši_Osnovni_Dokument(string[] BASIC, int start, int step)
+        /// <summary>
+        /// Numeriše linije uz punu validaciju (prazne linije, duple labele, granica 63999,
+        /// neiskorišćene labele) bez direktnog pozivanja UI dijaloga.
+        /// </summary>
+        public BasicNumberingResult Numeriši_Sa_Proverom(
+            string[] basicLines,
+            int start,
+            int step,
+            bool stripEmptyLines = false,
+            bool checkDuplicateLabels = true,
+            int maxLineNumber = 63999)
         {
-            bool OK = true;
-
-            int n = start;
-            int k = step;
-
-            int l = BASIC.Length;
-
-            string [] kopija = new string[l];
-
-            string [,] labela;
-            int r = 0;
-
-            int i = 0;
-            int j = 0;
-
-            // Ukloni blanko sa početka i kraja linije
-            // Izbroj labele na početku reda
-            for (i = 0; i < l; i++)
+            if (basicLines == null || basicLines.Length == 0)
             {
-                kopija[i] = BASIC[i].Trim();
-                if (kopija[i].StartsWith(":"))
-                    r++;
+                return new BasicNumberingResult
+                {
+                    Success = true,
+                    Lines = Array.Empty<string>()
+                };
             }
 
-            // Popiši labele na početku linija
-            labela = new string[r, 2];
-            r = 0;
-
-            for (i = 0; i < l; i++)
+            var kopijaLista = new List<string>(basicLines.Length);
+            for (int i = 0; i < basicLines.Length; i++)
             {
-                if (kopija[i].StartsWith(":"))
+                string linija = (basicLines[i] ?? string.Empty).Trim();
+                if (!stripEmptyLines || linija.Length > 0)
                 {
-                    labela[r, 0] += kopija[i][0].ToString();
-                    kopija[i] = kopija[i].Remove(0, 1);
-                    while (kopija[i][0] != ':')
-                    {
-                        labela[r, 0] += kopija[i][0].ToString();
-                        kopija[i] = kopija[i].Remove(0, 1);
-                    }
-                    labela[r, 0] += kopija[i][0].ToString();
-                    kopija[i] = kopija[i].Remove(0, 1);
-                    kopija[i] = kopija[i].TrimStart();
-
-                    labela[r, 1] = (n + (i * k)).ToString();
-
-                    r++;
+                    kopijaLista.Add(linija);
                 }
             }
 
+            string[] kopija = kopijaLista.ToArray();
+            int l = kopija.Length;
 
-            //
+            // Pronađi i ukloni labele sa početka reda bez char-by-char Remove(0, 1)
+            var labelNames = new List<string>();
+            var labelNumbers = new List<string>();
+            var labelUsed = new List<bool>();
+
+            for (int i = 0; i < l; i++)
+            {
+                string line = kopija[i];
+                if (line.StartsWith(':') && line.Length > 1 && !line.StartsWith("::"))
+                {
+                    int closingColon = line.IndexOf(':', 1);
+                    if (closingColon > 1)
+                    {
+                        labelNames.Add(line.Substring(0, closingColon + 1));
+                        labelNumbers.Add((start + (i * step)).ToString());
+                        labelUsed.Add(false);
+                        kopija[i] = line.Substring(closingColon + 1).TrimStart();
+                    }
+                }
+            }
+
+            int r = labelNames.Count;
+
             // Proveri duplikate labela
-            //
-            OK = true;
-            for (i = 0; i < r - 1; i++)
+            if (checkDuplicateLabels)
             {
-                int c = 0;
-                for (j = i + 1; j < r; j++)
+                for (int i = 0; i < r - 1; i++)
                 {
-                    if (labela[i, 0] == labela[j, 0])
+                    for (int j = i + 1; j < r; j++)
                     {
-                        c = 1;
-                        break;
-                    }
-
-                }
-
-                if (c > 0)
-                {
-                    MessageBox.Show(LOCALIZATION_HELPER.Format("num.err.dup_label_msg", labela[i, 0]),
-                                    LOCALIZATION_HELPER.GetString("num.err.dup_label_title"),
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Warning);
-
-                    OK = !OK;
-                    return BASIC;
-                }
-            }
-
-
-
-            // Numeriši linije
-            for (i = 0; i < l; i++)
-            {
-                if (kopija[i] != string.Empty)
-                    kopija[i] = kopija[i].Insert(0, (n + (i * k)).ToString() + " ");
-            }
-
-            // Zameni labele u GOSUB, GOTO i THEN naredbama
-            //
-            // Proveri postojanje labele u programskom kodu
-            //
-            for (i = 0; i < l; i++)
-            {
-                if (kopija[i].Contains("GOSUB") ||
-                   kopija[i].Contains("GOTO") ||
-                   kopija[i].Contains("THEN"))
-                {
-                    for (j = 0; j < r; j++)
-                    {
-                        if (kopija[i].Contains(labela[j, 0]))
+                        if (labelNames[i] == labelNames[j])
                         {
-                            kopija[i] = kopija[i].Replace(labela[j, 0], labela[j, 1]);
+                            return new BasicNumberingResult
+                            {
+                                Success = false,
+                                Lines = basicLines,
+                                ErrorKind = BasicNumberingErrorKind.DuplicateLabel,
+                                ErrorTitle = LOCALIZATION_HELPER.GetString("mf.caption.error"),
+                                ErrorMessage = LOCALIZATION_HELPER.GetString("mf.msg.bas_dup_label", labelNames[i])
+                            };
                         }
                     }
                 }
             }
 
-            BASIC = kopija;
+            // Numeriši linije i proveri gornju granicu (podrazumevano 63999)
+            for (int i = 0; i < l; i++)
+            {
+                if (kopija[i].Length > 0)
+                {
+                    int bl = start + (i * step);
+                    if (bl > maxLineNumber)
+                    {
+                        return new BasicNumberingResult
+                        {
+                            Success = false,
+                            Lines = basicLines,
+                            ErrorKind = BasicNumberingErrorKind.LineNumberOverflow,
+                            ErrorTitle = LOCALIZATION_HELPER.GetString("mf.caption.error"),
+                            ErrorMessage = LOCALIZATION_HELPER.GetString("mf.msg.line_gt_63999")
+                        };
+                    }
 
-            return BASIC;
+                    kopija[i] = $"{bl} {kopija[i]}";
+                }
+            }
+
+            // Zameni labele u GOSUB, GOTO i THEN naredbama
+            for (int i = 0; i < l; i++)
+            {
+                if (kopija[i].Contains("GOSUB") ||
+                    kopija[i].Contains("GOTO") ||
+                    kopija[i].Contains("THEN"))
+                {
+                    for (int j = 0; j < r; j++)
+                    {
+                        if (kopija[i].Contains(labelNames[j]))
+                        {
+                            kopija[i] = kopija[i].Replace(labelNames[j], labelNumbers[j]);
+                            labelUsed[j] = true;
+                        }
+                    }
+                }
+            }
+
+            // Sakupi eventualne neiskorišćene labele
+            var unusedLabels = new List<string>();
+            for (int j = 0; j < r; j++)
+            {
+                if (!labelUsed[j])
+                {
+                    unusedLabels.Add(labelNames[j]);
+                }
+            }
+
+            return new BasicNumberingResult
+            {
+                Success = true,
+                Lines = kopija,
+                UnusedLabels = unusedLabels
+            };
         }
 
+        /// <summary>
+        /// Postojeći potpis zadržan zbog kompatibilnosti (npr. BASIC_LINE_DENUMERATOR).
+        /// </summary>
+        public string[] Numeriši_Osnovni_Dokument(
+            string[] BASIC,
+            int start,
+            int step,
+            Action<string, string>? onDuplicateLabel = null)
+        {
+            BasicNumberingResult result = Numeriši_Sa_Proverom(
+                BASIC,
+                start,
+                step,
+                stripEmptyLines: false,
+                checkDuplicateLabels: true,
+                maxLineNumber: int.MaxValue);
+
+            if (!result.Success && result.ErrorKind == BasicNumberingErrorKind.DuplicateLabel)
+            {
+                string dupTitle = LOCALIZATION_HELPER.GetString("num.err.dup_label_title");
+                onDuplicateLabel?.Invoke(dupTitle, result.ErrorMessage ?? string.Empty);
+                return BASIC;
+            }
+
+            return result.Lines;
+        }
     }
 }

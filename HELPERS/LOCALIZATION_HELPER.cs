@@ -8,12 +8,12 @@
  * Time created  : 19:58                                                      *
  *                                                                            *
  *                                                                            *
- * Class Description :
- * Pomoćna statička klasa za učitavanje prevoda iz JSON paketa,
- * promenu jezika interfejsa i čuvanje podešavanja jezika.
+ * Class Description :                                                        *
+ * Pomoćna statička klasa za učitavanje prevoda iz JSON paketa,               *
+ * promenu jezika interfejsa i čuvanje podešavanja jezika.                    *
  *                                                                            *
- *                                                     All the best,        *
- *                                                     Author               *
+ *                                                     All the best,          *
+ *                                                     Author                 *
  *                                                                            *
  ******************************************************************************/
 /************************************************************************
@@ -51,12 +51,24 @@
  * List Of Revisions                *
  ************************************
  * Author : Perić Željko with Gemini AI
+ * Date   : 29.12.2026
+ * Faza 1 optimizacije: FrozenDictionary
+ * sa volatile referencom za bezbedno
+ * čitanje prevoda iz više niti; dodato
+ * Debug.WriteLine logovanje u catch
+ * blokovima. (Napomena: DataAnnotations
+ * i Reflection su zadržani jer ih koristi
+ * metoda GetFieldLabel.)
+ ************************************
+ * Author : Perić Željko with Gemini AI
  * Date   : 27.12.2026
  * Dodato zaglavlje i izvršena revizija
  * komentara na srpskoj latinici.
  ************************************/
 
+using System.Collections.Frozen;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
 using System.Text.Json;
@@ -65,7 +77,7 @@ namespace ORAO_BASKET.HELPERS
 {
     public static class LOCALIZATION_HELPER
     {
-        private static Dictionary<string, string> _translations = new();
+        private static volatile FrozenDictionary<string, string> _translations = FrozenDictionary<string, string>.Empty;
 
         public static string CurrentLanguage { get; private set; } = "en";
 
@@ -91,12 +103,13 @@ namespace ORAO_BASKET.HELPERS
             if (File.Exists(filePath))
             {
                 string jsonContent = File.ReadAllText(filePath);
-                _translations = JsonSerializer.Deserialize<Dictionary<string, string>>(jsonContent) ?? new();
+                var loaded = JsonSerializer.Deserialize<Dictionary<string, string>>(jsonContent);
+                _translations = loaded != null ? loaded.ToFrozenDictionary() : FrozenDictionary<string, string>.Empty;
                 CurrentLanguage = normalized;
             }
             else
             {
-                _translations = new();
+                _translations = FrozenDictionary<string, string>.Empty;
                 CurrentLanguage = normalized;
             }
         }
@@ -112,9 +125,9 @@ namespace ORAO_BASKET.HELPERS
                         return saved;
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                // Ignoriši grešku čitanja konfiguracije jezika
+                Debug.WriteLine($"[LOCALIZATION] Greška čitanja language.cfg: {ex.Message}");
             }
 
             CultureInfo uiCulture = CultureInfo.CurrentUICulture;
@@ -148,9 +161,9 @@ namespace ORAO_BASKET.HELPERS
                 {
                     File.WriteAllText(LanguageConfigPath, CurrentLanguage);
                 }
-                catch
+                catch (Exception ex)
                 {
-                    // Ignoriši grešku upisa konfiguracije jezika
+                    Debug.WriteLine($"[LOCALIZATION] Greška upisa language.cfg: {ex.Message}");
                 }
             }
 
@@ -179,8 +192,9 @@ namespace ORAO_BASKET.HELPERS
                         displayName = CultureInfo.GetCultureInfo(code).NativeName;
                     }
                 }
-                catch
+                catch (Exception ex)
                 {
+                    Debug.WriteLine($"[LOCALIZATION] Greška čitanja prevoda '{file}': {ex.Message}");
                     displayName = code;
                 }
 
@@ -253,7 +267,7 @@ namespace ORAO_BASKET.HELPERS
 
         public static void SetTranslations(Dictionary<string, string> translations)
         {
-            _translations = translations ?? new();
+            _translations = translations != null ? translations.ToFrozenDictionary() : FrozenDictionary<string, string>.Empty;
         }
 
         public static string GetFieldLabel(Type modelType, string propertyName, string key)

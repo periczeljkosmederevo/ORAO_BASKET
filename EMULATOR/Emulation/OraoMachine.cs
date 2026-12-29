@@ -313,11 +313,11 @@ public sealed class OraoMachine : IDisposable
             if (_inGetKey && Cpu.Sp == (byte)((_getKeyEntrySp + 2) & 0xFF))
             {
                 _inGetKey = false;
-                if (ThrottleKeyRepeat)
+                if (ThrottleKeyRepeat && Cpu.A != 0)
                 {
                     bool wasRepeating = _nextKeyRepeatAllowedMs > Environment.TickCount64 - 120;
                     _suppressKeysUntilReleaseOrRepeat = true;
-                    _nextKeyRepeatAllowedMs = Environment.TickCount64 + (wasRepeating ? 50 : 400);
+                    _nextKeyRepeatAllowedMs = Environment.TickCount64 + (wasRepeating ? 50 : 350);
                     ApplyKeyboardMatrix();
                 }
             }

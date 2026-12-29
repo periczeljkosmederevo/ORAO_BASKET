@@ -51,6 +51,13 @@
  * List Of Revisions                    *
  ****************************************
  * Author : Perić Željko with Gemini AI *
+ * Date   : 29.12.2026                  *
+ * Faza 3 optimizacije: direktan        *
+ * switch(opcode) u metodi Step()       *
+ * umesto OpcodeEntry delegate tabele   *
+ * i Nullable<ushort> alokacija.        *
+ ****************************************
+ * Author : Perić Željko with Gemini AI *
  * Date   : 27.12.2026                  *
  * Dodato zaglavlje i izvršena revizija *
  * komentara na srpskoj latinici.       *
@@ -72,7 +79,6 @@ public sealed class Cpu6502
     public const byte NegativeFlag = 1 << 7;
 
     private readonly OraoMachine _bus;
-    private readonly OpcodeEntry[] _opcodes;
 
     public byte A { get; set; }
     public byte X { get; set; }
@@ -82,29 +88,9 @@ public sealed class Cpu6502
     public byte Flags { get; set; } = BreakFlag | UnusedFlag;
     public long Cycles { get; set; }
 
-    private enum AddrMode
-    {
-        Implied,
-        Immediate,
-        ZeroPage,
-        ZeroPageX,
-        ZeroPageY,
-        Absolute,
-        AbsoluteX,
-        AbsoluteY,
-        IndirectX,
-        IndirectY,
-        Indirect,
-        Jump,
-        Relative
-    }
-
-    private readonly record struct OpcodeEntry(Action<ushort?> Instruction, AddrMode Mode, int Cycles);
-
     public Cpu6502(OraoMachine bus)
     {
         _bus = bus;
-        _opcodes = BuildOpcodeTable();
     }
 
     public void ResetRegisters(ushort startPc)
@@ -145,18 +131,6 @@ public sealed class Cpu6502
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private byte ReadOperand(ushort? addr) => addr.HasValue ? _bus.ReadByte(addr.Value) : A;
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private void WriteOperand(ushort? addr, byte value)
-    {
-        if (addr.HasValue)
-            _bus.WriteByte(addr.Value, value);
-        else
-            A = value;
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private ushort ReadZeroPageWord(byte zpAddr)
     {
         byte lo = _bus.ReadByte(zpAddr);
@@ -164,12 +138,58 @@ public sealed class Cpu6502
         return (ushort)((hi << 8) | lo);
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private ushort AddrImm() => Pc;
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private ushort AddrZp() => _bus.ReadByte(Pc);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private ushort AddrZpX() => (ushort)((_bus.ReadByte(Pc) + X) & 0xFF);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private ushort AddrZpY() => (ushort)((_bus.ReadByte(Pc) + Y) & 0xFF);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private ushort AddrAbs() => _bus.ReadWord(Pc);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private ushort AddrAbsX() => (ushort)((_bus.ReadWord(Pc) + X) & 0xFFFF);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private ushort AddrAbsY() => (ushort)((_bus.ReadWord(Pc) + Y) & 0xFFFF);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private ushort AddrIndX() => ReadZeroPageWord((byte)((_bus.ReadByte(Pc) + X) & 0xFF));
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private ushort AddrIndY() => (ushort)((ReadZeroPageWord(_bus.ReadByte(Pc)) + Y) & 0xFFFF);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private ushort AddrIndirect()
+    {
+        ushort ptr = _bus.ReadWord(Pc);
+        byte lo = _bus.ReadByte(ptr);
+        ushort hiAddr = (ushort)((ptr & 0xFF00) | ((ptr + 1) & 0x00FF));
+        byte hi = _bus.ReadByte(hiAddr);
+        return (ushort)((hi << 8) | lo);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private ushort AddrRel()
+    {
+        sbyte offset = (sbyte)_bus.ReadByte(Pc);
+        return (ushort)((Pc + offset) & 0xFFFF);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void PushByte(byte value)
     {
         _bus.WriteByte((ushort)(0x0100 + Sp), value);
         Sp = (byte)((Sp - 1) & 0xFF);
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private byte PopByte()
     {
         Sp = (byte)((Sp + 1) & 0xFF);
@@ -189,99 +209,74 @@ public sealed class Cpu6502
         return (ushort)((hi << 8) | lo);
     }
 
-    private ushort? ResolveAddress(AddrMode mode)
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void Branch(byte flag, bool expected)
     {
-        switch (mode)
-        {
-            case AddrMode.Implied:
-                return null;
-
-            case AddrMode.Immediate:
-                return Pc;
-
-            case AddrMode.ZeroPage:
-                return _bus.ReadByte(Pc);
-
-            case AddrMode.ZeroPageX:
-                return (ushort)((_bus.ReadByte(Pc) + X) & 0xFF);
-
-            case AddrMode.ZeroPageY:
-                return (ushort)((_bus.ReadByte(Pc) + Y) & 0xFF);
-
-            case AddrMode.Absolute:
-            case AddrMode.Jump:
-                return _bus.ReadWord(Pc);
-
-            case AddrMode.AbsoluteX:
-                return (ushort)((_bus.ReadWord(Pc) + X) & 0xFFFF);
-
-            case AddrMode.AbsoluteY:
-                return (ushort)((_bus.ReadWord(Pc) + Y) & 0xFFFF);
-
-            case AddrMode.IndirectX:
-            {
-                byte zpAddr = (byte)((_bus.ReadByte(Pc) + X) & 0xFF);
-                return ReadZeroPageWord(zpAddr);
-            }
-
-            case AddrMode.IndirectY:
-            {
-                byte zpAddr = _bus.ReadByte(Pc);
-                return (ushort)((ReadZeroPageWord(zpAddr) + Y) & 0xFFFF);
-            }
-
-            case AddrMode.Indirect:
-            {
-                ushort ptr = _bus.ReadWord(Pc);
-                byte lo = _bus.ReadByte(ptr);
-                ushort hiAddr = (ushort)((ptr & 0xFF00) | ((ptr + 1) & 0x00FF));
-                byte hi = _bus.ReadByte(hiAddr);
-                return (ushort)((hi << 8) | lo);
-            }
-
-            case AddrMode.Relative:
-            {
-                sbyte offset = (sbyte)_bus.ReadByte(Pc);
-                return (ushort)((Pc + offset) & 0xFFFF);
-            }
-
-            default:
-                return null;
-        }
-    }
-
-    private static int GetExtraPcAdvance(AddrMode mode) => mode switch
-    {
-        AddrMode.Implied => 0,
-        AddrMode.Immediate or AddrMode.ZeroPage or AddrMode.ZeroPageX or AddrMode.ZeroPageY
-            or AddrMode.IndirectX or AddrMode.IndirectY or AddrMode.Relative => 1,
-        AddrMode.Absolute or AddrMode.AbsoluteX or AddrMode.AbsoluteY
-            or AddrMode.Indirect or AddrMode.Jump => 2,
-        _ => 0
-    };
-
-    public void Step()
-    {
-        byte opcode = _bus.ReadByte(Pc);
-        Pc = (ushort)((Pc + 1) & 0xFFFF);
-
-        OpcodeEntry entry = _opcodes[opcode];
-        ushort? addr = ResolveAddress(entry.Mode);
-        entry.Instruction(addr);
-
-        Pc = (ushort)((Pc + GetExtraPcAdvance(entry.Mode)) & 0xFFFF);
-        Cycles += entry.Cycles;
-    }
-
-    private void Branch(ushort? addr, byte flag, bool expected)
-    {
-        if (addr.HasValue && GetFlag(flag) == expected)
+        ushort addr = AddrRel();
+        if (GetFlag(flag) == expected)
         {
             ushort nextPc = (ushort)((Pc + 1) & 0xFFFF);
-            ushort targetPc = (ushort)((addr.Value + 1) & 0xFFFF);
+            ushort targetPc = (ushort)((addr + 1) & 0xFFFF);
             Cycles += (nextPc & 0xFF00) != (targetPc & 0xFF00) ? 2 : 1;
-            Pc = addr.Value;
+            Pc = addr;
         }
+        Pc = (ushort)((Pc + 1) & 0xFFFF);
+        Cycles += 2;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void Bit(ushort addr)
+    {
+        byte op = _bus.ReadByte(addr);
+        SetFlag(ZeroFlag, (op & A) == 0);
+        SetFlag(NegativeFlag, (op & NegativeFlag) != 0);
+        SetFlag(OverflowFlag, (op & OverflowFlag) != 0);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void Compare(byte registerValue, byte op)
+    {
+        int diff = registerValue - op;
+        SetFlag(CarryFlag, diff >= 0);
+        SetNz(diff);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void AslMem(ushort addr)
+    {
+        byte op = _bus.ReadByte(addr);
+        SetFlag(CarryFlag, (op & 0x80) != 0);
+        _bus.WriteByte(addr, SetNz((op << 1) & 0xFE));
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void LsrMem(ushort addr)
+    {
+        byte op = _bus.ReadByte(addr);
+        SetFlag(NegativeFlag, false);
+        SetFlag(CarryFlag, (op & 1) != 0);
+        byte shifted = (byte)((op >> 1) & 0x7F);
+        _bus.WriteByte(addr, shifted);
+        SetFlag(ZeroFlag, shifted == 0);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void RolMem(ushort addr)
+    {
+        byte op = _bus.ReadByte(addr);
+        int val = (op << 1) + (GetFlag(CarryFlag) ? 1 : 0);
+        SetFlag(CarryFlag, val > 255);
+        _bus.WriteByte(addr, SetNz(val & 0xFF));
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private void RorMem(ushort addr)
+    {
+        byte op = _bus.ReadByte(addr);
+        int carryBit = GetFlag(CarryFlag) ? 128 : 0;
+        int val = (op >> 1) | carryBit;
+        SetFlag(CarryFlag, (op & 1) != 0);
+        _bus.WriteByte(addr, SetNz(val));
     }
 
     private void Adc(byte arg)
@@ -344,289 +339,782 @@ public sealed class Cpu6502
         A = (byte)(((hi & 0x0F) << 4) | (lo & 0x0F));
     }
 
-    private void Compare(byte registerValue, ushort? addr)
+    public void Step()
     {
-        byte op = ReadOperand(addr);
-        int diff = registerValue - op;
-        SetFlag(CarryFlag, diff >= 0);
-        SetNz(diff);
-    }
+        byte opcode = _bus.ReadByte(Pc);
+        Pc = (ushort)((Pc + 1) & 0xFFFF);
 
-    private OpcodeEntry[] BuildOpcodeTable()
-    {
-        var table = new OpcodeEntry[256];
-        var nop = new OpcodeEntry(_ => { }, AddrMode.Implied, 2);
-        Array.Fill(table, nop);
-
-        // Transferi i stek
-        table[0xAA] = new(_ => X = SetNz(A), AddrMode.Implied, 2); // TAX
-        table[0x8A] = new(_ => A = SetNz(X), AddrMode.Implied, 2); // TXA
-        table[0xA8] = new(_ => Y = SetNz(A), AddrMode.Implied, 2); // TAY
-        table[0x98] = new(_ => A = SetNz(Y), AddrMode.Implied, 2); // TYA
-        table[0xBA] = new(_ => X = SetNz(Sp), AddrMode.Implied, 2); // TSX
-        table[0x9A] = new(_ => Sp = X, AddrMode.Implied, 2);        // TXS
-
-        table[0x08] = new(_ => PushByte((byte)(Flags | BreakFlag | UnusedFlag)), AddrMode.Implied, 3);      // PHP
-        table[0x48] = new(_ => PushByte(A), AddrMode.Implied, 3);                                          // PHA
-        table[0x28] = new(_ => Flags = (byte)((PopByte() & ~BreakFlag) | UnusedFlag), AddrMode.Implied, 4); // PLP
-        table[0x68] = new(_ => A = SetNz(PopByte()), AddrMode.Implied, 4);                                 // PLA
-        table[0xEA] = nop;                                                                                 // NOP
-
-        // Nezvanični (undocumented) 6502 NOP opkodovi (zaštita / anti-disassembly u igrama poput West Bank)
-        var nopZp = new OpcodeEntry(_ => { }, AddrMode.ZeroPage, 3);
-        var nopZpX = new OpcodeEntry(_ => { }, AddrMode.ZeroPageX, 4);
-        var nopImm = new OpcodeEntry(_ => { }, AddrMode.Immediate, 2);
-        var nopAbs = new OpcodeEntry(_ => { }, AddrMode.Absolute, 4);
-        var nopAbsX = new OpcodeEntry(_ => { }, AddrMode.AbsoluteX, 4);
-
-        foreach (byte op in new byte[] { 0x1A, 0x3A, 0x5A, 0x7A, 0xDA, 0xFA })
-            table[op] = nop;
-        foreach (byte op in new byte[] { 0x80, 0x82, 0x89, 0xC2, 0xE2 })
-            table[op] = nopImm;
-        foreach (byte op in new byte[] { 0x04, 0x44, 0x64 })
-            table[op] = nopZp;
-        foreach (byte op in new byte[] { 0x14, 0x34, 0x54, 0x74, 0xD4, 0xF4 })
-            table[op] = nopZpX;
-        table[0x0C] = nopAbs;
-        foreach (byte op in new byte[] { 0x1C, 0x3C, 0x5C, 0x7C, 0xDC, 0xFC })
-            table[op] = nopAbsX;
-
-        // Load / Store
-        table[0xA9] = new(a => A = SetNz(ReadOperand(a)), AddrMode.Immediate, 2);
-        table[0xA5] = new(a => A = SetNz(ReadOperand(a)), AddrMode.ZeroPage, 3);
-        table[0xB5] = new(a => A = SetNz(ReadOperand(a)), AddrMode.ZeroPageX, 4);
-        table[0xAD] = new(a => A = SetNz(ReadOperand(a)), AddrMode.Absolute, 4);
-        table[0xBD] = new(a => A = SetNz(ReadOperand(a)), AddrMode.AbsoluteX, 5);
-        table[0xB9] = new(a => A = SetNz(ReadOperand(a)), AddrMode.AbsoluteY, 5);
-        table[0xA1] = new(a => A = SetNz(ReadOperand(a)), AddrMode.IndirectX, 6);
-        table[0xB1] = new(a => A = SetNz(ReadOperand(a)), AddrMode.IndirectY, 6);
-
-        table[0xA2] = new(a => X = SetNz(ReadOperand(a)), AddrMode.Immediate, 2);
-        table[0xA6] = new(a => X = SetNz(ReadOperand(a)), AddrMode.ZeroPage, 3);
-        table[0xB6] = new(a => X = SetNz(ReadOperand(a)), AddrMode.ZeroPageY, 4);
-        table[0xAE] = new(a => X = SetNz(ReadOperand(a)), AddrMode.Absolute, 4);
-        table[0xBE] = new(a => X = SetNz(ReadOperand(a)), AddrMode.AbsoluteY, 5);
-
-        table[0xA0] = new(a => Y = SetNz(ReadOperand(a)), AddrMode.Immediate, 2);
-        table[0xA4] = new(a => Y = SetNz(ReadOperand(a)), AddrMode.ZeroPage, 3);
-        table[0xB4] = new(a => Y = SetNz(ReadOperand(a)), AddrMode.ZeroPageX, 4);
-        table[0xAC] = new(a => Y = SetNz(ReadOperand(a)), AddrMode.Absolute, 4);
-        table[0xBC] = new(a => Y = SetNz(ReadOperand(a)), AddrMode.AbsoluteX, 5);
-
-        table[0x85] = new(a => WriteOperand(a, A), AddrMode.ZeroPage, 3);
-        table[0x95] = new(a => WriteOperand(a, A), AddrMode.ZeroPageX, 4);
-        table[0x8D] = new(a => WriteOperand(a, A), AddrMode.Absolute, 4);
-        table[0x9D] = new(a => WriteOperand(a, A), AddrMode.AbsoluteX, 5);
-        table[0x99] = new(a => WriteOperand(a, A), AddrMode.AbsoluteY, 5);
-        table[0x81] = new(a => WriteOperand(a, A), AddrMode.IndirectX, 6);
-        table[0x91] = new(a => WriteOperand(a, A), AddrMode.IndirectY, 6);
-
-        table[0x86] = new(a => WriteOperand(a, X), AddrMode.ZeroPage, 3);
-        table[0x96] = new(a => WriteOperand(a, X), AddrMode.ZeroPageY, 4);
-        table[0x8E] = new(a => WriteOperand(a, X), AddrMode.Absolute, 4);
-
-        table[0x84] = new(a => WriteOperand(a, Y), AddrMode.ZeroPage, 3);
-        table[0x94] = new(a => WriteOperand(a, Y), AddrMode.ZeroPageX, 4);
-        table[0x8C] = new(a => WriteOperand(a, Y), AddrMode.Absolute, 4);
-
-        // Logičke instrukcije AND / ORA / EOR / BIT
-        table[0x29] = new(a => A = SetNz(A & ReadOperand(a)), AddrMode.Immediate, 2);
-        table[0x25] = new(a => A = SetNz(A & ReadOperand(a)), AddrMode.ZeroPage, 3);
-        table[0x35] = new(a => A = SetNz(A & ReadOperand(a)), AddrMode.ZeroPageX, 4);
-        table[0x2D] = new(a => A = SetNz(A & ReadOperand(a)), AddrMode.Absolute, 4);
-        table[0x3D] = new(a => A = SetNz(A & ReadOperand(a)), AddrMode.AbsoluteX, 5);
-        table[0x39] = new(a => A = SetNz(A & ReadOperand(a)), AddrMode.AbsoluteY, 5);
-        table[0x21] = new(a => A = SetNz(A & ReadOperand(a)), AddrMode.IndirectX, 6);
-        table[0x31] = new(a => A = SetNz(A & ReadOperand(a)), AddrMode.IndirectY, 6);
-
-        table[0x09] = new(a => A = SetNz(A | ReadOperand(a)), AddrMode.Immediate, 2);
-        table[0x05] = new(a => A = SetNz(A | ReadOperand(a)), AddrMode.ZeroPage, 3);
-        table[0x15] = new(a => A = SetNz(A | ReadOperand(a)), AddrMode.ZeroPageX, 4);
-        table[0x0D] = new(a => A = SetNz(A | ReadOperand(a)), AddrMode.Absolute, 4);
-        table[0x1D] = new(a => A = SetNz(A | ReadOperand(a)), AddrMode.AbsoluteX, 5);
-        table[0x19] = new(a => A = SetNz(A | ReadOperand(a)), AddrMode.AbsoluteY, 5);
-        table[0x01] = new(a => A = SetNz(A | ReadOperand(a)), AddrMode.IndirectX, 6);
-        table[0x11] = new(a => A = SetNz(A | ReadOperand(a)), AddrMode.IndirectY, 6);
-
-        table[0x49] = new(a => A = SetNz(A ^ ReadOperand(a)), AddrMode.Immediate, 2);
-        table[0x45] = new(a => A = SetNz(A ^ ReadOperand(a)), AddrMode.ZeroPage, 3);
-        table[0x55] = new(a => A = SetNz(A ^ ReadOperand(a)), AddrMode.ZeroPageX, 4);
-        table[0x4D] = new(a => A = SetNz(A ^ ReadOperand(a)), AddrMode.Absolute, 4);
-        table[0x5D] = new(a => A = SetNz(A ^ ReadOperand(a)), AddrMode.AbsoluteX, 5);
-        table[0x59] = new(a => A = SetNz(A ^ ReadOperand(a)), AddrMode.AbsoluteY, 5);
-        table[0x41] = new(a => A = SetNz(A ^ ReadOperand(a)), AddrMode.IndirectX, 6);
-        table[0x51] = new(a => A = SetNz(A ^ ReadOperand(a)), AddrMode.IndirectY, 6);
-
-        table[0x24] = new(a =>
+        switch (opcode)
         {
-            byte op = ReadOperand(a);
-            SetFlag(ZeroFlag, (op & A) == 0);
-            SetFlag(NegativeFlag, (op & NegativeFlag) != 0);
-            SetFlag(OverflowFlag, (op & OverflowFlag) != 0);
-        }, AddrMode.ZeroPage, 3);
-        table[0x2C] = new(a =>
-        {
-            byte op = ReadOperand(a);
-            SetFlag(ZeroFlag, (op & A) == 0);
-            SetFlag(NegativeFlag, (op & NegativeFlag) != 0);
-            SetFlag(OverflowFlag, (op & OverflowFlag) != 0);
-        }, AddrMode.Absolute, 4);
+            // Transferi i stek
+            case 0xAA:
+                X = SetNz(A);
+                Cycles += 2;
+                break;         // TAX
+            case 0x8A:
+                A = SetNz(X);
+                Cycles += 2;
+                break;        // TXA
+            case 0xA8:
+                Y = SetNz(A);
+                Cycles += 2;
+                break;        // TAY
+            case 0x98:
+                A = SetNz(Y);
+                Cycles += 2;
+                break;        // TYA
+            case 0xBA:
+                X = SetNz(Sp);
+                Cycles += 2;
+                break;        // TSX
+            case 0x9A:
+                Sp = X;
+                Cycles += 2;
+                break;        // TXS
+            case 0x08:
+                PushByte((byte)(Flags | BreakFlag | UnusedFlag));
+                Cycles += 3;
+                break;        // PHP
+            case 0x48:
+                PushByte(A);
+                Cycles += 3;
+                break;        // PHA
+            case 0x28:
+                Flags = (byte)((PopByte() & ~BreakFlag) | UnusedFlag);
+                Cycles += 4;
+                break;        // PLP
+            case 0x68:
+                A = SetNz(PopByte());
+                Cycles += 4;
+                break;        // PLA
 
-        // Flegovi
-        table[0x18] = new(_ => SetFlag(CarryFlag, false), AddrMode.Implied, 2);     // CLC
-        table[0x38] = new(_ => SetFlag(CarryFlag, true), AddrMode.Implied, 2);      // SEC
-        table[0xD8] = new(_ => SetFlag(DecimalFlag, false), AddrMode.Implied, 2);   // CLD
-        table[0xF8] = new(_ => SetFlag(DecimalFlag, true), AddrMode.Implied, 2);    // SED
-        table[0x58] = new(_ => SetFlag(InterruptFlag, false), AddrMode.Implied, 2); // CLI
-        table[0x78] = new(_ => SetFlag(InterruptFlag, true), AddrMode.Implied, 2);  // SEI
-        table[0xB8] = new(_ => SetFlag(OverflowFlag, false), AddrMode.Implied, 2);  // CLV
+            // NOP i nezvanični NOP opkodovi
+            case 0xEA:
+            case 0x1A:
+            case 0x3A:
+            case 0x5A:
+            case 0x7A:
+            case 0xDA:
+            case 0xFA:
+                Cycles += 2;
+                break;
+            case 0x80:
+            case 0x82:
+            case 0x89:
+            case 0xC2:
+            case 0xE2:
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 2;
+                break;
+            case 0x04:
+            case 0x44:
+            case 0x64:
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0x14:
+            case 0x34:
+            case 0x54:
+            case 0x74:
+            case 0xD4:
+            case 0xF4:
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0x0C:
+            case 0x1C:
+            case 0x3C:
+            case 0x5C:
+            case 0x7C:
+            case 0xDC:
+            case 0xFC:
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
 
-        // INC / DEC / INX / INY / DEX / DEY
-        table[0xE8] = new(_ => X = SetNz(X + 1), AddrMode.Implied, 2);
-        table[0xC8] = new(_ => Y = SetNz(Y + 1), AddrMode.Implied, 2);
-        table[0xCA] = new(_ => X = SetNz(X - 1), AddrMode.Implied, 2);
-        table[0x88] = new(_ => Y = SetNz(Y - 1), AddrMode.Implied, 2);
+            // Load A / X / Y
+            case 0xA9:
+                A = SetNz(_bus.ReadByte(AddrImm()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 2;
+                break;
+            case 0xA5:
+                A = SetNz(_bus.ReadByte(AddrZp()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0xB5:
+                A = SetNz(_bus.ReadByte(AddrZpX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0xAD:
+                A = SetNz(_bus.ReadByte(AddrAbs()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0xBD:
+                A = SetNz(_bus.ReadByte(AddrAbsX()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0xB9:
+                A = SetNz(_bus.ReadByte(AddrAbsY()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0xA1:
+                A = SetNz(_bus.ReadByte(AddrIndX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0xB1:
+                A = SetNz(_bus.ReadByte(AddrIndY()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
 
-        table[0xE6] = new(a => WriteOperand(a, SetNz(ReadOperand(a) + 1)), AddrMode.ZeroPage, 5);
-        table[0xF6] = new(a => WriteOperand(a, SetNz(ReadOperand(a) + 1)), AddrMode.ZeroPageX, 6);
-        table[0xEE] = new(a => WriteOperand(a, SetNz(ReadOperand(a) + 1)), AddrMode.Absolute, 6);
-        table[0xFE] = new(a => WriteOperand(a, SetNz(ReadOperand(a) + 1)), AddrMode.AbsoluteX, 7);
+            case 0xA2:
+                X = SetNz(_bus.ReadByte(AddrImm()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 2;
+                break;
+            case 0xA6:
+                X = SetNz(_bus.ReadByte(AddrZp()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0xB6:
+                X = SetNz(_bus.ReadByte(AddrZpY()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0xAE:
+                X = SetNz(_bus.ReadByte(AddrAbs()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0xBE:
+                X = SetNz(_bus.ReadByte(AddrAbsY()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
 
-        table[0xC6] = new(a => WriteOperand(a, SetNz(ReadOperand(a) - 1)), AddrMode.ZeroPage, 5);
-        table[0xD6] = new(a => WriteOperand(a, SetNz(ReadOperand(a) - 1)), AddrMode.ZeroPageX, 6);
-        table[0xCE] = new(a => WriteOperand(a, SetNz(ReadOperand(a) - 1)), AddrMode.Absolute, 6);
-        table[0xDE] = new(a => WriteOperand(a, SetNz(ReadOperand(a) - 1)), AddrMode.AbsoluteX, 7);
+            case 0xA0:
+                Y = SetNz(_bus.ReadByte(AddrImm()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 2;
+                break;
+            case 0xA4:
+                Y = SetNz(_bus.ReadByte(AddrZp()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0xB4:
+                Y = SetNz(_bus.ReadByte(AddrZpX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0xAC:
+                Y = SetNz(_bus.ReadByte(AddrAbs()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0xBC:
+                Y = SetNz(_bus.ReadByte(AddrAbsX()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
 
-        // Shift i Rotate (ASL, LSR, ROL, ROR)
-        Action<ushort?> asl = a =>
-        {
-            byte op = ReadOperand(a);
-            SetFlag(CarryFlag, (op & 0x80) != 0);
-            WriteOperand(a, SetNz((op << 1) & 0xFE));
-        };
-        table[0x0A] = new(asl, AddrMode.Implied, 2);
-        table[0x06] = new(asl, AddrMode.ZeroPage, 5);
-        table[0x16] = new(asl, AddrMode.ZeroPageX, 6);
-        table[0x0E] = new(asl, AddrMode.Absolute, 6);
-        table[0x1E] = new(asl, AddrMode.AbsoluteX, 7);
+            // Store A / X / Y
+            case 0x85:
+                _bus.WriteByte(AddrZp(), A);
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0x95:
+                _bus.WriteByte(AddrZpX(), A);
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0x8D:
+                _bus.WriteByte(AddrAbs(), A);
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0x9D:
+                _bus.WriteByte(AddrAbsX(), A);
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x99:
+                _bus.WriteByte(AddrAbsY(), A);
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x81:
+                _bus.WriteByte(AddrIndX(), A);
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0x91:
+                _bus.WriteByte(AddrIndY(), A);
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
 
-        Action<ushort?> lsr = a =>
-        {
-            byte op = ReadOperand(a);
-            SetFlag(NegativeFlag, false);
-            SetFlag(CarryFlag, (op & 1) != 0);
-            byte shifted = (byte)((op >> 1) & 0x7F);
-            WriteOperand(a, shifted);
-            SetFlag(ZeroFlag, shifted == 0);
-        };
-        table[0x4A] = new(lsr, AddrMode.Implied, 2);
-        table[0x46] = new(lsr, AddrMode.ZeroPage, 5);
-        table[0x56] = new(lsr, AddrMode.ZeroPageX, 6);
-        table[0x4E] = new(lsr, AddrMode.Absolute, 6);
-        table[0x5E] = new(lsr, AddrMode.AbsoluteX, 7);
+            case 0x86:
+                _bus.WriteByte(AddrZp(), X);
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0x96:
+                _bus.WriteByte(AddrZpY(), X);
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0x8E:
+                _bus.WriteByte(AddrAbs(), X);
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
 
-        Action<ushort?> rol = a =>
-        {
-            byte op = ReadOperand(a);
-            int val = (op << 1) + (GetFlag(CarryFlag) ? 1 : 0);
-            SetFlag(CarryFlag, val > 255);
-            WriteOperand(a, SetNz(val & 0xFF));
-        };
-        table[0x2A] = new(rol, AddrMode.Implied, 2);
-        table[0x26] = new(rol, AddrMode.ZeroPage, 5);
-        table[0x36] = new(rol, AddrMode.ZeroPageX, 6);
-        table[0x2E] = new(rol, AddrMode.Absolute, 6);
-        table[0x3E] = new(rol, AddrMode.AbsoluteX, 7);
+            case 0x84:
+                _bus.WriteByte(AddrZp(), Y);
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0x94:
+                _bus.WriteByte(AddrZpX(), Y);
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0x8C:
+                _bus.WriteByte(AddrAbs(), Y);
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
 
-        Action<ushort?> ror = a =>
-        {
-            byte op = ReadOperand(a);
-            int carryBit = GetFlag(CarryFlag) ? 128 : 0;
-            int val = (op >> 1) | carryBit;
-            SetFlag(CarryFlag, (op & 1) != 0);
-            WriteOperand(a, SetNz(val));
-        };
-        table[0x6A] = new(ror, AddrMode.Implied, 2);
-        table[0x66] = new(ror, AddrMode.ZeroPage, 5);
-        table[0x76] = new(ror, AddrMode.ZeroPageX, 6);
-        table[0x6E] = new(ror, AddrMode.Absolute, 6);
-        table[0x7E] = new(ror, AddrMode.AbsoluteX, 7);
+            // Logičke instrukcije AND / ORA / EOR / BIT
+            case 0x29:
+                A = SetNz(A & _bus.ReadByte(AddrImm()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 2;
+                break;
+            case 0x25:
+                A = SetNz(A & _bus.ReadByte(AddrZp()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0x35:
+                A = SetNz(A & _bus.ReadByte(AddrZpX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0x2D:
+                A = SetNz(A & _bus.ReadByte(AddrAbs()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0x3D:
+                A = SetNz(A & _bus.ReadByte(AddrAbsX()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x39:
+                A = SetNz(A & _bus.ReadByte(AddrAbsY()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x21:
+                A = SetNz(A & _bus.ReadByte(AddrIndX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0x31:
+                A = SetNz(A & _bus.ReadByte(AddrIndY()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
 
-        // ADC / SBC
-        table[0x69] = new(a => Adc(ReadOperand(a)), AddrMode.Immediate, 2);
-        table[0x65] = new(a => Adc(ReadOperand(a)), AddrMode.ZeroPage, 3);
-        table[0x75] = new(a => Adc(ReadOperand(a)), AddrMode.ZeroPageX, 4);
-        table[0x6D] = new(a => Adc(ReadOperand(a)), AddrMode.Absolute, 4);
-        table[0x7D] = new(a => Adc(ReadOperand(a)), AddrMode.AbsoluteX, 5);
-        table[0x79] = new(a => Adc(ReadOperand(a)), AddrMode.AbsoluteY, 5);
-        table[0x61] = new(a => Adc(ReadOperand(a)), AddrMode.IndirectX, 6);
-        table[0x71] = new(a => Adc(ReadOperand(a)), AddrMode.IndirectY, 6);
+            case 0x09:
+                A = SetNz(A | _bus.ReadByte(AddrImm()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 2;
+                break;
+            case 0x05:
+                A = SetNz(A | _bus.ReadByte(AddrZp()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0x15:
+                A = SetNz(A | _bus.ReadByte(AddrZpX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0x0D:
+                A = SetNz(A | _bus.ReadByte(AddrAbs()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0x1D:
+                A = SetNz(A | _bus.ReadByte(AddrAbsX()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x19:
+                A = SetNz(A | _bus.ReadByte(AddrAbsY()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x01:
+                A = SetNz(A | _bus.ReadByte(AddrIndX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0x11:
+                A = SetNz(A | _bus.ReadByte(AddrIndY()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
 
-        table[0xE9] = new(a => Sbc(ReadOperand(a)), AddrMode.Immediate, 2);
-        table[0xE5] = new(a => Sbc(ReadOperand(a)), AddrMode.ZeroPage, 3);
-        table[0xF5] = new(a => Sbc(ReadOperand(a)), AddrMode.ZeroPageX, 4);
-        table[0xED] = new(a => Sbc(ReadOperand(a)), AddrMode.Absolute, 4);
-        table[0xFD] = new(a => Sbc(ReadOperand(a)), AddrMode.AbsoluteX, 5);
-        table[0xF9] = new(a => Sbc(ReadOperand(a)), AddrMode.AbsoluteY, 5);
-        table[0xE1] = new(a => Sbc(ReadOperand(a)), AddrMode.IndirectX, 6);
-        table[0xF1] = new(a => Sbc(ReadOperand(a)), AddrMode.IndirectY, 6);
+            case 0x49:
+                A = SetNz(A ^ _bus.ReadByte(AddrImm()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 2;
+                break;
+            case 0x45:
+                A = SetNz(A ^ _bus.ReadByte(AddrZp()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0x55:
+                A = SetNz(A ^ _bus.ReadByte(AddrZpX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0x4D:
+                A = SetNz(A ^ _bus.ReadByte(AddrAbs()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0x5D:
+                A = SetNz(A ^ _bus.ReadByte(AddrAbsX()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x59:
+                A = SetNz(A ^ _bus.ReadByte(AddrAbsY()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x41:
+                A = SetNz(A ^ _bus.ReadByte(AddrIndX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0x51:
+                A = SetNz(A ^ _bus.ReadByte(AddrIndY()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
 
-        // CMP / CPX / CPY
-        table[0xC9] = new(a => Compare(A, a), AddrMode.Immediate, 2);
-        table[0xC5] = new(a => Compare(A, a), AddrMode.ZeroPage, 3);
-        table[0xD5] = new(a => Compare(A, a), AddrMode.ZeroPageX, 4);
-        table[0xCD] = new(a => Compare(A, a), AddrMode.Absolute, 4);
-        table[0xDD] = new(a => Compare(A, a), AddrMode.AbsoluteX, 5);
-        table[0xD9] = new(a => Compare(A, a), AddrMode.AbsoluteY, 5);
-        table[0xC1] = new(a => Compare(A, a), AddrMode.IndirectX, 6);
-        table[0xD1] = new(a => Compare(A, a), AddrMode.IndirectY, 6);
+            case 0x24:
+                Bit(AddrZp());
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0x2C:
+                Bit(AddrAbs());
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
 
-        table[0xE0] = new(a => Compare(X, a), AddrMode.Immediate, 2);
-        table[0xE4] = new(a => Compare(X, a), AddrMode.ZeroPage, 3);
-        table[0xEC] = new(a => Compare(X, a), AddrMode.Absolute, 4);
+            // Flegovi
+            case 0x18:
+                SetFlag(CarryFlag, false);
+                Cycles += 2;
+                break;
+            case 0x38:
+                SetFlag(CarryFlag, true);
+                Cycles += 2;
+                break;
+            case 0xD8:
+                SetFlag(DecimalFlag, false);
+                Cycles += 2;
+                break;
+            case 0xF8:
+                SetFlag(DecimalFlag, true);
+                Cycles += 2;
+                break;
+            case 0x58:
+                SetFlag(InterruptFlag, false);
+                Cycles += 2;
+                break;
+            case 0x78:
+                SetFlag(InterruptFlag, true);
+                Cycles += 2;
+                break;
+            case 0xB8:
+                SetFlag(OverflowFlag, false);
+                Cycles += 2;
+                break;
 
-        table[0xC0] = new(a => Compare(Y, a), AddrMode.Immediate, 2);
-        table[0xC4] = new(a => Compare(Y, a), AddrMode.ZeroPage, 3);
-        table[0xCC] = new(a => Compare(Y, a), AddrMode.Absolute, 4);
+            // INC / DEC / INX / INY / DEX / DEY
+            case 0xE8:
+                X = SetNz(X + 1);
+                Cycles += 2;
+                break;
+            case 0xC8:
+                Y = SetNz(Y + 1);
+                Cycles += 2;
+                break;
+            case 0xCA:
+                X = SetNz(X - 1);
+                Cycles += 2;
+                break;
+            case 0x88:
+                Y = SetNz(Y - 1);
+                Cycles += 2;
+                break;
 
-        // Skokovi, potprogrami, prekidi i povratci
-        table[0x4C] = new(a => { if (a.HasValue) Pc = (ushort)(a.Value - 2); }, AddrMode.Jump, 3);
-        table[0x6C] = new(a => { if (a.HasValue) Pc = (ushort)(a.Value - 2); }, AddrMode.Indirect, 5);
+            case 0xE6:
+            { ushort a = AddrZp(); _bus.WriteByte(a, SetNz(_bus.ReadByte(a) + 1)); Pc = (ushort)((Pc + 1) & 0xFFFF); Cycles += 5; break; }
+            case 0xF6:
+            { ushort a = AddrZpX(); _bus.WriteByte(a, SetNz(_bus.ReadByte(a) + 1)); Pc = (ushort)((Pc + 1) & 0xFFFF); Cycles += 6; break; }
+            case 0xEE:
+            { ushort a = AddrAbs(); _bus.WriteByte(a, SetNz(_bus.ReadByte(a) + 1)); Pc = (ushort)((Pc + 2) & 0xFFFF); Cycles += 6; break; }
+            case 0xFE:
+            { ushort a = AddrAbsX(); _bus.WriteByte(a, SetNz(_bus.ReadByte(a) + 1)); Pc = (ushort)((Pc + 2) & 0xFFFF); Cycles += 7; break; }
 
-        table[0x20] = new(a =>
-        {
-            PushWord((ushort)((Pc + 1) & 0xFFFF));
-            if (a.HasValue)
-                Pc = (ushort)(a.Value - 2);
-        }, AddrMode.Jump, 6);
+            case 0xC6:
+            { ushort a = AddrZp(); _bus.WriteByte(a, SetNz(_bus.ReadByte(a) - 1)); Pc = (ushort)((Pc + 1) & 0xFFFF); Cycles += 5; break; }
+            case 0xD6:
+            { ushort a = AddrZpX(); _bus.WriteByte(a, SetNz(_bus.ReadByte(a) - 1)); Pc = (ushort)((Pc + 1) & 0xFFFF); Cycles += 6; break; }
+            case 0xCE:
+            { ushort a = AddrAbs(); _bus.WriteByte(a, SetNz(_bus.ReadByte(a) - 1)); Pc = (ushort)((Pc + 2) & 0xFFFF); Cycles += 6; break; }
+            case 0xDE:
+            { ushort a = AddrAbsX(); _bus.WriteByte(a, SetNz(_bus.ReadByte(a) - 1)); Pc = (ushort)((Pc + 2) & 0xFFFF); Cycles += 7; break; }
 
-        table[0x60] = new(_ => Pc = (ushort)((PopWord() + 1) & 0xFFFF), AddrMode.Implied, 6); // RTS
+            // Shift i Rotate (ASL, LSR, ROL, ROR)
+            case 0x0A:
+                SetFlag(CarryFlag, (A & 0x80) != 0);
+                A = SetNz((A << 1) & 0xFE);
+                Cycles += 2;
+                break;
+            case 0x06:
+                AslMem(AddrZp());
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x16:
+                AslMem(AddrZpX());
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0x0E:
+                AslMem(AddrAbs());
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0x1E:
+                AslMem(AddrAbsX());
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 7;
+                break;
 
-        table[0x40] = new(_ =>
-        {
-            Flags = (byte)(PopByte() | BreakFlag | UnusedFlag);
-            Pc = PopWord();
-        }, AddrMode.Implied, 6); // RTI
+            case 0x4A:
+                SetFlag(NegativeFlag, false);
+                SetFlag(CarryFlag, (A & 1) != 0);
+                A = (byte)((A >> 1) & 0x7F);
+                SetFlag(ZeroFlag, A == 0);
+                Cycles += 2;
+                break;
+            case 0x46:
+                LsrMem(AddrZp());
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x56:
+                LsrMem(AddrZpX());
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0x4E:
+                LsrMem(AddrAbs());
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0x5E:
+                LsrMem(AddrAbsX());
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 7;
+                break;
 
-        table[0x00] = new(_ =>
-        {
-            PushWord((ushort)((Pc + 1) & 0xFFFF));
-            SetFlag(BreakFlag, true);
-            PushByte((byte)(Flags | BreakFlag | UnusedFlag));
-            SetFlag(InterruptFlag, true);
-            Pc = _bus.ReadWord(0xFFFE);
-        }, AddrMode.Implied, 7); // BRK
+            case 0x2A:
+            { int val = (A << 1) + (GetFlag(CarryFlag) ? 1 : 0); SetFlag(CarryFlag, val > 255); A = SetNz(val & 0xFF); Cycles += 2; break; }
+            case 0x26:
+                RolMem(AddrZp());
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x36:
+                RolMem(AddrZpX());
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0x2E:
+                RolMem(AddrAbs());
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0x3E:
+                RolMem(AddrAbsX());
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 7;
+                break;
 
-        // Grananja
-        table[0xB0] = new(a => Branch(a, CarryFlag, true), AddrMode.Relative, 2);     // BCS
-        table[0x90] = new(a => Branch(a, CarryFlag, false), AddrMode.Relative, 2);    // BCC
-        table[0xF0] = new(a => Branch(a, ZeroFlag, true), AddrMode.Relative, 2);      // BEQ
-        table[0xD0] = new(a => Branch(a, ZeroFlag, false), AddrMode.Relative, 2);     // BNE
-        table[0x30] = new(a => Branch(a, NegativeFlag, true), AddrMode.Relative, 2);  // BMI
-        table[0x10] = new(a => Branch(a, NegativeFlag, false), AddrMode.Relative, 2); // BPL
-        table[0x70] = new(a => Branch(a, OverflowFlag, true), AddrMode.Relative, 2);  // BVS
-        table[0x50] = new(a => Branch(a, OverflowFlag, false), AddrMode.Relative, 2); // BVC
+            case 0x6A:
+            { int carryBit = GetFlag(CarryFlag) ? 128 : 0; int val = (A >> 1) | carryBit; SetFlag(CarryFlag, (A & 1) != 0); A = SetNz(val); Cycles += 2; break; }
+            case 0x66:
+                RorMem(AddrZp());
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x76:
+                RorMem(AddrZpX());
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0x6E:
+                RorMem(AddrAbs());
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0x7E:
+                RorMem(AddrAbsX());
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 7;
+                break;
 
-        return table;
+            // ADC / SBC
+            case 0x69:
+                Adc(_bus.ReadByte(AddrImm()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 2;
+                break;
+            case 0x65:
+                Adc(_bus.ReadByte(AddrZp()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0x75:
+                Adc(_bus.ReadByte(AddrZpX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0x6D:
+                Adc(_bus.ReadByte(AddrAbs()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0x7D:
+                Adc(_bus.ReadByte(AddrAbsX()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x79:
+                Adc(_bus.ReadByte(AddrAbsY()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0x61:
+                Adc(_bus.ReadByte(AddrIndX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0x71:
+                Adc(_bus.ReadByte(AddrIndY()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+
+            case 0xE9:
+                Sbc(_bus.ReadByte(AddrImm()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 2;
+                break;
+            case 0xE5:
+                Sbc(_bus.ReadByte(AddrZp()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0xF5:
+                Sbc(_bus.ReadByte(AddrZpX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0xED:
+                Sbc(_bus.ReadByte(AddrAbs()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0xFD:
+                Sbc(_bus.ReadByte(AddrAbsX()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0xF9:
+                Sbc(_bus.ReadByte(AddrAbsY()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0xE1:
+                Sbc(_bus.ReadByte(AddrIndX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0xF1:
+                Sbc(_bus.ReadByte(AddrIndY()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+
+            // CMP / CPX / CPY
+            case 0xC9:
+                Compare(A, _bus.ReadByte(AddrImm()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 2;
+                break;
+            case 0xC5:
+                Compare(A, _bus.ReadByte(AddrZp()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0xD5:
+                Compare(A, _bus.ReadByte(AddrZpX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0xCD:
+                Compare(A, _bus.ReadByte(AddrAbs()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
+            case 0xDD:
+                Compare(A, _bus.ReadByte(AddrAbsX()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0xD9:
+                Compare(A, _bus.ReadByte(AddrAbsY()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 5;
+                break;
+            case 0xC1:
+                Compare(A, _bus.ReadByte(AddrIndX()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+            case 0xD1:
+                Compare(A, _bus.ReadByte(AddrIndY()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 6;
+                break;
+
+            case 0xE0:
+                Compare(X, _bus.ReadByte(AddrImm()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 2;
+                break;
+            case 0xE4:
+                Compare(X, _bus.ReadByte(AddrZp()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0xEC:
+                Compare(X, _bus.ReadByte(AddrAbs()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
+
+            case 0xC0:
+                Compare(Y, _bus.ReadByte(AddrImm()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 2;
+                break;
+            case 0xC4:
+                Compare(Y, _bus.ReadByte(AddrZp()));
+                Pc = (ushort)((Pc + 1) & 0xFFFF);
+                Cycles += 3;
+                break;
+            case 0xCC:
+                Compare(Y, _bus.ReadByte(AddrAbs()));
+                Pc = (ushort)((Pc + 2) & 0xFFFF);
+                Cycles += 4;
+                break;
+
+            // Skokovi, potprogrami, prekidi i povratci
+            case 0x4C:
+            { ushort a = AddrAbs(); Pc = a; Cycles += 3; break; }
+            case 0x6C:
+            { ushort a = AddrIndirect(); Pc = a; Cycles += 5; break; }
+            case 0x20:
+            {
+                ushort a = AddrAbs();
+                PushWord((ushort)((Pc + 1) & 0xFFFF));
+                Pc = a;
+                Cycles += 6;
+                break;
+            }
+            case 0x60:
+                Pc = (ushort)((PopWord() + 1) & 0xFFFF);
+                Cycles += 6;
+                break; // RTS
+            case 0x40:
+                Flags = (byte)(PopByte() | BreakFlag | UnusedFlag);
+                Pc = PopWord();
+                Cycles += 6;
+                break; // RTI
+            case 0x00:
+                PushWord((ushort)((Pc + 1) & 0xFFFF));
+                SetFlag(BreakFlag, true);
+                PushByte((byte)(Flags | BreakFlag | UnusedFlag));
+                SetFlag(InterruptFlag, true);
+                Pc = _bus.ReadWord(0xFFFE);
+                Cycles += 7;
+                break; // BRK
+
+            // Grananja
+            case 0xB0:
+                Branch(CarryFlag, true);
+                break; // BCS
+            case 0x90:
+                Branch(CarryFlag, false);
+                break; // BCC
+            case 0xF0:
+                Branch(ZeroFlag, true);
+                break; // BEQ
+            case 0xD0:
+                Branch(ZeroFlag, false);
+                break; // BNE
+            case 0x30:
+                Branch(NegativeFlag, true);
+                break; // BMI
+            case 0x10:
+                Branch(NegativeFlag, false);
+                break; // BPL
+            case 0x70:
+                Branch(OverflowFlag, true);
+                break; // BVS
+            case 0x50:
+                Branch(OverflowFlag, false);
+                break; // BVC
+
+            // Ostali neimplementirani opkodovi ponašaju se kao NOP (2 ciklusa)
+            default:
+                Cycles += 2;
+                break;
+        }
     }
 }

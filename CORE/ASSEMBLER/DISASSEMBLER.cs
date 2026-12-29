@@ -99,13 +99,19 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 29.12.2026 - Faza 2 optimizacije *
+ *   (Perić Željko with Gemini AI): *
+ *   Uklonjena refleksija           *
+ *   (GetMethod/Invoke) pri traženju*
+ *   opcode-a; uveden direktan      *
+ *   switch u metodi GetOpcode().   *
+ ************************************
  * 27.12.2026 - Revizija komentara  *
  *   na srpskoj latinici            *
  *   (bez izmene programskog koda;  *
  *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
-using System.Reflection;
 
 namespace ORAO_BASKET.CORE.ASSEMBLER
 {
@@ -685,11 +691,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
 
                     #region-   Get Opcode   -
 
-                    string [] parameters = new string[1];
-                    parameters[0] = DASM.Mnemonic_ADDRESSing_Mode;
-
-                    MethodInfo m = this.GetType().GetMethod(DASM.Mnemonic);
-                    DASM.Mnemonic_Opcode = (string)m.Invoke(this, parameters);
+                    DASM.Mnemonic_Opcode = GetOpcode(DASM.Mnemonic, DASM.Mnemonic_ADDRESSing_Mode);
 
                     #endregion
                 }
@@ -1252,6 +1254,67 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
 		 *
 		 */
 
+
+        private string GetOpcode(string mnemonic, string addressMode) => mnemonic switch
+        {
+            "ADC" => ADC(addressMode),
+            "AND" => AND(addressMode),
+            "ASL" => ASL(addressMode),
+            "BCC" => BCC(addressMode),
+            "BCS" => BCS(addressMode),
+            "BEQ" => BEQ(addressMode),
+            "BIT" => BIT(addressMode),
+            "BMI" => BMI(addressMode),
+            "BNE" => BNE(addressMode),
+            "BPL" => BPL(addressMode),
+            "BRK" => BRK(addressMode),
+            "BVC" => BVC(addressMode),
+            "BVS" => BVS(addressMode),
+            "CLC" => CLC(addressMode),
+            "CLD" => CLD(addressMode),
+            "CLI" => CLI(addressMode),
+            "CLV" => CLV(addressMode),
+            "CMP" => CMP(addressMode),
+            "CPX" => CPX(addressMode),
+            "CPY" => CPY(addressMode),
+            "DEC" => DEC(addressMode),
+            "DEX" => DEX(addressMode),
+            "DEY" => DEY(addressMode),
+            "EOR" => EOR(addressMode),
+            "INC" => INC(addressMode),
+            "INX" => INX(addressMode),
+            "INY" => INY(addressMode),
+            "JMP" => JMP(addressMode),
+            "JSR" => JSR(addressMode),
+            "LDA" => LDA(addressMode),
+            "LDX" => LDX(addressMode),
+            "LDY" => LDY(addressMode),
+            "LSR" => LSR(addressMode),
+            "NOP" => NOP(addressMode),
+            "ORA" => ORA(addressMode),
+            "PHA" => PHA(addressMode),
+            "PHP" => PHP(addressMode),
+            "PLA" => PLA(addressMode),
+            "PLP" => PLP(addressMode),
+            "ROL" => ROL(addressMode),
+            "ROR" => ROR(addressMode),
+            "RTI" => RTI(addressMode),
+            "RTS" => RTS(addressMode),
+            "SBC" => SBC(addressMode),
+            "SEC" => SEC(addressMode),
+            "SED" => SED(addressMode),
+            "SEI" => SEI(addressMode),
+            "STA" => STA(addressMode),
+            "STX" => STX(addressMode),
+            "STY" => STY(addressMode),
+            "TAX" => TAX(addressMode),
+            "TAY" => TAY(addressMode),
+            "TSX" => TSX(addressMode),
+            "TXA" => TXA(addressMode),
+            "TXS" => TXS(addressMode),
+            "TYA" => TYA(addressMode),
+            _ => string.Empty
+        };
 
         public string ADC(string ADDRESS_Mode)
         {

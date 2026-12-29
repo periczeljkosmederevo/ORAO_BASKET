@@ -51,6 +51,13 @@
  * List Of Revisions                    *
  ****************************************
  * Author : Perić Željko with Gemini AI *
+ * Date   : 29.12.2026                  *
+ * Faza 1 optimizacije: Render petlja   *
+ * koristi data.Stride i odmotanih 8    *
+ * bitova po bajtu bez deljenja (/) i   *
+ * ostatka (%) po svakom bajtu.         *
+ ****************************************
+ * Author : Perić Željko with Gemini AI *
  * Date   : 27.12.2026                  *
  * Dodato zaglavlje i izvršena revizija *
  * komentara na srpskoj latinici.       *
@@ -72,21 +79,30 @@ public static class OraoVideoRenderer
 
         unsafe
         {
-            uint* pixels = (uint*)data.Scan0;
+            byte* scan0 = (byte*)data.Scan0;
+            int stride = data.Stride;
             uint fg = (uint)foreground.ToArgb();
             uint bg = (uint)background.ToArgb();
 
-            for (int offset = 0; offset < OraoMachine.VideoRamLength; offset++)
-            {
-                byte b = videoRam[offset];
-                int pixelIndex = offset * 8;
-                int y = pixelIndex / Width;
-                int xBase = pixelIndex % Width;
+            const int bytesPerRow = Width / 8;
+            int offset = 0;
 
-                for (int bit = 0; bit < 8; bit++)
+            for (int y = 0; y < Height; y++)
+            {
+                uint* row = (uint*)(scan0 + (y * stride));
+                for (int col = 0; col < bytesPerRow; col++)
                 {
-                    bool set = ((b >> bit) & 1) != 0;
-                    pixels[y * Width + xBase + bit] = set ? fg : bg;
+                    byte b = videoRam[offset++];
+                    int x = col << 3;
+
+                    row[x] = (b & 0x01) != 0 ? fg : bg;
+                    row[x + 1] = (b & 0x02) != 0 ? fg : bg;
+                    row[x + 2] = (b & 0x04) != 0 ? fg : bg;
+                    row[x + 3] = (b & 0x08) != 0 ? fg : bg;
+                    row[x + 4] = (b & 0x10) != 0 ? fg : bg;
+                    row[x + 5] = (b & 0x20) != 0 ? fg : bg;
+                    row[x + 6] = (b & 0x40) != 0 ? fg : bg;
+                    row[x + 7] = (b & 0x80) != 0 ? fg : bg;
                 }
             }
         }

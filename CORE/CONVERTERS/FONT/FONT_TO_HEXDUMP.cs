@@ -65,24 +65,6 @@ namespace ORAO_BASKET.CORE.CONVERTERS.FONT
     {
         public string Convert_TO_HEXDUMP(string Object_Code,
                                          string Start_Address)
-        {
-            string hexdump = string.Empty;
-
-            int ADDRESS = Convert.ToInt32(Start_Address);
-
-            string [] OC = Object_Code.Split(',');
-
-            foreach (var o in OC)
-            {
-                int x = Convert.ToInt32(o);
-                hexdump += ADDRESS.ToString("X4") + " " + x.ToString("X2") + "\n";
-                ADDRESS++;
-            }
-
-            hexdump = hexdump.TrimEnd('\n');
-
-
-            return hexdump;
-        }
+            => BYTE_ARRAY_EXPORTER.ToHexdump(Object_Code, Start_Address);
     }
 }

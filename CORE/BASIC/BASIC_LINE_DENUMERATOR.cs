@@ -47,6 +47,11 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 29.12.2026 - Faza 2 optimizacije *
+ *   (Perić Željko with Gemini AI): *
+ *   Usklađen namespace na          *
+ *   ORAO_BASKET.CORE.BASIC.        *
+ ************************************
  * 27.12.2026 - Dodato zaglavlje i  *
  *   revizija komentara na srpskoj  *
  *   latinici (bez izmene koda)     *
@@ -55,7 +60,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace ORAO_BASKET
+namespace ORAO_BASKET.CORE.BASIC
 {
     public sealed class DenumerateResult
     {

@@ -101,7 +101,7 @@ namespace ORAO_BASKET.CORE.AUDIO
 
             string yusciiName = NormalizeTapeProgramName(programName);
             string normalizedBasic = basicText.Replace("\r\n", "\r").Replace("\n", "\r");
-            string yusciiText = ConvertToYuscii(normalizedBasic);
+            string yusciiText = YUSCII_HELPER.ConvertToYuscii(normalizedBasic);
 
             var tapBuilder = new BASIC_TAP();
             string tapContent = tapBuilder.TAP(yusciiText, yusciiName);
@@ -198,33 +198,7 @@ namespace ORAO_BASKET.CORE.AUDIO
 
         public static string NormalizeTapeProgramName(string? name)
         {
-            string converted = ConvertToYuscii(name ?? string.Empty).Trim();
-            if (string.IsNullOrEmpty(converted))
-                converted = "PROGRAM";
-
-            if (converted.Length > 10)
-                converted = converted.Substring(0, 10);
-
-            return converted.PadRight(10, ' ');
-        }
-
-        public static string ConvertToYuscii(string text)
-        {
-            if (string.IsNullOrEmpty(text))
-                return string.Empty;
-
-            return text
-                .Replace("^", "`")
-                .Replace("Ć", "\\")
-                .Replace("ć", "|")
-                .Replace("Č", "[")
-                .Replace("č", "{")
-                .Replace("Đ", "]")
-                .Replace("đ", "}")
-                .Replace("Š", "^")
-                .Replace("š", "~")
-                .Replace("Ž", "_")
-                .Replace("ž", "\u007f");
+            return FILE_NAME_HELPER.NormalizeTapeProgramName(name, replaceCaret: true);
         }
 
         private static int DetectTapeStreamStart(ReadOnlySpan<byte> data)

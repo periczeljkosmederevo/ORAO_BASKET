@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
@@ -16,12 +16,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Compile Remove="EMULATOR\Peripherals\**" />
-		<Compile Remove="EMULATOR\Ports\**" />
-		<EmbeddedResource Remove="EMULATOR\Peripherals\**" />
-		<EmbeddedResource Remove="EMULATOR\Ports\**" />
-		<None Remove="EMULATOR\Peripherals\**" />
-		<None Remove="EMULATOR\Ports\**" />
 		<None Remove="ORAO DATA\**\*" />
 		<None Include="ORAO DATA\**\*" Exclude="ORAO DATA\HELP\SCREENSHOTS\**\*;ORAO DATA\UPUTSTVO\PROGRAM SCREEN SHOTS\**\*">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -31,22 +25,46 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<None Update="ORAO DATA\HELP\SCREENSHOTS\Empty file.txt" TargetPath="%(RecursiveDir)%(Filename)%(Extension)">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="ORAO DATA\UPUTSTVO\Uputstvo.odt">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</None>
+		<None Update="ORAO DATA\UPUTSTVO\UPUTSTVO.pdf">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
 		<Compile Update="EMULATOR\Controls\OraoEmulatorControl.cs" />
 		<Compile Update="EMULATOR\Controls\OraoScreenControl.cs">
 			<SubType>Component</SubType>
 		</Compile>
-	</ItemGroup>
-
-	<ItemGroup>
-	  <None Update="ORAO DATA\HELP\SCREENSHOTS\Empty file.txt" TargetPath="%(RecursiveDir)%(Filename)%(Extension)">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
-	  <None Update="ORAO DATA\UPUTSTVO\Uputstvo.odt">
-	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-	  </None>
-	  <None Update="ORAO DATA\UPUTSTVO\UPUTSTVO.pdf">
-	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-	  </None>
+		<Compile Update="MainForm.Assembler.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>MainForm.cs</DependentUpon>
+		</Compile>
+		<Compile Update="MainForm.Basic.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>MainForm.cs</DependentUpon>
+		</Compile>
+		<Compile Update="MainForm.FontDesigner.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>MainForm.cs</DependentUpon>
+		</Compile>
+		<Compile Update="MainForm.ImageImporter.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>MainForm.cs</DependentUpon>
+		</Compile>
+		<Compile Update="MainForm.Localization.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>MainForm.cs</DependentUpon>
+		</Compile>
+		<Compile Update="MainForm.SpriteDesigner.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>MainForm.cs</DependentUpon>
+		</Compile>
 	</ItemGroup>
 
 </Project>

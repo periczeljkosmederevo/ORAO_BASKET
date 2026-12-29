@@ -51,6 +51,14 @@
  * List Of Revisions                    *
  ****************************************
  * Author : Perić Željko with Gemini AI *
+ * Date   : 29.12.2026                  *
+ * Faza 4 optimizacije: sigurnosni      *
+ * finalizator (~OraoAudio), provera    *
+ * _disposed u javnim metodama,         *
+ * čišćenje header-a ako waveOutWrite   *
+ * ne uspe, i GC.SuppressFinalize.      *
+ ****************************************
+ * Author : Perić Željko with Gemini AI *
  * Date   : 27.12.2026                  *
  * Dodato zaglavlje i izvršena revizija *
  * komentara na srpskoj latinici.       *
@@ -98,6 +106,11 @@ public sealed class OraoAudio : IDisposable
         TryInitWaveOut();
     }
 
+    ~OraoAudio()
+    {
+        Dispose(disposing: false);
+    }
+
     public void Reset()
     {
         _toggleEvents.Clear();
@@ -109,6 +122,9 @@ public sealed class OraoAudio : IDisposable
 
     public void ToggleSpeaker(long cpuCycle)
     {
+        if (_disposed)
+            return;
+
         _speakerLevel = !_speakerLevel;
         if (Enabled && _initialized)
         {
@@ -118,7 +134,7 @@ public sealed class OraoAudio : IDisposable
 
     public void SetSpeakerLevel(long cpuCycle, bool level)
     {
-        if (_speakerLevel == level)
+        if (_disposed || _speakerLevel == level)
             return;
 
         _speakerLevel = level;
@@ -138,7 +154,7 @@ public sealed class OraoAudio : IDisposable
         bool doBeeper = Enabled && allowBeeper;
         bool playTape = tape is not null && tape.IsPlayingAudio;
 
-        if (!_initialized || (!doBeeper && !playTape) || frameEndCycle <= frameStartCycle)
+        if (_disposed || !_initialized || (!doBeeper && !playTape) || frameEndCycle <= frameStartCycle)
         {
             _toggleEvents.Clear();
             _renderLevel = _speakerLevel;
@@ -271,18 +287,28 @@ public sealed class OraoAudio : IDisposable
         if (waveOutPrepareHeader(_hWaveOut, slot.HeaderPtr, WaveHdrSize) == 0)
         {
             slot.Prepared = true;
-            waveOutWrite(_hWaveOut, slot.HeaderPtr, WaveHdrSize);
+            if (waveOutWrite(_hWaveOut, slot.HeaderPtr, WaveHdrSize) != 0)
+            {
+                waveOutUnprepareHeader(_hWaveOut, slot.HeaderPtr, WaveHdrSize);
+                slot.Prepared = false;
+            }
         }
     }
 
     public void Dispose()
+    {
+        Dispose(disposing: true);
+        GC.SuppressFinalize(this);
+    }
+
+    private void Dispose(bool disposing)
     {
         if (_disposed)
             return;
 
         _disposed = true;
 
-        if (_initialized && _hWaveOut != IntPtr.Zero)
+        if (_hWaveOut != IntPtr.Zero)
         {
             waveOutReset(_hWaveOut);
 
@@ -302,7 +328,12 @@ public sealed class OraoAudio : IDisposable
 
             waveOutClose(_hWaveOut);
             _hWaveOut = IntPtr.Zero;
-            _initialized = false;
+        }
+
+        _initialized = false;
+        if (disposing)
+        {
+            _toggleEvents.Clear();
         }
     }
 

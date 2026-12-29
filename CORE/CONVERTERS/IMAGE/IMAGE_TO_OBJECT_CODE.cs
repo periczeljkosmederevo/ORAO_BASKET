@@ -50,6 +50,19 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 29.12.2026 - Faza 1 optimizacije *
+ *   (Perić Željko with Gemini AI): *
+ *   - LockBits umesto GetPixel() u *
+ *     Convert_To_Line_Array        *
+ *   - StringBuilder umesto += u    *
+ *     svim petljama                *
+ *   - using Bitmap u               *
+ *     Convert_To_Byte_Array        *
+ *   - Tabela za obrtanje bitova    *
+ *     umesto Convert.ToString(2)   *
+ *   - Zaštita opsega kod n == 255  *
+ *     u Assembler_Code_Compression *
+ ************************************
  * 27.12.2026 - Revizija komentara  *
  *   na srpskoj latinici            *
  *   (bez izmene programskog koda;  *
@@ -58,12 +71,47 @@
 
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
+using System.Text;
 
 namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
 {
     public class IMAGE_TO_OBJECT_CODE
     {
         public string Number_of_bytes_in_line = string.Empty;
+
+        private static readonly byte[] BitReverseTable = BuildBitReverseTable();
+
+        private static byte[] BuildBitReverseTable()
+        {
+            byte[] table = new byte[256];
+            for (int i = 0; i < 256; i++)
+            {
+                int v = i;
+                int r = 0;
+                for (int bit = 0; bit < 8; bit++)
+                {
+                    r = (r << 1) | (v & 1);
+                    v >>= 1;
+                }
+                table[i] = (byte)r;
+            }
+            return table;
+        }
+
+        private static int ReadPixelBrightnessState(byte[] buffer, int rowOffset, int x)
+        {
+            int idx = rowOffset + (x << 2);
+            byte b = buffer[idx];
+            byte g = buffer[idx + 1];
+            byte r = buffer[idx + 2];
+
+            // Ekvivalentno Color.GetBrightness(): 1.0f samo za (255,255,255), 0.0f samo za (0,0,0)
+            if (r == 255 && g == 255 && b == 255)
+                return 1;
+            if (r == 0 && g == 0 && b == 0)
+                return 0;
+            return 2;
+        }
 
         public string Convert_To_Line_Array(Bitmap ORG,
                                             string Background_Color,
@@ -73,107 +121,65 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             int w = ORG.Width;
             int h = ORG.Height;
 
-            string Line_Array = string.Empty;
+            Rectangle rect = new Rectangle(0, 0, w, h);
+            BitmapData data = ORG.LockBits(rect, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+            int stride = data.Stride;
+            byte[] pixels = new byte[stride * h];
+            try
+            {
+                Marshal.Copy(data.Scan0, pixels, 0, pixels.Length);
+            }
+            finally
+            {
+                ORG.UnlockBits(data);
+            }
 
-            float a = 0;
-
-            int n = 0;
-            int y = 0;
-            int x = 0;
+            var sb = new StringBuilder(Math.Max(64, (w * h) / 2));
+            int firstState = Background_Color == "WHITE" ? 1 : 0;
+            int secondState = Background_Color == "WHITE" ? 0 : 1;
 
             //
             // Generiši objektni kod slike
             //
-            if (Background_Color == "WHITE")
+            for (int y = 0; y < h; y++)
             {
-                for (y = 0; y < h; y++)
+                int rowOffset = y * stride;
+                for (int x = 0; x < w; x++)
                 {
-                    for (x = 0; x < w; x++)
-                    {
-                        a = ORG.GetPixel(x, y).GetBrightness();
+                    int state = ReadPixelBrightnessState(pixels, rowOffset, x);
 
+                    int n = 0;
+                    while (state == firstState)
+                    {
+                        n++;
+                        x++;
+                        state = x < w ? ReadPixelBrightnessState(pixels, rowOffset, x) : -1;
+                    }
+
+                    sb.Append(n).Append(',');
+
+                    if (x < w)
+                    {
                         n = 0;
-                        while (a == 1)
+                        while (state == secondState)
                         {
                             n++;
                             x++;
-                            if (x < w)
-                                a = ORG.GetPixel(x, y).GetBrightness();
-                            else
-                                a = -1;
+                            state = x < w ? ReadPixelBrightnessState(pixels, rowOffset, x) : -1;
                         }
 
-                        Line_Array += n.ToString() + ',';
+                        sb.Append(n).Append(',');
 
-                        if (x < w)
-                        {
-                            n = 0;
-                            while (a == 0)
-                            {
-                                n++;
-                                x++;
-                                if (x < w)
-                                    a = ORG.GetPixel(x, y).GetBrightness();
-                                else
-                                    a = -1;
-
-                            }
-
-                            Line_Array += n.ToString() + ',';
-
-                            if (x < w)
-                                x--;
-                        }
+                        if (x < w && n > 0)
+                            x--;
                     }
                 }
-
-                Line_Array = Line_Array.TrimEnd(',');
             }
-            else
-            {
-                for (y = 0; y < h; y++)
-                {
-                    for (x = 0; x < w; x++)
-                    {
-                        a = ORG.GetPixel(x, y).GetBrightness();
 
-                        n = 0;
-                        while (a == 0)
-                        {
-                            n++;
-                            x++;
-                            if (x < w)
-                                a = ORG.GetPixel(x, y).GetBrightness();
-                            else
-                                a = -1;
-                        }
+            if (sb.Length > 0)
+                sb.Length--;
 
-                        Line_Array += n.ToString() + ',';
-
-                        if (x < w)
-                        {
-                            n = 0;
-                            while (a == 1)
-                            {
-                                n++;
-                                x++;
-                                if (x < w)
-                                    a = ORG.GetPixel(x, y).GetBrightness();
-                                else
-                                    a = -1;
-
-                            }
-
-                            Line_Array += n.ToString() + ',';
-
-                            if (x < w)
-                                x--;
-                        }
-                    }
-                }
-
-                Line_Array = Line_Array.TrimEnd(',');
-            }
+            string Line_Array = sb.ToString();
 
             //
             // Komprimuj objektni kod
@@ -194,8 +200,8 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                                             string Compression,
                                             string Method)
         {
-            // Kopiraj originalnu sliku u novu bitmapu
-            Bitmap bmp = (Bitmap)Original_image.Clone();
+            // Kopiraj originalnu sliku u novu bitmapu i obezbedi njeno oslobađanje
+            using Bitmap bmp = (Bitmap)Original_image.Clone();
 
             // Širina i visina slike
             int Image_width = bmp.Width;
@@ -207,88 +213,65 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             // Zaključaj bitmapu u memoriji radi brže obrade i učitaj podatke
             BitmapData bmp_Data = bmp.LockBits(Rectangle, ImageLockMode.ReadOnly, bmp.PixelFormat);
 
-            // Učitaj adresu prvog bajta bitmape
-            // (pokazivač na adresu)
-            IntPtr bmp_First_byte_ADDRESS = bmp_Data.Scan0;
+            byte[] bmp_RGB_values;
+            int Number_of_bytes;
+            int line_byte_number;
+            int Number_of_aligment_bytes;
 
-            // Tačan ukupan broj bajtova
-            int Number_of_bytes = bmp_Data.Stride * bmp_Data.Height;
+            try
+            {
+                // Tačan ukupan broj bajtova
+                Number_of_bytes = bmp_Data.Stride * bmp_Data.Height;
 
-            //
-            // Izračunaj broj bajtova za poravnanje
-            //
-            int  line_byte_number = 0;
-            if (bmp_Data.Width % 8 == 0)
-                line_byte_number = bmp_Data.Width / 8;
-            else
-                line_byte_number = (bmp_Data.Width / 8) + 1;
+                // Izračunaj broj bajtova za poravnanje
+                line_byte_number = (bmp_Data.Width + 7) / 8;
+                Number_of_bytes_in_line = line_byte_number.ToString();
+                Number_of_aligment_bytes = bmp_Data.Stride - line_byte_number;
 
+                // Jednodimenzionalni niz za čuvanje bajtova bitmape
+                bmp_RGB_values = new byte[Number_of_bytes];
 
-            Number_of_bytes_in_line = line_byte_number.ToString();
-
-            int Number_of_aligment_bytes = bmp_Data.Stride - line_byte_number;
-
-            // Jednodimenzionalni niz za čuvanje bajtova bitmape
-            byte[] bmp_RGB_values = new byte[Number_of_bytes];
-
-            // Kopiraj RGB komponente boje piksela iz bitmape u niz
-            Marshal.Copy(bmp_First_byte_ADDRESS, bmp_RGB_values, 0, Number_of_bytes);
-
-
-            // Otključaj bitmapu u memoriji
-            bmp.UnlockBits(bmp_Data);
+                // Kopiraj bajtove iz bitmape u niz
+                Marshal.Copy(bmp_Data.Scan0, bmp_RGB_values, 0, Number_of_bytes);
+            }
+            finally
+            {
+                // Otključaj bitmapu u memoriji
+                bmp.UnlockBits(bmp_Data);
+            }
 
             //
             // Kopiraj bajtove u izlazni niz,
             // i preskoči bajtove za poravnanje
             //
-            string Byte_Array = string.Empty;
+            bool isRaster = Image_Type == "RASTER IMAGE";
+            var sb = new StringBuilder(Math.Max(64, Image_height * line_byte_number * 4));
 
-            // Brojač bajtova
+            // Brojač bajtova u liniji
             int b = 0;
             for (int i = 0; i < Number_of_bytes; i++)
             {
-
-                //
-                // Uzmi vrednost
-                //
-                string bin = (Convert.ToString(bmp_RGB_values[i],2));
-                string rb = bin;
-
-                if (Image_Type == "RASTER IMAGE")
+                byte value = bmp_RGB_values[i];
+                if (isRaster)
                 {
-                    //
-                    // Za rasterski tip slike
-                    // Obrni redosled bitova i uzmi vrednost
-                    //					
-                    while (bin.Length < 8)
-                    {
-                        bin = bin.Insert(0, "0");
-                    }
-
-                    rb = string.Empty;
-                    for (int j = 0; j < 8; j++)
-                    {
-                        rb = rb.Insert(0, bin[j].ToString());
-                    }
+                    // Za rasterski tip slike obrni redosled bitova preko tabele
+                    value = BitReverseTable[value];
                 }
 
-                Byte_Array += Convert.ToInt32(rb, 2) + ",";
-
+                sb.Append(value).Append(',');
 
                 b++;
                 if (b == line_byte_number)
                 {
-                    // Resetuj brojač bajtova
                     b = 0;
-
-                    // Preskoči bajtove za poravnanje na početku linije
                     i += Number_of_aligment_bytes;
                 }
             }
 
+            if (sb.Length > 0)
+                sb.Length--;
 
-            Byte_Array = Byte_Array.TrimEnd(',');
+            string Byte_Array = sb.ToString();
 
             //
             // Komprimuj objektni kod
@@ -301,10 +284,9 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                     Byte_Array = Assembler_Code_Compression(Byte_Array);
             }
 
-
             //
             // Vrati konvertovane bajtove slike
-            // 
+            //
             return Byte_Array;
         }
 
@@ -312,30 +294,19 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
         {
             //
             // Ako objektni kod sadrži
-            // više od tri ista uzastopna bajta, komprimuj u:
+            // više od dva ista uzastopna bajta, komprimuj u:
+            // -Broj bajtova, vrednost bajta
             //
-            // - Broj bajtova, vrednost bajta
-            //
-            // - oznaka početka komprimovanog koda
-            //
+            string[] Bytes = Code.Split(',');
+            var sb = new StringBuilder(Code.Length);
 
-            //
-            // Niz bajtova slike
-            //
-            string [] Bytes = Code.Split(',');
-
-            string CC = string.Empty; // Komprimovani kod
-
-            string b = string.Empty; // Vrednost bajta
-
-            int n = 0; // Brojač istih uzastopnih bajtova
             int x = 0; // Krajnja pozicija brojača bajtova
             int y = 0; // Početna pozicija brojača bajtova
 
             while (x < Bytes.Length)
             {
-                b = Bytes[x];
-                n = 0;
+                string b = Bytes[x];
+                int n = 0;
                 while (x < Bytes.Length && b == Bytes[x])
                 {
                     n++;
@@ -344,23 +315,23 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
 
                 if (n > 2)
                 {
-                    CC += '-' + n.ToString() + ',' + b + ',';
+                    sb.Append('-').Append(n).Append(',').Append(b).Append(',');
                     y = x;
                 }
                 else
                 {
                     while (y != x)
                     {
-                        CC += Bytes[y] + ",";
+                        sb.Append(Bytes[y]).Append(',');
                         y++;
                     }
                 }
             }
 
-            Code = string.Empty;
-            Code = CC.TrimEnd(',');
+            if (sb.Length > 0)
+                sb.Length--;
 
-            return Code;
+            return sb.ToString();
         }
 
         public string Assembler_Code_Compression(string Code)
@@ -368,73 +339,44 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             //
             // Ako objektni kod sadrži
             // uzastopne $FF ili $00 bajtove, komprimuj u:
-            //
             //  Vrednost bajta, broj bajtova
             //
-            //
+            string[] Bytes = Code.Split(',');
+            var sb = new StringBuilder(Code.Length);
 
-            //
-            // Niz bajtova slike
-            //
-            string [] Bytes = Code.Split(',');
-
-            string CC = string.Empty; // Komprimovani kod
-
-            string b = string.Empty; // Vrednost bajta
-
-            int n = 0; // Brojač istih uzastopnih bajtova
-            int x = 0; // Brojač bajtova
-
-            for (x = 0; x < Bytes.Length; x++)
+            for (int x = 0; x < Bytes.Length; x++)
             {
-                CC += Bytes[x] + ',';
+                sb.Append(Bytes[x]).Append(',');
 
-                if (Bytes[x] == "255")
+                if (Bytes[x] == "255" || Bytes[x] == "0")
                 {
-                    n = 0;
-                    while (x < Bytes.Length && Bytes[x] == "255")
+                    string target = Bytes[x];
+                    int n = 0;
+                    while (x < Bytes.Length && Bytes[x] == target)
                     {
                         n++;
                         x++;
 
                         if (n == 255)
                         {
-                            CC += n.ToString() + ',' + Bytes[x] + ',';
+                            sb.Append(n).Append(',');
+                            if (x < Bytes.Length)
+                                sb.Append(Bytes[x]).Append(',');
                             n = 0;
                         }
                     }
 
-                    CC += n.ToString() + ',';
-
-                    if (x < Bytes.Length)
-                        x--;
-                }
-                else if (Bytes[x] == "0")
-                {
-                    n = 0;
-                    while (x < Bytes.Length && Bytes[x] == "0")
-                    {
-                        n++;
-                        x++;
-                        if (n == 255)
-                        {
-                            CC += n.ToString() + ',' + Bytes[x] + ',';
-                            n = 0;
-                        }
-
-                    }
-
-                    CC += n.ToString() + ',';
+                    sb.Append(n).Append(',');
 
                     if (x < Bytes.Length)
                         x--;
                 }
             }
 
-            Code = string.Empty;
-            Code = CC.TrimEnd(',');
+            if (sb.Length > 0)
+                sb.Length--;
 
-            return Code;
+            return sb.ToString();
         }
     }
 

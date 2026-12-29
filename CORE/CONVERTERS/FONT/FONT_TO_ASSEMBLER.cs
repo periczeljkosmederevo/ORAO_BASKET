@@ -64,26 +64,6 @@ namespace ORAO_BASKET.CORE.CONVERTERS.FONT
     public class FONT_TO_ASSEMBLER
     {
         public string Convert_TO_ASSEMBLER(string Object_Code, string Start_Address)
-        {
-            string assembler = string.Empty;
-
-            int ADDRESS = Convert.ToInt32(Start_Address);
-
-            assembler += ":START ADDRESS: $" + ADDRESS.ToString("X4") + "\n\n";
-
-            assembler += ":DATA:" + "\n";
-
-            string [] OC = Object_Code.Split(',');
-
-            foreach (var o in OC)
-            {
-                int x = Convert.ToInt32(o);
-                assembler += "	$" + x.ToString("X2") + "\n";
-            }
-
-            assembler += ":END DATA:";
-
-            return assembler;
-        }
+            => BYTE_ARRAY_EXPORTER.ToAssembler(Object_Code, Start_Address);
     }
 }

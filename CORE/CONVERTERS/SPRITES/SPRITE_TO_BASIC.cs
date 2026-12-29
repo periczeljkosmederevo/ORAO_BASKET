@@ -57,6 +57,8 @@
  *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
+using System.Text;
+
 namespace ORAO_BASKET.CORE.CONVERTERS.SPRITES
 {
     /// <summary>
@@ -66,7 +68,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.SPRITES
     {
         public string Convert_To_Basic(string Object_Code)
         {
-            string BASIC = string.Empty;
+            var BASIC = new StringBuilder(1024);
 
             string [] OC = Object_Code.Split(',');
 
@@ -78,61 +80,42 @@ namespace ORAO_BASKET.CORE.CONVERTERS.SPRITES
             //
             // DATA LINIJE
             //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     SPRITE CODE   *" + "\n";
-            BASIC += "     REM *********************" + "\n";
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *     SPRITE CODE   *");
 
             n = OC.Length;
-            m = 0;
-            while (m < n)
-            {
-                string line = "     DATA ";
-
-                i = 0;
-                while (m < n && (line.Length + OC[m].Length) < 70)
-                {
-                    line += OC[m] + ',';
-                    m++;
-                    i++;
-                }
-
-                BASIC += line.TrimEnd(',');
-                BASIC += "\n";
-            }
+            BASIC_DATA_BUILDER.AppendDataLines(BASIC, OC);
             //
             // ISCRTAJ SPRAJT
             //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     DRAW SPRITE   *" + "\n";
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM" + "\n";
-            BASIC += "     REM Set sprite code to" + "\n";
-            BASIC += "     REM memory, starting at" + "\n";
-            BASIC += "     REM address 4096 decimal" + "\n";
-            BASIC += "     REM $1000 hexadecimal" + "\n";
-            BASIC += "     REM" + "\n";
-            BASIC += "     CLEAR" + "\n";
-            BASIC += "     RESTORE" + "\n";
-            BASIC += "     S=4096" + "\n";
-            BASIC += "     FOR I=0 TO 31" + "\n";
-            BASIC += "     READ J" + "\n";
-            BASIC += "     POKE S+I,J" + "\n";
-            BASIC += "     NEXT I" + "\n";
-            BASIC += "     REM" + "\n";
-            BASIC += "     REM Draw sprite at" + "\n";
-            BASIC += "     REM coordinates 100,100" + "\n";
-            BASIC += "     REM" + "\n";
-            BASIC += "     CLS" + "\n";
-            BASIC += "     X=100" + "\n";
-            BASIC += "     Y=100" + "\n";
-            BASIC += "     MOVE X,Y" + "\n";
-            BASIC += "     SMOVE 0,S" + "\n";
-            BASIC += "     END" + "\n";
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *     DRAW SPRITE   *");
+            BASIC.Append("     REM").Append("\n");
+            BASIC.Append("     REM Set sprite code to").Append("\n");
+            BASIC.Append("     REM memory, starting at").Append("\n");
+            BASIC.Append("     REM address 4096 decimal").Append("\n");
+            BASIC.Append("     REM $1000 hexadecimal").Append("\n");
+            BASIC.Append("     REM").Append("\n");
+            BASIC.Append("     CLEAR").Append("\n");
+            BASIC.Append("     RESTORE").Append("\n");
+            BASIC.Append("     S=4096").Append("\n");
+            BASIC.Append("     FOR I=0 TO 31").Append("\n");
+            BASIC.Append("     READ J").Append("\n");
+            BASIC.Append("     POKE S+I,J").Append("\n");
+            BASIC.Append("     NEXT I").Append("\n");
+            BASIC.Append("     REM").Append("\n");
+            BASIC.Append("     REM Draw sprite at").Append("\n");
+            BASIC.Append("     REM coordinates 100,100").Append("\n");
+            BASIC.Append("     REM").Append("\n");
+            BASIC.Append("     CLS").Append("\n");
+            BASIC.Append("     X=100").Append("\n");
+            BASIC.Append("     Y=100").Append("\n");
+            BASIC.Append("     MOVE X,Y").Append("\n");
+            BASIC.Append("     SMOVE 0,S").Append("\n");
+            BASIC.Append("     END").Append("\n");
             //
             //
             //
 
-            return BASIC;
+            return BASIC.ToString();
         }
 
     }

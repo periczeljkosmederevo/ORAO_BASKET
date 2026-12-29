@@ -58,6 +58,8 @@
  *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
+using System.Text;
+
 namespace ORAO_BASKET.CORE.CONVERTERS.FONT
 {
     /// <summary>
@@ -70,7 +72,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.FONT
             //
             //
             //
-            string BASIC = string.Empty;
+            var BASIC = new StringBuilder(1024);
 
             string [] OC = Object_Code.Split(',');
 
@@ -95,32 +97,17 @@ namespace ORAO_BASKET.CORE.CONVERTERS.FONT
             //
             // NASLOV
             //
-            BASIC += "     REM *********************" + "\n";
+            BASIC.Append("     REM *********************").Append("\n");
             if (Document_Type == "Font")
-                BASIC += "     REM *     FONT CODE     *" + "\n";
+                BASIC.Append("     REM *     FONT CODE     *").Append("\n");
             else
-                BASIC += "     REM *   LETTER CODE     *" + "\n";
-            BASIC += "     REM *********************" + "\n";
+                BASIC.Append("     REM *   LETTER CODE     *").Append("\n");
+            BASIC.Append("     REM *********************").Append("\n");
             //
             // DATA LINIJE
             //
             n = OC.Length;
-            m = 0;
-            while (m < n)
-            {
-                string line = "     DATA ";
-
-                i = 0;
-                while (m < n && (line.Length + OC[m].Length) < 70)
-                {
-                    line += OC[m] + ',';
-                    m++;
-                    i++;
-                }
-
-                BASIC += line.TrimEnd(',');
-                BASIC += "\n";
-            }
+            BASIC_DATA_BUILDER.AppendDataLines(BASIC, OC);
             if (Document_Type == "Font")
             {
                 //
@@ -131,40 +118,34 @@ namespace ORAO_BASKET.CORE.CONVERTERS.FONT
                 // VELIKA SLOVA     - 514
                 // MALA SLOVA       - 515
                 //
-                BASIC += "     REM *********************" + "\n";
-                BASIC += "     REM *      SET FONT     *" + "\n";
-                BASIC += "     REM *********************" + "\n";
-                BASIC += "     CLEAR" + "\n";
-                BASIC += "     RESTORE" + "\n";
-                BASIC += "     REM *********************" + "\n";
-                BASIC += "     REM Font vector address *" + "\n";
-                BASIC += "     REM special char - 513  *" + "\n";
-                BASIC += "     REM upper case   - 514  *" + "\n";
-                BASIC += "     REM lower case   - 515  *" + "\n";
-                BASIC += "     REM *********************" + "\n";
-                BASIC += "     VA=" + Font_Vector_Address + "\n";
-                BASIC += "     REM *********************" + "\n";
-                BASIC += "     REM Font zero page      *" + "\n";
-                BASIC += "     REM *********************" + "\n";
-                BASIC += "     ZP=16" + "\n";
-                BASIC += "     POKE VA,ZP" + "\n";
-                BASIC += "     REM *********************" + "\n";
-                BASIC += "     REM Font memory address *" + "\n";
-                BASIC += "     REM *********************" + "\n";
-                BASIC += "     MA=4096" + "\n";
-                BASIC += "     FOR I=0 TO " + (+n - 1).ToString() + "\n";
-                BASIC += "     READ J" + "\n";
-                BASIC += "     POKE MA+I,J" + "\n";
-                BASIC += "     NEXT I" + "\n";
-                BASIC += "     END" + "\n";
+                BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *      SET FONT     *");
+                BASIC.Append("     CLEAR").Append("\n");
+                BASIC.Append("     RESTORE").Append("\n");
+                BASIC.Append("     REM *********************").Append("\n");
+                BASIC.Append("     REM Font vector address *").Append("\n");
+                BASIC.Append("     REM special char - 513  *").Append("\n");
+                BASIC.Append("     REM upper case   - 514  *").Append("\n");
+                BASIC.Append("     REM lower case   - 515  *").Append("\n");
+                BASIC.Append("     REM *********************").Append("\n");
+                BASIC.Append("     VA=").Append(Font_Vector_Address).Append("\n");
+                BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM Font zero page      *");
+                BASIC.Append("     ZP=16").Append("\n");
+                BASIC.Append("     POKE VA,ZP").Append("\n");
+                BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM Font memory address *");
+                BASIC.Append("     MA=4096").Append("\n");
+                BASIC.Append("     FOR I=0 TO ").Append((+n - 1).ToString()).Append("\n");
+                BASIC.Append("     READ J").Append("\n");
+                BASIC.Append("     POKE MA+I,J").Append("\n");
+                BASIC.Append("     NEXT I").Append("\n");
+                BASIC.Append("     END").Append("\n");
             }
             else
             {
 
-                BASIC += "     END" + "\n";
+                BASIC.Append("     END").Append("\n");
             }
 
-            return BASIC;
+            return BASIC.ToString();
         }
 
     }

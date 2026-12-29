@@ -488,17 +488,7 @@ public sealed class OraoTapeDeck
         IsPaused = false;
         IsPlaying = true;
 
-        _audioWavCursor = _wavSampleIndex;
-        _tapAudioEvents.Clear();
-        _lastTapAudioLevel = _phaseHigh;
-
-        _audioTapByte = _byteIndex;
-        _audioTapBit = _bitIndex;
-        _audioTapPhase = _phaseCycles;
-        _audioTapHigh = _phaseHigh;
-        _inBlockProcessingPause = false;
-        _releasedFromBlockPause = false;
-        _audioGain = 0f;
+        SyncAudioCursorToPlaybackState();
     }
 
     public void TogglePause()
@@ -535,17 +525,7 @@ public sealed class OraoTapeDeck
         IsPaused = false;
         _lastReadCycle = -1;
 
-        _audioWavCursor = _wavSampleIndex;
-        _tapAudioEvents.Clear();
-        _lastTapAudioLevel = _phaseHigh;
-
-        _audioTapByte = _byteIndex;
-        _audioTapBit = _bitIndex;
-        _audioTapPhase = _phaseCycles;
-        _audioTapHigh = _phaseHigh;
-        _inBlockProcessingPause = false;
-        _releasedFromBlockPause = false;
-        _audioGain = 0f;
+        SyncAudioCursorToPlaybackState();
     }
 
     public void AdvanceFreeRun(double elapsedSeconds, long cpuCycles)
@@ -598,36 +578,7 @@ public sealed class OraoTapeDeck
         }
 
         _phaseCycles += deltaCycles;
-        while (IsPlaying && _byteIndex < _tapeBytes.Length)
-        {
-            int bitShift = _isMsbBitstream ? (7 - _bitIndex) : _bitIndex;
-            bool bitIsOne = ((_tapeBytes[_byteIndex] >> bitShift) & 1) != 0;
-            int halfPeriod = bitIsOne ? Bit1HalfPeriodCycles : Bit0HalfPeriodCycles;
-
-            if (_phaseCycles < halfPeriod)
-                break;
-
-            _phaseCycles -= halfPeriod;
-            _phaseHigh = !_phaseHigh;
-
-            if (IsPlayingAudio)
-                _tapAudioEvents.Add((cpuCycles - _phaseCycles, _phaseHigh));
-
-            if (!_phaseHigh)
-            {
-                _bitIndex++;
-                if (_bitIndex >= 8)
-                {
-                    _bitIndex = 0;
-                    _byteIndex++;
-                    if (_byteIndex >= _tapeBytes.Length)
-                    {
-                        IsPlaying = false;
-                        break;
-                    }
-                }
-            }
-        }
+        AdvanceTapeBitstream(cpuCycles, subtractPhaseFromAudioTimestamp: true);
     }
 
     public void FinalizeRecording()
@@ -1098,36 +1049,8 @@ public sealed class OraoTapeDeck
         {
             _phaseCycles += delta;
 
-            while (IsPlaying && _byteIndex < _tapeBytes.Length)
-            {
-                int bitShift = _isMsbBitstream ? (7 - _bitIndex) : _bitIndex;
-                bool bitIsOne = ((_tapeBytes[_byteIndex] >> bitShift) & 1) != 0;
-                int halfPeriod = bitIsOne ? Bit1HalfPeriodCycles : Bit0HalfPeriodCycles;
-
-                if (_phaseCycles < halfPeriod)
-                    break;
-
-                _phaseCycles -= halfPeriod;
-                _phaseHigh = !_phaseHigh;
-
-                if (IsPlayingAudio)
-                    _tapAudioEvents.Add((cpuCycles, _phaseHigh));
-
-                if (!_phaseHigh)
-                {
-                    _bitIndex++;
-                    if (_bitIndex >= 8)
-                    {
-                        _bitIndex = 0;
-                        _byteIndex++;
-                        if (_byteIndex >= _tapeBytes.Length)
-                        {
-                            IsPlaying = false;
-                            return 0xFF;
-                        }
-                    }
-                }
-            }
+            if (!AdvanceTapeBitstream(cpuCycles, subtractPhaseFromAudioTimestamp: false))
+                return 0xFF;
         }
 
         return _phaseHigh ? (byte)0xFF : (byte)0xBF;
@@ -1279,5 +1202,59 @@ public sealed class OraoTapeDeck
         }
 
         return 0;
+    }
+
+    private void SyncAudioCursorToPlaybackState()
+    {
+        _audioWavCursor = _wavSampleIndex;
+        _tapAudioEvents.Clear();
+        _lastTapAudioLevel = _phaseHigh;
+
+        _audioTapByte = _byteIndex;
+        _audioTapBit = _bitIndex;
+        _audioTapPhase = _phaseCycles;
+        _audioTapHigh = _phaseHigh;
+        _inBlockProcessingPause = false;
+        _releasedFromBlockPause = false;
+        _audioGain = 0f;
+    }
+
+    private bool AdvanceTapeBitstream(long cpuCycles, bool subtractPhaseFromAudioTimestamp)
+    {
+        while (IsPlaying && _byteIndex < _tapeBytes.Length)
+        {
+            int bitShift = _isMsbBitstream ? (7 - _bitIndex) : _bitIndex;
+            bool bitIsOne = ((_tapeBytes[_byteIndex] >> bitShift) & 1) != 0;
+            int halfPeriod = bitIsOne ? Bit1HalfPeriodCycles : Bit0HalfPeriodCycles;
+
+            if (_phaseCycles < halfPeriod)
+                break;
+
+            _phaseCycles -= halfPeriod;
+            _phaseHigh = !_phaseHigh;
+
+            if (IsPlayingAudio)
+            {
+                long eventCycle = subtractPhaseFromAudioTimestamp ? (cpuCycles - _phaseCycles) : cpuCycles;
+                _tapAudioEvents.Add((eventCycle, _phaseHigh));
+            }
+
+            if (!_phaseHigh)
+            {
+                _bitIndex++;
+                if (_bitIndex >= 8)
+                {
+                    _bitIndex = 0;
+                    _byteIndex++;
+                    if (_byteIndex >= _tapeBytes.Length)
+                    {
+                        IsPlaying = false;
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
     }
 }

@@ -57,6 +57,8 @@
  *   repozitorijum koristi CC0 1.0) *
  ************************************/
 
+using System.Text;
+
 namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
 {
     public class IMAGE_TO_BASIC
@@ -121,7 +123,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                                           int Image_Height,
                                           string Image_Back_Color)
         {
-            string BASIC = string.Empty;
+            var BASIC = new StringBuilder(4096);
 
             string [] OC = Object_Code.Split(',');
 
@@ -138,55 +140,36 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             //
             // ISCRTAJ SLIKU
             //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     DRAW IMAGE    *" + "\n";
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     CLS" + "\n";
-            BASIC += "     W=" + Image_Width.ToString() + "\n";
-            BASIC += "     H=" + Image_Height.ToString() + "\n";
-            BASIC += "     XS=0" + "\n";
-            BASIC += "     YS=255" + "\n";
-            BASIC += "     X=XS" + "\n";
-            BASIC += "     Y=YS" + "\n";
-            BASIC += "     M=" + draw_mode + "\n";
-            BASIC += "     FOR I=0 TO " + n.ToString() + "\n";
-            BASIC += "     READ J" + "\n";
-            BASIC += "     IF J=0 THEN M=-M:GOTO :L1:" + "\n";
-            BASIC += "     MOVE X,Y" + "\n";
-            BASIC += "     X=X+J" + "\n";
-            BASIC += "     IF M=1 THEN DRAW X-1,Y" + "\n";
-            BASIC += "     M=-M" + "\n";
-            BASIC += "     IF X=XS+W THEN Y=Y-1:X=XS:M=" + draw_mode + "\n";
-            BASIC += ":L1: NEXT I" + "\n";
-            BASIC += "     END" + "\n";
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *     DRAW IMAGE    *");
+            BASIC.Append("     CLS").Append("\n");
+            BASIC.Append("     W=").Append(Image_Width.ToString()).Append("\n");
+            BASIC.Append("     H=").Append(Image_Height.ToString()).Append("\n");
+            BASIC.Append("     XS=0").Append("\n");
+            BASIC.Append("     YS=255").Append("\n");
+            BASIC.Append("     X=XS").Append("\n");
+            BASIC.Append("     Y=YS").Append("\n");
+            BASIC.Append("     M=").Append(draw_mode).Append("\n");
+            BASIC.Append("     FOR I=0 TO ").Append(n.ToString()).Append("\n");
+            BASIC.Append("     READ J").Append("\n");
+            BASIC.Append("     IF J=0 THEN M=-M:GOTO :L1:").Append("\n");
+            BASIC.Append("     MOVE X,Y").Append("\n");
+            BASIC.Append("     X=X+J").Append("\n");
+            BASIC.Append("     IF M=1 THEN DRAW X-1,Y").Append("\n");
+            BASIC.Append("     M=-M").Append("\n");
+            BASIC.Append("     IF X=XS+W THEN Y=Y-1:X=XS:M=").Append(draw_mode).Append("\n");
+            BASIC.Append(":L1: NEXT I").Append("\n");
+            BASIC.Append("     END").Append("\n");
             //
             // DATA LINIJE
             //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     IMAGE CODE    *" + "\n";
-            BASIC += "     REM *********************" + "\n";
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *     IMAGE CODE    *");
 
             n = OC.Length;
-            m = 0;
-            while (m < n)
-            {
-                string line = "     DATA ";
+            BASIC_DATA_BUILDER.AppendDataLines(BASIC, OC);
 
-                i = 0;
-                while (m < n && (line.Length + OC[m].Length) < 70)
-                {
-                    line += OC[m] + ',';
-                    m++;
-                    i++;
-                }
+            while (BASIC.Length > 0 && BASIC[^1] == '\n') BASIC.Length--;
 
-                BASIC += line.TrimEnd(',');
-                BASIC += "\n";
-            }
-
-            BASIC = BASIC.TrimEnd('\n');
-
-            return BASIC;
+            return BASIC.ToString();
         }
 
         #endregion
@@ -196,7 +179,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                                          int Image_Width,
                                          int Image_Height)
         {
-            string BASIC = string.Empty;
+            var BASIC = new StringBuilder(4096);
 
             string [] OC = Object_Code.Split(',');
 
@@ -220,51 +203,32 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             //
             // ISCRTAJ SLIKU
             //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     DRAW IMAGE    *" + "\n";
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     CLS" + "\n";
-            BASIC += "     W=" + w.ToString() + "\n";
-            BASIC += "     H=" + h.ToString() + "\n";
-            BASIC += "     X=0" + "\n";
-            BASIC += "     Y=0" + "\n";
-            BASIC += "     M=(24576+(Y*32*8))+X" + "\n";
-            BASIC += "     N=0" + "\n";
-            BASIC += "     FOR I=0 TO " + n.ToString() + "\n";
-            BASIC += "     READ J" + "\n";
-            BASIC += "     POKE M+I,J" + "\n";
-            BASIC += "     N=N+1" + "\n";
-            BASIC += "     IF N=W THEN M=M+(32-W):N=0" + "\n";
-            BASIC += "     NEXT I" + "\n";
-            BASIC += "     END" + "\n";
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *     DRAW IMAGE    *");
+            BASIC.Append("     CLS").Append("\n");
+            BASIC.Append("     W=").Append(w.ToString()).Append("\n");
+            BASIC.Append("     H=").Append(h.ToString()).Append("\n");
+            BASIC.Append("     X=0").Append("\n");
+            BASIC.Append("     Y=0").Append("\n");
+            BASIC.Append("     M=(24576+(Y*32*8))+X").Append("\n");
+            BASIC.Append("     N=0").Append("\n");
+            BASIC.Append("     FOR I=0 TO ").Append(n.ToString()).Append("\n");
+            BASIC.Append("     READ J").Append("\n");
+            BASIC.Append("     POKE M+I,J").Append("\n");
+            BASIC.Append("     N=N+1").Append("\n");
+            BASIC.Append("     IF N=W THEN M=M+(32-W):N=0").Append("\n");
+            BASIC.Append("     NEXT I").Append("\n");
+            BASIC.Append("     END").Append("\n");
             //
             // DATA LINIJE
             //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     IMAGE CODE    *" + "\n";
-            BASIC += "     REM *********************" + "\n";
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *     IMAGE CODE    *");
 
             n = OC.Length;
-            m = 0;
-            while (m < n)
-            {
-                string line = "     DATA ";
+            BASIC_DATA_BUILDER.AppendDataLines(BASIC, OC);
 
-                i = 0;
-                while (m < n && (line.Length + OC[m].Length) < 70)
-                {
-                    line += OC[m] + ',';
-                    m++;
-                    i++;
-                }
+            while (BASIC.Length > 0 && BASIC[^1] == '\n') BASIC.Length--;
 
-                BASIC += line.TrimEnd(',');
-                BASIC += "\n";
-            }
-
-            BASIC = BASIC.TrimEnd('\n');
-
-            return BASIC;
+            return BASIC.ToString();
         }
         #endregion
 
@@ -275,7 +239,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                                              int Image_Height,
                                              string Image_Back_Color)
         {
-            string BASIC = string.Empty;
+            var BASIC = new StringBuilder(4096);
 
             string [] OC = Object_Code.Split(',');
 
@@ -292,71 +256,50 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             //
             // ISCRTAJ SLIKU
             //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     DRAW IMAGE    *" + "\n";
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     CLS" + "\n";
-            BASIC += "     W=" + Image_Width.ToString() + "\n";
-            BASIC += "     H=" + Image_Height.ToString() + "\n";
-            BASIC += "     XS=0" + "\n";
-            BASIC += "     YS=255" + "\n";
-            BASIC += "     X=XS" + "\n";
-            BASIC += "     Y=YS" + "\n";
-            BASIC += "     M=" + draw_mode + "\n";
-            BASIC += "     FOR I=0 TO " + n.ToString() + "\n";
-            BASIC += "     READ J" + "\n";
-            BASIC += "     IF J=0 THEN M=-M:GOTO :L1:" + "\n";
-            BASIC += "     IF J<0 THEN GOSUB :L2::GOTO :L1:" + "\n";
-            BASIC += "     MOVE X,Y" + "\n";
-            BASIC += "     X=X+J" + "\n";
-            BASIC += "     IF M=1 THEN DRAW X-1,Y" + "\n";
-            BASIC += "     M=-M" + "\n";
-            BASIC += "     IF X=XS+W THEN Y=Y-1:X=XS:M=" + draw_mode + "\n";
-            BASIC += ":L1: NEXT I" + "\n";
-            BASIC += "     END" + "\n";
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *  DECOMPRESS IMAGE *" + "\n";
-            BASIC += "     REM *********************" + "\n";
-            BASIC += ":L2: L=J" + "\n";
-            BASIC += "     I=I+1" + "\n";
-            BASIC += "     READ J" + "\n";
-            BASIC += "     IF J=0 THEN M=-M:RETURN" + "\n";
-            BASIC += "     FOR D=L TO -1" + "\n";
-            BASIC += "     MOVE X,Y" + "\n";
-            BASIC += "     X=X+J" + "\n";
-            BASIC += "     IF M=1 THEN DRAW X-1,Y" + "\n";
-            BASIC += "     M=-M" + "\n";
-            BASIC += "     IF X=XS+W THEN Y=Y-1:X=XS:M=" + draw_mode + "\n";
-            BASIC += "     NEXT D" + "\n";
-            BASIC += "     RETURN" + "\n";
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *     DRAW IMAGE    *");
+            BASIC.Append("     CLS").Append("\n");
+            BASIC.Append("     W=").Append(Image_Width.ToString()).Append("\n");
+            BASIC.Append("     H=").Append(Image_Height.ToString()).Append("\n");
+            BASIC.Append("     XS=0").Append("\n");
+            BASIC.Append("     YS=255").Append("\n");
+            BASIC.Append("     X=XS").Append("\n");
+            BASIC.Append("     Y=YS").Append("\n");
+            BASIC.Append("     M=").Append(draw_mode).Append("\n");
+            BASIC.Append("     FOR I=0 TO ").Append(n.ToString()).Append("\n");
+            BASIC.Append("     READ J").Append("\n");
+            BASIC.Append("     IF J=0 THEN M=-M:GOTO :L1:").Append("\n");
+            BASIC.Append("     IF J<0 THEN GOSUB :L2::GOTO :L1:").Append("\n");
+            BASIC.Append("     MOVE X,Y").Append("\n");
+            BASIC.Append("     X=X+J").Append("\n");
+            BASIC.Append("     IF M=1 THEN DRAW X-1,Y").Append("\n");
+            BASIC.Append("     M=-M").Append("\n");
+            BASIC.Append("     IF X=XS+W THEN Y=Y-1:X=XS:M=").Append(draw_mode).Append("\n");
+            BASIC.Append(":L1: NEXT I").Append("\n");
+            BASIC.Append("     END").Append("\n");
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *  DECOMPRESS IMAGE *");
+            BASIC.Append(":L2: L=J").Append("\n");
+            BASIC.Append("     I=I+1").Append("\n");
+            BASIC.Append("     READ J").Append("\n");
+            BASIC.Append("     IF J=0 THEN M=-M:RETURN").Append("\n");
+            BASIC.Append("     FOR D=L TO -1").Append("\n");
+            BASIC.Append("     MOVE X,Y").Append("\n");
+            BASIC.Append("     X=X+J").Append("\n");
+            BASIC.Append("     IF M=1 THEN DRAW X-1,Y").Append("\n");
+            BASIC.Append("     M=-M").Append("\n");
+            BASIC.Append("     IF X=XS+W THEN Y=Y-1:X=XS:M=").Append(draw_mode).Append("\n");
+            BASIC.Append("     NEXT D").Append("\n");
+            BASIC.Append("     RETURN").Append("\n");
             //
             // DATA LINIJE
             //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     IMAGE CODE    *" + "\n";
-            BASIC += "     REM *********************" + "\n";
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *     IMAGE CODE    *");
 
             n = OC.Length;
-            m = 0;
-            while (m < n)
-            {
-                string line = "     DATA ";
+            BASIC_DATA_BUILDER.AppendDataLines(BASIC, OC);
 
-                i = 0;
-                while (m < n && (line.Length + OC[m].Length) < 70)
-                {
-                    line += OC[m] + ',';
-                    m++;
-                    i++;
-                }
+            while (BASIC.Length > 0 && BASIC[^1] == '\n') BASIC.Length--;
 
-                BASIC += line.TrimEnd(',');
-                BASIC += "\n";
-            }
-
-            BASIC = BASIC.TrimEnd('\n');
-
-            return BASIC;
+            return BASIC.ToString();
         }
 
 
@@ -367,7 +310,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                                             int Image_Width,
                                             int Image_Height)
         {
-            string BASIC = string.Empty;
+            var BASIC = new StringBuilder(4096);
 
             string [] OC = Object_Code.Split(',');
 
@@ -391,68 +334,47 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             //
             // ISCRTAJ SLIKU
             //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     DRAW IMAGE    *" + "\n";
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     CLS" + "\n";
-            BASIC += "     W=" + w.ToString() + "\n";
-            BASIC += "     H=" + h.ToString() + "\n";
-            BASIC += "     X=0" + "\n";
-            BASIC += "     Y=0" + "\n";
-            BASIC += "     T=0" + "\n";
-            BASIC += "     M=(24576+(Y*32*8))+X" + "\n";
-            BASIC += "     N=0" + "\n";
-            BASIC += "     FOR I=0 TO " + n.ToString() + "\n";
-            BASIC += "     READ J" + "\n";
-            BASIC += "     IF J<0 THEN GOSUB :L1::GOTO :L0:" + "\n";
-            BASIC += "     POKE M+T,J" + "\n";
-            BASIC += "     T=T+1" + "\n";
-            BASIC += "     N=N+1" + "\n";
-            BASIC += "     IF N=W THEN M=M+(32-W):N=0" + "\n";
-            BASIC += ":L0: NEXT I" + "\n";
-            BASIC += "     END" + "\n";
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *  DECOMPRESS IMAGE *" + "\n";
-            BASIC += "     REM *********************" + "\n";
-            BASIC += ":L1: L=J" + "\n";
-            BASIC += "     I=I+1" + "\n";
-            BASIC += "     READ J" + "\n";
-            BASIC += "     FOR K=L TO -1" + "\n";
-            BASIC += "     POKE M+T,J" + "\n";
-            BASIC += "     T=T+1" + "\n";
-            BASIC += "     N=N+1" + "\n";
-            BASIC += "     IF N=W THEN M=M+(32-W):N=0" + "\n";
-            BASIC += "     NEXT K" + "\n";
-            BASIC += "     RETURN" + "\n";
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *     DRAW IMAGE    *");
+            BASIC.Append("     CLS").Append("\n");
+            BASIC.Append("     W=").Append(w.ToString()).Append("\n");
+            BASIC.Append("     H=").Append(h.ToString()).Append("\n");
+            BASIC.Append("     X=0").Append("\n");
+            BASIC.Append("     Y=0").Append("\n");
+            BASIC.Append("     T=0").Append("\n");
+            BASIC.Append("     M=(24576+(Y*32*8))+X").Append("\n");
+            BASIC.Append("     N=0").Append("\n");
+            BASIC.Append("     FOR I=0 TO ").Append(n.ToString()).Append("\n");
+            BASIC.Append("     READ J").Append("\n");
+            BASIC.Append("     IF J<0 THEN GOSUB :L1::GOTO :L0:").Append("\n");
+            BASIC.Append("     POKE M+T,J").Append("\n");
+            BASIC.Append("     T=T+1").Append("\n");
+            BASIC.Append("     N=N+1").Append("\n");
+            BASIC.Append("     IF N=W THEN M=M+(32-W):N=0").Append("\n");
+            BASIC.Append(":L0: NEXT I").Append("\n");
+            BASIC.Append("     END").Append("\n");
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *  DECOMPRESS IMAGE *");
+            BASIC.Append(":L1: L=J").Append("\n");
+            BASIC.Append("     I=I+1").Append("\n");
+            BASIC.Append("     READ J").Append("\n");
+            BASIC.Append("     FOR K=L TO -1").Append("\n");
+            BASIC.Append("     POKE M+T,J").Append("\n");
+            BASIC.Append("     T=T+1").Append("\n");
+            BASIC.Append("     N=N+1").Append("\n");
+            BASIC.Append("     IF N=W THEN M=M+(32-W):N=0").Append("\n");
+            BASIC.Append("     NEXT K").Append("\n");
+            BASIC.Append("     RETURN").Append("\n");
 
             //
             // DATA LINIJE
             //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     IMAGE CODE    *" + "\n";
-            BASIC += "     REM *********************" + "\n";
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *     IMAGE CODE    *");
 
             n = OC.Length;
-            m = 0;
-            while (m < n)
-            {
-                string line = "     DATA ";
+            BASIC_DATA_BUILDER.AppendDataLines(BASIC, OC);
 
-                i = 0;
-                while (m < n && (line.Length + OC[m].Length) < 70)
-                {
-                    line += OC[m] + ',';
-                    m++;
-                    i++;
-                }
+            while (BASIC.Length > 0 && BASIC[^1] == '\n') BASIC.Length--;
 
-                BASIC += line.TrimEnd(',');
-                BASIC += "\n";
-            }
-
-            BASIC = BASIC.TrimEnd('\n');
-
-            return BASIC;
+            return BASIC.ToString();
         }
         #endregion
 
@@ -461,7 +383,7 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
                                             int Image_Width,
                                             int Image_Height)
         {
-            string BASIC = string.Empty;
+            var BASIC = new StringBuilder(4096);
 
             string [] OC = Object_Code.Split(',');
 
@@ -485,67 +407,46 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             //
             // ISCRTAJ SLIKU
             //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     DRAW IMAGE    *" + "\n";
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     CLS" + "\n";
-            BASIC += "     W=" + w.ToString() + "\n";
-            BASIC += "     H=" + h.ToString() + "\n";
-            BASIC += "     X=0" + "\n";
-            BASIC += "     Y=0" + "\n";
-            BASIC += "     T=0" + "\n";
-            BASIC += "     M=(24576+(Y*32*8))+X" + "\n";
-            BASIC += "     N=0" + "\n";
-            BASIC += "     FOR I=0 TO " + n.ToString() + "\n";
-            BASIC += "     READ J" + "\n";
-            BASIC += "     IF J=255 OR J=0 THEN GOSUB :L1::GOTO :L0:" + "\n";
-            BASIC += "     POKE M+T,J" + "\n";
-            BASIC += "     T=T+1" + "\n";
-            BASIC += "     N=N+1" + "\n";
-            BASIC += "     IF N=W THEN M=M+(32-W):N=0" + "\n";
-            BASIC += ":L0: NEXT I" + "\n";
-            BASIC += "     END" + "\n";
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *  DECOMPRESS IMAGE *" + "\n";
-            BASIC += "     REM *********************" + "\n";
-            BASIC += ":L1: L=J" + "\n";
-            BASIC += "     I=I+1" + "\n";
-            BASIC += "     READ J" + "\n";
-            BASIC += "     FOR K=0 TO J-1" + "\n";
-            BASIC += "     POKE M+T,L" + "\n";
-            BASIC += "     T=T+1" + "\n";
-            BASIC += "     N=N+1" + "\n";
-            BASIC += "     IF N=W THEN M=M+(32-W):N=0" + "\n";
-            BASIC += "     NEXT K" + "\n";
-            BASIC += "     RETURN" + "\n";
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *     DRAW IMAGE    *");
+            BASIC.Append("     CLS").Append("\n");
+            BASIC.Append("     W=").Append(w.ToString()).Append("\n");
+            BASIC.Append("     H=").Append(h.ToString()).Append("\n");
+            BASIC.Append("     X=0").Append("\n");
+            BASIC.Append("     Y=0").Append("\n");
+            BASIC.Append("     T=0").Append("\n");
+            BASIC.Append("     M=(24576+(Y*32*8))+X").Append("\n");
+            BASIC.Append("     N=0").Append("\n");
+            BASIC.Append("     FOR I=0 TO ").Append(n.ToString()).Append("\n");
+            BASIC.Append("     READ J").Append("\n");
+            BASIC.Append("     IF J=255 OR J=0 THEN GOSUB :L1::GOTO :L0:").Append("\n");
+            BASIC.Append("     POKE M+T,J").Append("\n");
+            BASIC.Append("     T=T+1").Append("\n");
+            BASIC.Append("     N=N+1").Append("\n");
+            BASIC.Append("     IF N=W THEN M=M+(32-W):N=0").Append("\n");
+            BASIC.Append(":L0: NEXT I").Append("\n");
+            BASIC.Append("     END").Append("\n");
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *  DECOMPRESS IMAGE *");
+            BASIC.Append(":L1: L=J").Append("\n");
+            BASIC.Append("     I=I+1").Append("\n");
+            BASIC.Append("     READ J").Append("\n");
+            BASIC.Append("     FOR K=0 TO J-1").Append("\n");
+            BASIC.Append("     POKE M+T,L").Append("\n");
+            BASIC.Append("     T=T+1").Append("\n");
+            BASIC.Append("     N=N+1").Append("\n");
+            BASIC.Append("     IF N=W THEN M=M+(32-W):N=0").Append("\n");
+            BASIC.Append("     NEXT K").Append("\n");
+            BASIC.Append("     RETURN").Append("\n");
             //
             // DATA LINIJE
             //
-            BASIC += "     REM *********************" + "\n";
-            BASIC += "     REM *     IMAGE CODE    *" + "\n";
-            BASIC += "     REM *********************" + "\n";
+            BASIC_DATA_BUILDER.AppendRemBanner(BASIC, "     REM *     IMAGE CODE    *");
 
             n = OC.Length;
-            m = 0;
-            while (m < n)
-            {
-                string line = "     DATA ";
+            BASIC_DATA_BUILDER.AppendDataLines(BASIC, OC);
 
-                i = 0;
-                while (m < n && (line.Length + OC[m].Length) < 70)
-                {
-                    line += OC[m] + ',';
-                    m++;
-                    i++;
-                }
+            while (BASIC.Length > 0 && BASIC[^1] == '\n') BASIC.Length--;
 
-                BASIC += line.TrimEnd(',');
-                BASIC += "\n";
-            }
-
-            BASIC = BASIC.TrimEnd('\n');
-
-            return BASIC;
+            return BASIC.ToString();
         }
         #endregion
 

@@ -68,6 +68,8 @@ public sealed class OraoEmulatorControl : UserControl
     private readonly OraoMachine _machine = new();
     private readonly Bitmap _screenBitmap = new(OraoVideoRenderer.Width, OraoVideoRenderer.Height);
     private readonly HashSet<Keys> _pressedKeys = [];
+    private readonly Dictionary<Keys, int> _keyLatchTicks = [];
+    private const int KeyLatchDurationTicks = 2;
     private readonly System.Windows.Forms.Timer _tickTimer;
     private readonly Stopwatch _frameClock = Stopwatch.StartNew();
 
@@ -649,6 +651,7 @@ public sealed class OraoEmulatorControl : UserControl
         _screenControl.KeyDown += OnScreenKeyDown;
         _screenControl.KeyUp += OnScreenKeyUp;
         _screenControl.LostFocus += (_, _) => _pressedKeys.Clear();
+        _keyLatchTicks.Clear();
 
         _screenHost.Controls.Add(_screenControl);
         Controls.Add(_screenHost);
@@ -922,7 +925,11 @@ public sealed class OraoEmulatorControl : UserControl
 
     public void FocusScreen() => _screenControl.Focus();
 
-    public void ClearPressedKeys() => _pressedKeys.Clear();
+    public void ClearPressedKeys()
+    {
+        _pressedKeys.Clear();
+        _keyLatchTicks.Clear();
+    }
 
     public void SetPaused(bool paused)
     {
@@ -931,6 +938,7 @@ public sealed class OraoEmulatorControl : UserControl
         {
             _tickTimer.Stop();
             _pressedKeys.Clear();
+            _keyLatchTicks.Clear();
         }
         else
         {
@@ -1498,6 +1506,7 @@ public sealed class OraoEmulatorControl : UserControl
         if (dialog.ShowDialog(this) != DialogResult.OK)
         {
             _pressedKeys.Clear();
+            _keyLatchTicks.Clear();
             FocusScreen();
             return;
         }
@@ -1515,6 +1524,7 @@ public sealed class OraoEmulatorControl : UserControl
                     _machine.LoadCodeToMemory(seg.StartAddress, seg.Bytes);
 
                 _pressedKeys.Clear();
+                _keyLatchTicks.Clear();
                 _machine.ClearAutoType();
 
                 if (tap.AutoStartAddress.HasValue)
@@ -1546,6 +1556,7 @@ public sealed class OraoEmulatorControl : UserControl
         }
 
         _pressedKeys.Clear();
+        _keyLatchTicks.Clear();
         _frameClock.Restart();
         FocusScreen();
     }
@@ -1556,6 +1567,7 @@ public sealed class OraoEmulatorControl : UserControl
         {
             _machine.Tape.Eject();
             _pressedKeys.Clear();
+            _keyLatchTicks.Clear();
             UpdateTapeMenuState();
             FocusScreen();
             return;
@@ -1577,6 +1589,7 @@ public sealed class OraoEmulatorControl : UserControl
         if (dialog.ShowDialog(this) != DialogResult.OK)
         {
             _pressedKeys.Clear();
+            _keyLatchTicks.Clear();
             FocusScreen();
             return;
         }
@@ -1586,6 +1599,7 @@ public sealed class OraoEmulatorControl : UserControl
         catch (Exception ex) { MessageBox.Show(this, ex.Message, LOCALIZATION_HELPER.GetString("emu.dlg.tape_insert.err_title"), MessageBoxButtons.OK, MessageBoxIcon.Error); }
 
         _pressedKeys.Clear();
+        _keyLatchTicks.Clear();
         _frameClock.Restart();
         UpdateTapeMenuState();
         FocusScreen();
@@ -1618,6 +1632,7 @@ public sealed class OraoEmulatorControl : UserControl
         if (dialog.ShowDialog(this) != DialogResult.OK)
         {
             _pressedKeys.Clear();
+            _keyLatchTicks.Clear();
             FocusScreen();
             return;
         }
@@ -1649,6 +1664,7 @@ public sealed class OraoEmulatorControl : UserControl
         }
 
         _pressedKeys.Clear();
+        _keyLatchTicks.Clear();
         _frameClock.Restart();
         FocusScreen();
     }
@@ -1668,6 +1684,7 @@ public sealed class OraoEmulatorControl : UserControl
         if (dialog.ShowDialog(this) != DialogResult.OK)
         {
             _pressedKeys.Clear();
+            _keyLatchTicks.Clear();
             FocusScreen();
             return;
         }
@@ -1683,6 +1700,7 @@ public sealed class OraoEmulatorControl : UserControl
         }
 
         _pressedKeys.Clear();
+        _keyLatchTicks.Clear();
         _frameClock.Restart();
         FocusScreen();
     }
@@ -1702,6 +1720,7 @@ public sealed class OraoEmulatorControl : UserControl
         if (dialog.ShowDialog(this) != DialogResult.OK)
         {
             _pressedKeys.Clear();
+            _keyLatchTicks.Clear();
             FocusScreen();
             return;
         }
@@ -1717,6 +1736,7 @@ public sealed class OraoEmulatorControl : UserControl
         }
 
         _pressedKeys.Clear();
+        _keyLatchTicks.Clear();
         _frameClock.Restart();
         FocusScreen();
     }
@@ -1736,6 +1756,7 @@ public sealed class OraoEmulatorControl : UserControl
         if (dialog.ShowDialog(this) != DialogResult.OK)
         {
             _pressedKeys.Clear();
+            _keyLatchTicks.Clear();
             FocusScreen();
             return;
         }
@@ -1751,6 +1772,7 @@ public sealed class OraoEmulatorControl : UserControl
         }
 
         _pressedKeys.Clear();
+        _keyLatchTicks.Clear();
         _frameClock.Restart();
         FocusScreen();
     }
@@ -1930,7 +1952,7 @@ public sealed class OraoEmulatorControl : UserControl
         double elapsedSec = Math.Clamp(_frameClock.Elapsed.TotalSeconds, 0.005, 0.05);
         _frameClock.Restart();
 
-        _machine.UpdateKeyboardState(_pressedKeys.Contains);
+        _machine.UpdateKeyboardState(IsEmulatedKeyDown);
 
         bool turboTape = _tapeTurbo && (_machine.Tape.IsActivelyReading(_machine.Cpu.Cycles) || _machine.Tape.IsActivelyWriting(_machine.Cpu.Cycles));
         bool maxSpeed = _cpuSpeedFactor <= 0.0;
@@ -1944,6 +1966,7 @@ public sealed class OraoEmulatorControl : UserControl
 
         bool wasTapeMoving = _machine.Tape.IsPlaying || _machine.Tape.IsRecording;
         _machine.StepCycles(cycles, audioScale);
+        DecrementKeyLatches();
         _machine.Tape.AdvanceFreeRun(elapsedSec, _machine.Cpu.Cycles);
 
         bool isTapeMoving = _machine.Tape.IsPlaying || (_machine.Tape.IsRecording && !_machine.Tape.IsPaused);
@@ -1965,11 +1988,40 @@ public sealed class OraoEmulatorControl : UserControl
         _screenControl.Invalidate();
     }
 
+    private bool IsEmulatedKeyDown(Keys key)
+        => _pressedKeys.Contains(key) || _keyLatchTicks.ContainsKey(key);
+
+    private void DecrementKeyLatches()
+    {
+        if (_keyLatchTicks.Count == 0)
+            return;
+
+        List<Keys>? expired = null;
+        foreach (var kv in _keyLatchTicks)
+        {
+            if (kv.Value <= 1)
+                (expired ??= []).Add(kv.Key);
+            else
+                _keyLatchTicks[kv.Key] = kv.Value - 1;
+        }
+
+        if (expired != null)
+        {
+            foreach (Keys k in expired)
+                _keyLatchTicks.Remove(k);
+        }
+    }
+
     private void OnScreenKeyDown(object? sender, KeyEventArgs e)
     {
         Keys key = NormalizeKey(e.KeyCode);
         if (_pressedKeys.Add(key))
+        {
+            if (key is not (Keys.LShiftKey or Keys.LControlKey))
+                _keyLatchTicks[key] = KeyLatchDurationTicks;
             _machine.NotifyKeyActivity(resetRepeatCooldown: true);
+            _machine.UpdateKeyboardState(IsEmulatedKeyDown);
+        }
         e.Handled = true;
         e.SuppressKeyPress = true;
     }

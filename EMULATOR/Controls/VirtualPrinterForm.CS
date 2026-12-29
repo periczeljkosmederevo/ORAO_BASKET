@@ -51,6 +51,13 @@
  * List Of Revisions                    *
  ****************************************
  * Author : Perić Željko with Gemini AI *
+ * Date   : 29.12.2026                  *
+ * Faza 3 optimizacije: keširanje GDI+  *
+ * Brush/Pen/Font resursa u Paint i     *
+ * Print rutinama uz uredno oslobađanje  *
+ * u Dispose().                         *
+ ****************************************
+ * Author : Perić Željko with Gemini AI *
  * Date   : 27.12.2026                  *
  * Dodato zaglavlje i izvršena revizija *
  * komentara na srpskoj latinici.       *
@@ -85,6 +92,14 @@ namespace ORAO_BASKET.EMULATOR.Controls
 
         private int _printLineIndex;
 
+        private readonly SolidBrush _ledOffBrush = new(Color.FromArgb(160, 48, 48));
+        private readonly SolidBrush _ledOnlineBrush = new(Color.FromArgb(46, 204, 86));
+        private readonly SolidBrush _ledOfflineBrush = new(Color.FromArgb(235, 175, 55));
+        private readonly Pen _ledOffPen = new(Color.FromArgb(100, 28, 28), 1.2f);
+        private readonly Pen _ledOnlinePen = new(Color.FromArgb(25, 125, 50), 1.2f);
+        private readonly Pen _ledOfflinePen = new(Color.FromArgb(155, 110, 25), 1.2f);
+        private readonly SolidBrush _ledHighlightBrush = new(Color.FromArgb(140, 255, 255, 255));
+
         public VirtualPrinterForm(VirtualPrinterEngine engine)
         {
             _engine = engine ?? throw new ArgumentNullException(nameof(engine));
@@ -109,20 +124,11 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 bool powered = _engine.IsPoweredOn;
                 bool online = powered && _engine.IsOnline;
-                Color fill = !powered
-                    ? Color.FromArgb(160, 48, 48)
-                    : (online ? Color.FromArgb(46, 204, 86) : Color.FromArgb(235, 175, 55));
-                Color border = !powered
-                    ? Color.FromArgb(100, 28, 28)
-                    : (online ? Color.FromArgb(25, 125, 50) : Color.FromArgb(155, 110, 25));
-
-                using var brush = new SolidBrush(fill);
-                using var pen = new Pen(border, 1.2f);
+                SolidBrush brush = !powered ? _ledOffBrush : (online ? _ledOnlineBrush : _ledOfflineBrush);
+                Pen pen = !powered ? _ledOffPen : (online ? _ledOnlinePen : _ledOfflinePen);
                 g.FillEllipse(brush, 4, 4, 12, 12);
                 g.DrawEllipse(pen, 4, 4, 12, 12);
-
-                using var highlight = new SolidBrush(Color.FromArgb(140, 255, 255, 255));
-                g.FillEllipse(highlight, 6.5f, 6f, 4f, 3.5f);
+                g.FillEllipse(_ledHighlightBrush, 6.5f, 6f, 4f, 3.5f);
             };
 
             _btnYuAscii = new ToolStripButton { Checked = _engine.YuAsciiEnabled, CheckOnClick = true };
@@ -395,6 +401,13 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 _engine.StateChanged -= OnEngineStateChanged;
                 _engine.PowerOnInitialized -= OnPowerOnInitialized;
                 _engine.FormFeedTriggered -= OnFormFeedTriggered;
+                _ledOffBrush.Dispose();
+                _ledOnlineBrush.Dispose();
+                _ledOfflineBrush.Dispose();
+                _ledOffPen.Dispose();
+                _ledOnlinePen.Dispose();
+                _ledOfflinePen.Dispose();
+                _ledHighlightBrush.Dispose();
             }
             base.Dispose(disposing);
         }
@@ -511,7 +524,15 @@ namespace ORAO_BASKET.EMULATOR.Controls
         private sealed class TractorPaperCanvas : Panel
         {
             private readonly VirtualPrinterEngine _engine;
-            private readonly Font _font = new Font("Courier New", 10.5f, FontStyle.Regular);
+            private readonly Font _font = new("Courier New", 10.5f, FontStyle.Regular);
+            private readonly SolidBrush _rollPaperBrush = new(Color.FromArgb(250, 249, 244));
+            private readonly SolidBrush _greenBarBrush = new(Color.FromArgb(228, 242, 228));
+            private readonly SolidBrush _holeBrush = new(Color.FromArgb(56, 60, 68));
+            private readonly SolidBrush _headOnBrush = new(Color.FromArgb(180, 46, 204, 86));
+            private readonly SolidBrush _headOffBrush = new(Color.FromArgb(150, 160, 48, 48));
+            private readonly Pen _perfPen = new(Color.Silver) { DashStyle = DashStyle.Dash };
+            private readonly Pen _pageBreakPen = new(Color.Gray) { DashStyle = DashStyle.DashDot };
+            private readonly Pen _railPen = new(Color.FromArgb(110, 90, 96, 108), 1f);
 
             private readonly System.Windows.Forms.Timer _initTimer;
             private long _initStartMs;
@@ -701,8 +722,7 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 else
                 {
                     // PEL P-40: običan papir u rolni (11,5 cm), blago krem/bela bez rupica i zelenih štrafti
-                    using var rollPaper = new SolidBrush(Color.FromArgb(250, 249, 244));
-                    g.FillRectangle(rollPaper, sheet);
+                    g.FillRectangle(_rollPaperBrush, sheet);
                 }
                 g.DrawRectangle(Pens.DimGray, sheet);
 
@@ -713,41 +733,34 @@ namespace ORAO_BASKET.EMULATOR.Controls
                 if (isP80)
                 {
                     // Perforacija se skroluje zajedno sa ostatkom papira (samo PEL P-80)
-                    using var perfPen = new Pen(Color.Silver)
-                    {
-                        DashStyle = DashStyle.Dash,
-                        DashOffset = -(paperAnchorY % 12f)
-                    };
-                    g.DrawLine(perfPen, left + tractorMargin, 0, left + tractorMargin, virtualHeight);
-                    g.DrawLine(perfPen, left + paperWidth - tractorMargin, 0, left + paperWidth - tractorMargin, virtualHeight);
+                    _perfPen.DashOffset = -(paperAnchorY % 12f);
+                    g.DrawLine(_perfPen, left + tractorMargin, 0, left + tractorMargin, virtualHeight);
+                    g.DrawLine(_perfPen, left + paperWidth - tractorMargin, 0, left + paperWidth - tractorMargin, virtualHeight);
 
                     // Rupice traktora vezane za paperAnchorY (isto kao tekst i zelene štrafte)
                     const float holeSpacing = 36f;
                     float holePhase = paperAnchorY % holeSpacing;
                     if (holePhase < 0f)
                         holePhase += holeSpacing;
-                    using var holeBrush = new SolidBrush(BackColor);
                     for (float hy = holePhase - holeSpacing; hy < virtualHeight + holeSpacing; hy += holeSpacing)
                     {
-                        g.FillEllipse(holeBrush, left + 13, hy, 12, 12);
-                        g.FillEllipse(holeBrush, left + paperWidth - 25, hy, 12, 12);
+                        g.FillEllipse(_holeBrush, left + 13, hy, 12, 12);
+                        g.FillEllipse(_holeBrush, left + paperWidth - 25, hy, 12, 12);
                     }
                 }
 
                 float textX = left + tractorMargin + sidePad;
-                using var pageBreakPen = new Pen(Color.Gray) { DashStyle = DashStyle.DashDot };
 
                 if (isP80)
                 {
                     // Zelene štrafte samo za kontinualni greenbar papir (PEL P-80)
-                    using var greenBar = new SolidBrush(Color.FromArgb(228, 242, 228));
                     float greenBarHeight = LineHeight * 3f;
                     float stripePhase = (platenBottomY - totalTextHeight) % (greenBarHeight * 2f);
                     for (float gy = stripePhase - greenBarHeight * 2f; gy < virtualHeight; gy += greenBarHeight * 2f)
                     {
                         float stripeY = gy + greenBarHeight;
                         if (stripeY + greenBarHeight >= 0 && stripeY <= virtualHeight)
-                            g.FillRectangle(greenBar, left + tractorMargin + 1, stripeY, paperWidth - tractorMargin * 2 - 2, greenBarHeight);
+                            g.FillRectangle(_greenBarBrush, left + tractorMargin + 1, stripeY, paperWidth - tractorMargin * 2 - 2, greenBarHeight);
                     }
                 }
 
@@ -773,7 +786,7 @@ namespace ORAO_BASKET.EMULATOR.Controls
                     {
                         if (line.IsPageBreak)
                         {
-                            g.DrawLine(pageBreakPen, left + tractorMargin, y + rowH / 2f, left + paperWidth - tractorMargin, y + rowH / 2f);
+                            g.DrawLine(_pageBreakPen, left + tractorMargin, y + rowH / 2f, left + paperWidth - tractorMargin, y + rowH / 2f);
                         }
                         else
                         {
@@ -792,12 +805,8 @@ namespace ORAO_BASKET.EMULATOR.Controls
                     : Math.Min(textX + _engine.CurrentColumn * charWidth, textX + headAreaWidth);
 
                 float railY = activeLineY + activeRowH + 3f;
-                using var railPen = new Pen(Color.FromArgb(110, 90, 96, 108), 1f);
-                g.DrawLine(railPen, left + tractorMargin, railY, left + paperWidth - tractorMargin, railY);
-
-                using var headBrush = new SolidBrush(_engine.IsPoweredOn
-                    ? Color.FromArgb(180, 46, 204, 86)
-                    : Color.FromArgb(150, 160, 48, 48));
+                g.DrawLine(_railPen, left + tractorMargin, railY, left + paperWidth - tractorMargin, railY);
+                SolidBrush headBrush = _engine.IsPoweredOn ? _headOnBrush : _headOffBrush;
                 g.FillRectangle(headBrush, headX, railY - 2f, 10f, 5f);
             }
 
@@ -810,6 +819,14 @@ namespace ORAO_BASKET.EMULATOR.Controls
                     _ffTimer.Stop();
                     _ffTimer.Dispose();
                     _font.Dispose();
+                    _rollPaperBrush.Dispose();
+                    _greenBarBrush.Dispose();
+                    _holeBrush.Dispose();
+                    _headOnBrush.Dispose();
+                    _headOffBrush.Dispose();
+                    _perfPen.Dispose();
+                    _pageBreakPen.Dispose();
+                    _railPen.Dispose();
                 }
                 base.Dispose(disposing);
             }

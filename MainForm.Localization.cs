@@ -8,12 +8,12 @@
  * Time created  : 19:58                                                      *
  *                                                                            *
  *                                                                            *
- * Class Description :
- * Parcijalna klasa glavne forme zadužena za primenu lokalizacije
- * korisničkog interfejsa na izabrani jezik u realnom vremenu.
+ * Class Description :                                                        *
+ * Parcijalna klasa glavne forme zadužena za primenu lokalizacije             *
+ * korisničkog interfejsa na izabrani jezik u realnom vremenu.                *
  *                                                                            *
- *                                                     All the best,        *
- *                                                     Author               *
+ *                                                     All the best,          *
+ *                                                     Author                 *
  *                                                                            *
  ******************************************************************************/
 /************************************************************************
