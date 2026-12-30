@@ -54,6 +54,13 @@
  * Date   : 27.12.2026                  *
  * Dodato zaglavlje i izvršena revizija *
  * komentara na srpskoj latinici.       *
+ *--------------------------------------*
+ * Author : Perić Željko with Gemini AI *
+ * Date   : 30.12.2026                  *
+ * Dodat završni 0xFF sync rep za TAP   *
+ * reprodukciju (da poslednji bit/bajt  *
+ * dobije čistu silaznu ivicu) i tačna  *
+ * provera kraja trake u CheckAutoStop. *
  ****************************************/
 
 using System.Text;
@@ -69,6 +76,7 @@ public sealed class OraoTapeDeck
     private const long AudioPauseThresholdCycles = 20_000; // 20 ms: odmah utišava pauzu između blokova
     private const long MaxBlockProcessingPauseCycles = 10_000_000; // 10 s: pokriva BASIC tokenizaciju
     private const float AudioRampStep = 1f / 96f; // ~2.2 ms fade-in/out (uklanja "tup" klikove)
+    private const int TapTrailingSyncBytes = 4; // Završni 0xFF rep kao u ORAO_WAV_EXPORTER-u
 
     private byte[] _tapeBytes = [];
     private int _startOffset;
@@ -82,6 +90,7 @@ public sealed class OraoTapeDeck
     private float _audioGain;
 
     private bool _isMsbBitstream;
+    private int _trailingSyncBytesDone;
 
     // WAV režim (direktna reprodukcija audio uzoraka na $87FF)
     private bool _isWav;
@@ -360,6 +369,7 @@ public sealed class OraoTapeDeck
         _phaseCycles = 0;
         _phaseHigh = false;
         _isMsbBitstream = false;
+        _trailingSyncBytesDone = 0;
         _lastReadCycle = -1;
         _lastWriteCycle = -1;
         _recordStartSampleIndex = 0;
@@ -479,7 +489,7 @@ public sealed class OraoTapeDeck
             if (_wavSampleIndex >= _wavSamples.Length)
                 Rewind();
         }
-        else if (_byteIndex >= _tapeBytes.Length)
+        else if (_byteIndex >= _tapeBytes.Length && _trailingSyncBytesDone >= TapTrailingSyncBytes)
         {
             Rewind();
         }
@@ -571,7 +581,7 @@ public sealed class OraoTapeDeck
             return;
         }
 
-        if (_byteIndex >= _tapeBytes.Length)
+        if (_byteIndex >= _tapeBytes.Length && _trailingSyncBytesDone >= TapTrailingSyncBytes)
         {
             IsPlaying = false;
             return;
@@ -1007,6 +1017,7 @@ public sealed class OraoTapeDeck
         IsPaused = false;
         _byteIndex = _startOffset;
         _bitIndex = 0;
+        _trailingSyncBytesDone = 0;
         _phaseCycles = 0;
         _phaseHigh = false;
         _wavSampleIndex = 0;
@@ -1032,7 +1043,7 @@ public sealed class OraoTapeDeck
         if (_isWav)
             return ReadWavPort(cpuCycles);
 
-        if (!IsPlaying || _byteIndex >= _tapeBytes.Length)
+        if (!IsPlaying || (_byteIndex >= _tapeBytes.Length && _trailingSyncBytesDone >= TapTrailingSyncBytes))
             return 0xFF;
 
         if (_lastReadCycle < 0)
@@ -1166,7 +1177,10 @@ public sealed class OraoTapeDeck
             && sinceRead > AudioPauseThresholdCycles
             && sinceRead < MaxBlockProcessingPauseCycles;
 
-        if (IsPlaying && _lastReadCycle >= 0 && ProgressPercent >= 100 && sinceRead > 250_000)
+        bool atEnd = _isWav
+            ? _wavSampleIndex >= _wavSamples.Length
+            : (_byteIndex >= _tapeBytes.Length && _trailingSyncBytesDone >= TapTrailingSyncBytes);
+        if (IsPlaying && _lastReadCycle >= 0 && atEnd && sinceRead > 250_000)
         {
             _inBlockProcessingPause = false;
             _releasedFromBlockPause = false;
@@ -1221,10 +1235,11 @@ public sealed class OraoTapeDeck
 
     private bool AdvanceTapeBitstream(long cpuCycles, bool subtractPhaseFromAudioTimestamp)
     {
-        while (IsPlaying && _byteIndex < _tapeBytes.Length)
+        while (IsPlaying && (_byteIndex < _tapeBytes.Length || _trailingSyncBytesDone < TapTrailingSyncBytes))
         {
+            byte currentByte = _byteIndex < _tapeBytes.Length ? _tapeBytes[_byteIndex] : (byte)0xFF;
             int bitShift = _isMsbBitstream ? (7 - _bitIndex) : _bitIndex;
-            bool bitIsOne = ((_tapeBytes[_byteIndex] >> bitShift) & 1) != 0;
+            bool bitIsOne = ((currentByte >> bitShift) & 1) != 0;
             int halfPeriod = bitIsOne ? Bit1HalfPeriodCycles : Bit0HalfPeriodCycles;
 
             if (_phaseCycles < halfPeriod)
@@ -1245,11 +1260,18 @@ public sealed class OraoTapeDeck
                 if (_bitIndex >= 8)
                 {
                     _bitIndex = 0;
-                    _byteIndex++;
-                    if (_byteIndex >= _tapeBytes.Length)
+                    if (_byteIndex < _tapeBytes.Length)
                     {
-                        IsPlaying = false;
-                        return false;
+                        _byteIndex++;
+                    }
+                    else
+                    {
+                        _trailingSyncBytesDone++;
+                        if (_trailingSyncBytesDone >= TapTrailingSyncBytes)
+                        {
+                            IsPlaying = false;
+                            return false;
+                        }
                     }
                 }
             }
