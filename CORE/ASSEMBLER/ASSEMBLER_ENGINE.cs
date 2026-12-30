@@ -295,7 +295,7 @@ public sealed class ASSEMBLER_ENGINE
             //
             if (useYuscii)
             {
-                l = YUSCII_HELPER.ConvertToYuscii(line);
+                l = YUSCII_HELPER.ConvertToYusciiInStrings(line);
             }
 
             DASM[n] = Check.Code_Syntax(l);

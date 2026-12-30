@@ -2320,6 +2320,34 @@ namespace ORAO_BASKET.CORE.EDITOR
                         return false;
                     }
                 }
+
+                // Decimalna konstanta %... (npr. %12, %10)
+                if (line[col] == '%' || char.IsAsciiDigit(line[col]))
+                {
+                    int decStart = col;
+                    while (decStart > 0 && char.IsAsciiDigit(line[decStart - 1]))
+                        decStart--;
+                    if (decStart > 0 && line[decStart - 1] == '%')
+                        decStart--;
+
+                    if (decStart >= 0 && line[decStart] == '%')
+                    {
+                        int decEnd = decStart + 1;
+                        while (decEnd < line.Length && char.IsAsciiDigit(line[decEnd]))
+                            decEnd++;
+
+                        if (col >= decStart && col < decEnd && decEnd > decStart + 1)
+                        {
+                            string decToken = line.Substring(decStart, decEnd - decStart);
+                            if (ASSEMBLER_LIVE_ANALYZER.TryFormatNumericTooltip(decToken, out string decInfo))
+                            {
+                                tokenKey = decToken;
+                                helpText = decInfo;
+                                return true;
+                            }
+                        }
+                    }
+                }
             }
 
             // 2. Reč (6502 mnemonik, akumulator 'A' ili ORAO BASIC ključna reč/funkcija)

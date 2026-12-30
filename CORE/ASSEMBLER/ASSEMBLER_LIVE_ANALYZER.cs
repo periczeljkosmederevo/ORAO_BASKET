@@ -150,7 +150,7 @@ public static class ASSEMBLER_LIVE_ANALYZER
 
             string line = rawLines[i];
             if (useYuscii && line.Length > 0)
-                line = YUSCII_HELPER.ConvertToYuscii(line);
+                line = YUSCII_HELPER.ConvertToYusciiInStrings(line);
 
             MainForm.Disassembly parsed;
             if (string.IsNullOrWhiteSpace(line))
@@ -399,7 +399,7 @@ public static class ASSEMBLER_LIVE_ANALYZER
                     currentDataBytes += nb;
                 }
             }
-            else if (d.Mnemonic == string.Empty && d.Number_Of_Bytes != string.Empty && d.Label != ":START ADDRESS:")
+            else if (d.Label == string.Empty && d.Mnemonic == string.Empty && d.Operand_ADDRESS_Value != string.Empty)
             {
                 AddDiagnostic(errors, i, LOCALIZATION_HELPER.GetString("mf.msg.data_out_of_range", d.Operand_ADDRESS));
             }

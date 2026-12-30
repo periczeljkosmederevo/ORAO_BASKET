@@ -1,5 +1,6 @@
 ﻿using ORAO_BASKET.CORE.ASSEMBLER;
 using ORAO_BASKET.CORE.BASIC;
+using ORAO_BASKET.CORE.CONVERTERS;
 using ORAO_BASKET.HELPERS;
 using System.Text;
 
@@ -462,7 +463,7 @@ public partial class MainForm
 
         if (result == DialogResult.OK && ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
         {
-            string text = YUSCII_HELPER.ConvertToYuscii(ASSEMBLER_IMPORT_DOCUMENT.Text);
+            string text = YUSCII_HELPER.ConvertToYusciiInStrings(ASSEMBLER_IMPORT_DOCUMENT.Text);
             File.WriteAllText(SAVE_DIALOG.FileName, text, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
         }
         else if (result == DialogResult.OK)
@@ -492,7 +493,7 @@ public partial class MainForm
             string Text = File.ReadAllText( LOAD_DIALOG.FileName, YUSCII );
 
             // Zameni YUSCII karaktere
-            Text = YUSCII_HELPER.ConvertFromYuscii(Text);
+            Text = YUSCII_HELPER.ConvertFromYusciiInStrings(Text);
 
 
             ASSEMBLER_IMPORT_DOCUMENT.Text = Text;
@@ -513,23 +514,53 @@ public partial class MainForm
             {
                 CREATE_HEXDUMP_DOCUMENT();
 
-                if (HEXDUMP.Text != string.Empty && HEXDUMP.Lines.Length <= RAM)
+                if (HEXDUMP.Lines.Length > RAM)
+                {
+                    MessageBox.Show(
+                        $"Program je veći od dostupne RAM memorije računara ORAO ({HEXDUMP.Lines.Length} > {RAM} bajtova).",
+                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+                else if (HEXDUMP.Text != string.Empty)
+                {
                     CREATE_ASSEMBLER_TAP();
+                }
             }
         }
-        else if (ASSEMBLER_HEXDUMP_BUTTON.Checked && HEXDUMP.Lines.Length <= RAM)
+        else if (ASSEMBLER_HEXDUMP_BUTTON.Checked)
         {
             bool OK = HEXDUMP_UPDATE();
 
-            if (OK && HEXDUMP.Text != string.Empty)
+            if (OK && HEXDUMP.Lines.Length > RAM)
+            {
+                MessageBox.Show(
+                    $"Program je veći od dostupne RAM memorije računara ORAO ({HEXDUMP.Lines.Length} > {RAM} bajtova).",
+                    LOCALIZATION_HELPER.GetString("mf.caption.error"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+            else if (OK && HEXDUMP.Text != string.Empty)
+            {
                 CREATE_ASSEMBLER_TAP();
+            }
         }
-        else if (ASSEMBLER_BASIC_BUTTON.Checked && BASIC.Text.Length <= RAM)
+        else if (ASSEMBLER_BASIC_BUTTON.Checked)
         {
             bool OK = BASIC_UPDATE();
 
-            if (OK && BASIC.Text != string.Empty)
+            if (OK && BASIC.Text.Length > RAM)
+            {
+                MessageBox.Show(
+                    $"BASIC program je veći od dostupne RAM memorije računara ORAO ({BASIC.Text.Length} > {RAM} znakova).\n\nZa velike asemblerske programe koristite izvoz preko DISASSEMBLER ili HEX DUMP opcije.",
+                    LOCALIZATION_HELPER.GetString("mf.caption.error"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+            else if (OK && BASIC.Text != string.Empty)
+            {
                 CREATE_BASIC_TAP();
+            }
         }
     }
 

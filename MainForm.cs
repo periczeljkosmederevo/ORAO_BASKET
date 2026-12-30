@@ -937,12 +937,32 @@ namespace ORAO_BASKET
                 if (!BASIC_UPDATE() || string.IsNullOrWhiteSpace(BASIC.Text))
                     return;
 
+                if (BASIC.Text.Length > RAM)
+                {
+                    MessageBox.Show(
+                        $"BASIC program je veći od dostupne RAM memorije računara ORAO ({BASIC.Text.Length} > {RAM} znakova).\n\nZa velike asemblerske programe koristite izvoz preko DISASSEMBLER ili HEX DUMP opcije.",
+                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+
                 SaveBasicTextAsWav(BASIC.Text, "Select BASIC WAV document", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
             }
             else
             {
                 if (!HEXDUMP_UPDATE() || HEXDUMP.Lines.Length == 0)
                     return;
+
+                if (HEXDUMP.Lines.Length > RAM)
+                {
+                    MessageBox.Show(
+                        $"Program je veći od dostupne RAM memorije računara ORAO ({HEXDUMP.Lines.Length} > {RAM} bajtova).",
+                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
 
                 SaveHexdumpAsWav(HEXDUMP.Lines, "Select ASSEMBLER WAV document", "assembler.wav", "ORAO ASSEMBLER WAV|*.assembler.wav|WAV audio|*.wav|All files|*.*");
             }

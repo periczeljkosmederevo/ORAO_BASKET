@@ -50,7 +50,13 @@
 /********************************************
  * List Of Revisions                        *
  ********************************************
+ * 30.12.2026 - Dodate metode ConvertToYusciiInStrings i                    *
+ *              ConvertFromYusciiInStrings za asembler (ne diraju labele    *
+ *              sa '_' i komentare izvan navodnika).                        *
  ********************************************/
+
+using System;
+using System.Text;
 
 namespace ORAO_BASKET.HELPERS
 {
@@ -107,6 +113,107 @@ namespace ORAO_BASKET.HELPERS
                 .Replace("|", "ć")
                 .Replace("\\", "Ć")
                 .Replace("`", "^");
+        }
+
+        /// <summary>
+        /// Pretvara UTF-8 tekst (srpska latinica) u ORAO YUSCII format samo unutar
+        /// string literala ("...") van komentara (';'). Labele (npr. :LOAD_SCENE:),
+        /// mnemonici, direktive i komentari ostaju neizmenjeni.
+        /// </summary>
+        public static string ConvertToYusciiInStrings(string text, bool replaceCaret = true)
+        {
+            return TransformAssemblerStringLiterals(text, s => ConvertToYuscii(s, replaceCaret));
+        }
+
+        /// <summary>
+        /// Pretvara ORAO YUSCII tekst nazad u UTF-8 srpsku latinicu samo unutar
+        /// string literala ("...") van komentara (';'). Znak '_' u imenima labela
+        /// (npr. :LOAD_SCENE:) više se ne pretvara u 'Ž'.
+        /// </summary>
+        public static string ConvertFromYusciiInStrings(string text)
+        {
+            return TransformAssemblerStringLiterals(text, ConvertFromYuscii);
+        }
+
+        /// <summary>
+        /// Primenjuje zadatu funkciju konverzije samo na sadržaj unutar dvostrukih
+        /// navodnika ("...") izvan komentara (';') u svakoj liniji.
+        /// Namerno ne tretira '' kao escape karakter jer u YUSCII predstavlja 'Ć'.
+        /// </summary>
+        private static string TransformAssemblerStringLiterals(string text, Func<string, string> converter)
+        {
+            if (string.IsNullOrEmpty(text) || text.IndexOf('"') < 0)
+                return text;
+
+            var sb = new StringBuilder(text.Length);
+            int i = 0;
+            int len = text.Length;
+
+            while (i < len)
+            {
+                int lineStart = i;
+                while (i < len && text[i] != '\r' && text[i] != '\n')
+                    i++;
+                int lineEnd = i;
+
+                int nlEnd = i;
+                if (nlEnd < len && text[nlEnd] == '\r')
+                    nlEnd++;
+                if (nlEnd < len && text[nlEnd] == '\n')
+                    nlEnd++;
+
+                int firstQuote = text.IndexOf('"', lineStart, lineEnd - lineStart);
+                if (firstQuote < 0)
+                {
+                    sb.Append(text, lineStart, nlEnd - lineStart);
+                    i = nlEnd;
+                    continue;
+                }
+
+                bool inString = false;
+                int literalStart = -1;
+
+                for (int p = lineStart; p < lineEnd; p++)
+                {
+                    char c = text[p];
+                    if (!inString)
+                    {
+                        if (c == ';')
+                        {
+                            sb.Append(text, p, lineEnd - p);
+                            break;
+                        }
+                        if (c == '"')
+                        {
+                            sb.Append('"');
+                            inString = true;
+                            literalStart = p + 1;
+                        }
+                        else
+                        {
+                            sb.Append(c);
+                        }
+                    }
+                    else if (c == '"')
+                    {
+                        if (p > literalStart)
+                            sb.Append(converter(text.Substring(literalStart, p - literalStart)));
+                        sb.Append('"');
+                        inString = false;
+                        literalStart = -1;
+                    }
+                }
+
+                if (inString && literalStart >= 0 && lineEnd > literalStart)
+                    sb.Append(converter(text.Substring(literalStart, lineEnd - literalStart)));
+
+                if (nlEnd > lineEnd)
+                    sb.Append(text, lineEnd, nlEnd - lineEnd);
+
+                i = nlEnd;
+            }
+
+            return sb.ToString();
         }
     }
 }
