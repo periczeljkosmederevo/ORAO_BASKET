@@ -181,16 +181,31 @@ public sealed class ASSEMBLER_ENGINE
             AppendRemBanner(sb, "REM *        DATA       *");
         }
 
-        for (int i = 0; i < hexLines.Length; i += 5)
+        const int MaxLineLength = 65;
+
+        for (int i = 0; i < hexLines.Length;)
         {
             sb.Append("DATA ");
-            int endIdx = Math.Min(i + 5, hexLines.Length);
-            for (int j = i; j < endIdx; j++)
+            int lineLen = 5; // dužina prefiksa "DATA "
+            bool first = true;
+
+            while (i < hexLines.Length)
             {
-                if (j > i)
+                string valStr = Convert.ToInt32(hexLines[i].Substring(5, 2), 16).ToString();
+                int needed = (first ? 0 : 1) + valStr.Length; // ',' + broj
+
+                if (lineLen + needed > MaxLineLength)
+                    break;
+
+                if (!first)
                     sb.Append(',');
-                sb.Append(Convert.ToInt32(hexLines[j].Substring(5, 2), 16));
+                sb.Append(valStr);
+
+                lineLen += needed;
+                first = false;
+                i++;
             }
+
             sb.Append('\n');
         }
 
