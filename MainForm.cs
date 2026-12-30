@@ -53,25 +53,28 @@
  *                                                                      *
  * For any further information please contact code author at his email. *
  ************************************************************************/
-/************************************
- * List Of Revisions                *
- ************************************
- * Major version 1.0 revision       *
- * Author : Perić Željko            *
- * Date   : 11.12.2026              *     
- * Updated to .NET 10               *
- * Implemented OraoEmulatorControl  *
- * for ORAO emulator integration.   *
- * New version 2.0                  *
- * Revizija komentara
- * Author : Perić Željko with Gemini AI
- * Date   : 27.12.2026
- * Svi komentari revidirani na srpsku latinicu.
- ************************************/
+/*****************************************
+ * List Of Revisions                     *
+ *****************************************
+ * Major version 1.0 revision            *
+ * Author : Perić Željko                 *
+ * Date   : 11.12.2026                   *     
+ * Updated to .NET 10                    *
+ * Implemented OraoEmulatorControl       *
+ * for ORAO emulator integration.        *
+ * New version 2.0                       *
+ *****************************************
+ * Revizija komentara                    *
+ * Author : Perić Željko with Gemini AI  *
+ * Date   : 27.12.2026                   *
+ * Svi komentari revidirani              *
+ * na srpsku latinicu.                   *
+ *****************************************/
 
 using ORAO_BASKET.CORE.ASSEMBLER;
 using ORAO_BASKET.CORE.AUDIO;
 using ORAO_BASKET.CORE.BASIC;
+using ORAO_BASKET.CORE.EDITOR;
 using ORAO_BASKET.EMULATOR.Controls;
 using ORAO_BASKET.HELPERS;
 
@@ -94,6 +97,7 @@ namespace ORAO_BASKET
         //
         //
         #region-   ASSEMBLER AND BASIC   -
+        private volatile bool _liveAsmUseYuscii;
         //
         // Struktura disasemblirane linije asemblerskog koda
         //
@@ -426,9 +430,7 @@ namespace ORAO_BASKET
         #endregion
         #endregion
 
-        //
-        //
-        //
+        #region-   CONSTRUCTOR   -
         public MainForm()
         {
             //
@@ -499,9 +501,8 @@ namespace ORAO_BASKET
             this.FormClosed += (_, _) => LOCALIZATION_HELPER.LanguageChanged -= OnMainFormLanguageChanged;
         }
 
-        //
-        // Inicijalizacija
-        //
+        #endregion
+
         #region-   Global Variable Initialization   -
         void Program_Initialization()
         {
@@ -816,7 +817,7 @@ namespace ORAO_BASKET
         //
         //
         //
-        #region-    GLAVNI TAB events   -
+        #region-   GLAVNI TAB EVENTS   -
         void GLAVNI_TABSelecting(object sender, TabControlCancelEventArgs e)
         {
             if (GLAVNI_TAB.SelectedIndex == 0)
@@ -1131,16 +1132,37 @@ namespace ORAO_BASKET
         #endregion
 
 
-        private volatile bool _liveAsmUseYuscii;
+        #region-   SHARED EXPORT EDITOR HELPERS   -
+        private static void ConfigureExportCodeEditor(OraoCodeEditor editor, bool isAssembler, bool isBasic)
+        {
+            editor.EnableLiveSyntaxCheck = isBasic;
+            editor.ReadOnly = !isBasic;
 
+            if (isAssembler)
+            {
+                editor.ConfigureOraoAssembler();
+            }
+            else if (isBasic)
+            {
+                editor.ConfigureOraoBasic(BasicParseMode.FinalniDokument);
+            }
+            else
+            {
+                editor.ConfigurePlainText();
+            }
+        }
+        #endregion
+
+        #region-   ASSEMBLER SYNTAX VALIDATION   -
         private Dictionary<int, string> ValidateOraoAssemblerSyntax(string sourceText)
         {
             bool useYuscii = ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked;
             var snapshot = ASSEMBLER_LIVE_ANALYZER.Analyze(sourceText, useYuscii, ignoreWarnings: false);
             return snapshot.Errors;
         }
+        #endregion
 
-
+        #region-   HELP (F10)   -
         private void MainForm_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode != Keys.F10)
@@ -1191,6 +1213,7 @@ namespace ORAO_BASKET
             e.Handled = true;
             e.SuppressKeyPress = true;
         }
+        #endregion
 
     }
 }

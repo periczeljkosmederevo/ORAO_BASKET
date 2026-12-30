@@ -1,7 +1,6 @@
 ﻿using ORAO_BASKET.CORE.ASSEMBLER;
 using ORAO_BASKET.CORE.BASIC;
 using ORAO_BASKET.CORE.CONVERTERS.IMAGE;
-using ORAO_BASKET.CORE.EDITOR;
 using ORAO_BASKET.HELPERS;
 using System.Drawing.Imaging;
 
@@ -404,25 +403,6 @@ public partial class MainForm
     void IMAGE_UPDATE_BUTTONClick(object sender, EventArgs e)
     {
         UPDATE_IMAGE_EXPORT_DOCUMENT();
-    }
-
-    private static void ConfigureExportCodeEditor(OraoCodeEditor editor, bool isAssembler, bool isBasic)
-    {
-        editor.EnableLiveSyntaxCheck = false;
-        editor.ReadOnly = !isBasic;
-
-        if (isAssembler)
-        {
-            editor.ConfigureOraoAssembler();
-        }
-        else if (isBasic)
-        {
-            editor.ConfigureOraoBasic(BasicParseMode.FinalniDokument);
-        }
-        else
-        {
-            editor.ConfigurePlainText();
-        }
     }
 
     void UPDATE_IMAGE_EXPORT_DOCUMENT()
