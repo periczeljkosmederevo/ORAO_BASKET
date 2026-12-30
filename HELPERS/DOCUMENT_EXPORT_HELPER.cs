@@ -168,7 +168,7 @@ namespace ORAO_BASKET.HELPERS
 
                 string msg = isTapeProgram
                     ? "Naziv TAP/WAV dokumenta (programa) sme da sadrži samo slova i brojeve, najviše 10 znakova, i ne sme biti rezervisano Windows ime (npr. CON, PRN, AUX, NUL)."
-                    : "Naziv dokumenta sme da sadrži samo slova i brojeve (bez razmaka i drugih znakova) i ne sme biti rezervisano Windows ime (npr. CON, PRN, AUX, NUL).";
+                    : "Naziv dokumenta sme da sadrži samo slova i brojeve i ne sme biti rezervisano Windows ime (npr. CON, PRN, AUX, NUL).";
 
                 MessageBox.Show(
                     owner,

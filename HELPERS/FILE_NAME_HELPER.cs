@@ -86,13 +86,14 @@ namespace ORAO_BASKET.HELPERS
         }
 
         /// <summary>
-        /// Proverava da li je znak ASCII slovo (A-Z, a-z) ili cifra (0-9).
+        /// Proverava da li je znak ASCII slovo (A-Z, a-z) ili cifra (0-9) ili razmak.
         /// </summary>
         public static bool IsAsciiLetterOrDigit(char c)
         {
             return (c >= 'A' && c <= 'Z')
                 || (c >= 'a' && c <= 'z')
-                || (c >= '0' && c <= '9');
+                || (c >= '0' && c <= '9')
+                || (c == ' ');
         }
 
         /// <summary>
