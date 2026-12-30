@@ -37,7 +37,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Compile Update="EMULATOR\Controls\OraoEmulatorControl.cs" />
 		<Compile Update="EMULATOR\Controls\OraoScreenControl.cs">
 			<SubType>Component</SubType>
 		</Compile>

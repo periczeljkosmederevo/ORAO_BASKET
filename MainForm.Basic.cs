@@ -166,7 +166,7 @@ public partial class MainForm
     #region -   I/O  methods  -
     void Učitaj_Osnovni_Dokument()
     {
-        Učitaj_Dokument_Dijalog.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO OSNOVNI";
+        Učitaj_Dokument_Dijalog.InitialDirectory = Path.Combine(Directory.GetCurrentDirectory(), "ORAO OSNOVNI");
         Učitaj_Dokument_Dijalog.FileName = " Izaberite dokument";
         Učitaj_Dokument_Dijalog.DefaultExt = ".osnovni.txt";
         Učitaj_Dokument_Dijalog.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src");
@@ -187,7 +187,7 @@ public partial class MainForm
 
     void Snimi_Osnovni_Dokument()
     {
-        SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO OSNOVNI";
+        SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Path.Combine(Directory.GetCurrentDirectory(), "ORAO OSNOVNI");
         SNIMI_DOKUMENT_DIJALOG.FileName = " Izaberite dokument";
         SNIMI_DOKUMENT_DIJALOG.DefaultExt = ".osnovni.txt";
         SNIMI_DOKUMENT_DIJALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src");
@@ -207,7 +207,7 @@ public partial class MainForm
 
     void Uvezi_Numerisani_Dokument()
     {
-        Učitaj_Dokument_Dijalog.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO OSNOVNI";
+        Učitaj_Dokument_Dijalog.InitialDirectory = Path.Combine(Directory.GetCurrentDirectory(), "ORAO OSNOVNI");
         Učitaj_Dokument_Dijalog.FileName = "";
         Učitaj_Dokument_Dijalog.DefaultExt = ".txt";
         Učitaj_Dokument_Dijalog.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.bas_import_num");
@@ -222,7 +222,7 @@ public partial class MainForm
         string[] rawLines;
         if (BASIC_YUSCII_CODE_TABLE_CHECKBOX.Checked)
         {
-            Encoding YUSCII = Encoding.GetEncoding("windows-1251");
+            Encoding YUSCII = DOCUMENT_EXPORT_HELPER.YusciiEncoding;
             rawLines = File.ReadAllLines(Učitaj_Dokument_Dijalog.FileName, YUSCII);
 
             /* Obrnuto YU ASCII mapiranje za ORAO
@@ -260,9 +260,9 @@ public partial class MainForm
 
     void Snimi_Numerisani_Dokument()
     {
-        Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
+        Encoding YUSCII = DOCUMENT_EXPORT_HELPER.YusciiEncoding;
 
-        SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO BASIC";
+        SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Path.Combine(Directory.GetCurrentDirectory(), "ORAO BASIC");
         SNIMI_DOKUMENT_DIJALOG.FileName = " Izaberite dokument";
         SNIMI_DOKUMENT_DIJALOG.DefaultExt = ".basic.txt";
         SNIMI_DOKUMENT_DIJALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic");
@@ -313,7 +313,7 @@ public partial class MainForm
 
         if (BASIC_YUSCII_CODE_TABLE_CHECKBOX.Checked)
         {
-            Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
+            Encoding YUSCII = DOCUMENT_EXPORT_HELPER.YusciiEncoding;
 
             /* YU ASCII za ORAO
              * [ { ] } \ | ^ ~ _ 
@@ -325,7 +325,7 @@ public partial class MainForm
             // Snimi osnovni i finalni basic dokument
             //
             #region
-            SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TEMP";
+            SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Path.Combine(Directory.GetCurrentDirectory(), "ORAO TEMP");
             SNIMI_DOKUMENT_DIJALOG.FileName = " Izaberite naziv novih dokumenta";
             SNIMI_DOKUMENT_DIJALOG.DefaultExt = "txt";
             SNIMI_DOKUMENT_DIJALOG.Filter = LOCALIZATION_HELPER.GetString("mf.bas.filter_txt");
@@ -351,7 +351,7 @@ public partial class MainForm
             // Kreiraj i snimi TAP dokument
             //
             #region
-            SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO TAP";
+            SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Path.Combine(Directory.GetCurrentDirectory(), "ORAO TAP");
             SNIMI_DOKUMENT_DIJALOG.FileName = " Izaberite naziv TAP dokumenta";
             SNIMI_DOKUMENT_DIJALOG.DefaultExt = "basic.tap";
             SNIMI_DOKUMENT_DIJALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.bas_tap");
@@ -368,19 +368,8 @@ public partial class MainForm
                 {
                     string Putanja_Dokumenta = SNIMI_DOKUMENT_DIJALOG.FileName;
 
-                    // Putanja fascikle
-                    string[] ND = Putanja_Dokumenta.Split( '\\' );
-                    string Fascikla = string.Empty;
-                    for (int i = 0; i < ND.Length - 1; i++)
-                    {
-                        Fascikla += ND[i] + "\\";
-                    }
-
-                    // Naziv dokumenta
-                    string Naziv_Dokumenta = Putanja_Dokumenta.Replace( Fascikla, "" );
-                    ND = Naziv_Dokumenta.Split('.');
-                    Naziv_Dokumenta = ND[0];
-
+                    // Putanja fascikle i osnovni naziv dokumenta
+                    (string Fascikla, string Naziv_Dokumenta) = DOCUMENT_EXPORT_HELPER.SplitFolderAndBaseName(Putanja_Dokumenta);
                     string Naziv_Programa = Naziv_Dokumenta;
 
                     //

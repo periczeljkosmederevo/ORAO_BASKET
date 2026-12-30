@@ -1181,13 +1181,20 @@ public partial class MainForm
     {
         if (e.KeyChar == (char)Keys.Return || e.KeyChar == (char)Keys.Enter)
         {
-            int Converted_SPRITE_Start_ADDRESS =
-                    Convert.ToInt32( SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Text, 16 );
-
-            SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Value =
-                Converted_SPRITE_Start_ADDRESS;
-
-            SPRITE_Start_Address = SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Text;
+            if (int.TryParse(
+                    SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Text.Trim(),
+                    System.Globalization.NumberStyles.HexNumber,
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    out int parsedAddr))
+            {
+                int clamped = Math.Clamp(
+                    parsedAddr,
+                    (int)SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Minimum,
+                    (int)SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Maximum);
+                SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Value = clamped;
+                SPRITE_ASSEMBLER_HEXADECIMAL_ADDRESS.Text = clamped.ToString("X4");
+                SPRITE_Start_Address = SPRITE_ASSEMBLER_DECIMAL_ADDRESS.Text;
+            }
         }
 
         UPDATE_SPRITE_EXPORT_DOCUMENT();
@@ -1414,7 +1421,7 @@ public partial class MainForm
 
         if (result == DialogResult.OK)
         {
-            Bitmap Import = new Bitmap( LOAD_DIALOG.FileName );
+            using var Import = new Bitmap(LOAD_DIALOG.FileName);
 
 
             MONO_BITMAP_HELPER.ReadBitmapToIntGrid(Import, Sprite_Bits, 16, 16);

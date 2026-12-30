@@ -1026,33 +1026,8 @@ namespace ORAO_BASKET
             if (string.IsNullOrWhiteSpace(basicText))
                 return;
 
-            using var dlg = new SaveFileDialog
-            {
-                InitialDirectory = Directory.Exists(Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV"))
-                    ? Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV")
-                    : Directory.GetCurrentDirectory(),
-                FileName = "PROGRAM",
-                DefaultExt = defaultExt,
-                Filter = filter,
-                Title = title,
-                SupportMultiDottedExtensions = true,
-                RestoreDirectory = true
-            };
-
-            if (dlg.ShowDialog() != DialogResult.OK)
-                return;
-
-            string rawName = Path.GetFileName(dlg.FileName);
-            int dotIdx = rawName.IndexOf('.');
-            string progName = dotIdx > 0 ? rawName.Substring(0, dotIdx) : Path.GetFileNameWithoutExtension(dlg.FileName);
-
-            ORAO_WAV_EXPORTER.ExportBasicToWav(basicText, progName, dlg.FileName);
-
-            MessageBox.Show(
-                LOCALIZATION_HELPER.GetString("mf.msg.wav_created", dlg.FileName),
-                LOCALIZATION_HELPER.GetString("mf.caption.wav_exporter"),
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            SaveWavDocument(title, defaultExt, filter, (progName, filePath) =>
+                ORAO_WAV_EXPORTER.ExportBasicToWav(basicText, progName, filePath));
         }
 
         private void SaveHexdumpAsWav(string[] hexdumpLines, string title, string defaultExt, string filter)
@@ -1060,11 +1035,16 @@ namespace ORAO_BASKET
             if (hexdumpLines == null || hexdumpLines.Length == 0)
                 return;
 
+            SaveWavDocument(title, defaultExt, filter, (progName, filePath) =>
+                ORAO_WAV_EXPORTER.ExportAssemblerToWav(hexdumpLines, progName, filePath));
+        }
+
+        private static void SaveWavDocument(string title, string defaultExt, string filter, Action<string, string> exportAction)
+        {
+            string wavDir = Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV");
             using var dlg = new SaveFileDialog
             {
-                InitialDirectory = Directory.Exists(Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV"))
-                    ? Path.Combine(Directory.GetCurrentDirectory(), "ORAO WAV")
-                    : Directory.GetCurrentDirectory(),
+                InitialDirectory = Directory.Exists(wavDir) ? wavDir : Directory.GetCurrentDirectory(),
                 FileName = "PROGRAM",
                 DefaultExt = defaultExt,
                 Filter = filter,
@@ -1076,11 +1056,8 @@ namespace ORAO_BASKET
             if (dlg.ShowDialog() != DialogResult.OK)
                 return;
 
-            string rawName = Path.GetFileName(dlg.FileName);
-            int dotIdx = rawName.IndexOf('.');
-            string progName = dotIdx > 0 ? rawName.Substring(0, dotIdx) : Path.GetFileNameWithoutExtension(dlg.FileName);
-
-            ORAO_WAV_EXPORTER.ExportAssemblerToWav(hexdumpLines, progName, dlg.FileName);
+            (_, string progName) = DOCUMENT_EXPORT_HELPER.SplitFolderAndBaseName(dlg.FileName);
+            exportAction(progName, dlg.FileName);
 
             MessageBox.Show(
                 LOCALIZATION_HELPER.GetString("mf.msg.wav_created", dlg.FileName),

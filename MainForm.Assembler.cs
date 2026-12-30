@@ -434,7 +434,7 @@ public partial class MainForm
                 }
             }
         }
-        #endregion/
+        #endregion
         //
         // Nema podataka unutar opsega labela :DATA: => :END DATA:
         //
@@ -486,7 +486,7 @@ public partial class MainForm
                 }
             }
         }
-        #endregion/
+        #endregion
 
         return Label_Ok;
     }
@@ -1775,35 +1775,20 @@ public partial class MainForm
 
     void SAVE_ASSEMBLER_DOCUMENTClick(object sender, EventArgs e)
     {
-        Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
-
-        SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO ASSEMBLER";
-        SAVE_DIALOG.FileName = "Select document";
-        SAVE_DIALOG.DefaultExt = "assembler.txt";
-        SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.asm.filter_txt");
-        SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm");
-        SAVE_DIALOG.SupportMultiDottedExtensions = true;
-        SAVE_DIALOG.RestoreDirectory = true;
+        DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
+            SAVE_DIALOG,
+            "ORAO ASSEMBLER",
+            "Select document",
+            "assembler.txt",
+            LOCALIZATION_HELPER.GetString("mf.asm.filter_txt"),
+            LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm"));
 
         DialogResult result = SAVE_DIALOG.ShowDialog();
 
         if (result == DialogResult.OK && ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
         {
-            // Zameni YUSCII karaktere
-            string Text = ASSEMBLER_IMPORT_DOCUMENT.Text.
-                    Replace( "^", "`" ).
-                    Replace( "Ć", "\\" ).
-                    Replace( "ć", "|" ).
-                    Replace( "Č", "[" ).
-                    Replace( "č", "{" ).
-                    Replace( "Đ", "]" ).
-                    Replace( "đ", "}" ).
-                    Replace( "Š", "^" ).
-                    Replace( "š", "~" ).
-                    Replace( "Ž", "_" ).
-                    Replace( "ž", "\u007f" );
-
-            File.WriteAllText(SAVE_DIALOG.FileName, Text, YUSCII);
+            string text = YUSCII_HELPER.ConvertToYuscii(ASSEMBLER_IMPORT_DOCUMENT.Text);
+            File.WriteAllText(SAVE_DIALOG.FileName, text, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
         }
         else if (result == DialogResult.OK)
         {
@@ -1813,10 +1798,10 @@ public partial class MainForm
 
     void LOAD_ASSEMBLER_DOCUMENTClick(object sender, EventArgs e)
     {
-        Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
+        Encoding YUSCII = DOCUMENT_EXPORT_HELPER.YusciiEncoding;
 
 
-        LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO ASSEMBLER";
+        LOAD_DIALOG.InitialDirectory = Path.Combine(Directory.GetCurrentDirectory(), "ORAO ASSEMBLER");
         LOAD_DIALOG.FileName = "Select document";
         LOAD_DIALOG.DefaultExt = "assembler.txt";
         LOAD_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.asm.filter_txt");

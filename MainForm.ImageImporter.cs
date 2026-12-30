@@ -621,13 +621,20 @@ public partial class MainForm
     {
         if (e.KeyChar == (char)Keys.Return || e.KeyChar == (char)Keys.Enter)
         {
-            int Converted_Image_Start_ADDRESS =
-                    Convert.ToInt32( IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Text, 16 );
-
-            IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Value =
-                Converted_Image_Start_ADDRESS;
-
-            Image_Start_Address = IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Text;
+            if (int.TryParse(
+                    IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Text.Trim(),
+                    System.Globalization.NumberStyles.HexNumber,
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    out int parsedAddr))
+            {
+                int clamped = Math.Clamp(
+                    parsedAddr,
+                    (int)IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Minimum,
+                    (int)IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Maximum);
+                IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Value = clamped;
+                IMAGE_ASSEMBLER_HEXADECIMAL_ADDRESS.Text = clamped.ToString("X4");
+                Image_Start_Address = IMAGE_ASSEMBLER_DECIMAL_ADDRESS.Text;
+            }
         }
 
         UPDATE_IMAGE_EXPORT_DOCUMENT();

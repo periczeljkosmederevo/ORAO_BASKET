@@ -124,32 +124,8 @@ public partial class MainForm
 
     void REDRAW_FONT_BITS()
     {
-        // Brzo iscrtavanje Font_Preview (8x256) preko LockBits umesto SetPixel
-        var previewRect = new Rectangle(0, 0, Font_Preview.Width, Font_Preview.Height);
-        BitmapData previewData = Font_Preview.LockBits(previewRect, ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
-        try
-        {
-            int stride = previewData.Stride;
-            byte[] buffer = new byte[stride * Font_Preview.Height];
-            for (int y = 0; y < 256; y++)
-            {
-                int rowOffset = y * stride;
-                for (int x = 0; x < 8; x++)
-                {
-                    byte v = Font_Bits[x, y] == 1 ? (byte)255 : (byte)0;
-                    int idx = rowOffset + x * 4;
-                    buffer[idx] = v;
-                    buffer[idx + 1] = v;
-                    buffer[idx + 2] = v;
-                    buffer[idx + 3] = 255;
-                }
-            }
-            Marshal.Copy(buffer, 0, previewData.Scan0, buffer.Length);
-        }
-        finally
-        {
-            Font_Preview.UnlockBits(previewData);
-        }
+        // Brzo iscrtavanje Font_Preview (8x256) preko zajedničkog LockBits helpera
+        MONO_BITMAP_HELPER.RenderIntGridToBitmap(Font_Preview, Font_Bits, 8, 256);
 
         // Brzo iscrtavanje trake slova FONT_LETTERS (256x8) preko LockBits
         Bitmap b = new Bitmap(256, 8, PixelFormat.Format32bppArgb);
@@ -1349,13 +1325,20 @@ public partial class MainForm
     {
         if (e.KeyChar == (char)Keys.Return || e.KeyChar == (char)Keys.Enter)
         {
-            int Converted_FONT_Start_ADDRESS =
-                    Convert.ToInt32( FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Text, 16 );
-
-            FONT_ASSEMBLER_DECIMAL_ADDRESS.Value =
-                Converted_FONT_Start_ADDRESS;
-
-            FONT_Start_Address = FONT_ASSEMBLER_DECIMAL_ADDRESS.Text;
+            if (int.TryParse(
+                    FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Text.Trim(),
+                    System.Globalization.NumberStyles.HexNumber,
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    out int parsedAddr))
+            {
+                int clamped = Math.Clamp(
+                    parsedAddr,
+                    (int)FONT_ASSEMBLER_DECIMAL_ADDRESS.Minimum,
+                    (int)FONT_ASSEMBLER_DECIMAL_ADDRESS.Maximum);
+                FONT_ASSEMBLER_DECIMAL_ADDRESS.Value = clamped;
+                FONT_ASSEMBLER_HEXADECIMAL_ADDRESS.Text = clamped.ToString("X4");
+                FONT_Start_Address = FONT_ASSEMBLER_DECIMAL_ADDRESS.Text;
+            }
         }
 
         UPDATE_FONT_EXPORT_DOCUMENT();
@@ -1588,7 +1571,7 @@ public partial class MainForm
 
         if (result == DialogResult.OK)
         {
-            Bitmap Import = new Bitmap( LOAD_DIALOG.FileName );
+            using var Import = new Bitmap(LOAD_DIALOG.FileName);
 
 
             MONO_BITMAP_HELPER.ReadBitmapToIntGrid(Import, Letter_Bits, 8, 8);
@@ -1821,7 +1804,7 @@ public partial class MainForm
 
         if (result == DialogResult.OK)
         {
-            Bitmap Import = new Bitmap( LOAD_DIALOG.FileName );
+            using var Import = new Bitmap(LOAD_DIALOG.FileName);
 
             int[] B = new int[256 * 8];
             int i = 0;
