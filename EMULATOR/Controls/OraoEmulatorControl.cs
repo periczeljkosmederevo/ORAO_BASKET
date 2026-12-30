@@ -1677,11 +1677,12 @@ public sealed class OraoEmulatorControl : UserControl
             Title = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_snap.title"),
             InitialDirectory = GetDumpDirectory(),
             DefaultExt = "dmp",
-            FileName = "orao_stanje.dmp",
+            FileName = "oraostanje.dmp",
             Filter = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_snap.filter")
         };
 
-        if (dialog.ShowDialog(this) != DialogResult.OK)
+        string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(dialog, "dmp", isTapeProgram: false, owner: this);
+        if (outputPath == null)
         {
             _pressedKeys.Clear();
             _keyLatchTicks.Clear();
@@ -1692,7 +1693,7 @@ public sealed class OraoEmulatorControl : UserControl
         try
         {
             byte[] data = OraoMemoryDump.CreateSnapshot32KBytes(_machine);
-            File.WriteAllBytes(dialog.FileName, data);
+            File.WriteAllBytes(outputPath, data);
         }
         catch (Exception ex)
         {
@@ -1713,11 +1714,12 @@ public sealed class OraoEmulatorControl : UserControl
             Title = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_64k.title"),
             InitialDirectory = GetDumpDirectory(),
             DefaultExt = "dmp",
-            FileName = "orao_64k.dmp",
+            FileName = "orao64k.dmp",
             Filter = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_64k.filter")
         };
 
-        if (dialog.ShowDialog(this) != DialogResult.OK)
+        string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(dialog, "dmp", isTapeProgram: false, owner: this);
+        if (outputPath == null)
         {
             _pressedKeys.Clear();
             _keyLatchTicks.Clear();
@@ -1728,7 +1730,7 @@ public sealed class OraoEmulatorControl : UserControl
         try
         {
             byte[] data = OraoMemoryDump.CreateRaw64KBytes(_machine);
-            File.WriteAllBytes(dialog.FileName, data);
+            File.WriteAllBytes(outputPath, data);
         }
         catch (Exception ex)
         {
@@ -1749,11 +1751,12 @@ public sealed class OraoEmulatorControl : UserControl
             Title = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_txt.title"),
             InitialDirectory = GetDumpDirectory(),
             DefaultExt = "txt",
-            FileName = "orao_memorija.txt",
+            FileName = "oraomemorija.txt",
             Filter = LOCALIZATION_HELPER.GetString("emu.dlg.dmp_save_txt.filter")
         };
 
-        if (dialog.ShowDialog(this) != DialogResult.OK)
+        string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(dialog, "txt", isTapeProgram: false, owner: this);
+        if (outputPath == null)
         {
             _pressedKeys.Clear();
             _keyLatchTicks.Clear();
@@ -1764,7 +1767,7 @@ public sealed class OraoEmulatorControl : UserControl
         try
         {
             string text = OraoMemoryDump.CreateHexText64K(_machine);
-            File.WriteAllText(dialog.FileName, text);
+            File.WriteAllText(outputPath, text);
         }
         catch (Exception ex)
         {

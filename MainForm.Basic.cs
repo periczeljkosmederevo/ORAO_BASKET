@@ -202,20 +202,20 @@ public partial class MainForm
 
     void Snimi_Osnovni_Dokument()
     {
-        SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Path.Combine(Directory.GetCurrentDirectory(), "ORAO OSNOVNI");
-        SNIMI_DOKUMENT_DIJALOG.FileName = " Izaberite dokument";
-        SNIMI_DOKUMENT_DIJALOG.DefaultExt = ".osnovni.txt";
-        SNIMI_DOKUMENT_DIJALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src");
-        SNIMI_DOKUMENT_DIJALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_save_src");
-        SNIMI_DOKUMENT_DIJALOG.SupportMultiDottedExtensions = true;
-        SNIMI_DOKUMENT_DIJALOG.RestoreDirectory = true;
+        DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
+            SNIMI_DOKUMENT_DIJALOG,
+            "ORAO OSNOVNI",
+            "Dokument",
+            "osnovni.txt",
+            LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src"),
+            LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_save_src"));
 
-        DialogResult OK = SNIMI_DOKUMENT_DIJALOG.ShowDialog();
+        string? Putanja_Dokumenta = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(
+            SNIMI_DOKUMENT_DIJALOG,
+            "osnovni.txt");
 
-        if (OK == DialogResult.OK)
+        if (Putanja_Dokumenta != null)
         {
-            string Putanja_Dokumenta = SNIMI_DOKUMENT_DIJALOG.FileName;
-
             File.WriteAllLines(Putanja_Dokumenta, Izvorni_Program.Lines);
         }
     }
@@ -277,22 +277,22 @@ public partial class MainForm
     {
         Encoding YUSCII = DOCUMENT_EXPORT_HELPER.YusciiEncoding;
 
-        SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Path.Combine(Directory.GetCurrentDirectory(), "ORAO BASIC");
-        SNIMI_DOKUMENT_DIJALOG.FileName = " Izaberite dokument";
-        SNIMI_DOKUMENT_DIJALOG.DefaultExt = ".basic.txt";
-        SNIMI_DOKUMENT_DIJALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic");
-        SNIMI_DOKUMENT_DIJALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_save_num");
-        SNIMI_DOKUMENT_DIJALOG.SupportMultiDottedExtensions = true;
-        SNIMI_DOKUMENT_DIJALOG.RestoreDirectory = true;
+        DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
+            SNIMI_DOKUMENT_DIJALOG,
+            "ORAO BASIC",
+            "Dokument",
+            "basic.txt",
+            LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic"),
+            LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_save_num"));
 
-        DialogResult OK = SNIMI_DOKUMENT_DIJALOG.ShowDialog();
+        string? Putanja_Dokumenta = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(
+            SNIMI_DOKUMENT_DIJALOG,
+            "basic.txt");
 
-        if (OK == DialogResult.OK)
+        if (Putanja_Dokumenta != null)
         {
             // Numeriši linije osnovnog dokumenta
             Numeriši_Osnovni_Dokument();
-
-            string Putanja_Dokumenta = SNIMI_DOKUMENT_DIJALOG.FileName;
 
             if (BASIC_YUSCII_CODE_TABLE_CHECKBOX.Checked)
             {
@@ -340,25 +340,25 @@ public partial class MainForm
             // Snimi osnovni i finalni basic dokument
             //
             #region
-            SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Path.Combine(Directory.GetCurrentDirectory(), "ORAO TEMP");
-            SNIMI_DOKUMENT_DIJALOG.FileName = " Izaberite naziv novih dokumenta";
-            SNIMI_DOKUMENT_DIJALOG.DefaultExt = "txt";
-            SNIMI_DOKUMENT_DIJALOG.Filter = LOCALIZATION_HELPER.GetString("mf.bas.filter_txt");
-            SNIMI_DOKUMENT_DIJALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_save_both");
-            SNIMI_DOKUMENT_DIJALOG.SupportMultiDottedExtensions = true;
-            SNIMI_DOKUMENT_DIJALOG.RestoreDirectory = true;
+            DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
+                SNIMI_DOKUMENT_DIJALOG,
+                "ORAO TEMP",
+                "Dokument",
+                "txt",
+                LOCALIZATION_HELPER.GetString("mf.bas.filter_txt"),
+                LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_save_both"));
 
-            DialogResult basic = SNIMI_DOKUMENT_DIJALOG.ShowDialog();
+            string? basicBasePath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(
+                SNIMI_DOKUMENT_DIJALOG,
+                string.Empty);
 
-            if (basic == DialogResult.OK)
+            if (basicBasePath != null)
             {
-                string Putanja_Dokumenta = Path.ChangeExtension(SNIMI_DOKUMENT_DIJALOG.FileName, null);
-
                 // Snimi Osnovni dokument
-                File.WriteAllLines(Putanja_Dokumenta + ".osnovni.txt", Izvorni_Program.Lines);
+                File.WriteAllLines(basicBasePath + ".osnovni.txt", Izvorni_Program.Lines);
 
                 // Snimi Finalni dokument
-                File.WriteAllLines(Putanja_Dokumenta + ".basic.txt", yusciiText.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None), YUSCII);
+                File.WriteAllLines(basicBasePath + ".basic.txt", yusciiText.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None), YUSCII);
             }
             #endregion
 
@@ -366,59 +366,14 @@ public partial class MainForm
             // Kreiraj i snimi TAP dokument
             //
             #region
-            SNIMI_DOKUMENT_DIJALOG.InitialDirectory = Path.Combine(Directory.GetCurrentDirectory(), "ORAO TAP");
-            SNIMI_DOKUMENT_DIJALOG.FileName = " Izaberite naziv TAP dokumenta";
-            SNIMI_DOKUMENT_DIJALOG.DefaultExt = "basic.tap";
-            SNIMI_DOKUMENT_DIJALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.bas_tap");
-            SNIMI_DOKUMENT_DIJALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_save_tap");
-            SNIMI_DOKUMENT_DIJALOG.SupportMultiDottedExtensions = true;
-            SNIMI_DOKUMENT_DIJALOG.RestoreDirectory = true;
-
-            bool OK = false;
-            while (!OK)
-            {
-                DialogResult tap = SNIMI_DOKUMENT_DIJALOG.ShowDialog();
-
-                if (tap == DialogResult.OK)
-                {
-                    string Putanja_Dokumenta = SNIMI_DOKUMENT_DIJALOG.FileName;
-
-                    // Putanja fascikle i osnovni naziv dokumenta
-                    (string Fascikla, string Naziv_Dokumenta) = DOCUMENT_EXPORT_HELPER.SplitFolderAndBaseName(Putanja_Dokumenta);
-                    string Naziv_Programa = Naziv_Dokumenta;
-
-                    //
-                    // Promeni slova
-                    //
-                    if (FILE_NAME_HELPER.TryPrepareTapNames(Naziv_Dokumenta, out Naziv_Programa, out Naziv_Dokumenta))
-                    {
-
-                        BASIC_TAP Create = new BASIC_TAP();
-
-                        string TAP = Create.TAP( yusciiText, Naziv_Programa );
-
-                        Putanja_Dokumenta = Fascikla + Naziv_Dokumenta + ".basic.tap";
-
-                        File.WriteAllText(Putanja_Dokumenta, TAP, YUSCII);
-
-                        OK = true;
-
-                        SNIMI_DOKUMENT_DIJALOG.Reset();
-                    }
-                    else
-                    {
-                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
-                                        LOCALIZATION_HELPER.GetString("mf.caption.error"),
-                                        MessageBoxButtons.OK,
-                                        MessageBoxIcon.Error);
-                        OK = false;
-                    }
-                }
-                else
-                {
-                    OK = true;
-                }
-            }
+            DOCUMENT_EXPORT_HELPER.SaveTapWithDialog(
+                SNIMI_DOKUMENT_DIJALOG,
+                "basic.tap",
+                LOCALIZATION_HELPER.GetString("mf.dlg.filter.bas_tap"),
+                LOCALIZATION_HELPER.GetString("mf.dlg.title.bas_save_tap"),
+                ".basic.tap",
+                beforeCreate: null,
+                programName => new BASIC_TAP().TAP(yusciiText, programName));
             #endregion
         }
         else

@@ -1100,14 +1100,19 @@ namespace ORAO_BASKET
                 RestoreDirectory = true
             };
 
-            if (dlg.ShowDialog() != DialogResult.OK)
+            string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(
+                dlg,
+                defaultExt,
+                isTapeProgram: true);
+
+            if (outputPath == null)
                 return;
 
-            (_, string progName) = DOCUMENT_EXPORT_HELPER.SplitFolderAndBaseName(dlg.FileName);
-            exportAction(progName, dlg.FileName);
+            (_, string progName) = DOCUMENT_EXPORT_HELPER.SplitFolderAndBaseName(outputPath);
+            exportAction(progName, outputPath);
 
             MessageBox.Show(
-                LOCALIZATION_HELPER.GetString("mf.msg.wav_created", dlg.FileName),
+                LOCALIZATION_HELPER.GetString("mf.msg.wav_created", outputPath),
                 LOCALIZATION_HELPER.GetString("mf.caption.wav_exporter"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);

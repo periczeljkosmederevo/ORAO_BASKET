@@ -41,42 +41,48 @@ public partial class MainForm
 
     void IMAGE_SAVE_EXPORT_DOCUMENTClick(object sender, EventArgs e)
     {
+        string outputSuffix = "txt";
         if (IMAGE_BASIC_BUTTON.Checked)
         {
             if (IMAGE_SET_LINE_NUMBERS.Checked)
             {
+                outputSuffix = "basic.txt";
                 DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                    SAVE_DIALOG, "ORAO BASIC", "Select document", "basic.txt",
+                    SAVE_DIALOG, "ORAO BASIC", "Dokument", outputSuffix,
                     LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic"),
                     LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic"));
             }
             else
             {
+                outputSuffix = "osnovni.txt";
                 DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                    SAVE_DIALOG, "ORAO OSNOVNI", "Select document", "osnovni.txt",
+                    SAVE_DIALOG, "ORAO OSNOVNI", "Dokument", outputSuffix,
                     LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src"),
                     LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic_src"));
             }
         }
         else if (IMAGE_HEXDUMP_BUTTON.Checked)
         {
+            outputSuffix = "hexdump.txt";
             DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                SAVE_DIALOG, "ORAO HEXDUMP", "Select document", "hexdump.txt",
+                SAVE_DIALOG, "ORAO HEXDUMP", "Dokument", outputSuffix,
                 LOCALIZATION_HELPER.GetString("mf.dlg.filter.hexdump"),
                 LOCALIZATION_HELPER.GetString("mf.dlg.title.save_hexdump"));
         }
         else if (IMAGE_ASSEMBLER_BUTTON.Checked)
         {
+            outputSuffix = "assembler.txt";
             DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                SAVE_DIALOG, "ORAO ASSEMBLER", "Select document", "assembler.txt",
+                SAVE_DIALOG, "ORAO ASSEMBLER", "Dokument", outputSuffix,
                 "Assembler documents|*.assembler.txt|Text documents|*.txt|All documents|*.*",
                 LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm"));
         }
 
-        if (SAVE_DIALOG.ShowDialog() == DialogResult.OK)
+        string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(SAVE_DIALOG, outputSuffix);
+        if (outputPath != null)
         {
             UPDATE_IMAGE_EXPORT_DOCUMENT();
-            File.WriteAllLines(SAVE_DIALOG.FileName, IMAGE_EXPORT_DOCUMENT.Lines, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
+            File.WriteAllLines(outputPath, IMAGE_EXPORT_DOCUMENT.Lines, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
         }
     }
 

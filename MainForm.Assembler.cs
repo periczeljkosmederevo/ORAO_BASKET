@@ -411,10 +411,12 @@ public partial class MainForm
 
     void SAVE_EXPORT_DOCUMENTClick(object sender, EventArgs e)
     {
+        string outputSuffix = "txt";
         if (ASSEMBLER_DISASSEMBLER_BUTTON.Checked)
         {
+            outputSuffix = "disassembler.txt";
             DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                SAVE_DIALOG, "ORAO DISASSEMBLER", "Select document", "disassembler.txt",
+                SAVE_DIALOG, "ORAO DISASSEMBLER", "Dokument", outputSuffix,
                 LOCALIZATION_HELPER.GetString("mf.dlg.filter.dasm"),
                 LOCALIZATION_HELPER.GetString("mf.dlg.title.save_dasm"));
         }
@@ -422,30 +424,34 @@ public partial class MainForm
         {
             if (ASSEMBLER_SET_LINE_NUMBERS.Checked)
             {
+                outputSuffix = "basic.txt";
                 DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                    SAVE_DIALOG, "ORAO BASIC", "Select document", "basic.txt",
+                    SAVE_DIALOG, "ORAO BASIC", "Dokument", outputSuffix,
                     LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic"),
                     LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic"));
             }
             else
             {
+                outputSuffix = "osnovni.txt";
                 DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                    SAVE_DIALOG, "ORAO OSNOVNI", "Select document", "osnovni.txt",
+                    SAVE_DIALOG, "ORAO OSNOVNI", "Dokument", outputSuffix,
                     LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src"),
                     LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic_src"));
             }
         }
         else if (ASSEMBLER_HEXDUMP_BUTTON.Checked)
         {
+            outputSuffix = "hexdump.txt";
             DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                SAVE_DIALOG, "ORAO HEXDUMP", "Select document", "hexdump.txt",
+                SAVE_DIALOG, "ORAO HEXDUMP", "Dokument", outputSuffix,
                 LOCALIZATION_HELPER.GetString("mf.dlg.filter.hexdump"),
                 LOCALIZATION_HELPER.GetString("mf.dlg.title.save_hexdump"));
         }
 
-        if (SAVE_DIALOG.ShowDialog() == DialogResult.OK)
+        string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(SAVE_DIALOG, outputSuffix);
+        if (outputPath != null)
         {
-            File.WriteAllLines(SAVE_DIALOG.FileName, ASSEMBLER_EXPORT_DOCUMENT.Lines, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
+            File.WriteAllLines(outputPath, ASSEMBLER_EXPORT_DOCUMENT.Lines, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
         }
     }
 
@@ -454,21 +460,21 @@ public partial class MainForm
         DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
             SAVE_DIALOG,
             "ORAO ASSEMBLER",
-            "Select document",
+            "Dokument",
             "assembler.txt",
             LOCALIZATION_HELPER.GetString("mf.asm.filter_txt"),
             LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm"));
 
-        DialogResult result = SAVE_DIALOG.ShowDialog();
+        string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(SAVE_DIALOG, "assembler.txt");
 
-        if (result == DialogResult.OK && ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
+        if (outputPath != null && ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
         {
             string text = YUSCII_HELPER.ConvertToYusciiInStrings(ASSEMBLER_IMPORT_DOCUMENT.Text);
-            File.WriteAllText(SAVE_DIALOG.FileName, text, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
+            File.WriteAllText(outputPath, text, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
         }
-        else if (result == DialogResult.OK)
+        else if (outputPath != null)
         {
-            File.WriteAllLines(SAVE_DIALOG.FileName, ASSEMBLER_IMPORT_DOCUMENT.Lines, Encoding.UTF8);
+            File.WriteAllLines(outputPath, ASSEMBLER_IMPORT_DOCUMENT.Lines, Encoding.UTF8);
         }
     }
 

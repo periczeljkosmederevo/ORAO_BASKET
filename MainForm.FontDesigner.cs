@@ -696,42 +696,48 @@ public partial class MainForm
 
     void FONT_SAVE_EXPORT_DOCUMENTClick(object sender, EventArgs e)
     {
+        string outputSuffix = "txt";
         if (FONT_BASIC_BUTTON.Checked)
         {
             if (FONT_SET_LINE_NUMBERS.Checked)
             {
+                outputSuffix = "basic.txt";
                 DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                    SAVE_DIALOG, "ORAO BASIC", "Select document", "basic.txt",
+                    SAVE_DIALOG, "ORAO BASIC", "Dokument", outputSuffix,
                     LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic"),
                     LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic"));
             }
             else
             {
+                outputSuffix = "osnovni.txt";
                 DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                    SAVE_DIALOG, "ORAO OSNOVNI", "Select document", "osnovni.txt",
+                    SAVE_DIALOG, "ORAO OSNOVNI", "Dokument", outputSuffix,
                     LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src"),
                     LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic_src"));
             }
         }
         else if (FONT_HEXDUMP_BUTTON.Checked)
         {
+            outputSuffix = "hexdump.txt";
             DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                SAVE_DIALOG, "ORAO HEXDUMP", "Select document", "hexdump.txt",
+                SAVE_DIALOG, "ORAO HEXDUMP", "Dokument", outputSuffix,
                 LOCALIZATION_HELPER.GetString("mf.dlg.filter.hexdump"),
                 LOCALIZATION_HELPER.GetString("mf.dlg.title.save_hexdump"));
         }
         else if (FONT_ASSEMBLER_BUTTON.Checked)
         {
+            outputSuffix = "assembler.txt";
             DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                SAVE_DIALOG, "ORAO ASSEMBLER", "Select document", "assembler.txt",
+                SAVE_DIALOG, "ORAO ASSEMBLER", "Dokument", outputSuffix,
                 "Assembler documents|*.assembler.txt|Text documents|*.txt|All documents|*.*",
                 LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm"));
         }
 
-        if (SAVE_DIALOG.ShowDialog() == DialogResult.OK)
+        string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(SAVE_DIALOG, outputSuffix);
+        if (outputPath != null)
         {
             UPDATE_FONT_EXPORT_DOCUMENT();
-            File.WriteAllLines(SAVE_DIALOG.FileName, FONT_EXPORT_DOCUMENT.Lines, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
+            File.WriteAllLines(outputPath, FONT_EXPORT_DOCUMENT.Lines, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
         }
     }
 
@@ -803,16 +809,16 @@ public partial class MainForm
         Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
 
         SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO LETTERS";
-        SAVE_DIALOG.FileName = "Select document";
+        SAVE_DIALOG.FileName = "Slovo";
         SAVE_DIALOG.DefaultExt = "letter.txt";
         SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.letter");
         SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_letter");
         SAVE_DIALOG.SupportMultiDottedExtensions = true;
         SAVE_DIALOG.RestoreDirectory = true;
 
-        DialogResult result = SAVE_DIALOG.ShowDialog();
+        string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(SAVE_DIALOG, "letter.txt");
 
-        if (result == DialogResult.OK)
+        if (outputPath != null)
         {
 
             string Letter_Bytes = string.Empty;
@@ -826,7 +832,7 @@ public partial class MainForm
 
             Letter_Bytes = Letter_Bytes.TrimEnd(',');
 
-            File.WriteAllText(SAVE_DIALOG.FileName, Letter_Bytes, YUSCII);
+            File.WriteAllText(outputPath, Letter_Bytes, YUSCII);
         }
 
     }
@@ -1025,16 +1031,16 @@ public partial class MainForm
         Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
 
         SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO FONTS";
-        SAVE_DIALOG.FileName = "Select document";
+        SAVE_DIALOG.FileName = "Font";
         SAVE_DIALOG.DefaultExt = "font.txt";
         SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.font");
         SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_font");
         SAVE_DIALOG.SupportMultiDottedExtensions = true;
         SAVE_DIALOG.RestoreDirectory = true;
 
-        DialogResult result = SAVE_DIALOG.ShowDialog();
+        string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(SAVE_DIALOG, "font.txt");
 
-        if (result == DialogResult.OK)
+        if (outputPath != null)
         {
 
             string Font_Bytes = string.Empty;
@@ -1048,7 +1054,7 @@ public partial class MainForm
 
             Font_Bytes = Font_Bytes.TrimEnd(',');
 
-            File.WriteAllText(SAVE_DIALOG.FileName, Font_Bytes, YUSCII);
+            File.WriteAllText(outputPath, Font_Bytes, YUSCII);
         }
     }
 

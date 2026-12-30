@@ -1,5 +1,6 @@
 ﻿/******************************************************************************
  * Class name    : DOCUMENT_EXPORT_HELPER                                     *
+ * Revizija      : 30.12.2026 - Validacija imena (samo slova i brojevi)       *
  * Class ver.    : 1.0                                                        *
  * Created by    : MS Visual Studio 2026                                      *
  * Code author   : Perić Željko with Gemini AI                                *
@@ -78,22 +79,114 @@ namespace ORAO_BASKET.HELPERS
             dialog.RestoreDirectory = true;
         }
 
+        private static readonly string[] KnownMultiExtensions =
+        {
+            ".disassembler.txt",
+            ".assembler.tap",
+            ".assembler.wav",
+            ".assembler.txt",
+            ".hexdump.txt",
+            ".osnovni.txt",
+            ".letter.txt",
+            ".sprite.txt",
+            ".basic.tap",
+            ".basic.wav",
+            ".basic.txt",
+            ".font.txt",
+            ".tap",
+            ".wav",
+            ".txt",
+            ".dmp"
+        };
+
         /// <summary>
-        /// Izdvaja folder (sa završnom kosom crtom) i osnovni naziv fajla (pre prve tačke).
+        /// Izdvaja folder (sa završnom kosom crtom) i osnovni naziv fajla
+        /// uklanjanjem poznate ORAO ekstenzije (ili poslednje ekstenzije).
         /// </summary>
         public static (string Folder, string BaseName) SplitFolderAndBaseName(string filePath)
         {
             string dir = Path.GetDirectoryName(filePath) ?? string.Empty;
             string folder = dir.Length > 0 ? dir + Path.DirectorySeparatorChar : string.Empty;
             string fileName = Path.GetFileName(filePath);
-            int dotIndex = fileName.IndexOf('.');
-            string baseName = dotIndex >= 0 ? fileName.Substring(0, dotIndex) : fileName;
-            return (folder, baseName);
+
+            foreach (string ext in KnownMultiExtensions)
+            {
+                if (fileName.EndsWith(ext, StringComparison.OrdinalIgnoreCase))
+                {
+                    return (folder, fileName.Substring(0, fileName.Length - ext.Length));
+                }
+            }
+
+            return (folder, Path.GetFileNameWithoutExtension(fileName));
         }
 
         /// <summary>
-        /// Prikazuje SaveFileDialog za TAP fajl, normalizuje naziv programa (maks. 10 znakova)
-        /// preko FILE_NAME_HELPER i snima generisani TAP sadržaj.
+        /// Prikazuje SaveFileDialog i zahteva da naziv dokumenta sadrži samo slova i brojeve
+        /// (za TAP i WAV najviše 10 znakova). Vraća validiranu putanju ili null ako je otkazano.
+        /// </summary>
+        public static string? ShowValidatedSaveDialog(
+            SaveFileDialog dialog,
+            string outputSuffix,
+            bool isTapeProgram = false,
+            IWin32Window? owner = null,
+            string? resetFileName = null)
+        {
+            string normalizedSuffix = string.IsNullOrEmpty(outputSuffix)
+                ? string.Empty
+                : (outputSuffix.StartsWith('.') ? outputSuffix : "." + outputSuffix);
+
+            if (!string.IsNullOrEmpty(dialog.FileName))
+            {
+                (string initFolder, string initName) = SplitFolderAndBaseName(dialog.FileName);
+                if (initFolder.Length > 0)
+                    dialog.InitialDirectory = initFolder.TrimEnd(Path.DirectorySeparatorChar);
+                dialog.FileName = initName;
+            }
+
+            while (true)
+            {
+                DialogResult result = owner != null ? dialog.ShowDialog(owner) : dialog.ShowDialog();
+                if (result != DialogResult.OK)
+                {
+                    if (resetFileName != null)
+                        dialog.FileName = resetFileName;
+                    return null;
+                }
+
+                (string folder, string rawName) = SplitFolderAndBaseName(dialog.FileName);
+
+                bool valid = isTapeProgram
+                    ? FILE_NAME_HELPER.TryPrepareTapNames(rawName, out _, out string safeFileName)
+                    : FILE_NAME_HELPER.TryPrepareDocumentName(rawName, out safeFileName);
+
+                if (valid)
+                {
+                    if (resetFileName != null)
+                        dialog.FileName = resetFileName;
+                    return folder + safeFileName + normalizedSuffix;
+                }
+
+                string msg = isTapeProgram
+                    ? "Naziv TAP/WAV dokumenta (programa) sme da sadrži samo slova i brojeve, najviše 10 znakova, i ne sme biti rezervisano Windows ime (npr. CON, PRN, AUX, NUL)."
+                    : "Naziv dokumenta sme da sadrži samo slova i brojeve (bez razmaka i drugih znakova) i ne sme biti rezervisano Windows ime (npr. CON, PRN, AUX, NUL).";
+
+                MessageBox.Show(
+                    owner,
+                    msg,
+                    LOCALIZATION_HELPER.GetString("mf.caption.error"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                // Vrati samo ime fajla u polje dijaloga (bez pune putanje)
+                if (folder.Length > 0)
+                    dialog.InitialDirectory = folder.TrimEnd(Path.DirectorySeparatorChar);
+                dialog.FileName = rawName;
+            }
+        }
+
+        /// <summary>
+        /// Prikazuje SaveFileDialog za TAP fajl, validira naziv programa (samo slova i brojevi,
+        /// maks. 10 znakova) preko FILE_NAME_HELPER i snima generisani TAP sadržaj.
         /// </summary>
         public static bool SaveTapWithDialog(
             SaveFileDialog tapDialog,
@@ -107,37 +200,28 @@ namespace ORAO_BASKET.HELPERS
             ConfigureSaveDialog(
                 tapDialog,
                 "ORAO TAP",
-                "Select TAP document",
+                "PROGRAM",
                 defaultExt,
                 filter,
                 title);
 
-            while (true)
-            {
-                if (tapDialog.ShowDialog() != DialogResult.OK)
-                {
-                    tapDialog.FileName = "Select TAP document";
-                    return true;
-                }
+            string? outputPath = ShowValidatedSaveDialog(
+                tapDialog,
+                outputSuffix,
+                isTapeProgram: true,
+                owner: null,
+                resetFileName: "PROGRAM");
 
-                (string folder, string rawName) = SplitFolderAndBaseName(tapDialog.FileName);
+            if (outputPath == null)
+                return true;
 
-                if (FILE_NAME_HELPER.TryPrepareTapNames(rawName, out string yusciiProgramName, out string safeFileName))
-                {
-                    beforeCreate?.Invoke();
-                    string tapContent = buildTapContent(yusciiProgramName);
-                    string outputPath = folder + safeFileName + outputSuffix;
-                    File.WriteAllText(outputPath, tapContent, YusciiEncoding);
-                    tapDialog.FileName = "Select TAP document";
-                    return true;
-                }
+            (_, string safeName) = SplitFolderAndBaseName(outputPath);
+            string yusciiProgramName = safeName.PadRight(FILE_NAME_HELPER.MaxTapeNameLength, ' ');
 
-                MessageBox.Show(
-                    LOCALIZATION_HELPER.GetString("mf.msg.tap_name_max10"),
-                    LOCALIZATION_HELPER.GetString("mf.caption.error"),
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-            }
+            beforeCreate?.Invoke();
+            string tapContent = buildTapContent(yusciiProgramName);
+            File.WriteAllText(outputPath, tapContent, YusciiEncoding);
+            return true;
         }
     }
 }

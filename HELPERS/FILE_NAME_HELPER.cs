@@ -1,5 +1,6 @@
 ﻿/******************************************************************************
  * Class name    : FILE_NAME_HELPER                                            *
+ * Revizija      : 30.12.2026 - Samo slova i brojevi u imenima dokumenata     *
  * Class ver.    : 1.0                                                        *
  * Created by    : MS Visual Studio 2026                                      *
  * Code author   : Perić Željko with Gemini AI                                *
@@ -56,6 +57,13 @@ namespace ORAO_BASKET.HELPERS
     {
         public const int MaxTapeNameLength = 10;
 
+        private static readonly HashSet<string> ReservedWindowsNames = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "CON", "PRN", "AUX", "NUL",
+            "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
+            "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9"
+        };
+
         /// <summary>
         /// Zamenjuje srpske dijakritike (Š š Đ đ Č č Ć ć Ž ž) ASCII ekvivalentima.
         /// </summary>
@@ -78,21 +86,96 @@ namespace ORAO_BASKET.HELPERS
         }
 
         /// <summary>
-        /// Normalizuje naziv programa za ORAO TAP/WAV zaglavlje:
-        /// Trim, YUSCII konverzija, skraćivanje na 10 znakova i dopuna razmacima do 10.
+        /// Proverava da li je znak ASCII slovo (A-Z, a-z) ili cifra (0-9).
         /// </summary>
-        public static string NormalizeTapeProgramName(string? name, bool replaceCaret = true)
+        public static bool IsAsciiLetterOrDigit(char c)
         {
-            string converted = YUSCII_HELPER.ConvertToYuscii((name ?? string.Empty).Trim(), replaceCaret);
-            if (converted.Length > MaxTapeNameLength)
-                converted = converted.Substring(0, MaxTapeNameLength);
-
-            return converted.PadRight(MaxTapeNameLength, ' ');
+            return (c >= 'A' && c <= 'Z')
+                || (c >= 'a' && c <= 'z')
+                || (c >= '0' && c <= '9');
         }
 
         /// <summary>
-        /// Priprema YUSCII naziv programa (strogo do 10 znakova, dopunjen razmacima)
-        /// i bezbedno ime fajla bez dijakritika. Vraća false ako naziv prelazi 10 znakova.
+        /// Proverava da li je naziv rezervisano Windows ime uređaja (CON, PRN, AUX, NUL, COM1-9, LPT1-9).
+        /// </summary>
+        public static bool IsReservedWindowsName(string? name)
+        {
+            return !string.IsNullOrEmpty(name) && ReservedWindowsNames.Contains(name);
+        }
+
+        /// <summary>
+        /// Uklanja srpske dijakritike i zadržava isključivo ASCII slova i brojeve.
+        /// </summary>
+        public static string KeepOnlyLettersAndDigits(string? name)
+        {
+            string normalized = RemoveDiacritics(name);
+            if (normalized.Length == 0)
+                return string.Empty;
+
+            var chars = new char[normalized.Length];
+            int count = 0;
+            foreach (char c in normalized)
+            {
+                if (IsAsciiLetterOrDigit(c))
+                    chars[count++] = c;
+            }
+
+            return count == 0 ? string.Empty : new string(chars, 0, count);
+        }
+
+        /// <summary>
+        /// Validira naziv dokumenta: sme da sadrži samo slova i brojeve (srpski dijakritici
+        /// se zamenjuju ASCII slovima) i ne sme biti rezervisano Windows ime.
+        /// </summary>
+        public static bool TryPrepareDocumentName(string? rawName, out string safeFileName)
+        {
+            string normalized = RemoveDiacritics(rawName ?? string.Empty);
+            if (normalized.Length == 0)
+            {
+                safeFileName = string.Empty;
+                return false;
+            }
+
+            foreach (char c in normalized)
+            {
+                if (!IsAsciiLetterOrDigit(c))
+                {
+                    safeFileName = string.Empty;
+                    return false;
+                }
+            }
+
+            if (IsReservedWindowsName(normalized))
+            {
+                safeFileName = string.Empty;
+                return false;
+            }
+
+            safeFileName = normalized;
+            return true;
+        }
+
+        /// <summary>
+        /// Normalizuje naziv programa za ORAO TAP/WAV zaglavlje:
+        /// uklanja dijakritike, zadržava samo slova i brojeve, skraćuje na 10 znakova
+        /// i dopunjuje razmacima do 10.
+        /// </summary>
+        public static string NormalizeTapeProgramName(string? name, bool replaceCaret = true)
+        {
+            _ = replaceCaret;
+            string cleaned = KeepOnlyLettersAndDigits((name ?? string.Empty).Trim());
+            if (cleaned.Length == 0 || IsReservedWindowsName(cleaned))
+                cleaned = "PROGRAM";
+
+            if (cleaned.Length > MaxTapeNameLength)
+                cleaned = cleaned.Substring(0, MaxTapeNameLength);
+
+            return cleaned.PadRight(MaxTapeNameLength, ' ');
+        }
+
+        /// <summary>
+        /// Priprema naziv programa za TAP/WAV zaglavlje (strogo do 10 znakova, dopunjen razmacima)
+        /// i bezbedno ime fajla koje sadrži samo slova i brojeve.
         /// </summary>
         public static bool TryPrepareTapNames(
             string rawName,
@@ -100,16 +183,16 @@ namespace ORAO_BASKET.HELPERS
             out string safeFileName,
             bool replaceCaret = false)
         {
-            string converted = YUSCII_HELPER.ConvertToYuscii(rawName ?? string.Empty, replaceCaret);
-            if (converted.Length > MaxTapeNameLength)
+            _ = replaceCaret;
+            if (!TryPrepareDocumentName(rawName, out string cleaned) || cleaned.Length > MaxTapeNameLength)
             {
                 yusciiProgramName = string.Empty;
                 safeFileName = string.Empty;
                 return false;
             }
 
-            yusciiProgramName = converted.PadRight(MaxTapeNameLength, ' ');
-            safeFileName = RemoveDiacritics(rawName);
+            yusciiProgramName = cleaned.PadRight(MaxTapeNameLength, ' ');
+            safeFileName = cleaned;
             return true;
         }
     }

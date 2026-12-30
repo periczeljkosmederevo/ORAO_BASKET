@@ -562,42 +562,48 @@ public partial class MainForm
 
     void SPRITE_SAVE_EXPORT_DOCUMENTClick(object sender, EventArgs e)
     {
+        string outputSuffix = "txt";
         if (SPRITE_BASIC_BUTTON.Checked)
         {
             if (SPRITE_SET_LINE_NUMBERS.Checked)
             {
+                outputSuffix = "basic.txt";
                 DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                    SAVE_DIALOG, "ORAO BASIC", "Select document", "basic.txt",
+                    SAVE_DIALOG, "ORAO BASIC", "Dokument", outputSuffix,
                     LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic"),
                     LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic"));
             }
             else
             {
+                outputSuffix = "osnovni.txt";
                 DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                    SAVE_DIALOG, "ORAO OSNOVNI", "Select document", "osnovni.txt",
+                    SAVE_DIALOG, "ORAO OSNOVNI", "Dokument", outputSuffix,
                     LOCALIZATION_HELPER.GetString("mf.dlg.filter.basic_src"),
                     LOCALIZATION_HELPER.GetString("mf.dlg.title.save_basic_src"));
             }
         }
         else if (SPRITE_HEXDUMP_BUTTON.Checked)
         {
+            outputSuffix = "hexdump.txt";
             DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                SAVE_DIALOG, "ORAO HEXDUMP", "Select document", "hexdump.txt",
+                SAVE_DIALOG, "ORAO HEXDUMP", "Dokument", outputSuffix,
                 LOCALIZATION_HELPER.GetString("mf.dlg.filter.hexdump"),
                 LOCALIZATION_HELPER.GetString("mf.dlg.title.save_hexdump"));
         }
         else if (SPRITE_ASSEMBLER_BUTTON.Checked)
         {
+            outputSuffix = "assembler.txt";
             DOCUMENT_EXPORT_HELPER.ConfigureSaveDialog(
-                SAVE_DIALOG, "ORAO ASSEMBLER", "Select document", "assembler.txt",
+                SAVE_DIALOG, "ORAO ASSEMBLER", "Dokument", outputSuffix,
                 "Assembler documents|*.assembler.txt|Text documents|*.txt|All documents|*.*",
                 LOCALIZATION_HELPER.GetString("mf.dlg.title.save_asm"));
         }
 
-        if (SAVE_DIALOG.ShowDialog() == DialogResult.OK)
+        string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(SAVE_DIALOG, outputSuffix);
+        if (outputPath != null)
         {
             UPDATE_SPRITE_EXPORT_DOCUMENT();
-            File.WriteAllLines(SAVE_DIALOG.FileName, SPRITE_EXPORT_DOCUMENT.Lines, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
+            File.WriteAllLines(outputPath, SPRITE_EXPORT_DOCUMENT.Lines, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
         }
     }
 
@@ -667,16 +673,16 @@ public partial class MainForm
         Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
 
         SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO SPRITES";
-        SAVE_DIALOG.FileName = "Select document";
-        SAVE_DIALOG.DefaultExt = "basic.txt";
+        SAVE_DIALOG.FileName = "Sprajt";
+        SAVE_DIALOG.DefaultExt = "sprite.txt";
         SAVE_DIALOG.Filter = LOCALIZATION_HELPER.GetString("mf.dlg.filter.sprite");
         SAVE_DIALOG.Title = LOCALIZATION_HELPER.GetString("mf.dlg.title.save_sprite");
         SAVE_DIALOG.SupportMultiDottedExtensions = true;
         SAVE_DIALOG.RestoreDirectory = true;
 
-        DialogResult result = SAVE_DIALOG.ShowDialog();
+        string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(SAVE_DIALOG, "sprite.txt");
 
-        if (result == DialogResult.OK)
+        if (outputPath != null)
         {
 
             string Sprite_Bytes = string.Empty;
@@ -690,7 +696,7 @@ public partial class MainForm
 
             Sprite_Bytes = Sprite_Bytes.TrimEnd(',');
 
-            File.WriteAllText(SAVE_DIALOG.FileName, Sprite_Bytes, YUSCII);
+            File.WriteAllText(outputPath, Sprite_Bytes, YUSCII);
         }
 
     }

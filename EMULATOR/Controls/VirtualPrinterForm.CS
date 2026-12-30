@@ -318,10 +318,12 @@ namespace ORAO_BASKET.EMULATOR.Controls
             using var dlg = new SaveFileDialog
             {
                 Filter = LOCALIZATION_HELPER.GetString("emu.printer.dlg.filter", "Text files (*.txt)|*.txt|All files (*.*)|*.*"),
-                FileName = "orao_print.txt"
+                DefaultExt = "txt",
+                FileName = "oraoprint.txt"
             };
-            if (dlg.ShowDialog(this) == DialogResult.OK)
-                File.WriteAllText(dlg.FileName, _engine.GetPlainText(), Encoding.UTF8);
+            string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(dlg, "txt", isTapeProgram: false, owner: this);
+            if (outputPath != null)
+                File.WriteAllText(outputPath, _engine.GetPlainText(), Encoding.UTF8);
         }
 
         private void PrintToWindows()
