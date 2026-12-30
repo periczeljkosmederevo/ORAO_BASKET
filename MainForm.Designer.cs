@@ -1167,7 +1167,7 @@ namespace ORAO_BASKET
             IMAGE_EXPORT_DOCUMENT.GutterBackColor = Color.FromArgb(20, 56, 128);
             IMAGE_EXPORT_DOCUMENT.GutterForeColor = Color.White;
             IMAGE_EXPORT_DOCUMENT.Location = new Point(3, 25);
-            IMAGE_EXPORT_DOCUMENT.MaxLength = 65536;
+            IMAGE_EXPORT_DOCUMENT.MaxLength = 2147483647;
             IMAGE_EXPORT_DOCUMENT.Name = "IMAGE_EXPORT_DOCUMENT";
             IMAGE_EXPORT_DOCUMENT.ReadOnly = true;
             IMAGE_EXPORT_DOCUMENT.Size = new Size(458, 657);
@@ -1747,7 +1747,7 @@ namespace ORAO_BASKET
             ASSEMBLER_IMPORT_DOCUMENT.GutterBackColor = Color.FromArgb(20, 56, 128);
             ASSEMBLER_IMPORT_DOCUMENT.GutterForeColor = Color.White;
             ASSEMBLER_IMPORT_DOCUMENT.Location = new Point(3, 25);
-            ASSEMBLER_IMPORT_DOCUMENT.MaxLength = 65536;
+            ASSEMBLER_IMPORT_DOCUMENT.MaxLength = 2147483647;
             ASSEMBLER_IMPORT_DOCUMENT.Name = "ASSEMBLER_IMPORT_DOCUMENT";
             ASSEMBLER_IMPORT_DOCUMENT.Size = new Size(392, 655);
             ASSEMBLER_IMPORT_DOCUMENT.TabIndex = 3;
@@ -1775,7 +1775,7 @@ namespace ORAO_BASKET
             ASSEMBLER_EXPORT_DOCUMENT.GutterBackColor = Color.FromArgb(20, 56, 128);
             ASSEMBLER_EXPORT_DOCUMENT.GutterForeColor = Color.White;
             ASSEMBLER_EXPORT_DOCUMENT.Location = new Point(3, 25);
-            ASSEMBLER_EXPORT_DOCUMENT.MaxLength = 65536;
+            ASSEMBLER_EXPORT_DOCUMENT.MaxLength = 2147483647;
             ASSEMBLER_EXPORT_DOCUMENT.Name = "ASSEMBLER_EXPORT_DOCUMENT";
             ASSEMBLER_EXPORT_DOCUMENT.ReadOnly = true;
             ASSEMBLER_EXPORT_DOCUMENT.Size = new Size(369, 655);
@@ -2174,7 +2174,7 @@ namespace ORAO_BASKET
             SPRITE_EXPORT_DOCUMENT.GutterBackColor = Color.FromArgb(20, 56, 128);
             SPRITE_EXPORT_DOCUMENT.GutterForeColor = Color.White;
             SPRITE_EXPORT_DOCUMENT.Location = new Point(3, 26);
-            SPRITE_EXPORT_DOCUMENT.MaxLength = 65536;
+            SPRITE_EXPORT_DOCUMENT.MaxLength = 2147483647;
             SPRITE_EXPORT_DOCUMENT.Name = "SPRITE_EXPORT_DOCUMENT";
             SPRITE_EXPORT_DOCUMENT.ReadOnly = true;
             SPRITE_EXPORT_DOCUMENT.Size = new Size(457, 488);
@@ -2796,7 +2796,7 @@ namespace ORAO_BASKET
             FONT_EXPORT_DOCUMENT.GutterBackColor = Color.FromArgb(20, 56, 128);
             FONT_EXPORT_DOCUMENT.GutterForeColor = Color.White;
             FONT_EXPORT_DOCUMENT.Location = new Point(3, 26);
-            FONT_EXPORT_DOCUMENT.MaxLength = 65536;
+            FONT_EXPORT_DOCUMENT.MaxLength = 2147483647;
             FONT_EXPORT_DOCUMENT.Name = "FONT_EXPORT_DOCUMENT";
             FONT_EXPORT_DOCUMENT.ReadOnly = true;
             FONT_EXPORT_DOCUMENT.Size = new Size(638, 367);
