@@ -155,12 +155,36 @@ namespace ORAO_BASKET
         int RAM = 65536;
 
         //
+        // Laki tekstualni bafer u memoriji (umesto skrivenih WinForms TextBox kontrola)
+        //
+        private sealed class TextBuffer
+        {
+            private string[] _lines = [];
+
+            public string[] Lines
+            {
+                get => _lines;
+                set => _lines = value ?? [];
+            }
+
+            public string Text
+            {
+                get => string.Join(Environment.NewLine, _lines);
+                set => _lines = string.IsNullOrEmpty(value)
+                    ? []
+                    : value.Replace("\r\n", "\n").Replace("\r", "\n").Split('\n');
+            }
+
+            public void Clear() => _lines = [];
+        }
+
+        //
         // Tekstualno polje asemblera
         //
         // Sadrži izvorni kod
         // asemblerskog programa
         //
-        TextBox ASSEMBLER = new TextBox();
+        readonly TextBuffer ASSEMBLER = new TextBuffer();
 
         //
         // Tekstualno polje disasemblera
@@ -168,7 +192,7 @@ namespace ORAO_BASKET
         // Sadrži disasemblirani i
         // sintaksno provereni asemblerski programski kod
         //
-        TextBox DISASSEMBLER = new TextBox();
+        readonly TextBuffer DISASSEMBLER = new TextBuffer();
 
         //
         // Tekstualno polje za BASIC
@@ -179,7 +203,7 @@ namespace ORAO_BASKET
         // heksadecimalnih bajtova instrukcija
         // konvertovanih u BASIC program
         //
-        TextBox BASIC = new TextBox();
+        readonly TextBuffer BASIC = new TextBuffer();
 
         //
         // Tekstualno polje za heksadecimalni izvod (HEXDUMP)
@@ -189,7 +213,7 @@ namespace ORAO_BASKET
         // predstavljen kao niz
         // heksadecimalnih bajtova instrukcija
         //
-        TextBox HEXDUMP = new TextBox();
+        readonly TextBuffer HEXDUMP = new TextBuffer();
 
         //
         // Direktorijum izvršne verzije programa

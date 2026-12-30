@@ -167,6 +167,7 @@ namespace ORAO_BASKET.CORE.EDITOR
         private readonly ORAO_BASIC_PARSER _syntaxParser = new();
 
         private readonly HashSet<string> _keywords = new(StringComparer.OrdinalIgnoreCase);
+        private string[] _sortedKeywords = [];
         private readonly List<EditorSnapshot> _undoStack = new();
         private readonly List<EditorSnapshot> _redoStack = new();
         private readonly Dictionary<int, string> _lineErrors = new();
@@ -799,13 +800,20 @@ namespace ORAO_BASKET.CORE.EDITOR
         {
             _keywords.Clear();
             if (keywords == null)
+            {
+                _sortedKeywords = [];
                 return;
+            }
 
             foreach (string kw in keywords)
             {
                 if (!string.IsNullOrWhiteSpace(kw))
                     _keywords.Add(kw.Trim());
             }
+
+            _sortedKeywords = _keywords
+                .OrderByDescending(k => k.Length)
+                .ToArray();
         }
 
         #endregion
@@ -1323,8 +1331,39 @@ namespace ORAO_BASKET.CORE.EDITOR
             AppendRtfRun(sb, text, 0, text.Length, colorIndex, bold);
         }
 
-        private void AppendHighlightedLineRtf(StringBuilder sb, string line)
+        private enum SyntaxTokenKind : byte
         {
+            Default = 1,
+            Keyword = 2,
+            Comment = 3,
+            Label = 4,
+            StringLiteral = 5,
+            Number = 6,
+            HexValue = 7,
+            Addressing = 8
+        }
+
+        private readonly record struct SyntaxToken(int Start, int Length, SyntaxTokenKind Kind, bool Bold);
+
+        private bool TryMatchKeywordPrefix(string line, int start, out string matched)
+        {
+            foreach (string kw in _sortedKeywords)
+            {
+                if (start + kw.Length <= line.Length &&
+                    string.Compare(line, start, kw, 0, kw.Length, StringComparison.OrdinalIgnoreCase) == 0)
+                {
+                    matched = kw;
+                    return true;
+                }
+            }
+
+            matched = string.Empty;
+            return false;
+        }
+
+        private List<SyntaxToken> TokenizeLine(string line)
+        {
+            var tokens = new List<SyntaxToken>();
             int len = line.Length;
             int i = 0;
 
@@ -1333,7 +1372,7 @@ namespace ORAO_BASKET.CORE.EDITOR
                 if (!string.IsNullOrEmpty(_commentPrefix) &&
                     string.Compare(line, i, _commentPrefix, 0, _commentPrefix.Length, StringComparison.Ordinal) == 0)
                 {
-                    AppendRtfRun(sb, line, i, len - i, 3, false);
+                    tokens.Add(new SyntaxToken(i, len - i, SyntaxTokenKind.Comment, false));
                     break;
                 }
 
@@ -1344,7 +1383,7 @@ namespace ORAO_BASKET.CORE.EDITOR
                     int wsStart = i;
                     while (i < len && char.IsWhiteSpace(line[i]))
                         i++;
-                    AppendRtfRun(sb, line, wsStart, i - wsStart, 1, false);
+                    tokens.Add(new SyntaxToken(wsStart, i - wsStart, SyntaxTokenKind.Default, false));
                     continue;
                 }
 
@@ -1357,7 +1396,7 @@ namespace ORAO_BASKET.CORE.EDITOR
                     if (i < len && line[i] == '"')
                         i++;
 
-                    AppendRtfRun(sb, line, start, i - start, 5, false);
+                    tokens.Add(new SyntaxToken(start, i - start, SyntaxTokenKind.StringLiteral, false));
                     continue;
                 }
 
@@ -1373,13 +1412,13 @@ namespace ORAO_BASKET.CORE.EDITOR
 
                         if (validLabel)
                         {
-                            AppendRtfRun(sb, line, i, closeIdx - i + 1, 4, true);
+                            tokens.Add(new SyntaxToken(i, closeIdx - i + 1, SyntaxTokenKind.Label, true));
                             i = closeIdx + 1;
                             continue;
                         }
                     }
 
-                    AppendRtfRun(sb, line, i, 1, 1, false);
+                    tokens.Add(new SyntaxToken(i, 1, SyntaxTokenKind.Default, false));
                     i++;
                     continue;
                 }
@@ -1388,7 +1427,7 @@ namespace ORAO_BASKET.CORE.EDITOR
                 {
                     if (c == '#' || c == '(' || c == ')')
                     {
-                        AppendRtfRun(sb, line, i, 1, 8, true);
+                        tokens.Add(new SyntaxToken(i, 1, SyntaxTokenKind.Addressing, true));
                         i++;
                         continue;
                     }
@@ -1397,22 +1436,20 @@ namespace ORAO_BASKET.CORE.EDITOR
                         (line[i + 1] == 'X' || line[i + 1] == 'x' || line[i + 1] == 'Y' || line[i + 1] == 'y') &&
                         (i + 2 >= len || !char.IsLetterOrDigit(line[i + 2])))
                     {
-                        AppendRtfRun(sb, line, i, 2, 8, true);
+                        tokens.Add(new SyntaxToken(i, 2, SyntaxTokenKind.Addressing, true));
                         i += 2;
                         continue;
                     }
 
                     if (c == '$')
                     {
-                        int start = i;
                         int scan = i + 1;
-                        int hexStart = scan;
                         while (scan < len && Uri.IsHexDigit(line[scan]))
                             scan++;
 
-                        if (scan > hexStart)
+                        if (scan > i + 1)
                         {
-                            AppendRtfRun(sb, line, start, scan - start, 7, false);
+                            tokens.Add(new SyntaxToken(i, scan - i, SyntaxTokenKind.HexValue, false));
                             i = scan;
                             continue;
                         }
@@ -1420,15 +1457,13 @@ namespace ORAO_BASKET.CORE.EDITOR
 
                     if (c == '%')
                     {
-                        int start = i;
                         int scan = i + 1;
-                        int decStart = scan;
                         while (scan < len && char.IsDigit(line[scan]))
                             scan++;
 
-                        if (scan > decStart)
+                        if (scan > i + 1)
                         {
-                            AppendRtfRun(sb, line, start, scan - start, 6, false);
+                            tokens.Add(new SyntaxToken(i, scan - i, SyntaxTokenKind.Number, false));
                             i = scan;
                             continue;
                         }
@@ -1441,12 +1476,38 @@ namespace ORAO_BASKET.CORE.EDITOR
                     while (i < len && (char.IsDigit(line[i]) || line[i] == '.'))
                         i++;
 
-                    AppendRtfRun(sb, line, start, i - start, 6, false);
+                    tokens.Add(new SyntaxToken(start, i - start, SyntaxTokenKind.Number, false));
                     continue;
                 }
 
                 if (char.IsLetter(c))
                 {
+                    // U BASIC režimu (bez asemblerskih prefiksa) ključne reči mogu biti spojene
+                    // sa brojem linije ili promenljivom bez razmaka (npr. 100FORI=1TO10, 150GOTO350).
+                    if (!_highlightPrefixedNumbers && TryMatchKeywordPrefix(line, i, out string matchedKw))
+                    {
+                        int kwLen = matchedKw.Length;
+                        if (!string.IsNullOrEmpty(_lineCommentKeyword) &&
+                            string.Equals(matchedKw, _lineCommentKeyword, StringComparison.OrdinalIgnoreCase))
+                        {
+                            tokens.Add(new SyntaxToken(i, kwLen, SyntaxTokenKind.Keyword, true));
+                            if (i + kwLen < len)
+                                tokens.Add(new SyntaxToken(i + kwLen, len - (i + kwLen), SyntaxTokenKind.Comment, false));
+                            break;
+                        }
+
+                        tokens.Add(new SyntaxToken(i, kwLen, SyntaxTokenKind.Keyword, true));
+                        i += kwLen;
+                        continue;
+                    }
+
+                    if (!_highlightPrefixedNumbers)
+                    {
+                        tokens.Add(new SyntaxToken(i, 1, SyntaxTokenKind.Default, false));
+                        i++;
+                        continue;
+                    }
+
                     int start = i;
                     while (i < len && (char.IsLetterOrDigit(line[i]) || line[i] == '$'))
                         i++;
@@ -1457,39 +1518,38 @@ namespace ORAO_BASKET.CORE.EDITOR
                     {
                         if (_keywords.Contains(word))
                         {
-                            AppendRtfRun(sb, line, start, i - start, 2, true);
+                            tokens.Add(new SyntaxToken(start, i - start, SyntaxTokenKind.Keyword, true));
                             if (i < len)
-                            {
-                                AppendRtfRun(sb, line, i, len - i, 3, false);
-                            }
+                                tokens.Add(new SyntaxToken(i, len - i, SyntaxTokenKind.Comment, false));
                         }
                         else
                         {
-                            AppendRtfRun(sb, line, start, len - start, 3, false);
+                            tokens.Add(new SyntaxToken(start, len - start, SyntaxTokenKind.Comment, false));
                         }
                         break;
                     }
 
                     if (_keywords.Contains(word))
-                    {
-                        AppendRtfRun(sb, line, start, i - start, 2, true);
-                    }
-                    else if (_highlightPrefixedNumbers &&
-                             string.Equals(word, "A", StringComparison.OrdinalIgnoreCase))
-                    {
-                        AppendRtfRun(sb, line, start, i - start, 8, true);
-                    }
+                        tokens.Add(new SyntaxToken(start, i - start, SyntaxTokenKind.Keyword, true));
+                    else if (_highlightPrefixedNumbers && string.Equals(word, "A", StringComparison.OrdinalIgnoreCase))
+                        tokens.Add(new SyntaxToken(start, i - start, SyntaxTokenKind.Addressing, true));
                     else
-                    {
-                        AppendRtfRun(sb, line, start, i - start, 1, false);
-                    }
+                        tokens.Add(new SyntaxToken(start, i - start, SyntaxTokenKind.Default, false));
 
                     continue;
                 }
 
-                AppendRtfRun(sb, line, i, 1, 1, false);
+                tokens.Add(new SyntaxToken(i, 1, SyntaxTokenKind.Default, false));
                 i++;
             }
+
+            return tokens;
+        }
+
+        private void AppendHighlightedLineRtf(StringBuilder sb, string line)
+        {
+            foreach (SyntaxToken token in TokenizeLine(line))
+                AppendRtfRun(sb, line, token.Start, token.Length, (int)token.Kind, token.Bold);
         }
 
         private void RunLiveSyntaxCheck()
@@ -1671,189 +1731,25 @@ namespace ORAO_BASKET.CORE.EDITOR
 
         private void ApplySyntaxTokensToLine(int lineStart, string line, Font boldFont)
         {
-            int len = line.Length;
-            int i = 0;
-
-            while (i < len)
+            foreach (SyntaxToken token in TokenizeLine(line))
             {
-                if (!string.IsNullOrEmpty(_commentPrefix) &&
-                    string.Compare(line, i, _commentPrefix, 0, _commentPrefix.Length, StringComparison.Ordinal) == 0)
-                {
-                    _editor.Select(lineStart + i, len - i);
-                    _editor.SelectionColor = ColorComment;
-                    break;
-                }
-
-                char c = line[i];
-
-                if (char.IsWhiteSpace(c))
-                {
-                    i++;
+                if (token.Kind == SyntaxTokenKind.Default)
                     continue;
-                }
 
-                if (c == '"')
+                _editor.Select(lineStart + token.Start, token.Length);
+                _editor.SelectionColor = token.Kind switch
                 {
-                    int start = i;
-                    i++;
-                    while (i < len && line[i] != '"')
-                        i++;
-                    if (i < len && line[i] == '"')
-                        i++;
-
-                    _editor.Select(lineStart + start, i - start);
-                    _editor.SelectionColor = ColorString;
-                    continue;
-                }
-
-                if (_highlightLabels && c == ':')
-                {
-                    int closeIdx = line.IndexOf(':', i + 1);
-                    if (closeIdx > i + 1)
-                    {
-                        string inside = line.Substring(i + 1, closeIdx - i - 1);
-                        bool validLabel = _allowSpacesInLabels
-                            ? !string.IsNullOrWhiteSpace(inside)
-                            : !string.IsNullOrWhiteSpace(inside) && !inside.Any(char.IsWhiteSpace);
-
-                        if (validLabel)
-                        {
-                            _editor.Select(lineStart + i, closeIdx - i + 1);
-                            _editor.SelectionColor = ColorLabel;
-                            _editor.SelectionFont = boldFont;
-                            i = closeIdx + 1;
-                            continue;
-                        }
-                    }
-
-                    i++;
-                    continue;
-                }
-
-                if (_highlightPrefixedNumbers)
-                {
-                    if (c == '#')
-                    {
-                        _editor.Select(lineStart + i, 1);
-                        _editor.SelectionColor = ColorAddressing;
-                        _editor.SelectionFont = boldFont;
-                        i++;
-                        continue;
-                    }
-
-                    if (c == '(' || c == ')')
-                    {
-                        _editor.Select(lineStart + i, 1);
-                        _editor.SelectionColor = ColorAddressing;
-                        _editor.SelectionFont = boldFont;
-                        i++;
-                        continue;
-                    }
-
-                    if (c == ',' && i + 1 < len &&
-                        (line[i + 1] == 'X' || line[i + 1] == 'x' || line[i + 1] == 'Y' || line[i + 1] == 'y') &&
-                        (i + 2 >= len || !char.IsLetterOrDigit(line[i + 2])))
-                    {
-                        _editor.Select(lineStart + i, 2);
-                        _editor.SelectionColor = ColorAddressing;
-                        _editor.SelectionFont = boldFont;
-                        i += 2;
-                        continue;
-                    }
-
-                    if (c == '$')
-                    {
-                        int start = i;
-                        int scan = i + 1;
-                        int hexStart = scan;
-                        while (scan < len && Uri.IsHexDigit(line[scan]))
-                            scan++;
-
-                        if (scan > hexStart)
-                        {
-                            _editor.Select(lineStart + start, scan - start);
-                            _editor.SelectionColor = ColorHexValue;
-                            i = scan;
-                            continue;
-                        }
-                    }
-
-                    if (c == '%')
-                    {
-                        int start = i;
-                        int scan = i + 1;
-                        int decStart = scan;
-                        while (scan < len && char.IsDigit(line[scan]))
-                            scan++;
-
-                        if (scan > decStart)
-                        {
-                            _editor.Select(lineStart + start, scan - start);
-                            _editor.SelectionColor = ColorNumber;
-                            i = scan;
-                            continue;
-                        }
-                    }
-                }
-
-                if (char.IsDigit(c))
-                {
-                    int start = i;
-                    while (i < len && (char.IsDigit(line[i]) || line[i] == '.'))
-                        i++;
-
-                    _editor.Select(lineStart + start, i - start);
-                    _editor.SelectionColor = ColorNumber;
-                    continue;
-                }
-
-                if (char.IsLetter(c))
-                {
-                    int start = i;
-                    while (i < len && (char.IsLetterOrDigit(line[i]) || line[i] == '$'))
-                        i++;
-
-                    string word = line.Substring(start, i - start);
-                    if (!string.IsNullOrEmpty(_lineCommentKeyword) &&
-                        string.Equals(word, _lineCommentKeyword, StringComparison.OrdinalIgnoreCase))
-                    {
-                        if (_keywords.Contains(word))
-                        {
-                            _editor.Select(lineStart + start, i - start);
-                            _editor.SelectionColor = ColorKeyword;
-                            _editor.SelectionFont = boldFont;
-                            if (i < len)
-                            {
-                                _editor.Select(lineStart + i, len - i);
-                                _editor.SelectionColor = ColorComment;
-                            }
-                        }
-                        else
-                        {
-                            _editor.Select(lineStart + start, len - start);
-                            _editor.SelectionColor = ColorComment;
-                        }
-                        break;
-                    }
-
-                    if (_keywords.Contains(word))
-                    {
-                        _editor.Select(lineStart + start, i - start);
-                        _editor.SelectionColor = ColorKeyword;
-                        _editor.SelectionFont = boldFont;
-                    }
-                    else if (_highlightPrefixedNumbers &&
-                             string.Equals(word, "A", StringComparison.OrdinalIgnoreCase))
-                    {
-                        _editor.Select(lineStart + start, i - start);
-                        _editor.SelectionColor = ColorAddressing;
-                        _editor.SelectionFont = boldFont;
-                    }
-
-                    continue;
-                }
-
-                i++;
+                    SyntaxTokenKind.Keyword => ColorKeyword,
+                    SyntaxTokenKind.Comment => ColorComment,
+                    SyntaxTokenKind.Label => ColorLabel,
+                    SyntaxTokenKind.StringLiteral => ColorString,
+                    SyntaxTokenKind.Number => ColorNumber,
+                    SyntaxTokenKind.HexValue => ColorHexValue,
+                    SyntaxTokenKind.Addressing => ColorAddressing,
+                    _ => ColorDefault
+                };
+                if (token.Bold)
+                    _editor.SelectionFont = boldFont;
             }
         }
 
