@@ -128,8 +128,6 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             string [] OC = Object_Code.Split(',');
 
             int n = OC.Length-1;
-            int m = 0;
-            int i = 0;
 
             int draw_mode = 0;
             if (Image_Back_Color == "WHITE")
@@ -167,7 +165,8 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             n = OC.Length;
             BASIC_DATA_BUILDER.AppendDataLines(BASIC, OC);
 
-            while (BASIC.Length > 0 && BASIC[^1] == '\n') BASIC.Length--;
+            while (BASIC.Length > 0 && BASIC[^1] == '\n')
+                BASIC.Length--;
 
             return BASIC.ToString();
         }
@@ -184,8 +183,6 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             string [] OC = Object_Code.Split(',');
 
             int n = OC.Length-1;
-            int m = 0;
-            int i = 0;
 
             int w = 0;
             int h = 0;
@@ -226,7 +223,8 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             n = OC.Length;
             BASIC_DATA_BUILDER.AppendDataLines(BASIC, OC);
 
-            while (BASIC.Length > 0 && BASIC[^1] == '\n') BASIC.Length--;
+            while (BASIC.Length > 0 && BASIC[^1] == '\n')
+                BASIC.Length--;
 
             return BASIC.ToString();
         }
@@ -244,8 +242,6 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             string [] OC = Object_Code.Split(',');
 
             int n = OC.Length-1;
-            int m = 0;
-            int i = 0;
 
             int draw_mode = 0;
             if (Image_Back_Color == "WHITE")
@@ -297,7 +293,8 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             n = OC.Length;
             BASIC_DATA_BUILDER.AppendDataLines(BASIC, OC);
 
-            while (BASIC.Length > 0 && BASIC[^1] == '\n') BASIC.Length--;
+            while (BASIC.Length > 0 && BASIC[^1] == '\n')
+                BASIC.Length--;
 
             return BASIC.ToString();
         }
@@ -315,8 +312,6 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             string [] OC = Object_Code.Split(',');
 
             int n = OC.Length-1;
-            int m = 0;
-            int i = 0;
 
             int w = 0;
             int h = 0;
@@ -372,7 +367,8 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             n = OC.Length;
             BASIC_DATA_BUILDER.AppendDataLines(BASIC, OC);
 
-            while (BASIC.Length > 0 && BASIC[^1] == '\n') BASIC.Length--;
+            while (BASIC.Length > 0 && BASIC[^1] == '\n')
+                BASIC.Length--;
 
             return BASIC.ToString();
         }
@@ -388,8 +384,6 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             string [] OC = Object_Code.Split(',');
 
             int n = OC.Length-1;
-            int m = 0;
-            int i = 0;
 
             int w = 0;
             int h = 0;
@@ -444,7 +438,8 @@ namespace ORAO_BASKET.CORE.CONVERTERS.IMAGE
             n = OC.Length;
             BASIC_DATA_BUILDER.AppendDataLines(BASIC, OC);
 
-            while (BASIC.Length > 0 && BASIC[^1] == '\n') BASIC.Length--;
+            while (BASIC.Length > 0 && BASIC[^1] == '\n')
+                BASIC.Length--;
 
             return BASIC.ToString();
         }

@@ -73,8 +73,6 @@ namespace ORAO_BASKET.CORE.CONVERTERS.SPRITES
             string [] OC = Object_Code.Split(',');
 
             int n = 0;
-            int m = 0;
-            int i = 0;
 
 
             //

@@ -4,7 +4,6 @@ using ORAO_BASKET.CORE.CONVERTERS.IMAGE;
 using ORAO_BASKET.CORE.EDITOR;
 using ORAO_BASKET.HELPERS;
 using System.Drawing.Imaging;
-using System.Text;
 
 namespace ORAO_BASKET;
 

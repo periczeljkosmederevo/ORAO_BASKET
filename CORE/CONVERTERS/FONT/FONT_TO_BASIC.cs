@@ -91,8 +91,6 @@ namespace ORAO_BASKET.CORE.CONVERTERS.FONT
             }
 
             int n = 0;
-            int m = 0;
-            int i = 0;
 
             //
             // NASLOV
