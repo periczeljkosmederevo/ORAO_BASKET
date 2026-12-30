@@ -1198,69 +1198,44 @@ public partial class MainForm
 
     string COPY_LETTER_BITS_TO_BYTES()
     {
-        string Font_Bytes = string.Empty;
-        string Bits = string.Empty;
+        // Izračunaj bajt fonta iz bitova u obrnutom redosledu (ORAO LSB-first)
+        var sb = new StringBuilder(32);
 
-        int x = 0;
-        int y = 0;
-
-        //
-        // Izračunaj bajt fonta iz bitova fonta
-        // u obrnutom redosledu (ORAO numeracija bitova fonta)!
-        //
-        for (y = 0; y < 8; y++)
+        for (int y = 0; y < 8; y++)
         {
-            Bits = string.Empty;
-            for (x = 0; x < 8; x++)
+            int value = 0;
+            for (int x = 0; x < 8; x++)
             {
                 if (Letter_Bits[x, y] == 1)
-                    Bits = Bits.Insert(0, "1");
-                else
-                    Bits = Bits.Insert(0, "0");
-                ;
+                    value |= 1 << x;
             }
-            Font_Bytes += Convert.ToInt32(Bits, 2) + ",";
+            if (y > 0)
+                sb.Append(',');
+            sb.Append(value);
         }
 
-        Font_Bytes = Font_Bytes.TrimEnd(',');
-
-        return Font_Bytes;
+        return sb.ToString();
     }
 
     string COPY_FONT_BITS_TO_BYTES()
     {
-        string Font_Bytes = string.Empty;
+        // Izračunaj bajtove fonta iz bitova u obrnutom redosledu (ORAO LSB-first)
+        var sb = new StringBuilder(1024);
 
-        string Bits = string.Empty;
-
-        int x = 0;
-        int y = 0;
-
-        //
-        // Izračunaj bajt fonta iz bitova fonta
-        // u obrnutom redosledu (ORAO numeracija bitova fonta)!
-        //
-        for (y = 0; y < 256; y++)
+        for (int y = 0; y < 256; y++)
         {
-            Bits = string.Empty;
-
-            for (x = 0; x < 8; x++)
+            int value = 0;
+            for (int x = 0; x < 8; x++)
             {
-                //
-                //	Veliko slovo
-                //
                 if (Font_Bits[x, y] == 1)
-                    Bits = Bits.Insert(0, "1");
-                else
-                    Bits = Bits.Insert(0, "0");
-
+                    value |= 1 << x;
             }
-            Font_Bytes += Convert.ToInt32(Bits, 2) + ",";
+            if (y > 0)
+                sb.Append(',');
+            sb.Append(value);
         }
 
-        Font_Bytes = Font_Bytes.TrimEnd(',');
-
-        return Font_Bytes;
+        return sb.ToString();
     }
     #endregion
 

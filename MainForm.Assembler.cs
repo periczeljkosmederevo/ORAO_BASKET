@@ -1,5 +1,6 @@
 ﻿using ORAO_BASKET.CORE.ASSEMBLER;
 using ORAO_BASKET.CORE.BASIC;
+using ORAO_BASKET.CORE.CONVERTERS;
 using ORAO_BASKET.HELPERS;
 using System.Text;
 
@@ -142,30 +143,21 @@ public partial class MainForm
         int k = 0;
 
         //
-        // Provera nedostajuće labele
+        // Provera nedostajuće labele (O(n) preko HashSet)
         //
         #region
+        var definedLabels = new HashSet<string>(DASM.Length);
+        foreach (var e in DASM)
+        {
+            if (e.Label != string.Empty)
+                definedLabels.Add(e.Label);
+        }
 
+        n = 0;
         foreach (var d in DASM)
         {
-            Label_Ok = true;
-            if (d.Operand_ADDRESS_Value != string.Empty && d.Operand_ADDRESS_Value[0] == ':')
-            {
-                //
-                // Pronađi labelu na početku linije
-                //
-                Label_Ok = false;
-                foreach (var e in DASM)
-                {
-                    if (e.Label == d.Operand_ADDRESS_Value)
-                    {
-                        Label_Ok = true;
-                        break;
-                    }
-                }
-            }
-
-            if (!Label_Ok)
+            if (d.Operand_ADDRESS_Value != string.Empty && d.Operand_ADDRESS_Value[0] == ':' &&
+                !definedLabels.Contains(d.Operand_ADDRESS_Value))
             {
                 MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.missing_label", d.Operand_ADDRESS_Value), LOCALIZATION_HELPER.GetString("mf.caption.syntax_error"),
                                 MessageBoxButtons.OK,
@@ -175,48 +167,43 @@ public partial class MainForm
                     ASSEMBLER_IMPORT_DOCUMENT.GetFirstCharIndexFromLine(n) + ASSEMBLER_IMPORT_DOCUMENT.Lines[n].Length;
                 ASSEMBLER_IMPORT_DOCUMENT.Select();
 
-                return Label_Ok;
+                return false;
             }
 
             n++;
         }
         #endregion
         //
-        // Provera neiskorišćene labele
+        // Provera neiskorišćene labele (O(n) preko HashSet)
         //
         #region
-        Label_Ok = true;
+        var usedLabels = new HashSet<string>(DASM.Length);
+        foreach (var e in DASM)
+        {
+            if (e.Operand_ADDRESS_Value != string.Empty)
+                usedLabels.Add(e.Operand_ADDRESS_Value);
+        }
 
+        Label_Ok = true;
         n = 0;
         foreach (var d in DASM)
         {
             Label_Ok = true;
             if (d.Label != string.Empty &&
-               d.Label != ":START ADDRESS:" &&
-               d.Label != ":START:" &&
-               d.Label != ":END:")
+                d.Label != ":START ADDRESS:" &&
+                d.Label != ":START:" &&
+                d.Label != ":END:")
             {
-                //
-                // Pronađi labelu u programskom kodu
-                //
-                Label_Ok = false;
-                foreach (var e in DASM)
-                {
-                    if (e.Operand_ADDRESS_Value == d.Label)
-                    {
-                        Label_Ok = true;
-                        break;
-                    }
-                }
+                Label_Ok = usedLabels.Contains(d.Label);
             }
 
             if (!Label_Ok && IGNORE_WARNINGS.Checked == false)
             {
                 DialogResult result =
-                        MessageBox.Show( LOCALIZATION_HELPER.GetString("mf.msg.unused_label", d.Label),
-                                        LOCALIZATION_HELPER.GetString("mf.caption.warning"),
-                                        MessageBoxButtons.YesNo,
-                                        MessageBoxIcon.Warning );
+                    MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.unused_label", d.Label),
+                                    LOCALIZATION_HELPER.GetString("mf.caption.warning"),
+                                    MessageBoxButtons.YesNo,
+                                    MessageBoxIcon.Warning);
 
                 if (result == DialogResult.No)
                 {
@@ -232,31 +219,31 @@ public partial class MainForm
         }
         #endregion
         //
-        // Provera dupliranih labela
+        // Provera dupliranih labela (O(n) preko Dictionary)
         //
         #region
+        var labelCounts = new Dictionary<string, int>(DASM.Length);
+        var startAddrCounts = new Dictionary<string, int>();
+        foreach (var e in DASM)
+        {
+            if (e.Label == string.Empty)
+                continue;
+
+            if (e.Label == ":START ADDRESS:")
+                startAddrCounts[e.Operand_ADDRESS_Value] = startAddrCounts.GetValueOrDefault(e.Operand_ADDRESS_Value) + 1;
+            else
+                labelCounts[e.Label] = labelCounts.GetValueOrDefault(e.Label) + 1;
+        }
+
         Label_Ok = true;
         n = 0;
         foreach (var d in DASM)
         {
-            Label_Ok = true;
-            if (d.Label != string.Empty)
-            {
-                //
-                // Pronađi istu labelu u programskom kodu
-                //
-                k = 0;
-                foreach (var e in DASM)
-                {
-                    if (e.Label == d.Label)
-                    {
-                        if (e.Label == ":START ADDRESS:" && e.Operand_ADDRESS_Value == d.Operand_ADDRESS_Value)
-                            k++;
-                        else if (e.Label != ":START ADDRESS:")
-                            k++;
-                    }
-                }
-            }
+            k = 0;
+            if (d.Label == ":START ADDRESS:")
+                k = startAddrCounts.GetValueOrDefault(d.Operand_ADDRESS_Value);
+            else if (d.Label != string.Empty)
+                k = labelCounts.GetValueOrDefault(d.Label);
 
             if (k > 1)
             {
@@ -276,8 +263,7 @@ public partial class MainForm
                     ASSEMBLER_IMPORT_DOCUMENT.GetFirstCharIndexFromLine(n);
                 ASSEMBLER_IMPORT_DOCUMENT.Select();
 
-                Label_Ok = false;
-                return Label_Ok;
+                return false;
             }
 
             n++;
@@ -782,49 +768,28 @@ public partial class MainForm
         #endregion
 
         //
-        // ZAMENI LABELE U OPERANDIMA BAJTOVIMA ADRESA
+        // ZAMENI LABELE U OPERANDIMA BAJTOVIMA ADRESA (O(n) preko Dictionary)
         //
         #region
-        n = 0;
+        var labelAddresses = new Dictionary<string, string>(NEW_DASM.Length);
         foreach (var nd in NEW_DASM)
         {
-            //
-            // Pronađi labelu na početku linije
-            //
-            if (nd.Label != string.Empty &&
-               nd.Label != ":START ADDRESS:")
+            if (nd.Label != string.Empty && nd.Label != ":START ADDRESS:")
+                labelAddresses[nd.Label] = nd.Current_Instruction_Memory_ADDRESS;
+        }
+
+        for (b = 0; b < NEW_DASM.Length; b++)
+        {
+            string opVal = NEW_DASM[b].Operand_ADDRESS_Value;
+            if (opVal != string.Empty && labelAddresses.TryGetValue(opVal, out string? targetAddr))
             {
-                //
-                // Proveri da li instrukcija sadrži
-                // labelu u polju memorijske adrese operanda
-                //
-                b = 0;
-                foreach (var e in NEW_DASM)
+                NEW_DASM[b].Operand_ADDRESS_Value = targetAddr;
+                if (NEW_DASM[b].Mnemonic_ADDRESSing_Mode != "Relative")
                 {
-                    if (nd.Label == e.Operand_ADDRESS_Value)
-                    {
-                        //
-                        // Zameni labelu adresom
-                        //
-                        NEW_DASM[b].Operand_ADDRESS_Value =
-                            NEW_DASM[b].Operand_ADDRESS_Value.Replace(
-                                NEW_DASM[b].Operand_ADDRESS_Value,
-                                NEW_DASM[n].Current_Instruction_Memory_ADDRESS);
-                        //
-                        // Postavi bajtove HH i LL
-                        //
-                        if (e.Mnemonic_ADDRESSing_Mode != "Relative")
-                        {
-                            NEW_DASM[b].Operand_ADDRESS_HH_Byte =
-                                NEW_DASM[b].Operand_ADDRESS_Value.Substring(0, 2);
-                            NEW_DASM[b].Operand_ADDRESS_LL_Byte =
-                                NEW_DASM[b].Operand_ADDRESS_Value.Substring(2);
-                        }
-                    }
-                    b++;
+                    NEW_DASM[b].Operand_ADDRESS_HH_Byte = targetAddr.Substring(0, 2);
+                    NEW_DASM[b].Operand_ADDRESS_LL_Byte = targetAddr.Substring(2);
                 }
             }
-            n++;
         }
         #endregion
 
@@ -987,31 +952,29 @@ public partial class MainForm
         #endregion
 
         //
-        // PROVERI POSTOJANJE MEMORIJSKE ADRESE INSTRUKCIJE
+        // PROVERI POSTOJANJE MEMORIJSKE ADRESE INSTRUKCIJE (O(n) preko HashSet)
         //
         #region
+        var existingAddresses = new HashSet<string>(NEW_DASM.Length);
+        foreach (var a in NEW_DASM)
+        {
+            existingAddresses.Add(a.Current_Instruction_Memory_ADDRESS);
+        }
+
         Syntax_Ok = true;
         foreach (var m in NEW_DASM)
         {
             if (m.Mnemonic != string.Empty && m.Operand_ADDRESS_Value_Format == "$HHLL")
             {
-                Syntax_Ok = false;
-                foreach (var a in NEW_DASM)
-                {
-                    if (a.Current_Instruction_Memory_ADDRESS == m.Operand_ADDRESS_Value)
-                    {
-                        Syntax_Ok = true;
-                        break;
-                    }
-                }
+                Syntax_Ok = existingAddresses.Contains(m.Operand_ADDRESS_Value);
 
                 if (!Syntax_Ok && IGNORE_WARNINGS.Checked == false)
                 {
                     DialogResult result =
-                            MessageBox.Show( LOCALIZATION_HELPER.GetString("mf.msg.op_addr_missing", m.Mnemonic, m.Operand),
-                                            LOCALIZATION_HELPER.GetString("mf.caption.op_addr_warning"),
-                                            MessageBoxButtons.YesNo,
-                                            MessageBoxIcon.Warning );
+                        MessageBox.Show(LOCALIZATION_HELPER.GetString("mf.msg.op_addr_missing", m.Mnemonic, m.Operand),
+                                        LOCALIZATION_HELPER.GetString("mf.caption.op_addr_warning"),
+                                        MessageBoxButtons.YesNo,
+                                        MessageBoxIcon.Warning);
 
                     if (result == DialogResult.No)
                     {
@@ -1019,18 +982,14 @@ public partial class MainForm
                         foreach (var e in DASM)
                         {
                             if (e.Label == m.Label &&
-                               e.Mnemonic == m.Mnemonic &&
-                               e.Operand == m.Operand)
+                                e.Mnemonic == m.Mnemonic &&
+                                e.Operand == m.Operand)
                             {
-                                //
-                                // Postavi kursor na liniju sa greškom
-                                //
                                 ASSEMBLER_IMPORT_DOCUMENT.SelectionStart =
                                     ASSEMBLER_IMPORT_DOCUMENT.GetFirstCharIndexFromLine(b) +
                                     ASSEMBLER_IMPORT_DOCUMENT.Lines[b].Length;
 
                                 ASSEMBLER_IMPORT_DOCUMENT.Select();
-
                                 break;
                             }
                             b++;
@@ -1178,172 +1137,81 @@ public partial class MainForm
         //
         BASIC.Clear();
 
-        //
-        // RAZREŠAVANJE FOR NEXT PETLJE
-        //
+        string[] hexLines = HEXDUMP.Lines;
+        if (hexLines.Length == 0)
+            return;
 
-        // Broj FOR NEXT petlji
-        int n = 1;
+        //
+        // RAZREŠAVANJE FOR NEXT PETLJI (kontinualni memorijski blokovi)
+        //
+        var ranges = new List<(int StartAddr, int EndAddr)>();
+        int firstAddr = Convert.ToInt32(hexLines[0].Substring(0, 4), 16);
+        int rangeStart = firstAddr;
+        int prevAddr = firstAddr;
 
-        int a1 = Convert.ToInt32( HEXDUMP.Lines[0].Substring( 0, 4 ), 16 );
-        for (int i = 0; i < HEXDUMP.Lines.Length; i++)
+        for (int i = 1; i < hexLines.Length; i++)
         {
-            int a2 = Convert.ToInt32( HEXDUMP.Lines[i].Substring( 0, 4 ), 16 );
-
-            if ((a2 - a1) > 1)
-                n++;
-
-            a1 = a2;
-        }
-
-        //
-        // Dobij početnu i krajnju vrednost petlje
-        //
-        string[,] se = new string[n, 2];
-
-        n = 0;
-
-        a1 = Convert.ToInt32(HEXDUMP.Lines[0].Substring(0, 4), 16);
-
-        se[n, 0] = a1.ToString();
-
-        for (int i = 0; i < HEXDUMP.Lines.Length; i++)
-        {
-            int a2 = Convert.ToInt32( HEXDUMP.Lines[i].Substring( 0, 4 ), 16 );
-
-            if ((a2 - a1) > 1)
+            int curAddr = Convert.ToInt32(hexLines[i].Substring(0, 4), 16);
+            if ((curAddr - prevAddr) > 1)
             {
-                se[n, 1] = a1.ToString();
-                n++;
-                se[n, 0] = a2.ToString();
+                ranges.Add((rangeStart, prevAddr));
+                rangeStart = curAddr;
             }
-
-            a1 = a2;
+            prevAddr = curAddr;
         }
-        se[n, 1] = a1.ToString();
-        n++;
+        ranges.Add((rangeStart, prevAddr));
 
-        //
-        // Programske linije BASIC FOR NEXT petlje
-        //
-        for (int i = 0; i < n; i++)
+        var sb = new StringBuilder(Math.Max(256, hexLines.Length * 5));
+
+        foreach (var (s, e) in ranges)
         {
-            string bl0 = string.Empty;
-
-            bl0 += "REM *********************\n";
-            bl0 += "REM * Assembler program *\n";
-            bl0 += "REM *********************";
-            string bl1 = string.Empty;
-
-            bl1 = "FOR I = " + se[i, 0] + " TO " + se[i, 1];
-
-            string bl2 = string.Empty;
-
-            bl2 = "READ X";
-
-            string bl3 = string.Empty;
-
-            bl3 = "POKE I,X";
-
-            string bl4 = string.Empty;
-
-            bl4 = "NEXT I";
-
-            string bl = string.Empty;
-
-            bl = bl0 + "\n" + bl1 + " \n" + bl2 + "\n" + bl3 + "\n" + bl4;
-
-            BASIC.Text += bl + "\n";
+            BASIC_DATA_BUILDER.AppendRemBanner(sb, "REM * Assembler program *");
+            sb.Append("FOR I = ").Append(s).Append(" TO ").Append(e).Append(" \n");
+            sb.Append("READ X\n");
+            sb.Append("POKE I,X\n");
+            sb.Append("NEXT I\n");
         }
-        n++;
 
         //
         // Postavi poziv potprograma ako postoji adresa :START:
         //
-        if (Start != null && Start != string.Empty)
+        if (!string.IsNullOrEmpty(Start))
         {
-            string bl0 = string.Empty;
-
-            bl0 += "REM *********************\n";
-            bl0 += "REM *   Start program   *\n";
-            bl0 += "REM *********************";
-
-
-            string bl1 = string.Empty;
-
-            bl1 = "LNK ";
-
-            bl1 += Convert.ToInt32(Start, 16).ToString();
-
-            string bl2 = string.Empty;
-
-            bl2 = "END";
-
-            string bl3 = string.Empty;
-
-            bl3 += "REM *********************\n";
-            bl3 += "REM *        DATA       *\n";
-            bl3 += "REM *********************";
-
-            BASIC.Text += bl0 + "\n" + bl1 + "\n" + bl2 + "\n" + bl3 + "\n";
-
-
+            BASIC_DATA_BUILDER.AppendRemBanner(sb, "REM * Start program *");
+            sb.Append("LNK ").Append(Convert.ToInt32(Start, 16)).Append("\n");
+            sb.Append("END\n");
+            BASIC_DATA_BUILDER.AppendRemBanner(sb, "REM * DATA *");
         }
 
         //
-        // Dobij vrednosti DATA
+        // Programske linije BASIC DATA (5 bajtova po liniji)
         //
-        string DATA = string.Empty;
-        for (int i = 0; i < HEXDUMP.Lines.Length; i++)
+        for (int i = 0; i < hexLines.Length; i += 5)
         {
-            if (i % 5 == 0)
-                DATA += "*";
-
-            DATA += HEXDUMP.Lines[i].Substring(5, 2);
-        }
-        DATA = DATA.TrimStart('*');
-
-        //
-        // Programske linije BASIC DATA
-        //
-        string[] D = DATA.Split( '*' );
-
-        foreach (var d in D)
-        {
-
-            string bl = string.Empty;
-
-            bl = "DATA ";
-
-            string b = d;
-            while (b != string.Empty)
+            sb.Append("DATA ");
+            int endIdx = Math.Min(i + 5, hexLines.Length);
+            for (int j = i; j < endIdx; j++)
             {
-                bl += Convert.ToInt32(b.Substring(0, 2), 16).ToString();
-
-                bl += ",";
-
-                b = b.Remove(0, 2);
+                if (j > i)
+                    sb.Append(',');
+                sb.Append(Convert.ToInt32(hexLines[j].Substring(5, 2), 16));
             }
-
-            BASIC.Text += bl.TrimEnd(',') + "\n";
+            sb.Append('\n');
         }
 
-        BASIC.Lines = BASIC.Text.Trim().Split('\n');
+        string[] basicLines = sb.ToString().Trim().Split('\n');
 
         if (ASSEMBLER_SET_LINE_NUMBERS.Checked)
         {
-            n = (int)ASSEMBLER_FIRST_LINE_NUMBER.Value;
-            a1 = (int)ASSEMBLER_STEP.Value;
+            int lineNum = (int)ASSEMBLER_FIRST_LINE_NUMBER.Value;
+            int step = (int)ASSEMBLER_STEP.Value;
+            var numberedLines = new List<string>(basicLines.Length);
 
-            var numberedLines = new List<string>(BASIC.Lines.Length);
-
-            n -= a1;
-            foreach (var l in BASIC.Lines)
+            foreach (var l in basicLines)
             {
-                n += a1;
-                if (n < 64000)
+                if (lineNum < 64000)
                 {
-                    numberedLines.Add(n.ToString() + " " + l);
+                    numberedLines.Add(lineNum + " " + l);
                 }
                 else
                 {
@@ -1353,10 +1221,14 @@ public partial class MainForm
                                     MessageBoxIcon.Error);
                     break;
                 }
+                lineNum += step;
             }
 
-            BASIC.Clear();
             BASIC.Lines = numberedLines.ToArray();
+        }
+        else
+        {
+            BASIC.Lines = basicLines;
         }
     }
 

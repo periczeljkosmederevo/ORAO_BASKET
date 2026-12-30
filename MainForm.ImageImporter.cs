@@ -169,15 +169,30 @@ public partial class MainForm
             g.DrawImage(source, 0, 0, newW, newH);
         }
 
-        // Pretvori u sive tonove (0..255)
+        // Pretvori u sive tonove (0..255) preko LockBits umesto sporog GetPixel
         float[,] gray = new float[newH, newW];
-        for (int y = 0; y < newH; y++)
+        BitmapData srcData = scaled.LockBits(new Rectangle(0, 0, newW, newH), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+        try
         {
-            for (int x = 0; x < newW; x++)
+            int srcStride = srcData.Stride;
+            byte[] srcBuffer = new byte[Math.Abs(srcStride) * newH];
+            System.Runtime.InteropServices.Marshal.Copy(srcData.Scan0, srcBuffer, 0, srcBuffer.Length);
+            for (int y = 0; y < newH; y++)
             {
-                Color c = scaled.GetPixel(x, y);
-                gray[y, x] = 0.299f * c.R + 0.587f * c.G + 0.114f * c.B;
+                int rowOffset = y * srcStride;
+                for (int x = 0; x < newW; x++)
+                {
+                    int offset = rowOffset + (x * 4);
+                    byte b = srcBuffer[offset];
+                    byte g = srcBuffer[offset + 1];
+                    byte r = srcBuffer[offset + 2];
+                    gray[y, x] = 0.299f * r + 0.587f * g + 0.114f * b;
+                }
             }
+        }
+        finally
+        {
+            scaled.UnlockBits(srcData);
         }
 
         // Kreiraj pravi 1bpp monohromatski Bitmap (0 = crna, 1 = bela)

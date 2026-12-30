@@ -120,46 +120,61 @@ public partial class MainForm
     #region-   Program code compression   -
     void Erase_Space_Characters()
     {
-        string kopija = string.Empty;
-        bool c = true;
+        string source = Numerisani_Program.Text;
+        var sb = new StringBuilder(source.Length);
+        bool outsideQuotes = true;
 
-        foreach (var n in Numerisani_Program.Text)
+        foreach (char ch in source)
         {
-            if (n == '"')
-                c = !c;
+            if (ch == '"')
+                outsideQuotes = !outsideQuotes;
 
-            if (c && n != ' ')
-                kopija += n;
-            else if (!c)
-                kopija += n;
+            if (!outsideQuotes || ch != ' ')
+                sb.Append(ch);
         }
 
         Numerisani_Program.Clear();
-
-        Numerisani_Program.Text = kopija;
+        Numerisani_Program.Text = sb.ToString();
     }
 
     void Erase_REM()
     {
-        string[] D = new string[1] { "REM" };
+        string[] lines = Numerisani_Program.Lines;
+        var output = new string[lines.Length];
 
-        string kopija = string.Empty;
-
-        foreach (var l in Numerisani_Program.Lines)
+        for (int i = 0; i < lines.Length; i++)
         {
-            string[] L = l.Split( D, StringSplitOptions.None );
-
-            if (L.Length > 1)
-                kopija += L[0] + ":\n";
-            else
-                kopija += l + "\n";
+            string line = lines[i];
+            int remIndex = FindRemKeywordOutsideQuotes(line);
+            output[i] = remIndex >= 0 ? line.Substring(0, remIndex) + ":" : line;
         }
 
-        kopija = kopija.TrimEnd('\n');
-
         Numerisani_Program.Clear();
+        Numerisani_Program.Lines = output;
+    }
 
-        Numerisani_Program.Lines = kopija.Split('\n');
+    private static int FindRemKeywordOutsideQuotes(string line)
+    {
+        bool inQuotes = false;
+        for (int i = 0; i <= line.Length - 3; i++)
+        {
+            char ch = line[i];
+            if (ch == '"')
+            {
+                inQuotes = !inQuotes;
+                continue;
+            }
+
+            if (!inQuotes &&
+                line[i] == 'R' && line[i + 1] == 'E' && line[i + 2] == 'M')
+            {
+                bool leftOk = i == 0 || !char.IsLetter(line[i - 1]);
+                bool rightOk = (i + 3) >= line.Length || !char.IsLetterOrDigit(line[i + 3]);
+                if (leftOk && rightOk)
+                    return i;
+            }
+        }
+        return -1;
     }
     #endregion
 
@@ -501,11 +516,11 @@ public partial class MainForm
                     {
                         int B = Numerisani_Program.Text.Length;
 
-                        if (Ukloni_Space_Karaktere.Checked)
-                            Erase_Space_Characters();
-
                         if (Ukloni_REM_Komentare.Checked)
                             Erase_REM();
+
+                        if (Ukloni_Space_Karaktere.Checked)
+                            Erase_Space_Characters();
 
                         B -= Numerisani_Program.Text.Length;
                         if (B > 0)

@@ -1095,38 +1095,24 @@ public partial class MainForm
 
     string COPY_SPRITE_BITS_TO_BYTES()
     {
-        string Sprite_Bytes = string.Empty;
-        string Bits = string.Empty;
+        var sb = new StringBuilder(128);
 
-        int x = 0;
-        int y = 0;
-
-        for (y = 0; y < 16; y++)
+        for (int y = 0; y < 16; y++)
         {
-            Bits = string.Empty;
-            for (x = 0; x < 8; x++)
-            {
-                if (Sprite_Bits[x, y] == 1)
-                    Bits += "1";
-                else
-                    Bits += "0";
-            }
-            Sprite_Bytes += Convert.ToInt32(Bits, 2) + ",";
+            int leftByte = 0;
+            for (int x = 0; x < 8; x++)
+                leftByte = (leftByte << 1) | (Sprite_Bits[x, y] == 1 ? 1 : 0);
 
-            Bits = string.Empty;
-            for (x = 8; x < 16; x++)
-            {
-                if (Sprite_Bits[x, y] == 1)
-                    Bits += "1";
-                else
-                    Bits += "0";
-            }
-            Sprite_Bytes += Convert.ToInt32(Bits, 2) + ",";
+            int rightByte = 0;
+            for (int x = 8; x < 16; x++)
+                rightByte = (rightByte << 1) | (Sprite_Bits[x, y] == 1 ? 1 : 0);
+
+            if (y > 0)
+                sb.Append(',');
+            sb.Append(leftByte).Append(',').Append(rightByte);
         }
 
-        Sprite_Bytes = Sprite_Bytes.TrimEnd(',');
-
-        return Sprite_Bytes;
+        return sb.ToString();
     }
     #endregion
 
