@@ -51,6 +51,11 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 30.12.2026 - Zaštita Page1251    *
+ *   (Perić Željko with Gemini AI): *
+ *   - Provera char > 255 pre       *
+ *     indeksiranja Page1251        *
+ ************************************
  * 29.12.2026 - Faza 2 optimizacije *
  *   (Perić Željko with Gemini AI): *
  *   - Statička tabela Page1251     *
@@ -90,6 +95,12 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
                 sb.Append(drugaLinija);
             sb.Append(trecaLinija);
             return sb.ToString();
+        }
+
+        private static char ToPage1251(char c)
+        {
+            int code = c;
+            return code <= 255 ? PAGE1251_HELPER.Page1251[code] : PAGE1251_HELPER.Page1251[(int)'?'];
         }
 
         public string TAP(string[] HEXDUMP, string Naziv_Programa)
@@ -133,7 +144,7 @@ namespace ORAO_BASKET.CORE.ASSEMBLER
             sb.Append(PAGE1251_HELPER.Page1251[0]);    // 'NUL'
 
             foreach (char e in Naziv_Programa)
-                sb.Append(PAGE1251_HELPER.Page1251[(int)e]);
+                sb.Append(ToPage1251(e));
 
             sb.Append(PAGE1251_HELPER.Page1251[79]);   // 'O' - tip programa
             sb.Append(PAGE1251_HELPER.Page1251[LL]);   // LL bajt početne adrese

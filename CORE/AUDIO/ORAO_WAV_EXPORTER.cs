@@ -85,8 +85,7 @@ namespace ORAO_BASKET.CORE.AUDIO
             if (string.IsNullOrEmpty(tapContent))
                 throw new ArgumentException(LOCALIZATION_HELPER.GetString("wav.err.tap_empty"), nameof(tapContent));
 
-            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-            Encoding yuscii = Encoding.GetEncoding("windows-1251");
+            Encoding yuscii = DOCUMENT_EXPORT_HELPER.YusciiEncoding;
             byte[] tapBytes = yuscii.GetBytes(tapContent);
             ExportTapBytesToWav(tapBytes, outputWavPath);
         }

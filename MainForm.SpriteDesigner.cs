@@ -670,7 +670,7 @@ public partial class MainForm
 
     void SAVE_SPRITE()
     {
-        Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
+        Encoding YUSCII = DOCUMENT_EXPORT_HELPER.YusciiEncoding;
 
         SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO SPRITES";
         SAVE_DIALOG.FileName = "Sprajt";
@@ -703,7 +703,7 @@ public partial class MainForm
 
     void LOAD_SPRITE()
     {
-        Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
+        Encoding YUSCII = DOCUMENT_EXPORT_HELPER.YusciiEncoding;
 
         LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO SPRITES";
         LOAD_DIALOG.FileName = "Select document";

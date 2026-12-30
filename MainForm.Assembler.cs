@@ -469,7 +469,7 @@ public partial class MainForm
 
         if (outputPath != null && ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
         {
-            string text = YUSCII_HELPER.ConvertToYusciiInStrings(ASSEMBLER_IMPORT_DOCUMENT.Text);
+            string text = YUSCII_HELPER.ConvertToYuscii(ASSEMBLER_IMPORT_DOCUMENT.Text);
             File.WriteAllText(outputPath, text, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
         }
         else if (outputPath != null)
@@ -499,7 +499,7 @@ public partial class MainForm
             string Text = File.ReadAllText( LOAD_DIALOG.FileName, YUSCII );
 
             // Zameni YUSCII karaktere
-            Text = YUSCII_HELPER.ConvertFromYusciiInStrings(Text);
+            Text = YUSCII_HELPER.ConvertFromYuscii(Text);
 
 
             ASSEMBLER_IMPORT_DOCUMENT.Text = Text;

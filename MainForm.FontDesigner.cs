@@ -806,7 +806,7 @@ public partial class MainForm
 
     void SAVE_LETTER()
     {
-        Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
+        Encoding YUSCII = DOCUMENT_EXPORT_HELPER.YusciiEncoding;
 
         SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO LETTERS";
         SAVE_DIALOG.FileName = "Slovo";
@@ -839,7 +839,7 @@ public partial class MainForm
 
     void LOAD_LETTER()
     {
-        Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
+        Encoding YUSCII = DOCUMENT_EXPORT_HELPER.YusciiEncoding;
 
         LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO LETTERS";
         LOAD_DIALOG.FileName = "Select document";
@@ -930,7 +930,7 @@ public partial class MainForm
     {
         if (Font_Letter_Counter < 32)
         {
-            Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
+            Encoding YUSCII = DOCUMENT_EXPORT_HELPER.YusciiEncoding;
 
             LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO LETTERS";
             LOAD_DIALOG.FileName = "Select document";
@@ -1028,7 +1028,7 @@ public partial class MainForm
 
     void FONT_I_O_SAVEClick(object sender, EventArgs e)
     {
-        Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
+        Encoding YUSCII = DOCUMENT_EXPORT_HELPER.YusciiEncoding;
 
         SAVE_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO FONTS";
         SAVE_DIALOG.FileName = "Font";
@@ -1060,7 +1060,7 @@ public partial class MainForm
 
     void FONT_I_O_LOADClick(object sender, EventArgs e)
     {
-        Encoding YUSCII = Encoding.GetEncoding( "windows-1251" );
+        Encoding YUSCII = DOCUMENT_EXPORT_HELPER.YusciiEncoding;
 
         LOAD_DIALOG.InitialDirectory = Directory.GetCurrentDirectory() + "\\ORAO FONTS";
         LOAD_DIALOG.FileName = "Select document";

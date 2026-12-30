@@ -51,6 +51,11 @@
 /************************************
  * List Of Revisions                *
  ************************************
+ * 30.12.2026 - Zaštita Page1251    *
+ *   (Perić Željko with Gemini AI): *
+ *   - Provera char > 255 pre       *
+ *     indeksiranja Page1251        *
+ ************************************
  * 29.12.2026 - Faza 2 optimizacije *
  *   (Perić Željko with Gemini AI): *
  *   - Statička tabela Page1251     *
@@ -91,6 +96,12 @@ namespace ORAO_BASKET.CORE.BASIC
             return sb.ToString();
         }
 
+        private static char ToPage1251(char c)
+        {
+            int code = c;
+            return code <= 255 ? PAGE1251_HELPER.Page1251[code] : PAGE1251_HELPER.Page1251[(int)'?'];
+        }
+
         public string TAP(string BASIC_PROGRAM, string Naziv_Programa)
         {
             //
@@ -115,12 +126,12 @@ namespace ORAO_BASKET.CORE.BASIC
                 blockBuilder.Append(PAGE1251_HELPER.Page1251[66]);   // 'B'
 
                 foreach (char e in Naziv_Programa)
-                    blockBuilder.Append(PAGE1251_HELPER.Page1251[(int)e]);
+                    blockBuilder.Append(ToPage1251(e));
 
                 blockBuilder.Append(PAGE1251_HELPER.Page1251[brojBloka]);
 
                 while (pos < source.Length && blockBuilder.Length < 256)
-                    blockBuilder.Append(PAGE1251_HELPER.Page1251[(int)source[pos++]]);
+                    blockBuilder.Append(ToPage1251(source[pos++]));
 
                 blocksBuilder.Append(blockBuilder);
                 brojBloka++;
@@ -141,7 +152,7 @@ namespace ORAO_BASKET.CORE.BASIC
             tapBuilder.Append(PAGE1251_HELPER.Page1251[0]);          // 'NUL'
 
             foreach (char e in Naziv_Programa)
-                tapBuilder.Append(PAGE1251_HELPER.Page1251[(int)e]);
+                tapBuilder.Append(ToPage1251(e));
 
             tapBuilder.Append(PAGE1251_HELPER.Page1251[66]);         // 'B'
             int brojBlokova = brojBloka - 1;

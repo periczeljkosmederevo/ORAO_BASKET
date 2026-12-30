@@ -150,7 +150,7 @@ public static class ASSEMBLER_LIVE_ANALYZER
 
             string line = rawLines[i];
             if (useYuscii && line.Length > 0)
-                line = YUSCII_HELPER.ConvertToYusciiInStrings(line);
+                line = YUSCII_HELPER.ConvertToYuscii(line);
 
             MainForm.Disassembly parsed;
             if (string.IsNullOrWhiteSpace(line))

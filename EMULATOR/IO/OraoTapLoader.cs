@@ -54,6 +54,11 @@
  * Date   : 27.12.2026                  *
  * Dodato zaglavlje i izvršena revizija *
  * komentara na srpskoj latinici.       *
+ *--------------------------------------*
+ * Author : Perić Željko with Gemini AI *
+ * Date   : 30.12.2026                  *
+ * Dekodiranje imena programa iz TAP    *
+ * zaglavlja preko YUSCII_HELPER.       *
  ****************************************/
 
 using ORAO_BASKET.HELPERS;
@@ -128,7 +133,7 @@ public static class OraoTapLoader
     private static OraoTapProgram ParseV134(ReadOnlySpan<byte> data, string fallbackName)
     {
 
-        string name = Encoding.ASCII.GetString(data.Slice(3, 10)).Trim();
+        string name = YUSCII_HELPER.ConvertFromYuscii(Encoding.ASCII.GetString(data.Slice(3, 10)).Trim());
         if (string.IsNullOrEmpty(name))
             name = fallbackName;
 
@@ -189,7 +194,7 @@ public static class OraoTapLoader
             if (headerOffset + 21 > data.Length)
                 break;
 
-            string segName = Encoding.ASCII.GetString(data.Slice(headerOffset + 6, 10)).Trim();
+            string segName = YUSCII_HELPER.ConvertFromYuscii(Encoding.ASCII.GetString(data.Slice(headerOffset + 6, 10)).Trim());
             if (string.IsNullOrEmpty(segName))
                 segName = fallbackName;
 
@@ -540,7 +545,7 @@ public static class OraoTapLoader
         byte[] buf = new byte[10];
         for (int k = 0; k < 10; k++)
             buf[k] = ReadLsbByte(bits, bitPos + k * 8);
-        string s = Encoding.ASCII.GetString(buf).Trim();
+        string s = YUSCII_HELPER.ConvertFromYuscii(Encoding.ASCII.GetString(buf).Trim());
         return string.IsNullOrEmpty(s) ? fallbackName : s;
     }
 }
