@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Ścieżka wyjściowego pliku WAV nie jest określona.",
   "wav.err.tap_bytes_empty": "Dane TAP są puste.",
   "wav.err.tap_empty": "Zawartość TAP jest pusta.",
-  "wav.err.tap_not_found": "Nie znaleziono pliku TAP."
+  "wav.err.tap_not_found": "Nie znaleziono pliku TAP.",
+  "ed.tip.label_data_hdr": "{0} — Blok DATA pod adresem {1}",
+  "ed.tip.label_code_hdr": "{0} — Etykieta pod adresem {1}",
+  "ed.tip.label_meta": "Zdefiniowano w linii {0}  |  Odwołania: {1}",
+  "ed.tip.label_size": "Rozmiar: {0} bajtów",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Komentarz — ignorowany przez asembler.",
+  "ed.tip.string_info": "Literał tekstowy ({0} bajtów)  |  Bajty: {1}"
 }

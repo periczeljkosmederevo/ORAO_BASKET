@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Indlela yefayela le-WAV lokukhipha ayichaziwe.",
   "wav.err.tap_bytes_empty": "Idatha ye-TAP ayinalutho.",
   "wav.err.tap_empty": "Okuqukethwe kwe-TAP akunalutho.",
-  "wav.err.tap_not_found": "Ifayela le-TAP alitholakalanga."
+  "wav.err.tap_not_found": "Ifayela le-TAP alitholakalanga.",
+  "ed.tip.label_data_hdr": "{0} — Ibhulokhi ye-DATA ku-{1}",
+  "ed.tip.label_code_hdr": "{0} — Ilebula ku-{1}",
+  "ed.tip.label_meta": "Ichazwe kulayini {0}  |  Izinkomba: {1}",
+  "ed.tip.label_size": "Usayizi: {0} amabhayithi",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Amazwana — anganakwa i-assembler.",
+  "ed.tip.string_info": "Umbhalo ({0} amabhayithi)  |  Amabhayithi: {1}"
 }

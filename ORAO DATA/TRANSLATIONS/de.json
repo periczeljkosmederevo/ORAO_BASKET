@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Ausgabe-WAV-Dateipfad ist nicht angegeben.",
   "wav.err.tap_bytes_empty": "TAP-Daten sind leer.",
   "wav.err.tap_empty": "TAP-Inhalt ist leer.",
-  "wav.err.tap_not_found": "TAP-Datei nicht gefunden."
+  "wav.err.tap_not_found": "TAP-Datei nicht gefunden.",
+  "ed.tip.label_data_hdr": "{0} — DATA-Block bei {1}",
+  "ed.tip.label_code_hdr": "{0} — Marke bei {1}",
+  "ed.tip.label_meta": "Definiert in Zeile {0}  |  Referenzen: {1}",
+  "ed.tip.label_size": "Größe: {0} Bytes",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Kommentar — wird vom Assembler ignoriert.",
+  "ed.tip.string_info": "Zeichenkette ({0} Bytes)  |  Bytes: {1}"
 }

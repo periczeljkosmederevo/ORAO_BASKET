@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Hindi tinukoy ang output WAV file path.",
   "wav.err.tap_bytes_empty": "Walang laman ang TAP data.",
   "wav.err.tap_empty": "Walang laman ang nilalaman ng TAP.",
-  "wav.err.tap_not_found": "Hindi mahanap ang TAP file."
+  "wav.err.tap_not_found": "Hindi mahanap ang TAP file.",
+  "ed.tip.label_data_hdr": "{0} — DATA block sa {1}",
+  "ed.tip.label_code_hdr": "{0} — Label sa {1}",
+  "ed.tip.label_meta": "Tinukoy sa linyang {0}  |  Mga sanggunian: {1}",
+  "ed.tip.label_size": "Laki: {0} byte",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Komento — hindi pinapansin ng assembler.",
+  "ed.tip.string_info": "String ({0} byte)  |  Byte: {1}"
 }

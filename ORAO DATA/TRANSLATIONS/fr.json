@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Le chemin du fichier WAV de sortie n'est pas spécifié.",
   "wav.err.tap_bytes_empty": "Les données TAP sont vides.",
   "wav.err.tap_empty": "Le contenu TAP est vide.",
-  "wav.err.tap_not_found": "Fichier TAP introuvable."
+  "wav.err.tap_not_found": "Fichier TAP introuvable.",
+  "ed.tip.label_data_hdr": "{0} — Bloc DATA à {1}",
+  "ed.tip.label_code_hdr": "{0} — Étiquette à {1}",
+  "ed.tip.label_meta": "Définie ligne {0}  |  Références : {1}",
+  "ed.tip.label_size": "Taille : {0} octets",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Commentaire — ignoré par l'assembleur.",
+  "ed.tip.string_info": "Chaîne ({0} octets)  |  Octets : {1}"
 }

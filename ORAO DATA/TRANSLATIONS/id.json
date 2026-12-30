@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Jalur file WAV output tidak ditentukan.",
   "wav.err.tap_bytes_empty": "Data TAP kosong.",
   "wav.err.tap_empty": "Konten TAP kosong.",
-  "wav.err.tap_not_found": "File TAP tidak ditemukan."
+  "wav.err.tap_not_found": "File TAP tidak ditemukan.",
+  "ed.tip.label_data_hdr": "{0} — Blok DATA di {1}",
+  "ed.tip.label_code_hdr": "{0} — Label di {1}",
+  "ed.tip.label_meta": "Didefinisikan di baris {0}  |  Referensi: {1}",
+  "ed.tip.label_size": "Ukuran: {0} bita",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Komentar — diabaikan oleh assembler.",
+  "ed.tip.string_info": "Literal teks ({0} bita)  |  Bita: {1}"
 }

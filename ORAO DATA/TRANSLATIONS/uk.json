@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Шлях до вихідного файлу WAV не вказано.",
   "wav.err.tap_bytes_empty": "Дані TAP порожні.",
   "wav.err.tap_empty": "Вміст TAP порожній.",
-  "wav.err.tap_not_found": "Файл TAP не знайдено."
+  "wav.err.tap_not_found": "Файл TAP не знайдено.",
+  "ed.tip.label_data_hdr": "{0} — Блок DATA за адресою {1}",
+  "ed.tip.label_code_hdr": "{0} — Мітка за адресою {1}",
+  "ed.tip.label_meta": "Визначено в рядку {0}  |  Посилань: {1}",
+  "ed.tip.label_size": "Розмір: {0} байтів",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Коментар — ігнорується асемблером.",
+  "ed.tip.string_info": "Рядковий літерал ({0} байтів)  |  Байти: {1}"
 }

@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "வெளியீட்டு WAV கோப்புப் பாதை குறிப்பிடப்படவில்லை.",
   "wav.err.tap_bytes_empty": "TAP தரவு காலியாக உள்ளது.",
   "wav.err.tap_empty": "TAP உள்ளடக்கம் காலியாக உள்ளது.",
-  "wav.err.tap_not_found": "TAP கோப்பு காணப்படவில்லை."
+  "wav.err.tap_not_found": "TAP கோப்பு காணப்படவில்லை.",
+  "ed.tip.label_data_hdr": "{0} — {1}-இல் DATA தொகுதி",
+  "ed.tip.label_code_hdr": "{0} — {1}-இல் லேபிள்",
+  "ed.tip.label_meta": "வரி {0}-இல் வரையறுக்கப்பட்டது  |  குறிப்புகள்: {1}",
+  "ed.tip.label_size": "அளவு: {0} பைட்டுகள்",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "குறிப்பு — அசெம்ப்ளரால் புறக்கணிக்கப்படுகிறது.",
+  "ed.tip.string_info": "சரம் ({0} பைட்டுகள்)  |  பைட்டுகள்: {1}"
 }

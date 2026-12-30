@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "נתיב קובץ ה-WAV לפלט לא צוין.",
   "wav.err.tap_bytes_empty": "נתוני TAP ריקים.",
   "wav.err.tap_empty": "תוכן TAP ריק.",
-  "wav.err.tap_not_found": "קובץ TAP לא נמצא."
+  "wav.err.tap_not_found": "קובץ TAP לא נמצא.",
+  "ed.tip.label_data_hdr": "{0} — בלוק DATA ב-{1}",
+  "ed.tip.label_code_hdr": "{0} — תווית ב-{1}",
+  "ed.tip.label_meta": "הוגדר בשורה {0}  |  הפניות: {1}",
+  "ed.tip.label_size": "גודל: {0} בתים",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "הערה — האסמבלר מתעלם ממנה.",
+  "ed.tip.string_info": "מחרוזת ({0} בתים)  |  בתים: {1}"
 }

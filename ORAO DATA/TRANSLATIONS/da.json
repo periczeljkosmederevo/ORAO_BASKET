@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Sti til output WAV-fil er ikke angivet.",
   "wav.err.tap_bytes_empty": "TAP-data er tomme.",
   "wav.err.tap_empty": "TAP-indholdet er tomt.",
-  "wav.err.tap_not_found": "TAP-fil ikke fundet."
+  "wav.err.tap_not_found": "TAP-fil ikke fundet.",
+  "ed.tip.label_data_hdr": "{0} — DATA-blok ved {1}",
+  "ed.tip.label_code_hdr": "{0} — Label ved {1}",
+  "ed.tip.label_meta": "Defineret på linje {0}  |  Referencer: {1}",
+  "ed.tip.label_size": "Størrelse: {0} bytes",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Kommentar — ignoreres af assembleren.",
+  "ed.tip.string_info": "Tekststreng ({0} bytes)  |  Bytes: {1}"
 }

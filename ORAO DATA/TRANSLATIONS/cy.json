@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Nid yw llwybr y ffeil WAV allbwn wedi'i nodi.",
   "wav.err.tap_bytes_empty": "Mae data TAP yn wag.",
   "wav.err.tap_empty": "Mae cynnwys TAP yn wag.",
-  "wav.err.tap_not_found": "Ffeil TAP heb ei chanfod."
+  "wav.err.tap_not_found": "Ffeil TAP heb ei chanfod.",
+  "ed.tip.label_data_hdr": "{0} — Bloc DATA yn {1}",
+  "ed.tip.label_code_hdr": "{0} — Label yn {1}",
+  "ed.tip.label_meta": "Diffiniwyd ar linell {0}  |  Cyfeiriadau: {1}",
+  "ed.tip.label_size": "Maint: {0} beit",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Sylw — anwybyddir gan y cydosodwr.",
+  "ed.tip.string_info": "Llinyn ({0} beit)  |  Beitiau: {1}"
 }

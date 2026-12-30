@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "未指定輸出 WAV 檔案路徑。",
   "wav.err.tap_bytes_empty": "TAP 資料為空。",
   "wav.err.tap_empty": "TAP 內容為空。",
-  "wav.err.tap_not_found": "找不到 TAP 檔案。"
+  "wav.err.tap_not_found": "找不到 TAP 檔案。",
+  "ed.tip.label_data_hdr": "{0} — 位於 {1} 的 DATA 區塊",
+  "ed.tip.label_code_hdr": "{0} — 位於 {1} 的標籤",
+  "ed.tip.label_meta": "定義於第 {0} 行  |  參考次數: {1}",
+  "ed.tip.label_size": "大小: {0} 位元組",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "註解 — 組譯器忽略此內容。",
+  "ed.tip.string_info": "字串常值 ({0} 位元組)  |  位元組: {1}"
 }

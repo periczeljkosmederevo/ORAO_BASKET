@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "آؤٹ پٹ WAV فائل کا راستہ متعین نہیں ہے۔",
   "wav.err.tap_bytes_empty": "TAP ڈیٹا خالی ہے۔",
   "wav.err.tap_empty": "TAP مواد خالی ہے۔",
-  "wav.err.tap_not_found": "TAP فائل نہیں ملی۔"
+  "wav.err.tap_not_found": "TAP فائل نہیں ملی۔",
+  "ed.tip.label_data_hdr": "{0} — {1} پر DATA بلاک",
+  "ed.tip.label_code_hdr": "{0} — {1} پر لیبل",
+  "ed.tip.label_meta": "لائن {0} پر تعریف شدہ  |  حوالہ جات: {1}",
+  "ed.tip.label_size": "سائز: {0} بائٹس",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "تبصرہ — اسمبلر اسے نظر انداز کرتا ہے۔",
+  "ed.tip.string_info": "اسٹرنگ ({0} بائٹس)  |  بائٹس: {1}"
 }

@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Çıkış WAV dosyası yolu belirtilmedi.",
   "wav.err.tap_bytes_empty": "TAP verisi boş.",
   "wav.err.tap_empty": "TAP içeriği boş.",
-  "wav.err.tap_not_found": "TAP dosyası bulunamadı."
+  "wav.err.tap_not_found": "TAP dosyası bulunamadı.",
+  "ed.tip.label_data_hdr": "{0} — {1} adresinde DATA bloğu",
+  "ed.tip.label_code_hdr": "{0} — {1} adresinde etiket",
+  "ed.tip.label_meta": "{0}. satırda tanımlandı  |  Başvuru: {1}",
+  "ed.tip.label_size": "Boyut: {0} bayt",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Yorum — assembler tarafından yok sayılır.",
+  "ed.tip.string_info": "Metin sabiti ({0} bayt)  |  Baytlar: {1}"
 }

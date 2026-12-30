@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Пътят за изходния WAV файл не е зададен.",
   "wav.err.tap_bytes_empty": "TAP данните са празни.",
   "wav.err.tap_empty": "Съдържанието на TAP е празно.",
-  "wav.err.tap_not_found": "TAP файлът не е намерен."
+  "wav.err.tap_not_found": "TAP файлът не е намерен.",
+  "ed.tip.label_data_hdr": "{0} — DATA блок на адрес {1}",
+  "ed.tip.label_code_hdr": "{0} — Етикет на адрес {1}",
+  "ed.tip.label_meta": "Дефиниран на ред {0}  |  Препратки: {1}",
+  "ed.tip.label_size": "Размер: {0} байта",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Коментар — игнорира се от асемблера.",
+  "ed.tip.string_info": "Текстов литерал ({0} байта)  |  Байтове: {1}"
 }

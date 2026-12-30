@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Njia ya faili ya WAV ya kutoa haijabainishwa.",
   "wav.err.tap_bytes_empty": "Data ya TAP ni tupu.",
   "wav.err.tap_empty": "Maudhui ya TAP ni tupu.",
-  "wav.err.tap_not_found": "Faili ya TAP haikupatikana."
+  "wav.err.tap_not_found": "Faili ya TAP haikupatikana.",
+  "ed.tip.label_data_hdr": "{0} — Kizuizi cha DATA kwenye {1}",
+  "ed.tip.label_code_hdr": "{0} — Lebo kwenye {1}",
+  "ed.tip.label_meta": "Imefafanuliwa kwenye mstari {0}  |  Marejeleo: {1}",
+  "ed.tip.label_size": "Ukubwa: baiti {0}",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Maoni — yanapuuzwa na kikusanyaji.",
+  "ed.tip.string_info": "Mfuatano ({0} baiti)  |  Baiti: {1}"
 }

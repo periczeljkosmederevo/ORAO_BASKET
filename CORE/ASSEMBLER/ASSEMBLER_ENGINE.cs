@@ -1,4 +1,5 @@
-﻿using ORAO_BASKET.HELPERS;
+﻿using ORAO_BASKET.CORE.CONVERTERS;
+using ORAO_BASKET.HELPERS;
 using System.Text;
 
 namespace ORAO_BASKET.CORE.ASSEMBLER;
@@ -1149,7 +1150,7 @@ public sealed class ASSEMBLER_ENGINE
         {
             if (m.Mnemonic != string.Empty && m.Operand_ADDRESS_Value_Format == "$HHLL")
             {
-                Syntax_Ok = existingAddresses.Contains(m.Operand_ADDRESS_Value);
+                Syntax_Ok = existingAddresses.Contains(m.Operand_ADDRESS_Value) || ASSEMBLER_LIVE_ANALYZER.IsKnownRomAddress(m.Operand_ADDRESS_Value);
 
                 if (!Syntax_Ok && !ignoreWarnings)
                 {

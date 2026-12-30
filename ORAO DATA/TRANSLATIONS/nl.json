@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Uitvoerpad voor WAV-bestand is niet opgegeven.",
   "wav.err.tap_bytes_empty": "TAP-gegevens zijn leeg.",
   "wav.err.tap_empty": "TAP-inhoud is leeg.",
-  "wav.err.tap_not_found": "TAP-bestand niet gevonden."
+  "wav.err.tap_not_found": "TAP-bestand niet gevonden.",
+  "ed.tip.label_data_hdr": "{0} — DATA-blok op {1}",
+  "ed.tip.label_code_hdr": "{0} — Label op {1}",
+  "ed.tip.label_meta": "Gedefinieerd op regel {0}  |  Verwijzingen: {1}",
+  "ed.tip.label_size": "Grootte: {0} bytes",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Opmerking — genegeerd door de assembler.",
+  "ed.tip.string_info": "Tekstliteral ({0} bytes)  |  Bytes: {1}"
 }

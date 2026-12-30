@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Ba a bayyana hanyar fayil ɗin WAV na fitarwa ba.",
   "wav.err.tap_bytes_empty": "Bayanan TAP babu komai.",
   "wav.err.tap_empty": "Abubuwan cikin TAP babu komai.",
-  "wav.err.tap_not_found": "Ba a sami fayil ɗin TAP ba."
+  "wav.err.tap_not_found": "Ba a sami fayil ɗin TAP ba.",
+  "ed.tip.label_data_hdr": "{0} — Tubalin DATA a {1}",
+  "ed.tip.label_code_hdr": "{0} — Alama a {1}",
+  "ed.tip.label_meta": "An bayyana a layi {0}  |  Maganganu: {1}",
+  "ed.tip.label_size": "Girma: {0} bytes",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Sharhi — mai haɗawa yana watsi da shi.",
+  "ed.tip.string_info": "Rubutu ({0} bytes)  |  Bytes: {1}"
 }

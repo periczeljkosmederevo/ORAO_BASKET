@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "আউটপুট WAV ফাইলের পাথ নির্ধারিত নয়।",
   "wav.err.tap_bytes_empty": "TAP ডেটা খালি।",
   "wav.err.tap_empty": "TAP বিষয়বস্তু খালি।",
-  "wav.err.tap_not_found": "TAP ফাইল পাওয়া যায়নি।"
+  "wav.err.tap_not_found": "TAP ফাইল পাওয়া যায়নি।",
+  "ed.tip.label_data_hdr": "{0} — {1}-এ DATA ব্লক",
+  "ed.tip.label_code_hdr": "{0} — {1}-এ লেবেল",
+  "ed.tip.label_meta": "{0} নং লাইনে সংজ্ঞায়িত  |  রেফারেন্স: {1}",
+  "ed.tip.label_size": "আকার: {0} বাইট",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "মন্তব্য — অ্যাসেম্বলার এটি উপেক্ষা করে।",
+  "ed.tip.string_info": "স্ট্রিং ({0} বাইট)  |  বাইট: {1}"
 }

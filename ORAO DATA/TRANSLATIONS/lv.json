@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Nav norādīts izvades WAV faila ceļš.",
   "wav.err.tap_bytes_empty": "TAP dati ir tukši.",
   "wav.err.tap_empty": "TAP saturs ir tukšs.",
-  "wav.err.tap_not_found": "TAP fails nav atrasts."
+  "wav.err.tap_not_found": "TAP fails nav atrasts.",
+  "ed.tip.label_data_hdr": "{0} — DATA bloks adresē {1}",
+  "ed.tip.label_code_hdr": "{0} — Etiķete adresē {1}",
+  "ed.tip.label_meta": "Definēta rindā {0}  |  Atsauces: {1}",
+  "ed.tip.label_size": "Izmērs: {0} baiti",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Komentārs — asamblers to ignorē.",
+  "ed.tip.string_info": "Teksta virkne ({0} baiti)  |  Baiti: {1}"
 }

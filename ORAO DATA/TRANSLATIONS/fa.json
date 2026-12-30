@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "مسیر فایل WAV خروجی مشخص نشده است.",
   "wav.err.tap_bytes_empty": "داده‌های TAP خالی است.",
   "wav.err.tap_empty": "محتوای TAP خالی است.",
-  "wav.err.tap_not_found": "فایل TAP یافت نشد."
+  "wav.err.tap_not_found": "فایل TAP یافت نشد.",
+  "ed.tip.label_data_hdr": "{0} — بلوک DATA در {1}",
+  "ed.tip.label_code_hdr": "{0} — برچسب در {1}",
+  "ed.tip.label_meta": "تعریف‌شده در خط {0}  |  ارجاعات: {1}",
+  "ed.tip.label_size": "اندازه: {0} بایت",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "توضیح — توسط اسمبلر نادیده گرفته می‌شود.",
+  "ed.tip.string_info": "رشته ({0} بایت)  |  بایت‌ها: {1}"
 }

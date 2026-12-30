@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Output WAV file path is not specified.",
   "wav.err.tap_bytes_empty": "TAP data is empty.",
   "wav.err.tap_empty": "TAP content is empty.",
-  "wav.err.tap_not_found": "TAP file not found."
+  "wav.err.tap_not_found": "TAP file not found.",
+  "ed.tip.label_data_hdr": "{0} — DATA block at {1}",
+  "ed.tip.label_code_hdr": "{0} — Label at {1}",
+  "ed.tip.label_meta": "Defined on line {0}  |  References: {1}",
+  "ed.tip.label_size": "Size: {0} bytes",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Comment — ignored by the assembler.",
+  "ed.tip.string_info": "String literal ({0} bytes)  |  Bytes: {1}"
 }

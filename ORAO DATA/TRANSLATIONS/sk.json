@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Cesta výstupného súboru WAV nie je zadaná.",
   "wav.err.tap_bytes_empty": "Dáta TAP sú prázdne.",
   "wav.err.tap_empty": "Obsah TAP je prázdny.",
-  "wav.err.tap_not_found": "Súbor TAP sa nenašiel."
+  "wav.err.tap_not_found": "Súbor TAP sa nenašiel.",
+  "ed.tip.label_data_hdr": "{0} — Blok DATA na adrese {1}",
+  "ed.tip.label_code_hdr": "{0} — Návestie na adrese {1}",
+  "ed.tip.label_meta": "Definované na riadku {0}  |  Odkazy: {1}",
+  "ed.tip.label_size": "Veľkosť: {0} bajtov",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Komentár — assembler ho ignoruje.",
+  "ed.tip.string_info": "Textový reťazec ({0} bajtov)  |  Bajty: {1}"
 }

@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Nenurodytas išvesties WAV failo kelias.",
   "wav.err.tap_bytes_empty": "TAP duomenys tušti.",
   "wav.err.tap_empty": "TAP turinys tuščias.",
-  "wav.err.tap_not_found": "TAP failas nerastas."
+  "wav.err.tap_not_found": "TAP failas nerastas.",
+  "ed.tip.label_data_hdr": "{0} — DATA blokas adresu {1}",
+  "ed.tip.label_code_hdr": "{0} — Žymė adresu {1}",
+  "ed.tip.label_meta": "Apibrėžta eilutėje {0}  |  Nuorodos: {1}",
+  "ed.tip.label_size": "Dydis: {0} baitai",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Komentaras — asembleris jį ignoruoja.",
+  "ed.tip.string_info": "Teksto eilutė ({0} baitai)  |  Baitai: {1}"
 }

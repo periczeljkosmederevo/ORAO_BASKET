@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "आउटपुट WAV फ़ाइल पथ निर्दिष्ट नहीं है।",
   "wav.err.tap_bytes_empty": "TAP डेटा खाली है।",
   "wav.err.tap_empty": "TAP सामग्री खाली है।",
-  "wav.err.tap_not_found": "TAP फ़ाइल नहीं मिली।"
+  "wav.err.tap_not_found": "TAP फ़ाइल नहीं मिली।",
+  "ed.tip.label_data_hdr": "{0} — {1} पर DATA ब्लॉक",
+  "ed.tip.label_code_hdr": "{0} — {1} पर लेबल",
+  "ed.tip.label_meta": "पंक्ति {0} पर परिभाषित  |  संदर्भ: {1}",
+  "ed.tip.label_size": "आकार: {0} बाइट्स",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "टिप्पणी — असेंबलर द्वारा अनदेखा किया जाता है।",
+  "ed.tip.string_info": "स्ट्रिंग ({0} बाइट्स)  |  बाइट्स: {1}"
 }

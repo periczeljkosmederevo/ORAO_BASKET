@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Ausgab-WAV-Dateipad ass net uginn.",
   "wav.err.tap_bytes_empty": "TAP-Daten sinn eidel.",
   "wav.err.tap_empty": "TAP-Inhalt ass eidel.",
-  "wav.err.tap_not_found": "TAP-Datei net fonnt."
+  "wav.err.tap_not_found": "TAP-Datei net fonnt.",
+  "ed.tip.label_data_hdr": "{0} — DATA-Block op {1}",
+  "ed.tip.label_code_hdr": "{0} — Etikett op {1}",
+  "ed.tip.label_meta": "Definéiert op Zeil {0}  |  Referenzen: {1}",
+  "ed.tip.label_size": "Gréisst: {0} Bytes",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Kommentar — gëtt vum Assembler ignoréiert.",
+  "ed.tip.string_info": "Textliteral ({0} Bytes)  |  Bytes: {1}"
 }

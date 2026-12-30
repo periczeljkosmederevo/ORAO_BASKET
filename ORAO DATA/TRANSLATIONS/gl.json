@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Non se especificou a ruta do ficheiro WAV de saída.",
   "wav.err.tap_bytes_empty": "Os datos TAP están baleiros.",
   "wav.err.tap_empty": "O contido TAP está baleiro.",
-  "wav.err.tap_not_found": "Non se atopou o ficheiro TAP."
+  "wav.err.tap_not_found": "Non se atopou o ficheiro TAP.",
+  "ed.tip.label_data_hdr": "{0} — Bloque DATA en {1}",
+  "ed.tip.label_code_hdr": "{0} — Etiqueta en {1}",
+  "ed.tip.label_meta": "Definida na liña {0}  |  Referencias: {1}",
+  "ed.tip.label_size": "Tamaño: {0} bytes",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Comentario — ignorado polo ensamblador.",
+  "ed.tip.string_info": "Cadea ({0} bytes)  |  Bytes: {1}"
 }

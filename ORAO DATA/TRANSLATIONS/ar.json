@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "لم يتم تحديد مسار ملف WAV الناتج.",
   "wav.err.tap_bytes_empty": "بيانات TAP فارغة.",
   "wav.err.tap_empty": "محتوى TAP فارغ.",
-  "wav.err.tap_not_found": "لم يتم العثور على ملف TAP."
+  "wav.err.tap_not_found": "لم يتم العثور على ملف TAP.",
+  "ed.tip.label_data_hdr": "{0} — كتلة DATA عند {1}",
+  "ed.tip.label_code_hdr": "{0} — تسمية عند {1}",
+  "ed.tip.label_meta": "مُعرّفة في السطر {0}  |  المراجع: {1}",
+  "ed.tip.label_size": "الحجم: {0} بايت",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "تعليق — يتجاهله المجمّع.",
+  "ed.tip.string_info": "نص حرفي ({0} بايت)  |  البايتات: {1}"
 }

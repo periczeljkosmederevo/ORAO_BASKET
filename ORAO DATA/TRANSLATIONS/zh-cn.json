@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "未指定输出 WAV 文件路径。",
   "wav.err.tap_bytes_empty": "TAP 数据为空。",
   "wav.err.tap_empty": "TAP 内容为空。",
-  "wav.err.tap_not_found": "未找到 TAP 文件。"
+  "wav.err.tap_not_found": "未找到 TAP 文件。",
+  "ed.tip.label_data_hdr": "{0} — 位于 {1} 的 DATA 块",
+  "ed.tip.label_code_hdr": "{0} — 位于 {1} 的标签",
+  "ed.tip.label_meta": "定义于第 {0} 行  |  引用次数: {1}",
+  "ed.tip.label_size": "大小: {0} 字节",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "注释 — 汇编器忽略此内容。",
+  "ed.tip.string_info": "字符串字面量 ({0} 字节)  |  字节: {1}"
 }

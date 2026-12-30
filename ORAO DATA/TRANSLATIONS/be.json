@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Шлях выхаднога файла WAV не зададзены.",
   "wav.err.tap_bytes_empty": "Даныя TAP пустыя.",
   "wav.err.tap_empty": "Змесціва TAP пустое.",
-  "wav.err.tap_not_found": "Файл TAP не знойдзены."
+  "wav.err.tap_not_found": "Файл TAP не знойдзены.",
+  "ed.tip.label_data_hdr": "{0} — Блок DATA па адрасе {1}",
+  "ed.tip.label_code_hdr": "{0} — Метка па адрасе {1}",
+  "ed.tip.label_meta": "Вызначана ў радку {0}  |  Спасылак: {1}",
+  "ed.tip.label_size": "Памер: {0} байт",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Каментарый — ігнаруецца асэмблерам.",
+  "ed.tip.string_info": "Радковы літарал ({0} байт)  |  Байты: {1}"
 }

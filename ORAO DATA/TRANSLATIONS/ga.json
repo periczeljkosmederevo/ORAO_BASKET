@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Níl cosán an chomhaid aschurtha WAV sonraithe.",
   "wav.err.tap_bytes_empty": "Tá na sonraí TAP folamh.",
   "wav.err.tap_empty": "Tá inneachar TAP folamh.",
-  "wav.err.tap_not_found": "Níor aimsíodh an comhad TAP."
+  "wav.err.tap_not_found": "Níor aimsíodh an comhad TAP.",
+  "ed.tip.label_data_hdr": "{0} — Bloc DATA ag {1}",
+  "ed.tip.label_code_hdr": "{0} — Lipéad ag {1}",
+  "ed.tip.label_meta": "Sainithe ar líne {0}  |  Tagairtí: {1}",
+  "ed.tip.label_size": "Méid: {0} beart",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Nóta — déanann an tionólaí neamhaird air.",
+  "ed.tip.string_info": "Teaghrán ({0} beart)  |  Bearta: {1}"
 }

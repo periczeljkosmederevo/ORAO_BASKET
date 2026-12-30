@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Путь к выходному WAV-файлу не указан.",
   "wav.err.tap_bytes_empty": "Данные TAP пусты.",
   "wav.err.tap_empty": "Содержимое TAP пусто.",
-  "wav.err.tap_not_found": "TAP-файл не найден."
+  "wav.err.tap_not_found": "TAP-файл не найден.",
+  "ed.tip.label_data_hdr": "{0} — Блок DATA по адресу {1}",
+  "ed.tip.label_code_hdr": "{0} — Метка по адресу {1}",
+  "ed.tip.label_meta": "Определена в строке {0}  |  Ссылок: {1}",
+  "ed.tip.label_size": "Размер: {0} байт",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Комментарий — игнорируется ассемблером.",
+  "ed.tip.string_info": "Строковый литерал ({0} байт)  |  Байты: {1}"
 }

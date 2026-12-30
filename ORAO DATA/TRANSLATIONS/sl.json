@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Pot izhodne datoteke WAV ni podana.",
   "wav.err.tap_bytes_empty": "Podatki TAP so prazni.",
   "wav.err.tap_empty": "Vsebina TAP je prazna.",
-  "wav.err.tap_not_found": "Datoteka TAP ni bila najdena."
+  "wav.err.tap_not_found": "Datoteka TAP ni bila najdena.",
+  "ed.tip.label_data_hdr": "{0} — DATA blok na naslovu {1}",
+  "ed.tip.label_code_hdr": "{0} — Oznaka na naslovu {1}",
+  "ed.tip.label_meta": "Definirano v vrstici {0}  |  Sklici: {1}",
+  "ed.tip.label_size": "Velikost: {0} bajtov",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Komentar — zbirnik ga prezre.",
+  "ed.tip.string_info": "Besedilni niz ({0} bajtov)  |  Bajti: {1}"
 }

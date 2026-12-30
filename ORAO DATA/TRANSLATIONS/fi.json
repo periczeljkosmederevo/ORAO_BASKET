@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "WAV-kohdetiedoston polkua ei ole määritetty.",
   "wav.err.tap_bytes_empty": "TAP-data on tyhjä.",
   "wav.err.tap_empty": "TAP-sisältö on tyhjä.",
-  "wav.err.tap_not_found": "TAP-tiedostoa ei löytynyt."
+  "wav.err.tap_not_found": "TAP-tiedostoa ei löytynyt.",
+  "ed.tip.label_data_hdr": "{0} — DATA-lohko osoitteessa {1}",
+  "ed.tip.label_code_hdr": "{0} — Nimiö osoitteessa {1}",
+  "ed.tip.label_meta": "Määritelty rivillä {0}  |  Viittaukset: {1}",
+  "ed.tip.label_size": "Koko: {0} tavua",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Kommentti — assembleri ohittaa tämän.",
+  "ed.tip.string_info": "Merkkijono ({0} tavua)  |  Tavut: {1}"
 }

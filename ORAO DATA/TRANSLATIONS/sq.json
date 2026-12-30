@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Shtegu i skedarit dalës WAV nuk është specifikuar.",
   "wav.err.tap_bytes_empty": "Të dhënat TAP janë bosh.",
   "wav.err.tap_empty": "Përmbajtja e TAP është bosh.",
-  "wav.err.tap_not_found": "Skedari TAP nuk u gjet."
+  "wav.err.tap_not_found": "Skedari TAP nuk u gjet.",
+  "ed.tip.label_data_hdr": "{0} — Bllok DATA në {1}",
+  "ed.tip.label_code_hdr": "{0} — Etiketë në {1}",
+  "ed.tip.label_meta": "Përcaktuar në rreshtin {0}  |  Referenca: {1}",
+  "ed.tip.label_size": "Madhësia: {0} bajt",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Koment — injorohet nga asembleri.",
+  "ed.tip.string_info": "Tekst ({0} bajt)  |  Bajtet: {1}"
 }

@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Il-mogħdija tal-fajl WAV tal-ħruġ mhix speċifikata.",
   "wav.err.tap_bytes_empty": "Id-dejta TAP hija vojta.",
   "wav.err.tap_empty": "Il-kontenut TAP huwa vojt.",
-  "wav.err.tap_not_found": "Il-fajl TAP ma nstabx."
+  "wav.err.tap_not_found": "Il-fajl TAP ma nstabx.",
+  "ed.tip.label_data_hdr": "{0} — Blokk DATA f'{1}",
+  "ed.tip.label_code_hdr": "{0} — Tikketta f'{1}",
+  "ed.tip.label_meta": "Definita fil-linja {0}  |  Referenzi: {1}",
+  "ed.tip.label_size": "Daqs: {0} bytes",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Kumment — injorat mill-assembler.",
+  "ed.tip.string_info": "Stringa ({0} bytes)  |  Bytes: {1}"
 }

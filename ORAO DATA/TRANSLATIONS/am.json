@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "የውጤት WAV ፋይል መንገድ አልተገለጸም።",
   "wav.err.tap_bytes_empty": "የTAP ውሂብ ባዶ ነው።",
   "wav.err.tap_empty": "የTAP ይዘት ባዶ ነው።",
-  "wav.err.tap_not_found": "የTAP ፋይል አልተገኘም።"
+  "wav.err.tap_not_found": "የTAP ፋይል አልተገኘም።",
+  "ed.tip.label_data_hdr": "{0} — የDATA ብሎክ በ{1}",
+  "ed.tip.label_code_hdr": "{0} — መለያ በ{1}",
+  "ed.tip.label_meta": "በመስመር {0} ተገልጿል  |  ማጣቀሻዎች: {1}",
+  "ed.tip.label_size": "መጠን: {0} ባይት",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "አስተያየት — በአሴምብለሩ ችላ ይባላል።",
+  "ed.tip.string_info": "ሕብረቁምፊ ({0} ባይት)  |  ባይቶች: {1}"
 }

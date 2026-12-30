@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Патеката за излезната WAV датотека не е зададена.",
   "wav.err.tap_bytes_empty": "TAP податоците се празни.",
   "wav.err.tap_empty": "TAP содржината е празна.",
-  "wav.err.tap_not_found": "TAP датотеката не е пронајдена."
+  "wav.err.tap_not_found": "TAP датотеката не е пронајдена.",
+  "ed.tip.label_data_hdr": "{0} — DATA блок на адреса {1}",
+  "ed.tip.label_code_hdr": "{0} — Лабела на адреса {1}",
+  "ed.tip.label_meta": "Дефинирана во линија {0}  |  Референци: {1}",
+  "ed.tip.label_size": "Големина: {0} бајти",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Коментар — асемблерот го игнорира.",
+  "ed.tip.string_info": "Текстуален литерал ({0} бајти)  |  Бајти: {1}"
 }

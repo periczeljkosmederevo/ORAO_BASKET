@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Väljundi WAV faili tee on määramata.",
   "wav.err.tap_bytes_empty": "TAP andmed on tühjad.",
   "wav.err.tap_empty": "TAP sisu on tühi.",
-  "wav.err.tap_not_found": "TAP faili ei leitud."
+  "wav.err.tap_not_found": "TAP faili ei leitud.",
+  "ed.tip.label_data_hdr": "{0} — DATA-plokk aadressil {1}",
+  "ed.tip.label_code_hdr": "{0} — Silt aadressil {1}",
+  "ed.tip.label_meta": "Määratud real {0}  |  Viited: {1}",
+  "ed.tip.label_size": "Suurus: {0} baiti",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Kommentaar — assembler eirab seda.",
+  "ed.tip.string_info": "Tekstiliteral ({0} baiti)  |  Baidid: {1}"
 }

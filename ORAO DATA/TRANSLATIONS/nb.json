@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Bane for utdata-WAV-fil er ikke angitt.",
   "wav.err.tap_bytes_empty": "TAP-data er tomme.",
   "wav.err.tap_empty": "TAP-innholdet er tomt.",
-  "wav.err.tap_not_found": "TAP-fil ikke funnet."
+  "wav.err.tap_not_found": "TAP-fil ikke funnet.",
+  "ed.tip.label_data_hdr": "{0} — DATA-blokk ved {1}",
+  "ed.tip.label_code_hdr": "{0} — Etikett ved {1}",
+  "ed.tip.label_meta": "Definert på linje {0}  |  Referanser: {1}",
+  "ed.tip.label_size": "Størrelse: {0} byte",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Kommentar — ignoreres av assembleren.",
+  "ed.tip.string_info": "Tekststreng ({0} byte)  |  Byte: {1}"
 }

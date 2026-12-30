@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "出力 WAV ファイルパスが指定されていません。",
   "wav.err.tap_bytes_empty": "TAP データが空です。",
   "wav.err.tap_empty": "TAP の内容が空です。",
-  "wav.err.tap_not_found": "TAP ファイルが見つかりません。"
+  "wav.err.tap_not_found": "TAP ファイルが見つかりません。",
+  "ed.tip.label_data_hdr": "{0} — {1} の DATA ブロック",
+  "ed.tip.label_code_hdr": "{0} — {1} のラベル",
+  "ed.tip.label_meta": "{0} 行目で定義  |  参照数: {1}",
+  "ed.tip.label_size": "サイズ: {0} バイト",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "コメント — アセンブラによって無視されます。",
+  "ed.tip.string_info": "文字列リテラル ({0} バイト)  |  バイト列: {1}"
 }

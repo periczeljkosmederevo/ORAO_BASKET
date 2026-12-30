@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Uitvoer-WAV-lêerpad is nie gespesifiseer nie.",
   "wav.err.tap_bytes_empty": "TAP-data is leeg.",
   "wav.err.tap_empty": "TAP-inhoud is leeg.",
-  "wav.err.tap_not_found": "TAP-lêer nie gevind nie."
+  "wav.err.tap_not_found": "TAP-lêer nie gevind nie.",
+  "ed.tip.label_data_hdr": "{0} — DATA-blok by {1}",
+  "ed.tip.label_code_hdr": "{0} — Etiket by {1}",
+  "ed.tip.label_meta": "Gedefinieer op reël {0}  |  Verwysings: {1}",
+  "ed.tip.label_size": "Grootte: {0} grepe",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Opmerking — geïgnoreer deur die saamsteller.",
+  "ed.tip.string_info": "Teksstring ({0} grepe)  |  Grepe: {1}"
 }

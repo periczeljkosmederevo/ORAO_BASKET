@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Δεν καθορίστηκε διαδρομή αρχείου εξόδου WAV.",
   "wav.err.tap_bytes_empty": "Τα δεδομένα TAP είναι κενά.",
   "wav.err.tap_empty": "Το περιεχόμενο TAP είναι κενό.",
-  "wav.err.tap_not_found": "Το αρχείο TAP δεν βρέθηκε."
+  "wav.err.tap_not_found": "Το αρχείο TAP δεν βρέθηκε.",
+  "ed.tip.label_data_hdr": "{0} — Μπλοκ DATA στη διεύθυνση {1}",
+  "ed.tip.label_code_hdr": "{0} — Ετικέτα στη διεύθυνση {1}",
+  "ed.tip.label_meta": "Ορίστηκε στη γραμμή {0}  |  Αναφορές: {1}",
+  "ed.tip.label_size": "Μέγεθος: {0} byte",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Σχόλιο — αγνοείται από τον assembler.",
+  "ed.tip.string_info": "Συμβολοσειρά ({0} byte)  |  Byte: {1}"
 }

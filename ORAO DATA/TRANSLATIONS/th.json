@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "ไม่ได้ระบุเส้นทางไฟล์ WAV เอาต์พุต",
   "wav.err.tap_bytes_empty": "ข้อมูล TAP ว่างเปล่า",
   "wav.err.tap_empty": "เนื้อหา TAP ว่างเปล่า",
-  "wav.err.tap_not_found": "ไม่พบไฟล์ TAP"
+  "wav.err.tap_not_found": "ไม่พบไฟล์ TAP",
+  "ed.tip.label_data_hdr": "{0} — บล็อก DATA ที่ {1}",
+  "ed.tip.label_code_hdr": "{0} — ป้ายชื่อที่ {1}",
+  "ed.tip.label_meta": "กำหนดที่บรรทัด {0}  |  การอ้างอิง: {1}",
+  "ed.tip.label_size": "ขนาด: {0} ไบต์",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "ความคิดเห็น — แอสเซมเบลอร์จะละเว้น",
+  "ed.tip.string_info": "ข้อความ ({0} ไบต์)  |  ไบต์: {1}"
 }

@@ -472,7 +472,14 @@ namespace ORAO_BASKET
                 Numerisani_Program.MaxLineLength = (int)Maksimalno_Karaktera_Finalni_Dokument.Value;
             };
 
-            ASSEMBLER_IMPORT_DOCUMENT.ConfigureOraoAssembler(ValidateOraoAssemblerSyntax);
+            _liveAsmUseYuscii = ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked;
+            ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.CheckedChanged += (_, _) =>
+            {
+                _liveAsmUseYuscii = ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked;
+            };
+            ASSEMBLER_IMPORT_DOCUMENT.ConfigureOraoAssembler(
+                syntaxValidator: null,
+                liveAnalyzer: (text, token) => ASSEMBLER_LIVE_ANALYZER.Analyze(text, _liveAsmUseYuscii, ignoreWarnings: false, token));
             ConfigureExportCodeEditor(IMAGE_EXPORT_DOCUMENT, IMAGE_ASSEMBLER_BUTTON.Checked, IMAGE_BASIC_BUTTON.Checked);
             ConfigureExportCodeEditor(SPRITE_EXPORT_DOCUMENT, SPRITE_ASSEMBLER_BUTTON.Checked, SPRITE_BASIC_BUTTON.Checked);
             ConfigureExportCodeEditor(FONT_EXPORT_DOCUMENT, FONT_ASSEMBLER_BUTTON.Checked, FONT_BASIC_BUTTON.Checked);
@@ -1088,34 +1095,13 @@ namespace ORAO_BASKET
         #endregion
 
 
+        private volatile bool _liveAsmUseYuscii;
+
         private Dictionary<int, string> ValidateOraoAssemblerSyntax(string sourceText)
         {
-            var errors = new Dictionary<int, string>();
-            if (string.IsNullOrEmpty(sourceText))
-                return errors;
-
-            DISASSEMBLER check = new DISASSEMBLER();
-            string[] lines = sourceText.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
-
-            for (int i = 0; i < lines.Length; i++)
-            {
-                string line = lines[i];
-                if (string.IsNullOrWhiteSpace(line))
-                    continue;
-
-                if (ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked)
-                {
-                    line = YUSCII_HELPER.ConvertToYuscii(line);
-                }
-
-                string syntaxOk = check.Code_Syntax(line).Syntax_Ok;
-                if (syntaxOk != " Syntax OK")
-                {
-                    errors[i] = syntaxOk.Trim();
-                }
-            }
-
-            return errors;
+            bool useYuscii = ASSEMBLER_YUSCII_CODE_TABLE_CHECKBOX.Checked;
+            var snapshot = ASSEMBLER_LIVE_ANALYZER.Analyze(sourceText, useYuscii, ignoreWarnings: false);
+            return snapshot.Errors;
         }
 
 

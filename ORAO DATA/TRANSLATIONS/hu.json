@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "A kimeneti WAV fájl útvonala nincs megadva.",
   "wav.err.tap_bytes_empty": "A TAP adatok üresek.",
   "wav.err.tap_empty": "A TAP tartalma üres.",
-  "wav.err.tap_not_found": "A TAP fájl nem található."
+  "wav.err.tap_not_found": "A TAP fájl nem található.",
+  "ed.tip.label_data_hdr": "{0} — DATA blokk a(z) {1} címen",
+  "ed.tip.label_code_hdr": "{0} — Címke a(z) {1} címen",
+  "ed.tip.label_meta": "Definálva a(z) {0}. sorban  |  Hivatkozások: {1}",
+  "ed.tip.label_size": "Méret: {0} bájt",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Megjegyzés — az assembler figyelmen kívül hagyja.",
+  "ed.tip.string_info": "Szövegliterál ({0} bájt)  |  Bájtok: {1}"
 }

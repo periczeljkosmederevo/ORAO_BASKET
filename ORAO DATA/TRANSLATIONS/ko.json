@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "출력 WAV 파일 경로가 지정되지 않았습니다.",
   "wav.err.tap_bytes_empty": "TAP 데이터가 비어 있습니다.",
   "wav.err.tap_empty": "TAP 내용이 비어 있습니다.",
-  "wav.err.tap_not_found": "TAP 파일을 찾을 수 없습니다."
+  "wav.err.tap_not_found": "TAP 파일을 찾을 수 없습니다.",
+  "ed.tip.label_data_hdr": "{0} — {1}의 DATA 블록",
+  "ed.tip.label_code_hdr": "{0} — {1}의 레이블",
+  "ed.tip.label_meta": "{0}행에서 정의됨  |  참조: {1}",
+  "ed.tip.label_size": "크기: {0}바이트",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "주석 — 어셈블러가 무시합니다.",
+  "ed.tip.string_info": "문자열 리터럴 ({0}바이트)  |  바이트: {1}"
 }

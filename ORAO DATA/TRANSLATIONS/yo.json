@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "A kò sọ ọ̀nà fáìlì WAV ìjáde.",
   "wav.err.tap_bytes_empty": "Dátà TAP ṣófo.",
   "wav.err.tap_empty": "Àkóónú TAP ṣófo.",
-  "wav.err.tap_not_found": "A kò rí fáìlì TAP."
+  "wav.err.tap_not_found": "A kò rí fáìlì TAP.",
+  "ed.tip.label_data_hdr": "{0} — Àkójọ DATA ní {1}",
+  "ed.tip.label_code_hdr": "{0} — Àmì ní {1}",
+  "ed.tip.label_meta": "Tí a ṣàlàyé ní ìlà {0}  |  Ìtọ́kasí: {1}",
+  "ed.tip.label_size": "Ìwọ̀n: {0} bytes",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Àkíyèsí — assembler fojú fo é.",
+  "ed.tip.string_info": "Ọ̀rọ̀ ({0} bytes)  |  Bytes: {1}"
 }

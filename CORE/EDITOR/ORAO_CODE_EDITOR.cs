@@ -44,6 +44,7 @@
  ************************************/
 
 using ORAO_BASKET.CORE.BASIC;
+using ORAO_BASKET.CORE.ASSEMBLER;
 using ORAO_BASKET.HELPERS;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
@@ -192,6 +193,12 @@ namespace ORAO_BASKET.CORE.EDITOR
         private string _lineCommentKeyword = string.Empty;
         private BasicParseMode? _parseMode;
         private Func<string, Dictionary<int, string>>? _syntaxValidator;
+        private Func<string, CancellationToken, AssemblerAnalysisSnapshot>? _liveAssemblerAnalyzer;
+        private Func<int, string, string?>? _symbolTooltipProvider;
+        private AssemblerAnalysisSnapshot? _lastAnalysisSnapshot;
+        private CancellationTokenSource? _liveAnalysisCts;
+        private int _liveAnalysisGeneration;
+        private bool _isDisposing;
         private ScrollBars _scrollBars = ScrollBars.Both;
         private int _lastHoverLine = -1;
         private int _lastHelpLine = -1;
@@ -314,6 +321,10 @@ namespace ORAO_BASKET.CORE.EDITOR
         {
             if (disposing)
             {
+                _isDisposing = true;
+                _liveAnalysisCts?.Cancel();
+                _liveAnalysisCts?.Dispose();
+                _liveAnalysisCts = null;
                 LOCALIZATION_HELPER.LanguageChanged -= OnEditorLanguageChanged;
                 _syntaxTimer.Dispose();
                 _gutterToolTip.Dispose();
@@ -733,6 +744,7 @@ namespace ORAO_BASKET.CORE.EDITOR
 
         public void ConfigureOraoBasic(BasicParseMode mode, Func<string, Dictionary<int, string>>? syntaxValidator = null)
         {
+            _enableSyntaxHighlighting = true;
             _hasCustomKeywords = false;
             _commentPrefix = string.Empty;
             _lineCommentKeyword = "REM";
@@ -748,8 +760,29 @@ namespace ORAO_BASKET.CORE.EDITOR
             UpdateStatusBar();
         }
 
-        public void ConfigureOraoAssembler(Func<string, Dictionary<int, string>>? syntaxValidator = null)
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public Func<string, CancellationToken, AssemblerAnalysisSnapshot>? LiveAssemblerAnalyzer
         {
+            get => _liveAssemblerAnalyzer;
+            set => _liveAssemblerAnalyzer = value;
+        }
+
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public Func<int, string, string?>? SymbolTooltipProvider
+        {
+            get => _symbolTooltipProvider;
+            set => _symbolTooltipProvider = value;
+        }
+
+        public AssemblerAnalysisSnapshot? LastAnalysisSnapshot => _lastAnalysisSnapshot;
+
+        public void ConfigureOraoAssembler(
+            Func<string, Dictionary<int, string>>? syntaxValidator = null,
+            Func<string, CancellationToken, AssemblerAnalysisSnapshot>? liveAnalyzer = null)
+        {
+            _enableSyntaxHighlighting = true;
             _parseMode = null;
             _hasCustomKeywords = true;
             LoadKeywordsInternal(Orao6502Mnemonics);
@@ -759,6 +792,7 @@ namespace ORAO_BASKET.CORE.EDITOR
             _allowSpacesInLabels = true;
             _highlightPrefixedNumbers = true;
             _syntaxValidator = syntaxValidator;
+            _liveAssemblerAnalyzer = liveAnalyzer;
 
             ApplyFullDocumentFormattingAndValidation();
             _gutter.Invalidate();
@@ -767,7 +801,10 @@ namespace ORAO_BASKET.CORE.EDITOR
 
         public void ConfigurePlainText()
         {
+            _enableSyntaxHighlighting = false;
             _syntaxValidator = null;
+            _liveAssemblerAnalyzer = null;
+            _lastAnalysisSnapshot = null;
             _parseMode = null;
             _keywords.Clear();
             _hasCustomKeywords = false;
@@ -1150,7 +1187,7 @@ namespace ORAO_BASKET.CORE.EDITOR
 
         #region Syntax Highlighting & Live Error Marking
 
-        private bool IsValidationActive => _enableLiveSyntaxCheck && (_syntaxValidator != null || _parseMode.HasValue);
+        private bool IsValidationActive => _enableLiveSyntaxCheck && (_liveAssemblerAnalyzer != null || _syntaxValidator != null || _parseMode.HasValue);
 
         private void ApplyFullDocumentFormattingAndValidation()
         {
@@ -1554,6 +1591,12 @@ namespace ORAO_BASKET.CORE.EDITOR
 
         private void RunLiveSyntaxCheck()
         {
+            if (IsValidationActive && _liveAssemblerAnalyzer != null)
+            {
+                StartAsyncLiveAnalysis();
+                return;
+            }
+
             var previousErrors = new Dictionary<int, string>(_lineErrors);
             var previousWarnings = new Dictionary<int, string>(_lineWarnings);
 
@@ -1565,8 +1608,82 @@ namespace ORAO_BASKET.CORE.EDITOR
             {
                 _lineErrors.Clear();
                 _lineWarnings.Clear();
+                _lastAnalysisSnapshot = null;
             }
 
+            ApplyDiffAndRefresh(previousErrors, previousWarnings);
+        }
+
+        private void StartAsyncLiveAnalysis()
+        {
+            if (_isDisposing || !IsHandleCreated)
+                return;
+
+            var analyzer = _liveAssemblerAnalyzer;
+            if (analyzer == null)
+                return;
+
+            string textSnapshot = _editor.Text;
+            int generation = System.Threading.Interlocked.Increment(ref _liveAnalysisGeneration);
+
+            _liveAnalysisCts?.Cancel();
+            _liveAnalysisCts?.Dispose();
+            var cts = new CancellationTokenSource();
+            _liveAnalysisCts = cts;
+            CancellationToken token = cts.Token;
+
+            _ = System.Threading.Tasks.Task.Run(() =>
+            {
+                AssemblerAnalysisSnapshot snapshot;
+                try
+                {
+                    if (token.IsCancellationRequested)
+                        return;
+                    snapshot = analyzer(textSnapshot, token);
+                }
+                catch (OperationCanceledException)
+                {
+                    return;
+                }
+                catch
+                {
+                    return;
+                }
+
+                if (token.IsCancellationRequested || _isDisposing || !IsHandleCreated)
+                    return;
+
+                try
+                {
+                    BeginInvoke(new Action(() =>
+                    {
+                        if (_isDisposing || generation != _liveAnalysisGeneration)
+                            return;
+
+                        var previousErrors = new Dictionary<int, string>(_lineErrors);
+                        var previousWarnings = new Dictionary<int, string>(_lineWarnings);
+
+                        _lastAnalysisSnapshot = snapshot;
+                        _lineErrors.Clear();
+                        _lineWarnings.Clear();
+
+                        foreach (var kv in snapshot.Errors)
+                            _lineErrors[kv.Key] = kv.Value;
+                        foreach (var kv in snapshot.Warnings)
+                            _lineWarnings[kv.Key] = kv.Value;
+
+                        ApplyDiffAndRefresh(previousErrors, previousWarnings);
+                    }));
+                }
+                catch
+                {
+                    // Kontrola je mozda u medjuvremenu unistena
+                }
+            }, token);
+        }
+
+        private void ApplyDiffAndRefresh(Dictionary<int, string> previousErrors, Dictionary<int, string> previousWarnings)
+        {
             if (DictionariesEqual(previousErrors, _lineErrors) && DictionariesEqual(previousWarnings, _lineWarnings))
             {
                 UpdateStatusBar();
@@ -1583,9 +1700,22 @@ namespace ORAO_BASKET.CORE.EDITOR
 
             if (affected.Count > 0)
             {
-                int minLine = affected.Min();
-                int maxLine = Math.Min(affected.Max(), Math.Max(0, _editor.Lines.Length - 1));
-                HighlightLineRange(minLine, maxLine);
+                // Formatiramo samo izmenjene linije (grupisane u susedne opsege) umesto celog min..max raspona
+                int totalLines = Math.Max(0, _editor.GetLineFromCharIndex(Math.Max(0, _editor.TextLength - 1)));
+                var sorted = affected.Where(l => l >= 0 && l <= totalLines).OrderBy(l => l).ToList();
+                int i = 0;
+                while (i < sorted.Count)
+                {
+                    int runStart = sorted[i];
+                    int runEnd = runStart;
+                    while (i + 1 < sorted.Count && sorted[i + 1] == runEnd + 1)
+                    {
+                        i++;
+                        runEnd = sorted[i];
+                    }
+                    HighlightLineRange(runStart, runEnd);
+                    i++;
+                }
             }
 
             _gutter.Invalidate();
@@ -1996,6 +2126,67 @@ namespace ORAO_BASKET.CORE.EDITOR
             }
         }
 
+        private string GetSingleLineTextFast(int lineIndex, out int lineStart)
+        {
+            lineStart = _editor.GetFirstCharIndexFromLine(lineIndex);
+            if (lineStart < 0)
+                return string.Empty;
+
+            int nextStart = _editor.GetFirstCharIndexFromLine(lineIndex + 1);
+            int end = nextStart >= 0 ? nextStart : _editor.TextLength;
+            if (end <= lineStart)
+                return string.Empty;
+
+            string slice = _editor.Text.Substring(lineStart, end - lineStart);
+            return slice.TrimEnd('\r', '\n');
+        }
+
+        private static bool TryGetCommentOrStringTooltip(string line, int col, out string tokenKey, out string helpText)
+        {
+            tokenKey = string.Empty;
+            helpText = string.Empty;
+
+            int qLeft = -1;
+            bool inStr = false;
+            for (int i = 0; i < line.Length; i++)
+            {
+                if (line[i] == ';' && !inStr)
+                {
+                    if (col >= i)
+                    {
+                        tokenKey = "__COMMENT__";
+                        helpText = LOCALIZATION_HELPER.GetString("ed.tip.comment");
+                        return true;
+                    }
+                    break;
+                }
+                if (line[i] == '"')
+                {
+                    if (!inStr)
+                    {
+                        qLeft = i;
+                        inStr = true;
+                    }
+                    else
+                    {
+                        if (col >= qLeft && col <= i)
+                        {
+                            string content = line.Substring(qLeft + 1, i - qLeft - 1);
+                            tokenKey = "STR:" + content;
+                            string preview = string.Join(" ", content.Take(8).Select(c => $"${(byte)c:X2}"));
+                            if (content.Length > 8)
+                                preview += " ...";
+                            helpText = LOCALIZATION_HELPER.Format("ed.tip.string_info", content.Length, preview);
+                            return true;
+                        }
+                        inStr = false;
+                    }
+                }
+            }
+
+            return false;
+        }
+
         private bool TryGetHelpForPosition(int charIndex, out string tokenKey, out string helpText)
         {
             tokenKey = string.Empty;
@@ -2005,18 +2196,20 @@ namespace ORAO_BASKET.CORE.EDITOR
                 return false;
 
             int lineIndex = _editor.GetLineFromCharIndex(charIndex);
-            string[] lines = _editor.Lines;
-            if (lineIndex < 0 || lineIndex >= lines.Length)
+            string line = GetSingleLineTextFast(lineIndex, out int lineStart);
+            if (lineStart < 0 || line.Length == 0)
                 return false;
 
-            string line = lines[lineIndex];
-            int lineStart = _editor.GetFirstCharIndexFromLine(lineIndex);
             int col = charIndex - lineStart;
             if (col < 0 || col >= line.Length)
                 return false;
 
             if (IsInsideCommentOrString(line, col))
+            {
+                if (_highlightPrefixedNumbers && TryGetCommentOrStringTooltip(line, col, out tokenKey, out helpText))
+                    return true;
                 return false;
+            }
 
             // 1. Bojenje specifično za Assembler (kada je uključeno _highlightPrefixedNumbers)
             if (_highlightPrefixedNumbers)
@@ -2035,7 +2228,15 @@ namespace ORAO_BASKET.CORE.EDITOR
                             helpText = LOCALIZATION_HELPER.GetString(dirKey);
                             return true;
                         }
-                        helpText = LOCALIZATION_HELPER.Format("ed.help.user_label", directive);
+                        string? liveLabelTip = _symbolTooltipProvider?.Invoke(lineIndex, directive);
+                        if (string.IsNullOrWhiteSpace(liveLabelTip) && _lastAnalysisSnapshot != null &&
+                            _lastAnalysisSnapshot.Labels.TryGetValue(directive, out var lblInfo))
+                        {
+                            liveLabelTip = ASSEMBLER_LIVE_ANALYZER.FormatLabelTooltip(lblInfo);
+                        }
+                        helpText = !string.IsNullOrWhiteSpace(liveLabelTip)
+                            ? liveLabelTip
+                            : LOCALIZATION_HELPER.Format("ed.help.user_label", directive);
                         return true;
                     }
                 }
@@ -2082,9 +2283,13 @@ namespace ORAO_BASKET.CORE.EDITOR
                         string hexToken = "$" + line.Substring(hexStart + 1, hexEnd - hexStart - 1).ToUpperInvariant();
                         tokenKey = hexToken;
 
+                        string numSuffix = ASSEMBLER_LIVE_ANALYZER.TryFormatNumericTooltip(hexToken, out string numInfo)
+                            ? "\n" + numInfo
+                            : string.Empty;
+
                         if (OraoRomReference.TryGetValue(hexToken, out string? romKey))
                         {
-                            helpText = LOCALIZATION_HELPER.GetString(romKey);
+                            helpText = LOCALIZATION_HELPER.GetString(romKey) + numSuffix;
                             return true;
                         }
 
@@ -2092,19 +2297,25 @@ namespace ORAO_BASKET.CORE.EDITOR
                         {
                             if (addr >= 0x0400 && addr <= 0x5FFF)
                             {
-                                helpText = LOCALIZATION_HELPER.Format("ed.help.ram_user", hexToken);
+                                helpText = LOCALIZATION_HELPER.Format("ed.help.ram_user", hexToken) + numSuffix;
                                 return true;
                             }
                             if (addr >= 0x6000 && addr <= 0x7FFF)
                             {
-                                helpText = LOCALIZATION_HELPER.Format("ed.help.ram_video", hexToken);
+                                helpText = LOCALIZATION_HELPER.Format("ed.help.ram_video", hexToken) + numSuffix;
                                 return true;
                             }
                             if (addr >= 0x8800 && addr <= 0x8FFF)
                             {
-                                helpText = LOCALIZATION_HELPER.Format("ed.help.io_speaker", hexToken);
+                                helpText = LOCALIZATION_HELPER.Format("ed.help.io_speaker", hexToken) + numSuffix;
                                 return true;
                             }
+                        }
+
+                        if (!string.IsNullOrEmpty(numInfo))
+                        {
+                            helpText = numInfo;
+                            return true;
                         }
                         return false;
                     }

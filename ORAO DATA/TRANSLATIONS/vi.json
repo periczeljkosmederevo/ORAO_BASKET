@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Chưa chỉ định đường dẫn tệp WAV đầu ra.",
   "wav.err.tap_bytes_empty": "Dữ liệu TAP trống.",
   "wav.err.tap_empty": "Nội dung TAP trống.",
-  "wav.err.tap_not_found": "Không tìm thấy tệp TAP."
+  "wav.err.tap_not_found": "Không tìm thấy tệp TAP.",
+  "ed.tip.label_data_hdr": "{0} — Khối DATA tại {1}",
+  "ed.tip.label_code_hdr": "{0} — Nhãn tại {1}",
+  "ed.tip.label_meta": "Định nghĩa ở dòng {0}  |  Tham chiếu: {1}",
+  "ed.tip.label_size": "Kích thước: {0} byte",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Chú thích — trình hợp dịch bỏ qua.",
+  "ed.tip.string_info": "Chuỗi ({0} byte)  |  Byte: {1}"
 }

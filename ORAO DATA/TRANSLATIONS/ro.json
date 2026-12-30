@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Calea fișierului WAV de ieșire nu este specificată.",
   "wav.err.tap_bytes_empty": "Datele TAP sunt goale.",
   "wav.err.tap_empty": "Conținutul TAP este gol.",
-  "wav.err.tap_not_found": "Fișierul TAP nu a fost găsit."
+  "wav.err.tap_not_found": "Fișierul TAP nu a fost găsit.",
+  "ed.tip.label_data_hdr": "{0} — Bloc DATA la {1}",
+  "ed.tip.label_code_hdr": "{0} — Etichetă la {1}",
+  "ed.tip.label_meta": "Definită la linia {0}  |  Referințe: {1}",
+  "ed.tip.label_size": "Dimensiune: {0} octeți",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Comentariu — ignorat de asamblor.",
+  "ed.tip.string_info": "Șir literal ({0} octeți)  |  Octeți: {1}"
 }

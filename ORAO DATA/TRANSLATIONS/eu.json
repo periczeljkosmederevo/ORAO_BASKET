@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Irteerako WAV fitxategi-bidea ez dago zehaztuta.",
   "wav.err.tap_bytes_empty": "TAP datuak hutsik daude.",
   "wav.err.tap_empty": "TAP edukia hutsik dago.",
-  "wav.err.tap_not_found": "TAP fitxategia ez da aurkitu."
+  "wav.err.tap_not_found": "TAP fitxategia ez da aurkitu.",
+  "ed.tip.label_data_hdr": "{0} — DATA blokea {1} helbidean",
+  "ed.tip.label_code_hdr": "{0} — Etiketa {1} helbidean",
+  "ed.tip.label_meta": "{0}. lerroan definitua  |  Erreferentziak: {1}",
+  "ed.tip.label_size": "Tamaina: {0} byte",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Iruzkina — mihiztatzaileak ez du kontuan hartzen.",
+  "ed.tip.string_info": "Testu-katea ({0} byte)  |  Byteak: {1}"
 }

@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Путања излазног WAV фајла није задата.",
   "wav.err.tap_bytes_empty": "TAP подаци су празни.",
   "wav.err.tap_empty": "TAP садржај је празан.",
-  "wav.err.tap_not_found": "TAP фајл није пронађен."
+  "wav.err.tap_not_found": "TAP фајл није пронађен.",
+  "ed.tip.label_data_hdr": "{0} — DATA блок на адреси {1}",
+  "ed.tip.label_code_hdr": "{0} — Лабела на адреси {1}",
+  "ed.tip.label_meta": "Дефинисана у линији {0}  |  Референци: {1}",
+  "ed.tip.label_size": "Величина: {0} бајтова",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Коментар — асемблер га игнорише.",
+  "ed.tip.string_info": "Текстуални литерал ({0} бајтова)  |  Бајтови: {1}"
 }

@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "No se especificó la ruta del archivo WAV de salida.",
   "wav.err.tap_bytes_empty": "Los datos TAP están vacíos.",
   "wav.err.tap_empty": "El contenido TAP está vacío.",
-  "wav.err.tap_not_found": "Archivo TAP no encontrado."
+  "wav.err.tap_not_found": "Archivo TAP no encontrado.",
+  "ed.tip.label_data_hdr": "{0} — Bloque DATA en {1}",
+  "ed.tip.label_code_hdr": "{0} — Etiqueta en {1}",
+  "ed.tip.label_meta": "Definida en línea {0}  |  Referencias: {1}",
+  "ed.tip.label_size": "Tamaño: {0} bytes",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Comentario — ignorado por el ensamblador.",
+  "ed.tip.string_info": "Cadena ({0} bytes)  |  Bytes: {1}"
 }

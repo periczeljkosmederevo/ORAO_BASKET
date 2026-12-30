@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Úttaksslóð WAV skrár er ekki tilgreind.",
   "wav.err.tap_bytes_empty": "TAP gögn eru tóm.",
   "wav.err.tap_empty": "TAP efni er tómt.",
-  "wav.err.tap_not_found": "TAP skrá fannst ekki."
+  "wav.err.tap_not_found": "TAP skrá fannst ekki.",
+  "ed.tip.label_data_hdr": "{0} — DATA-blokk á {1}",
+  "ed.tip.label_code_hdr": "{0} — Merki á {1}",
+  "ed.tip.label_meta": "Skilgreint í línu {0}  |  Tilvísanir: {1}",
+  "ed.tip.label_size": "Stærð: {0} bæti",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Athugasemd — hunsuð af samsetjara.",
+  "ed.tip.string_info": "Textastrengur ({0} bæti)  |  Bæti: {1}"
 }

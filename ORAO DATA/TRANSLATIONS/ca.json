@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "No s'ha especificat el camí del fitxer WAV de sortida.",
   "wav.err.tap_bytes_empty": "Les dades TAP estan buides.",
   "wav.err.tap_empty": "El contingut TAP està buit.",
-  "wav.err.tap_not_found": "No s'ha trobat el fitxer TAP."
+  "wav.err.tap_not_found": "No s'ha trobat el fitxer TAP.",
+  "ed.tip.label_data_hdr": "{0} — Bloc DATA a {1}",
+  "ed.tip.label_code_hdr": "{0} — Etiqueta a {1}",
+  "ed.tip.label_meta": "Definida a la línia {0}  |  Referències: {1}",
+  "ed.tip.label_size": "Mida: {0} bytes",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Comentari — ignorat per l'assemblador.",
+  "ed.tip.string_info": "Cadena ({0} bytes)  |  Bytes: {1}"
 }

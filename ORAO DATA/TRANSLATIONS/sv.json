@@ -626,5 +626,12 @@
   "wav.err.out_path_empty": "Sökväg för utdata-WAV-fil är inte angiven.",
   "wav.err.tap_bytes_empty": "TAP-data är tomma.",
   "wav.err.tap_empty": "TAP-innehållet är tomt.",
-  "wav.err.tap_not_found": "TAP-fil hittades inte."
+  "wav.err.tap_not_found": "TAP-fil hittades inte.",
+  "ed.tip.label_data_hdr": "{0} — DATA-block vid {1}",
+  "ed.tip.label_code_hdr": "{0} — Etikett vid {1}",
+  "ed.tip.label_meta": "Definierad på rad {0}  |  Referenser: {1}",
+  "ed.tip.label_size": "Storlek: {0} byte",
+  "ed.tip.num_info": "HEX: {0}  |  DEC: {1}  |  BIN: %{2}{3}",
+  "ed.tip.comment": "Kommentar — ignoreras av assemblern.",
+  "ed.tip.string_info": "Textsträng ({0} byte)  |  Byte: {1}"
 }
