@@ -1026,6 +1026,8 @@ namespace ORAO_BASKET
             // 
             // IMAGE_SET_LINE_NUMBERS
             // 
+            IMAGE_SET_LINE_NUMBERS.Checked = true;
+            IMAGE_SET_LINE_NUMBERS.CheckState = CheckState.Checked;
             IMAGE_SET_LINE_NUMBERS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             IMAGE_SET_LINE_NUMBERS.Location = new Point(16, 28);
             IMAGE_SET_LINE_NUMBERS.Name = "IMAGE_SET_LINE_NUMBERS";
@@ -1038,7 +1040,6 @@ namespace ORAO_BASKET
             // 
             // label9
             // 
-            label9.Enabled = false;
             label9.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             label9.Location = new Point(43, 192);
             label9.Name = "label9";
@@ -1050,7 +1051,6 @@ namespace ORAO_BASKET
             // IMAGE_STEP
             // 
             IMAGE_STEP.BorderStyle = BorderStyle.FixedSingle;
-            IMAGE_STEP.Enabled = false;
             IMAGE_STEP.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             IMAGE_STEP.Location = new Point(96, 217);
             IMAGE_STEP.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
@@ -1065,7 +1065,6 @@ namespace ORAO_BASKET
             // IMAGE_FIRST_LINE_NUMBER
             // 
             IMAGE_FIRST_LINE_NUMBER.BorderStyle = BorderStyle.FixedSingle;
-            IMAGE_FIRST_LINE_NUMBER.Enabled = false;
             IMAGE_FIRST_LINE_NUMBER.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             IMAGE_FIRST_LINE_NUMBER.Location = new Point(96, 154);
             IMAGE_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
@@ -1078,7 +1077,6 @@ namespace ORAO_BASKET
             // 
             // label10
             // 
-            label10.Enabled = false;
             label10.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             label10.Location = new Point(43, 87);
             label10.Name = "label10";
@@ -1562,6 +1560,8 @@ namespace ORAO_BASKET
             // 
             // ASSEMBLER_SET_LINE_NUMBERS
             // 
+            ASSEMBLER_SET_LINE_NUMBERS.Checked = true;
+            ASSEMBLER_SET_LINE_NUMBERS.CheckState = CheckState.Checked;
             ASSEMBLER_SET_LINE_NUMBERS.Enabled = false;
             ASSEMBLER_SET_LINE_NUMBERS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             ASSEMBLER_SET_LINE_NUMBERS.Location = new Point(16, 162);
@@ -1864,7 +1864,6 @@ namespace ORAO_BASKET
             // SPRITE_FIRST_LINE_NUMBER
             // 
             SPRITE_FIRST_LINE_NUMBER.BorderStyle = BorderStyle.FixedSingle;
-            SPRITE_FIRST_LINE_NUMBER.Enabled = false;
             SPRITE_FIRST_LINE_NUMBER.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             SPRITE_FIRST_LINE_NUMBER.Location = new Point(61, 101);
             SPRITE_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
@@ -1926,6 +1925,8 @@ namespace ORAO_BASKET
             // 
             // SPRITE_SET_LINE_NUMBERS
             // 
+            SPRITE_SET_LINE_NUMBERS.Checked = true;
+            SPRITE_SET_LINE_NUMBERS.CheckState = CheckState.Checked;
             SPRITE_SET_LINE_NUMBERS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             SPRITE_SET_LINE_NUMBERS.Location = new Point(16, 28);
             SPRITE_SET_LINE_NUMBERS.Name = "SPRITE_SET_LINE_NUMBERS";
@@ -1938,7 +1939,6 @@ namespace ORAO_BASKET
             // 
             // label15
             // 
-            label15.Enabled = false;
             label15.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             label15.Location = new Point(17, 130);
             label15.Name = "label15";
@@ -1950,7 +1950,6 @@ namespace ORAO_BASKET
             // SPRITE_STEP
             // 
             SPRITE_STEP.BorderStyle = BorderStyle.FixedSingle;
-            SPRITE_STEP.Enabled = false;
             SPRITE_STEP.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             SPRITE_STEP.Location = new Point(144, 130);
             SPRITE_STEP.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
@@ -1964,7 +1963,6 @@ namespace ORAO_BASKET
             // 
             // label16
             // 
-            label16.Enabled = false;
             label16.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             label16.Location = new Point(16, 75);
             label16.Name = "label16";
@@ -2473,6 +2471,8 @@ namespace ORAO_BASKET
             // 
             // FONT_SET_LINE_NUMBERS
             // 
+            FONT_SET_LINE_NUMBERS.Checked = true;
+            FONT_SET_LINE_NUMBERS.CheckState = CheckState.Checked;
             FONT_SET_LINE_NUMBERS.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             FONT_SET_LINE_NUMBERS.Location = new Point(11, 29);
             FONT_SET_LINE_NUMBERS.Name = "FONT_SET_LINE_NUMBERS";
@@ -2485,7 +2485,6 @@ namespace ORAO_BASKET
             // 
             // label19
             // 
-            label19.Enabled = false;
             label19.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             label19.Location = new Point(302, 51);
             label19.Name = "label19";
@@ -2496,7 +2495,6 @@ namespace ORAO_BASKET
             // FONT_STEP
             // 
             FONT_STEP.BorderStyle = BorderStyle.FixedSingle;
-            FONT_STEP.Enabled = false;
             FONT_STEP.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             FONT_STEP.Location = new Point(302, 86);
             FONT_STEP.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
@@ -2511,7 +2509,6 @@ namespace ORAO_BASKET
             // FONT_FIRST_LINE_NUMBER
             // 
             FONT_FIRST_LINE_NUMBER.BorderStyle = BorderStyle.FixedSingle;
-            FONT_FIRST_LINE_NUMBER.Enabled = false;
             FONT_FIRST_LINE_NUMBER.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             FONT_FIRST_LINE_NUMBER.Location = new Point(177, 86);
             FONT_FIRST_LINE_NUMBER.Maximum = new decimal(new int[] { 63999, 0, 0, 0 });
@@ -2524,7 +2521,6 @@ namespace ORAO_BASKET
             // 
             // label20
             // 
-            label20.Enabled = false;
             label20.Font = new Font("Courier New", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
             label20.Location = new Point(132, 29);
             label20.Name = "label20";
