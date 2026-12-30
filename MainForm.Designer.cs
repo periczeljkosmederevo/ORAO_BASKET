@@ -222,6 +222,7 @@ namespace ORAO_BASKET
             ASSEMBLER_BASIC_BUTTON = new RadioButton();
             ASSEMBLER_DISASSEMBLER_BUTTON = new RadioButton();
             ASSEMBLER_UPDATE_BUTTON = new Button();
+            ASSEMBLER_SPLIT_CONTAINER = new SplitContainer();
             ASSEMBLER_GROUPBOX = new GroupBox();
             ASSEMBLER_IMPORT_DOCUMENT = new OraoCodeEditor();
             ASSEMBLER_EXPORT_GROUP_BOX = new GroupBox();
@@ -377,6 +378,10 @@ namespace ORAO_BASKET
             ((System.ComponentModel.ISupportInitialize)ASSEMBLER_STEP).BeginInit();
             ((System.ComponentModel.ISupportInitialize)ASSEMBLER_FIRST_LINE_NUMBER).BeginInit();
             ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)ASSEMBLER_SPLIT_CONTAINER).BeginInit();
+            ASSEMBLER_SPLIT_CONTAINER.Panel1.SuspendLayout();
+            ASSEMBLER_SPLIT_CONTAINER.Panel2.SuspendLayout();
+            ASSEMBLER_SPLIT_CONTAINER.SuspendLayout();
             ASSEMBLER_GROUPBOX.SuspendLayout();
             ASSEMBLER_EXPORT_GROUP_BOX.SuspendLayout();
             GLAVNI_TAB.SuspendLayout();
@@ -1529,8 +1534,7 @@ namespace ORAO_BASKET
             tabPage1.BackColor = Color.White;
             tabPage1.Controls.Add(ASSEMBLER_DOCUMENT_OPTIONS_GROUPBOX);
             tabPage1.Controls.Add(ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX);
-            tabPage1.Controls.Add(ASSEMBLER_GROUPBOX);
-            tabPage1.Controls.Add(ASSEMBLER_EXPORT_GROUP_BOX);
+            tabPage1.Controls.Add(ASSEMBLER_SPLIT_CONTAINER);
             tabPage1.Location = new Point(4, 4);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
@@ -1703,12 +1707,31 @@ namespace ORAO_BASKET
             ASSEMBLER_UPDATE_BUTTON.UseVisualStyleBackColor = true;
             ASSEMBLER_UPDATE_BUTTON.Click += UPDATE_BUTTONClick;
             // 
+            // ASSEMBLER_SPLIT_CONTAINER
+            // 
+            ASSEMBLER_SPLIT_CONTAINER.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            ASSEMBLER_SPLIT_CONTAINER.Location = new Point(6, 6);
+            ASSEMBLER_SPLIT_CONTAINER.Name = "ASSEMBLER_SPLIT_CONTAINER";
+            // 
+            // ASSEMBLER_SPLIT_CONTAINER.Panel1
+            // 
+            ASSEMBLER_SPLIT_CONTAINER.Panel1.Controls.Add(ASSEMBLER_EXPORT_GROUP_BOX);
+            ASSEMBLER_SPLIT_CONTAINER.Panel1MinSize = 200;
+            // 
+            // ASSEMBLER_SPLIT_CONTAINER.Panel2
+            // 
+            ASSEMBLER_SPLIT_CONTAINER.Panel2.Controls.Add(ASSEMBLER_GROUPBOX);
+            ASSEMBLER_SPLIT_CONTAINER.Panel2MinSize = 200;
+            ASSEMBLER_SPLIT_CONTAINER.Size = new Size(779, 683);
+            ASSEMBLER_SPLIT_CONTAINER.SplitterDistance = 375;
+            ASSEMBLER_SPLIT_CONTAINER.SplitterWidth = 6;
+            ASSEMBLER_SPLIT_CONTAINER.TabIndex = 3;
+            // 
             // ASSEMBLER_GROUPBOX
             // 
-            ASSEMBLER_GROUPBOX.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             ASSEMBLER_GROUPBOX.Controls.Add(ASSEMBLER_IMPORT_DOCUMENT);
-            ASSEMBLER_GROUPBOX.Location = new Point(387, 6);
-            ASSEMBLER_GROUPBOX.MinimumSize = new Size(398, 683);
+            ASSEMBLER_GROUPBOX.Dock = DockStyle.Fill;
+            ASSEMBLER_GROUPBOX.Location = new Point(0, 0);
             ASSEMBLER_GROUPBOX.Name = "ASSEMBLER_GROUPBOX";
             ASSEMBLER_GROUPBOX.Size = new Size(398, 683);
             ASSEMBLER_GROUPBOX.TabIndex = 3;
@@ -1734,10 +1757,9 @@ namespace ORAO_BASKET
             // 
             // ASSEMBLER_EXPORT_GROUP_BOX
             // 
-            ASSEMBLER_EXPORT_GROUP_BOX.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             ASSEMBLER_EXPORT_GROUP_BOX.Controls.Add(ASSEMBLER_EXPORT_DOCUMENT);
-            ASSEMBLER_EXPORT_GROUP_BOX.Location = new Point(6, 6);
-            ASSEMBLER_EXPORT_GROUP_BOX.MinimumSize = new Size(375, 683);
+            ASSEMBLER_EXPORT_GROUP_BOX.Dock = DockStyle.Fill;
+            ASSEMBLER_EXPORT_GROUP_BOX.Location = new Point(0, 0);
             ASSEMBLER_EXPORT_GROUP_BOX.Name = "ASSEMBLER_EXPORT_GROUP_BOX";
             ASSEMBLER_EXPORT_GROUP_BOX.Size = new Size(375, 683);
             ASSEMBLER_EXPORT_GROUP_BOX.TabIndex = 4;
@@ -2892,6 +2914,10 @@ namespace ORAO_BASKET
             ((System.ComponentModel.ISupportInitialize)ASSEMBLER_STEP).EndInit();
             ((System.ComponentModel.ISupportInitialize)ASSEMBLER_FIRST_LINE_NUMBER).EndInit();
             ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX.ResumeLayout(false);
+            ASSEMBLER_SPLIT_CONTAINER.Panel1.ResumeLayout(false);
+            ASSEMBLER_SPLIT_CONTAINER.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)ASSEMBLER_SPLIT_CONTAINER).EndInit();
+            ASSEMBLER_SPLIT_CONTAINER.ResumeLayout(false);
             ASSEMBLER_GROUPBOX.ResumeLayout(false);
             ASSEMBLER_EXPORT_GROUP_BOX.ResumeLayout(false);
             ASSEMBLER_EXPORT_GROUP_BOX.PerformLayout();
@@ -3136,6 +3162,7 @@ namespace ORAO_BASKET
         public OraoCodeEditor ASSEMBLER_IMPORT_DOCUMENT;
         public OraoCodeEditor ASSEMBLER_EXPORT_DOCUMENT;
         private System.Windows.Forms.GroupBox ASSEMBLER_EXPORT_GROUP_BOX;
+        private System.Windows.Forms.SplitContainer ASSEMBLER_SPLIT_CONTAINER;
         private System.Windows.Forms.GroupBox ASSEMBLER_GROUPBOX;
         private System.Windows.Forms.TabPage tabPage9;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator11;
