@@ -1716,12 +1716,12 @@ namespace ORAO_BASKET
             // ASSEMBLER_SPLIT_CONTAINER.Panel1
             // 
             ASSEMBLER_SPLIT_CONTAINER.Panel1.Controls.Add(ASSEMBLER_EXPORT_GROUP_BOX);
-            ASSEMBLER_SPLIT_CONTAINER.Panel1MinSize = 200;
+            ASSEMBLER_SPLIT_CONTAINER.Panel1MinSize = 375;
             // 
             // ASSEMBLER_SPLIT_CONTAINER.Panel2
             // 
             ASSEMBLER_SPLIT_CONTAINER.Panel2.Controls.Add(ASSEMBLER_GROUPBOX);
-            ASSEMBLER_SPLIT_CONTAINER.Panel2MinSize = 200;
+            ASSEMBLER_SPLIT_CONTAINER.Panel2MinSize = 398;
             ASSEMBLER_SPLIT_CONTAINER.Size = new Size(779, 683);
             ASSEMBLER_SPLIT_CONTAINER.SplitterDistance = 375;
             ASSEMBLER_SPLIT_CONTAINER.SplitterWidth = 6;
