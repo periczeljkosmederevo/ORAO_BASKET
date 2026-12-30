@@ -483,6 +483,7 @@ namespace ORAO_BASKET
             ConfigureExportCodeEditor(IMAGE_EXPORT_DOCUMENT, IMAGE_ASSEMBLER_BUTTON.Checked, IMAGE_BASIC_BUTTON.Checked);
             ConfigureExportCodeEditor(SPRITE_EXPORT_DOCUMENT, SPRITE_ASSEMBLER_BUTTON.Checked, SPRITE_BASIC_BUTTON.Checked);
             ConfigureExportCodeEditor(FONT_EXPORT_DOCUMENT, FONT_ASSEMBLER_BUTTON.Checked, FONT_BASIC_BUTTON.Checked);
+            ConfigureExportCodeEditor(ASSEMBLER_EXPORT_DOCUMENT, false, ASSEMBLER_BASIC_BUTTON.Checked);
 
             Program_Initialization();
 
@@ -615,7 +616,8 @@ namespace ORAO_BASKET
                     break;
 
                 case 2: // UVOZ SLIKE
-                    UPDATE_IMAGE_EXPORT_DOCUMENT();
+                    if (!IMAGE_BASIC_BUTTON.Checked || string.IsNullOrWhiteSpace(IMAGE_EXPORT_DOCUMENT.Text))
+                        UPDATE_IMAGE_EXPORT_DOCUMENT();
                     if (IMAGE_BASIC_BUTTON.Checked)
                     {
                         UploadBasicFromExportBox(IMAGE_EXPORT_DOCUMENT.Text, IMAGE_SET_LINE_NUMBERS.Checked, autoStart);
@@ -627,7 +629,8 @@ namespace ORAO_BASKET
                     break;
 
                 case 3: // DIZAJNER SPRAJTOVA
-                    UPDATE_SPRITE_EXPORT_DOCUMENT();
+                    if (!SPRITE_BASIC_BUTTON.Checked || string.IsNullOrWhiteSpace(SPRITE_EXPORT_DOCUMENT.Text))
+                        UPDATE_SPRITE_EXPORT_DOCUMENT();
                     if (SPRITE_BASIC_BUTTON.Checked)
                     {
                         UploadBasicFromExportBox(SPRITE_EXPORT_DOCUMENT.Text, SPRITE_SET_LINE_NUMBERS.Checked, autoStart);
@@ -639,7 +642,8 @@ namespace ORAO_BASKET
                     break;
 
                 case 4: // DIZAJNER FONTA
-                    UPDATE_FONT_EXPORT_DOCUMENT();
+                    if (!FONT_BASIC_BUTTON.Checked || string.IsNullOrWhiteSpace(FONT_EXPORT_DOCUMENT.Text))
+                        UPDATE_FONT_EXPORT_DOCUMENT();
                     if (FONT_BASIC_BUTTON.Checked)
                     {
                         UploadBasicFromExportBox(FONT_EXPORT_DOCUMENT.Text, FONT_SET_LINE_NUMBERS.Checked, autoStart);
@@ -735,7 +739,9 @@ namespace ORAO_BASKET
                     return;
                 }
 
-                if (!BASIC_UPDATE() || string.IsNullOrWhiteSpace(ASSEMBLER_EXPORT_DOCUMENT.Text))
+                if (string.IsNullOrWhiteSpace(ASSEMBLER_EXPORT_DOCUMENT.Text) && !BASIC_UPDATE())
+                    return;
+                if (string.IsNullOrWhiteSpace(ASSEMBLER_EXPORT_DOCUMENT.Text))
                     return;
 
                 UploadBasicFromExportBox(ASSEMBLER_EXPORT_DOCUMENT.Text, ASSEMBLER_SET_LINE_NUMBERS.Checked, autoStart);
@@ -934,20 +940,22 @@ namespace ORAO_BASKET
                     return;
                 }
 
-                if (!BASIC_UPDATE() || string.IsNullOrWhiteSpace(BASIC.Text))
+                if (string.IsNullOrWhiteSpace(ASSEMBLER_EXPORT_DOCUMENT.Text) && !BASIC_UPDATE())
+                    return;
+                if (string.IsNullOrWhiteSpace(ASSEMBLER_EXPORT_DOCUMENT.Text))
                     return;
 
-                if (BASIC.Text.Length > RAM)
+                if (ASSEMBLER_EXPORT_DOCUMENT.Text.Length > RAM)
                 {
                     MessageBox.Show(
-                        $"BASIC program je veći od dostupne RAM memorije računara ORAO ({BASIC.Text.Length} > {RAM} znakova).\n\nZa velike asemblerske programe koristite izvoz preko DISASSEMBLER ili HEX DUMP opcije.",
+                        $"BASIC program je veći od dostupne RAM memorije računara ORAO ({ASSEMBLER_EXPORT_DOCUMENT.Text.Length} > {RAM} znakova).\n\nZa velike asemblerske programe koristite izvoz preko DISASSEMBLER ili HEX DUMP opcije.",
                         LOCALIZATION_HELPER.GetString("mf.caption.error"),
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
                     return;
                 }
 
-                SaveBasicTextAsWav(BASIC.Text, "Select BASIC WAV document", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
+                SaveBasicTextAsWav(ASSEMBLER_EXPORT_DOCUMENT.Text, "Select BASIC WAV document", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
             }
             else
             {
@@ -998,7 +1006,8 @@ namespace ORAO_BASKET
 
         private void ExportImageTabToWav()
         {
-            UPDATE_IMAGE_EXPORT_DOCUMENT();
+            if (!IMAGE_BASIC_BUTTON.Checked || string.IsNullOrWhiteSpace(IMAGE_EXPORT_DOCUMENT.Text))
+                UPDATE_IMAGE_EXPORT_DOCUMENT();
 
             if (IMAGE_BASIC_BUTTON.Checked)
             {
@@ -1012,7 +1021,7 @@ namespace ORAO_BASKET
                     return;
                 }
 
-                SaveBasicTextAsWav(BASIC.Text, "Select IMAGE BASIC WAV document", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
+                SaveBasicTextAsWav(IMAGE_EXPORT_DOCUMENT.Text, "Select IMAGE BASIC WAV document", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
             }
             else
             {
@@ -1022,7 +1031,8 @@ namespace ORAO_BASKET
 
         private void ExportSpriteTabToWav()
         {
-            UPDATE_SPRITE_EXPORT_DOCUMENT();
+            if (!SPRITE_BASIC_BUTTON.Checked || string.IsNullOrWhiteSpace(SPRITE_EXPORT_DOCUMENT.Text))
+                UPDATE_SPRITE_EXPORT_DOCUMENT();
 
             if (SPRITE_BASIC_BUTTON.Checked)
             {
@@ -1036,7 +1046,7 @@ namespace ORAO_BASKET
                     return;
                 }
 
-                SaveBasicTextAsWav(BASIC.Text, "Select SPRITE BASIC WAV document", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
+                SaveBasicTextAsWav(SPRITE_EXPORT_DOCUMENT.Text, "Select SPRITE BASIC WAV document", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
             }
             else
             {
@@ -1046,7 +1056,8 @@ namespace ORAO_BASKET
 
         private void ExportFontTabToWav()
         {
-            UPDATE_FONT_EXPORT_DOCUMENT();
+            if (!FONT_BASIC_BUTTON.Checked || string.IsNullOrWhiteSpace(FONT_EXPORT_DOCUMENT.Text))
+                UPDATE_FONT_EXPORT_DOCUMENT();
 
             if (FONT_BASIC_BUTTON.Checked)
             {
@@ -1060,7 +1071,7 @@ namespace ORAO_BASKET
                     return;
                 }
 
-                SaveBasicTextAsWav(BASIC.Text, "Select FONT BASIC WAV document", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
+                SaveBasicTextAsWav(FONT_EXPORT_DOCUMENT.Text, "Select FONT BASIC WAV document", "basic.wav", "ORAO BASIC WAV|*.basic.wav|WAV audio|*.wav|All files|*.*");
             }
             else
             {

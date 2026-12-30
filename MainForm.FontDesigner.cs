@@ -736,7 +736,8 @@ public partial class MainForm
         string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(SAVE_DIALOG, outputSuffix);
         if (outputPath != null)
         {
-            UPDATE_FONT_EXPORT_DOCUMENT();
+            if (!FONT_BASIC_BUTTON.Checked || string.IsNullOrWhiteSpace(FONT_EXPORT_DOCUMENT.Text))
+                UPDATE_FONT_EXPORT_DOCUMENT();
             File.WriteAllLines(outputPath, FONT_EXPORT_DOCUMENT.Lines, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
         }
     }
@@ -774,8 +775,8 @@ public partial class MainForm
             LOCALIZATION_HELPER.GetString("mf.dlg.filter.bas_tap"),
             LOCALIZATION_HELPER.GetString("mf.dlg.title.save_bas_tap"),
             ".basic.tap",
-            UPDATE_FONT_EXPORT_DOCUMENT,
-            programName => new BASIC_TAP().TAP(BASIC.Text, programName));
+            () => { if (string.IsNullOrWhiteSpace(FONT_EXPORT_DOCUMENT.Text)) UPDATE_FONT_EXPORT_DOCUMENT(); },
+            programName => new BASIC_TAP().TAP(FONT_EXPORT_DOCUMENT.Text, programName));
     }
 
     void SAVE_FONT_HEXDUMP_DOCUMENT()

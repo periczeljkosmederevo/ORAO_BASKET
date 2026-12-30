@@ -81,7 +81,8 @@ public partial class MainForm
         string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(SAVE_DIALOG, outputSuffix);
         if (outputPath != null)
         {
-            UPDATE_IMAGE_EXPORT_DOCUMENT();
+            if (!IMAGE_BASIC_BUTTON.Checked || string.IsNullOrWhiteSpace(IMAGE_EXPORT_DOCUMENT.Text))
+                UPDATE_IMAGE_EXPORT_DOCUMENT();
             File.WriteAllLines(outputPath, IMAGE_EXPORT_DOCUMENT.Lines, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
         }
     }
@@ -119,8 +120,8 @@ public partial class MainForm
             LOCALIZATION_HELPER.GetString("mf.dlg.filter.bas_tap"),
             LOCALIZATION_HELPER.GetString("mf.dlg.title.save_bas_tap"),
             ".basic.tap",
-            UPDATE_IMAGE_EXPORT_DOCUMENT,
-            programName => new BASIC_TAP().TAP(BASIC.Text, programName));
+            () => { if (string.IsNullOrWhiteSpace(IMAGE_EXPORT_DOCUMENT.Text)) UPDATE_IMAGE_EXPORT_DOCUMENT(); },
+            programName => new BASIC_TAP().TAP(IMAGE_EXPORT_DOCUMENT.Text, programName));
     }
 
     void SAVE_IMAGE_HEXDUMP_DOCUMENT()
@@ -408,6 +409,7 @@ public partial class MainForm
     private static void ConfigureExportCodeEditor(OraoCodeEditor editor, bool isAssembler, bool isBasic)
     {
         editor.EnableLiveSyntaxCheck = false;
+        editor.ReadOnly = !isBasic;
 
         if (isAssembler)
         {

@@ -225,7 +225,7 @@ namespace ORAO_BASKET
             ASSEMBLER_GROUPBOX = new GroupBox();
             ASSEMBLER_IMPORT_DOCUMENT = new OraoCodeEditor();
             ASSEMBLER_EXPORT_GROUP_BOX = new GroupBox();
-            ASSEMBLER_EXPORT_DOCUMENT = new TextBox();
+            ASSEMBLER_EXPORT_DOCUMENT = new OraoCodeEditor();
             GLAVNI_TAB = new TabControl();
             tabPage7 = new TabPage();
             SPRITE_PREVIEW_GROUP_BOX = new GroupBox();
@@ -1746,23 +1746,20 @@ namespace ORAO_BASKET
             // 
             // ASSEMBLER_EXPORT_DOCUMENT
             // 
-            ASSEMBLER_EXPORT_DOCUMENT.AcceptsReturn = true;
-            ASSEMBLER_EXPORT_DOCUMENT.AcceptsTab = true;
             ASSEMBLER_EXPORT_DOCUMENT.BackColor = Color.White;
-            ASSEMBLER_EXPORT_DOCUMENT.BorderStyle = BorderStyle.None;
+            ASSEMBLER_EXPORT_DOCUMENT.BorderStyle = BorderStyle.FixedSingle;
             ASSEMBLER_EXPORT_DOCUMENT.ContextMenuStrip = EXPORT_MENI;
             ASSEMBLER_EXPORT_DOCUMENT.Dock = DockStyle.Fill;
+            ASSEMBLER_EXPORT_DOCUMENT.GutterBackColor = Color.FromArgb(20, 56, 128);
+            ASSEMBLER_EXPORT_DOCUMENT.GutterForeColor = Color.White;
             ASSEMBLER_EXPORT_DOCUMENT.Location = new Point(3, 25);
             ASSEMBLER_EXPORT_DOCUMENT.MaxLength = 65536;
-            ASSEMBLER_EXPORT_DOCUMENT.Multiline = true;
             ASSEMBLER_EXPORT_DOCUMENT.Name = "ASSEMBLER_EXPORT_DOCUMENT";
             ASSEMBLER_EXPORT_DOCUMENT.ReadOnly = true;
-            ASSEMBLER_EXPORT_DOCUMENT.ScrollBars = ScrollBars.Vertical;
             ASSEMBLER_EXPORT_DOCUMENT.Size = new Size(369, 655);
             ASSEMBLER_EXPORT_DOCUMENT.TabIndex = 0;
             ASSEMBLER_EXPORT_DOCUMENT.TabStop = false;
             ASSEMBLER_EXPORT_DOCUMENT.Text = resources.GetString("ASSEMBLER_EXPORT_DOCUMENT.Text");
-            ASSEMBLER_EXPORT_DOCUMENT.WordWrap = false;
             ASSEMBLER_EXPORT_DOCUMENT.KeyDown += ASSEMBLER_EXPORT_DOCUMENTKeyDown;
             // 
             // GLAVNI_TAB
@@ -3137,7 +3134,7 @@ namespace ORAO_BASKET
         private System.Windows.Forms.RadioButton ASSEMBLER_HEXDUMP_BUTTON;
         private System.Windows.Forms.GroupBox ASSEMBLER_EXPORT_DOCUMENT_GROUPBOX;
         public OraoCodeEditor ASSEMBLER_IMPORT_DOCUMENT;
-        public System.Windows.Forms.TextBox ASSEMBLER_EXPORT_DOCUMENT;
+        public OraoCodeEditor ASSEMBLER_EXPORT_DOCUMENT;
         private System.Windows.Forms.GroupBox ASSEMBLER_EXPORT_GROUP_BOX;
         private System.Windows.Forms.GroupBox ASSEMBLER_GROUPBOX;
         private System.Windows.Forms.TabPage tabPage9;

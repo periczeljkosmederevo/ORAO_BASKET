@@ -115,6 +115,7 @@ public partial class MainForm
         {
             CREATE_DISASSEMBLER_DOCUMENT();
 
+            ConfigureExportCodeEditor(ASSEMBLER_EXPORT_DOCUMENT, isAssembler: false, isBasic: false);
             ASSEMBLER_EXPORT_DOCUMENT.Clear();
 
             ASSEMBLER_EXPORT_DOCUMENT.Lines = DISASSEMBLER.Lines;
@@ -144,6 +145,7 @@ public partial class MainForm
         {
             CREATE_BASIC_DOCUMENT();
 
+            ConfigureExportCodeEditor(ASSEMBLER_EXPORT_DOCUMENT, isAssembler: false, isBasic: true);
             ASSEMBLER_EXPORT_DOCUMENT.Clear();
 
             ASSEMBLER_EXPORT_DOCUMENT.Lines = BASIC.Lines;
@@ -173,6 +175,7 @@ public partial class MainForm
         {
             CREATE_HEXDUMP_DOCUMENT();
 
+            ConfigureExportCodeEditor(ASSEMBLER_EXPORT_DOCUMENT, isAssembler: false, isBasic: false);
             ASSEMBLER_EXPORT_DOCUMENT.Clear();
 
             ASSEMBLER_EXPORT_DOCUMENT.Lines = HEXDUMP.Lines;
@@ -553,17 +556,19 @@ public partial class MainForm
         }
         else if (ASSEMBLER_BASIC_BUTTON.Checked)
         {
-            bool OK = BASIC_UPDATE();
+            bool OK = string.IsNullOrWhiteSpace(ASSEMBLER_EXPORT_DOCUMENT.Text)
+                ? BASIC_UPDATE()
+                : true;
 
-            if (OK && BASIC.Text.Length > RAM)
+            if (OK && ASSEMBLER_EXPORT_DOCUMENT.Text.Length > RAM)
             {
                 MessageBox.Show(
-                    $"BASIC program je veći od dostupne RAM memorije računara ORAO ({BASIC.Text.Length} > {RAM} znakova).\n\nZa velike asemblerske programe koristite izvoz preko DISASSEMBLER ili HEX DUMP opcije.",
+                    $"BASIC program je veći od dostupne RAM memorije računara ORAO ({ASSEMBLER_EXPORT_DOCUMENT.Text.Length} > {RAM} znakova).\n\nZa velike asemblerske programe koristite izvoz preko DISASSEMBLER ili HEX DUMP opcije.",
                     LOCALIZATION_HELPER.GetString("mf.caption.error"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
             }
-            else if (OK && BASIC.Text != string.Empty)
+            else if (OK && !string.IsNullOrWhiteSpace(ASSEMBLER_EXPORT_DOCUMENT.Text))
             {
                 CREATE_BASIC_TAP();
             }
@@ -618,7 +623,7 @@ public partial class MainForm
             LOCALIZATION_HELPER.GetString("mf.dlg.title.save_bas_tap"),
             ".basic.tap",
             beforeCreate: null,
-            programName => new BASIC_TAP().TAP(BASIC.Text, programName));
+            programName => new BASIC_TAP().TAP(ASSEMBLER_EXPORT_DOCUMENT.Text, programName));
     }
     #endregion
     #endregion

@@ -602,7 +602,8 @@ public partial class MainForm
         string? outputPath = DOCUMENT_EXPORT_HELPER.ShowValidatedSaveDialog(SAVE_DIALOG, outputSuffix);
         if (outputPath != null)
         {
-            UPDATE_SPRITE_EXPORT_DOCUMENT();
+            if (!SPRITE_BASIC_BUTTON.Checked || string.IsNullOrWhiteSpace(SPRITE_EXPORT_DOCUMENT.Text))
+                UPDATE_SPRITE_EXPORT_DOCUMENT();
             File.WriteAllLines(outputPath, SPRITE_EXPORT_DOCUMENT.Lines, DOCUMENT_EXPORT_HELPER.YusciiEncoding);
         }
     }
@@ -640,8 +641,8 @@ public partial class MainForm
             LOCALIZATION_HELPER.GetString("mf.dlg.filter.bas_tap"),
             LOCALIZATION_HELPER.GetString("mf.dlg.title.save_bas_tap"),
             ".basic.tap",
-            UPDATE_SPRITE_EXPORT_DOCUMENT,
-            programName => new BASIC_TAP().TAP(BASIC.Text, programName));
+            () => { if (string.IsNullOrWhiteSpace(SPRITE_EXPORT_DOCUMENT.Text)) UPDATE_SPRITE_EXPORT_DOCUMENT(); },
+            programName => new BASIC_TAP().TAP(SPRITE_EXPORT_DOCUMENT.Text, programName));
     }
 
     void SAVE_SPRITE_HEXDUMP_DOCUMENT()
