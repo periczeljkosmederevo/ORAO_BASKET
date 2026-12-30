@@ -41,7 +41,6 @@
 			<SubType>Component</SubType>
 		</Compile>
 		<Compile Update="MainForm.Assembler.cs">
-			<SubType>Code</SubType>
 			<DependentUpon>MainForm.cs</DependentUpon>
 		</Compile>
 		<Compile Update="MainForm.Basic.cs">
