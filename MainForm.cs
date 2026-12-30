@@ -289,8 +289,6 @@ namespace ORAO_BASKET
         #region-   SPRITE DESIGNER   -
         Bitmap Sprite_Preview;
 
-        Graphics Sprite_Table;
-
         Pen Sprite_Pencil;
         Brush Sprite_Brush;
         Brush Sprite_Edges;
@@ -337,8 +335,6 @@ namespace ORAO_BASKET
         //
         #region-   FONT DESIGNER   -
         Bitmap Letter_Preview;
-
-        Graphics Letter_Table;
 
         Pen Letter_Pencil;
         Brush Letter_Brush;
