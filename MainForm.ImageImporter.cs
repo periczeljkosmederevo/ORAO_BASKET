@@ -29,7 +29,7 @@ public partial class MainForm
             return;
 
         using Bitmap loaded = new Bitmap(IMAGE_LOAD_DIALOG.FileName);
-        Bitmap prepared = PrepareOraoMonochromeBitmap(loaded, maxSize: 255, threshold: 128, useDithering: true);
+        Bitmap prepared = PrepareOraoMonochromeBitmap(loaded, maxSize: 255, threshold: 128);
 
         IMAGE_PICTUREBOX.Image?.Dispose();
         IMAGE_PICTUREBOX.Image = prepared;
@@ -147,7 +147,7 @@ public partial class MainForm
             programName => new ASSEMBLER_TAP().TAP(HEXDUMP.Lines, programName));
     }
 
-    private static Bitmap PrepareOraoMonochromeBitmap(Bitmap source, int maxSize = 255, int threshold = 128, bool useDithering = true)
+    private static Bitmap PrepareOraoMonochromeBitmap(Bitmap source, int maxSize = 255, int threshold = 128)
     {
         // Ako je već 1bpp i unutar 255x255, samo napravi kopiju bez izmena
         if (source.PixelFormat == PixelFormat.Format1bppIndexed && source.Width <= maxSize && source.Height <= maxSize)
@@ -166,12 +166,23 @@ public partial class MainForm
         }
 
         // Iscrtaj na 32bpp belu pozadinu (rešava providnost kod PNG/GIF)
+        // TileFlipXY sprečava da HighQualityBicubic na ivicama meša tamne piksele sa belom pozadinom
         using Bitmap scaled = new Bitmap(newW, newH, PixelFormat.Format32bppArgb);
         using (Graphics g = Graphics.FromImage(scaled))
         {
             g.Clear(Color.White);
             g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-            g.DrawImage(source, 0, 0, newW, newH);
+            g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+
+            using ImageAttributes wrapMode = new ImageAttributes();
+            wrapMode.SetWrapMode(System.Drawing.Drawing2D.WrapMode.TileFlipXY);
+
+            g.DrawImage(
+                source,
+                new Rectangle(0, 0, newW, newH),
+                0, 0, source.Width, source.Height,
+                GraphicsUnit.Pixel,
+                wrapMode);
         }
 
         // Pretvori u sive tonove (0..255) preko LockBits umesto sporog GetPixel
@@ -218,27 +229,9 @@ public partial class MainForm
                 for (int x = 0; x < newW; x++)
                 {
                     float oldPixel = Math.Clamp(gray[y, x], 0f, 255f);
-                    bool isWhite = oldPixel >= threshold;
-                    float newPixel = isWhite ? 255f : 0f;
-
-                    if (isWhite)
+                    if (oldPixel >= threshold)
                     {
                         rowBuffer[x >> 3] |= (byte)(0x80 >> (x & 7));
-                    }
-
-                    if (useDithering)
-                    {
-                        float err = oldPixel - newPixel;
-                        if (x + 1 < newW)
-                            gray[y, x + 1] += err * (7f / 16f);
-                        if (y + 1 < newH)
-                        {
-                            if (x > 0)
-                                gray[y + 1, x - 1] += err * (3f / 16f);
-                            gray[y + 1, x] += err * (5f / 16f);
-                            if (x + 1 < newW)
-                                gray[y + 1, x + 1] += err * (1f / 16f);
-                        }
                     }
                 }
 
